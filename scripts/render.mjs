@@ -1,4 +1,5 @@
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
+import { existsSync } from 'node:fs';
 import { resolve } from 'node:path';
 
 const root = resolve(import.meta.dirname, '..');
@@ -48,7 +49,7 @@ for (const c of [...categories].sort((a,b) => a.audienceRank-b.audienceRank)) {
     catalog += '\n';
   }
   catalog += `[Category research and unresolved questions](../../research/categories/${c.id}.json) · [Research audit](../../research/audits/${c.id}.md)`;
-  if (next.some(row => row.id === c.id && row.status === 'curated')) catalog += ` · [Sourced claims](../../research/claims/${c.id}.jsonl)`;
+  if (next.some(row => row.id === c.id && row.status === 'curated') || existsSync(resolve(root, `research/claims/${c.id}.jsonl`))) catalog += ` · [Sourced claims](../../research/claims/${c.id}.jsonl)`;
   catalog += '\n';
   await writeFile(resolve(root, `docs/categories/${c.id}.md`), catalog);
 }

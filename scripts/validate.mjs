@@ -1,4 +1,4 @@
-import { readFile } from 'node:fs/promises';
+import { readFile, readdir } from 'node:fs/promises';
 import { resolve, join } from 'node:path';
 import Ajv2020 from 'ajv/dist/2020.js';
 import addFormats from 'ajv-formats';
@@ -28,4 +28,11 @@ for (const addition of additions.filter(row => row.status === 'curated')) {
   claimCount += parseClaims(await readFile(join(root, `research/claims/${addition.id}.jsonl`), 'utf8'), addition.id).length;
 }
 console.log('Schema, uniqueness, references, mappings, tiers, activity and formatting valid.');
+const curated = new Set(additions.filter(row => row.status === 'curated').map(row => row.id));
+for (const file of (await readdir(join(root, 'research/claims'))).filter(name => name.endsWith('.jsonl'))) {
+  const id = file.replace(/\.jsonl$/, '');
+  if (curated.has(id)) continue;
+  if (!data.categories.some(category => category.id === id)) throw new Error(`claim ledger without category: ${id}`);
+  claimCount += parseClaims(await readFile(join(root, 'research/claims', file), 'utf8'), id).length;
+}
 if (claimCount) console.log(`${claimCount} sourced claims with dates and page locators valid.`);
