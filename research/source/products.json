@@ -2358,6 +2358,148 @@
     }
   },
   {
+    "id": "ansarada",
+    "name": "Ansarada",
+    "url": "https://www.ansarada.com",
+    "categories": [
+      "document-sharing"
+    ],
+    "kind": "paid",
+    "pricing": {
+      "model": "quote",
+      "entryAmount": null,
+      "currency": "USD",
+      "period": "quote",
+      "unit": "organization",
+      "billing": "quote",
+      "note": "Instant quote builder; room is free to set up and prepare, payment when it goes live or after 90 days. Data overage billed at peak usage; prices exclude GST. Owned by Datasite since September 2024.",
+      "source": "https://www.ansarada.com/pricing"
+    },
+    "profile": {
+      "id": "ansarada",
+      "checkedAt": "2026-11-30",
+      "organization": {
+        "name": "Ansarada Pty Ltd",
+        "kind": "business",
+        "foundedYear": 2005,
+        "ageBasis": "product-launched",
+        "ownership": "private",
+        "parent": "Datasite",
+        "stockSymbols": [],
+        "funding": "unknown",
+        "investors": [],
+        "notes": "Ansarada states it launched its deal platform in 2005 (copyright line 2005-2026). Datasite completed its acquisition of Ansarada in September 2024 and Ansarada continues as its own brand within the Datasite group; the scheme price was A$2.50 per share (A$236.3 million equity value, ASX announcement 2024-02-13). Ansarada was ASX-listed until the scheme; capital raising history was not reviewed, so funding stays unknown.",
+        "sources": [
+          "https://www.ansarada.com/compare/ansarada-vs-ideals",
+          "https://www.ansarada.com/about",
+          "https://announcements.asx.com.au/asxpdf/20240213/pdf/060bdzykl9hv80.pdf"
+        ],
+        "yearsActive": 21,
+        "yearsInBusiness": null
+      },
+      "pricingTiers": [
+        {
+          "role": "entry",
+          "name": "Data room (instant quote)",
+          "status": "quote",
+          "monthlyPrice": null,
+          "annualPrice": null,
+          "oneTimePrice": null,
+          "currency": "USD",
+          "unit": "organization (per data room; data-size plan)",
+          "minimumQuantity": null,
+          "scope": "vendor commercial cloud",
+          "notes": "Quote builder produces a price; no static amounts. Room is free to set up and prepare; payment is due when the room goes live or 90 days after creation. Exceeding the data plan is billed at peak usage. Prices exclude GST.",
+          "sources": [
+            "https://www.ansarada.com/pricing"
+          ]
+        },
+        {
+          "role": "popular",
+          "name": null,
+          "status": "unknown",
+          "monthlyPrice": null,
+          "annualPrice": null,
+          "oneTimePrice": null,
+          "currency": "USD",
+          "unit": "organization",
+          "minimumQuantity": null,
+          "scope": "vendor commercial cloud",
+          "notes": "No plan marked most popular on the pricing page.",
+          "sources": [
+            "https://www.ansarada.com/pricing"
+          ]
+        },
+        {
+          "role": "business",
+          "name": null,
+          "status": "unknown",
+          "monthlyPrice": null,
+          "annualPrice": null,
+          "oneTimePrice": null,
+          "currency": "USD",
+          "unit": "organization",
+          "minimumQuantity": null,
+          "scope": "vendor commercial cloud",
+          "notes": "Only the quote builder is shown; no team or business plan list.",
+          "sources": [
+            "https://www.ansarada.com/pricing"
+          ]
+        },
+        {
+          "role": "enterprise",
+          "name": "Ansarada Procure and custom deals",
+          "status": "quote",
+          "monthlyPrice": null,
+          "annualPrice": null,
+          "oneTimePrice": null,
+          "currency": "USD",
+          "unit": "organization",
+          "minimumQuantity": null,
+          "scope": "vendor commercial cloud",
+          "notes": "Infrastructure procurement product is sold by Request a quote; pricing not published.",
+          "sources": [
+            "https://www.ansarada.com/pricing"
+          ]
+        }
+      ],
+      "moats": [
+        {
+          "claim": "AI-assisted organization and redaction tools, a decade-long ISO 27001 record and the Datasite group backing support a deal-platform position; data-room permissions and Q&A are reproducible.",
+          "basis": "assessment",
+          "sources": [
+            "https://www.ansarada.com/about",
+            "https://www.ansarada.com/compare/ansarada-vs-ideals"
+          ]
+        }
+      ],
+      "productReasons": [
+        {
+          "claim": "AI tools (smart upload sorting, AI-Redact for bulk redaction, translation) reduce manual diligence preparation.",
+          "basis": "assessment",
+          "sources": [
+            "https://www.ansarada.com/pricing"
+          ]
+        },
+        {
+          "claim": "Streamlined Q&A, centralised task management and a data-size gauge cover the full deal workflow beyond file storage.",
+          "basis": "assessment",
+          "sources": [
+            "https://www.ansarada.com/pricing"
+          ]
+        },
+        {
+          "claim": "ISO 27001 certification since 2009 with a SOC 2 attestation is stated for security reviews.",
+          "basis": "assessment",
+          "sources": [
+            "https://www.ansarada.com/about"
+          ]
+        }
+      ],
+      "alternativeDetails": null
+    }
+  },
+  {
     "id": "apache-superset",
     "name": "Apache Superset",
     "url": "https://superset.apache.org/",
@@ -9651,6 +9793,314 @@
     }
   },
   {
+    "id": "coneshare",
+    "name": "Coneshare",
+    "url": "https://www.coneshare.com",
+    "categories": [
+      "document-sharing"
+    ],
+    "kind": "oss",
+    "repo": "https://github.com/coneshare/coneshare",
+    "license": "MIT",
+    "osi": true,
+    "selfHostable": true,
+    "tier": "B",
+    "locked": [
+      "AD/LDAP and ADFS directory sync (Pro)",
+      "Full white-labeling (Pro)",
+      "Compliance audit log export (Pro)",
+      "Cross-document full-text search (Pro)",
+      "Multi-tenancy, HA clusters and air-gapped delivery (Enterprise)"
+    ],
+    "hostedOffer": false,
+    "classificationReason": "MIT root license pinned at observed commit with no enterprise directory in the tree. The pricing page states the community edition has the full core virtual data room (datarooms, watermarks, NDA gates, Q&A, page analytics, Dex SSO, unlimited seats); Pro adds directory sync, full white-labeling, audit log export and cross-document search, and Enterprise adds multi-tenancy and HA. Identity, audit and branding extras give tier B. Pro code is not in the public tree; the contents of the published image were not inspected.",
+    "serviceLimitations": [
+      "Setup (USD 299 one time), managed BYOC (from USD 1,999 a year) and support (USD 150 an hour) are paid services, not code gates.",
+      "Needs an SMTP server, Postgres and Redis (bundled in Compose)."
+    ],
+    "sources": {
+      "license": "https://github.com/coneshare/coneshare/blob/77487b5f2e21a29f184ab1bad254eac159c096c6/LICENSE",
+      "features": "https://www.coneshare.com/pricing",
+      "hosting": "https://github.com/coneshare/coneshare-compose/blob/main/README.md"
+    },
+    "health": {
+      "archived": false,
+      "disabled": false,
+      "pushedAt": "2026-11-30T02:43:15Z",
+      "lastRelease": "v1.11.2",
+      "lastReleaseAt": "2026-11-14T14:01:40Z",
+      "commit": "77487b5f2e21a29f184ab1bad254eac159c096c6",
+      "checkedAt": "2026-11-30",
+      "source": "https://api.github.com/repos/coneshare/coneshare",
+      "rsx": "Quick analysis: 6.3/10; balanced policy passed. Automated repository signals; not a version-specific security audit.",
+      "lastCommitAt": "2026-11-30T02:42:52Z",
+      "releaseSource": "https://github.com/coneshare/coneshare/releases/tag/v1.11.2"
+    },
+    "profile": {
+      "id": "coneshare",
+      "checkedAt": "2026-11-30",
+      "organization": {
+        "name": "Coneshare",
+        "kind": "business",
+        "foundedYear": 2025,
+        "ageBasis": "project-started",
+        "ownership": "unknown",
+        "parent": null,
+        "stockSymbols": [],
+        "funding": "unknown",
+        "investors": [],
+        "notes": "MIT LICENSE names Coneshare as copyright holder (2025-2026). Repository created 2025-09-13, dated as project start. Pricing page sells services and Pro/Enterprise licenses under the Coneshare name; legal entity, location, founders, ownership, funding and investors not stated in reviewed sources.",
+        "sources": [
+          "https://github.com/coneshare/coneshare/blob/77487b5f2e21a29f184ab1bad254eac159c096c6/LICENSE",
+          "https://www.coneshare.com/pricing",
+          "https://github.com/coneshare/coneshare"
+        ],
+        "yearsActive": 1,
+        "yearsInBusiness": null
+      },
+      "pricingTiers": [
+        {
+          "role": "entry",
+          "name": "Community",
+          "status": "free",
+          "monthlyPrice": 0,
+          "annualPrice": null,
+          "oneTimePrice": null,
+          "currency": "USD",
+          "unit": "site",
+          "minimumQuantity": null,
+          "scope": "free self-hosted core",
+          "notes": "MIT open source, self-hosted via Docker, unlimited seats, datarooms and share links; no license key. Infrastructure, SMTP and storage costs are separate.",
+          "sources": [
+            "https://www.coneshare.com/pricing",
+            "https://github.com/coneshare/coneshare/blob/77487b5f2e21a29f184ab1bad254eac159c096c6/LICENSE"
+          ]
+        },
+        {
+          "role": "popular",
+          "name": null,
+          "status": "unknown",
+          "monthlyPrice": null,
+          "annualPrice": null,
+          "oneTimePrice": null,
+          "currency": "USD",
+          "unit": "site",
+          "minimumQuantity": null,
+          "scope": "vendor commercial offer",
+          "notes": "No plan marked most popular or recommended on the pricing page.",
+          "sources": [
+            "https://www.coneshare.com/pricing"
+          ]
+        },
+        {
+          "role": "business",
+          "name": "Pro",
+          "status": "published",
+          "monthlyPrice": null,
+          "annualPrice": 2999,
+          "oneTimePrice": null,
+          "currency": "USD",
+          "unit": "site (self-hosted license)",
+          "minimumQuantity": null,
+          "scope": "paid self-host license",
+          "notes": "Page labels the tier Early Access / Contact Sales. Adds full white-labeling, AD/LDAP/ADFS sync, cross-document full-text search and compliance audit log export. Paid services alongside: Done-For-You Setup USD 299 one time; Managed BYOC USD 1,999 a year or USD 199 a month (3-month minimum); support USD 150 an hour.",
+          "sources": [
+            "https://www.coneshare.com/pricing"
+          ]
+        },
+        {
+          "role": "enterprise",
+          "name": "Enterprise",
+          "status": "quote",
+          "monthlyPrice": null,
+          "annualPrice": null,
+          "oneTimePrice": null,
+          "currency": "USD",
+          "unit": "organization",
+          "minimumQuantity": null,
+          "scope": "paid self-host license",
+          "notes": "Page states Enterprise from USD 9,999 a year for multi-tenancy, HA clusters or air-gapped delivery, 24-hour Slack SLA and co-development; contact required, so no base price is recorded.",
+          "sources": [
+            "https://www.coneshare.com/pricing"
+          ]
+        }
+      ],
+      "moats": [
+        {
+          "claim": "Most complete open-source virtual data room feature set found (datarooms, watermarks, NDA gates, Q&A, analytics, MCP server) without seat fees, but a young single-vendor project with unknown legal backing.",
+          "basis": "assessment",
+          "sources": [
+            "https://www.coneshare.com/pricing",
+            "https://github.com/coneshare/coneshare"
+          ]
+        }
+      ],
+      "productReasons": [
+        {
+          "claim": "Virtual datarooms with dynamic watermarks, NDA gates, Q&A and page-by-page analytics are in the MIT community edition.",
+          "basis": "assessment",
+          "sources": [
+            "https://www.coneshare.com/pricing",
+            "https://github.com/coneshare/coneshare/blob/77487b5f2e21a29f184ab1bad254eac159c096c6/README.md"
+          ]
+        },
+        {
+          "claim": "Imports files from Nextcloud, Google Drive or Dropbox so teams keep existing storage while adding link controls and analytics.",
+          "basis": "assessment",
+          "sources": [
+            "https://github.com/coneshare/coneshare/blob/77487b5f2e21a29f184ab1bad254eac159c096c6/README.md"
+          ]
+        },
+        {
+          "claim": "Unlimited seats and viewers in every tier remove per-seat cost; a remote MCP server lets AI clients manage datarooms and links.",
+          "basis": "assessment",
+          "sources": [
+            "https://www.coneshare.com/pricing",
+            "https://github.com/coneshare/coneshare/blob/77487b5f2e21a29f184ab1bad254eac159c096c6/README.md"
+          ]
+        }
+      ],
+      "alternativeDetails": {
+        "sponsorship": {
+          "status": "business-fallback",
+          "organizations": [
+            {
+              "name": "Coneshare",
+              "url": "https://www.coneshare.com",
+              "relationship": "business-steward",
+              "source": "https://www.coneshare.com/pricing"
+            }
+          ],
+          "notes": "No corporate sponsor named. The copyright holder named Coneshare sells setup, managed hosting, support and Pro/Enterprise licenses; its legal entity is not stated. Not proof that no sponsors exist.",
+          "sources": [
+            "https://www.coneshare.com/pricing",
+            "https://github.com/coneshare/coneshare/blob/77487b5f2e21a29f184ab1bad254eac159c096c6/LICENSE"
+          ]
+        },
+        "selfHosting": {
+          "mode": "server",
+          "requirements": [
+            {
+              "component": "Linux host with Docker 19.03.6+ and Compose 2.13+",
+              "necessity": "required",
+              "group": null,
+              "condition": "Always",
+              "notes": "Compose repository README: install on Linux; recommended Ubuntu/Debian or CentOS.",
+              "sources": [
+                "https://github.com/coneshare/coneshare-compose/blob/main/README.md"
+              ]
+            },
+            {
+              "component": "PostgreSQL 14",
+              "necessity": "required",
+              "group": null,
+              "condition": "Always",
+              "notes": "Bundled as postgres:14-bullseye container in docker-compose.yaml.",
+              "sources": [
+                "https://github.com/coneshare/coneshare-compose/blob/main/docker-compose.yaml"
+              ]
+            },
+            {
+              "component": "Redis 6.2",
+              "necessity": "required",
+              "group": null,
+              "condition": "Always",
+              "notes": "Bundled as redis:6.2.14-alpine container.",
+              "sources": [
+                "https://github.com/coneshare/coneshare-compose/blob/main/docker-compose.yaml"
+              ]
+            },
+            {
+              "component": "Web, Celery, video worker and beat containers",
+              "necessity": "required",
+              "group": null,
+              "condition": "Always",
+              "notes": "Application image conesharedev/coneshare (rolling tag) runs these roles.",
+              "sources": [
+                "https://github.com/coneshare/coneshare-compose/blob/main/docker-compose.yaml"
+              ]
+            },
+            {
+              "component": "SMTP server",
+              "necessity": "required",
+              "group": null,
+              "condition": "Invitations and notifications",
+              "notes": "README says to set email settings in app.env; no managed mail service bundled.",
+              "sources": [
+                "https://github.com/coneshare/coneshare-compose/blob/main/README.md"
+              ]
+            },
+            {
+              "component": "Reverse proxy with TLS",
+              "necessity": "conditional",
+              "group": null,
+              "condition": "Production",
+              "notes": "README strongly recommends a reverse proxy; example Nginx and Certbot configuration given.",
+              "sources": [
+                "https://github.com/coneshare/coneshare-compose/blob/main/README.md"
+              ]
+            },
+            {
+              "component": "ClamAV",
+              "necessity": "optional",
+              "group": null,
+              "condition": "Malware scanning (Compose profile malware)",
+              "notes": "Started with ./start.sh --profile malware.",
+              "sources": [
+                "https://github.com/coneshare/coneshare-compose/blob/main/README.md"
+              ]
+            },
+            {
+              "component": "Nextcloud, Google Drive or Dropbox",
+              "necessity": "optional",
+              "group": null,
+              "condition": "Importing files from existing storage",
+              "notes": "Storage connectors; local upload also works.",
+              "sources": [
+                "https://github.com/coneshare/coneshare/blob/77487b5f2e21a29f184ab1bad254eac159c096c6/README.md"
+              ]
+            },
+            {
+              "component": "MCP server container",
+              "necessity": "optional",
+              "group": null,
+              "condition": "AI client access",
+              "notes": "mcp_server service in Compose file.",
+              "sources": [
+                "https://github.com/coneshare/coneshare-compose/blob/main/docker-compose.yaml"
+              ]
+            }
+          ],
+          "resources": {
+            "cpu": "2 cores",
+            "memory": "4 GB",
+            "storage": "20 GB",
+            "os": "Linux (Ubuntu/Debian or CentOS recommended)",
+            "notes": "Recommended resources from the Compose README; video transcoding and large files add load.",
+            "sources": [
+              "https://github.com/coneshare/coneshare-compose/blob/main/README.md"
+            ]
+          },
+          "notes": "Production route: clone coneshare-compose, run install.sh, edit app.env (SITE_DOMAIN, email), run start.sh, create a superuser with manage.py. The source repository documents a make-based development build. Not executed.",
+          "sources": [
+            "https://github.com/coneshare/coneshare-compose/blob/main/README.md",
+            "https://github.com/coneshare/coneshare/blob/77487b5f2e21a29f184ab1bad254eac159c096c6/README.md"
+          ]
+        },
+        "oneClickInstall": {
+          "status": "none-found",
+          "options": [],
+          "notes": "Install script plus Compose files are a manual self-host route, not a browser one-click or marketplace listing. A paid Done-For-You Setup service exists.",
+          "sources": [
+            "https://github.com/coneshare/coneshare-compose/blob/main/README.md",
+            "https://www.coneshare.com/pricing"
+          ],
+          "hasVerifiedOneClick": false
+        }
+      }
+    }
+  },
+  {
     "id": "confluence",
     "name": "Confluence",
     "url": "https://www.atlassian.com/en/software/confluence/pricing",
@@ -10826,6 +11276,293 @@
     }
   },
   {
+    "id": "datasite",
+    "name": "Datasite",
+    "url": "https://www.datasite.com",
+    "categories": [
+      "document-sharing"
+    ],
+    "kind": "paid",
+    "pricing": {
+      "model": "quote",
+      "entryAmount": null,
+      "currency": "USD",
+      "period": "quote",
+      "unit": "organization",
+      "billing": "quote",
+      "note": "No public price or plan list; sales-led quote through Book a demo. Do not substitute third-party price estimates.",
+      "source": "https://www.datasite.com/en"
+    },
+    "profile": {
+      "id": "datasite",
+      "checkedAt": "2026-11-30",
+      "organization": {
+        "name": "Datasite",
+        "kind": "business",
+        "foundedYear": 1968,
+        "ageBasis": "company-founded",
+        "ownership": "private",
+        "parent": null,
+        "stockSymbols": [],
+        "funding": "funded",
+        "investors": [
+          {
+            "name": "Funds managed by CapVest Partners LLP",
+            "source": "https://announcements.asx.com.au/asxpdf/20240213/pdf/060bdzykl9hv80.pdf"
+          }
+        ],
+        "notes": "About page: founded in 1968 as Merrill Corporation. A February 2024 ASX announcement describes Datasite as an entity owned by funds managed by CapVest; current ownership not re-verified. Datasite acquired Ansarada in September 2024 (Ansarada is profiled separately). CapVest is a majority owner under private-equity ownership, not a venture round.",
+        "sources": [
+          "https://www.datasite.com/en/company/about",
+          "https://announcements.asx.com.au/asxpdf/20240213/pdf/060bdzykl9hv80.pdf"
+        ],
+        "yearsActive": 58,
+        "yearsInBusiness": 58
+      },
+      "pricingTiers": [
+        {
+          "role": "entry",
+          "name": "Virtual data room",
+          "status": "unknown",
+          "monthlyPrice": null,
+          "annualPrice": null,
+          "oneTimePrice": null,
+          "currency": "USD",
+          "unit": "organization",
+          "minimumQuantity": null,
+          "scope": "vendor commercial cloud",
+          "notes": "No public price or plan list; the site routes to Book a demo and sales contact.",
+          "sources": [
+            "https://www.datasite.com/en"
+          ]
+        },
+        {
+          "role": "popular",
+          "name": null,
+          "status": "unknown",
+          "monthlyPrice": null,
+          "annualPrice": null,
+          "oneTimePrice": null,
+          "currency": "USD",
+          "unit": "organization",
+          "minimumQuantity": null,
+          "scope": "vendor commercial cloud",
+          "notes": "No plan marked most popular; no public plan list.",
+          "sources": [
+            "https://www.datasite.com/en"
+          ]
+        },
+        {
+          "role": "business",
+          "name": null,
+          "status": "unknown",
+          "monthlyPrice": null,
+          "annualPrice": null,
+          "oneTimePrice": null,
+          "currency": "USD",
+          "unit": "organization",
+          "minimumQuantity": null,
+          "scope": "vendor commercial cloud",
+          "notes": "No public team or business plan found.",
+          "sources": [
+            "https://www.datasite.com/en"
+          ]
+        },
+        {
+          "role": "enterprise",
+          "name": "Datasite platform",
+          "status": "quote",
+          "monthlyPrice": null,
+          "annualPrice": null,
+          "oneTimePrice": null,
+          "currency": "USD",
+          "unit": "organization",
+          "minimumQuantity": null,
+          "scope": "vendor commercial cloud",
+          "notes": "Sales-led; no published price, unit or minimum.",
+          "sources": [
+            "https://www.datasite.com/en",
+            "https://www.datasite.com/en/company/about"
+          ]
+        }
+      ],
+      "moats": [
+        {
+          "claim": "Decades of banking and advisory relationships (company traces to Merrill Corporation, 1968), an M&A-lifecycle product range and acquired portfolio brands (Ansarada, Sherpany) make it an embedded deal-room standard; data-room features alone are reproducible.",
+          "basis": "assessment",
+          "sources": [
+            "https://www.datasite.com/en/company/about"
+          ]
+        }
+      ],
+      "productReasons": [
+        {
+          "claim": "Positions secure virtual data rooms inside a wider M&A lifecycle platform covering sourcing, diligence and post-close.",
+          "basis": "assessment",
+          "sources": [
+            "https://www.datasite.com/en/company/about"
+          ]
+        },
+        {
+          "claim": "Combines deep market intelligence with data rooms and AI-powered diligence and deal management.",
+          "basis": "assessment",
+          "sources": [
+            "https://www.datasite.com/en/company/about"
+          ]
+        },
+        {
+          "claim": "Datasite Assist and a global leadership and regional revenue organization indicate a managed, white-glove service model for large transactions.",
+          "basis": "assessment",
+          "sources": [
+            "https://www.datasite.com/en/company/about",
+            "https://www.datasite.com/en"
+          ]
+        }
+      ],
+      "alternativeDetails": null
+    }
+  },
+  {
+    "id": "digify",
+    "name": "Digify",
+    "url": "https://www.digify.com",
+    "categories": [
+      "document-sharing"
+    ],
+    "kind": "paid",
+    "pricing": {
+      "model": "flat",
+      "entryAmount": 150,
+      "currency": "USD",
+      "period": "month",
+      "unit": "account",
+      "billing": "annual",
+      "note": "Pro USD 150 a month billed annually (USD 200 monthly) for 1 user, 3 data rooms, 50 guests. Team USD 375 (Recommended), Business USD 1,500 a month annual; Enterprise custom.",
+      "source": "https://www.digify.com/pricing"
+    },
+    "profile": {
+      "id": "digify",
+      "checkedAt": "2026-11-30",
+      "organization": {
+        "name": "Digify Inc.",
+        "kind": "business",
+        "foundedYear": 2011,
+        "ageBasis": "product-launched",
+        "ownership": "unknown",
+        "parent": null,
+        "stockSymbols": [],
+        "funding": "unknown",
+        "investors": [],
+        "notes": "Privacy policy names Digify Inc. as the operating company. About page says customers have protected information \"since 2011\"; read as product launch year, not incorporation. Headquarters, ownership and funding are not stated on first-party pages. Third-party aggregators disagree on funding totals and were not used.",
+        "sources": [
+          "https://digify.com/privacy.html",
+          "https://www.digify.com/about.html"
+        ],
+        "yearsActive": 15,
+        "yearsInBusiness": null
+      },
+      "pricingTiers": [
+        {
+          "role": "entry",
+          "name": "Pro",
+          "status": "published",
+          "monthlyPrice": 200,
+          "annualPrice": 1800,
+          "oneTimePrice": null,
+          "currency": "USD",
+          "unit": "account (1 user; 3 data rooms; 50 guests)",
+          "minimumQuantity": null,
+          "scope": "vendor commercial cloud",
+          "notes": "Annual billing shows USD 150 a month (USD 1,800 a year); monthly billing USD 200 a month. Includes document security, custom terms of access/NDA, folder-level permissions, data room branding.",
+          "sources": [
+            "https://www.digify.com/pricing"
+          ]
+        },
+        {
+          "role": "popular",
+          "name": "Team",
+          "status": "published",
+          "monthlyPrice": 530,
+          "annualPrice": 4500,
+          "oneTimePrice": null,
+          "currency": "USD",
+          "unit": "account (3 users; 10 data rooms; 200 guests)",
+          "minimumQuantity": null,
+          "scope": "vendor commercial cloud",
+          "notes": "Marked Recommended (not a Most Popular label). Annual billing USD 375 a month (USD 4,500 a year); monthly USD 530 a month. Adds dynamic watermark, Screen Shield, persistent protection after download, MS Office editing, Q&A, file-level permissions.",
+          "sources": [
+            "https://www.digify.com/pricing"
+          ]
+        },
+        {
+          "role": "business",
+          "name": "Business",
+          "status": "published",
+          "monthlyPrice": 2000,
+          "annualPrice": 18000,
+          "oneTimePrice": null,
+          "currency": "USD",
+          "unit": "account (5 users; unlimited data rooms; 500 guests)",
+          "minimumQuantity": null,
+          "scope": "vendor commercial cloud",
+          "notes": "Annual billing USD 1,500 a month (USD 18,000 a year); monthly USD 2,000 a month. Adds data room file storage location, white-label URL and login, SSO, site-integration APIs.",
+          "sources": [
+            "https://www.digify.com/pricing"
+          ]
+        },
+        {
+          "role": "enterprise",
+          "name": "Enterprise",
+          "status": "quote",
+          "monthlyPrice": null,
+          "annualPrice": null,
+          "oneTimePrice": null,
+          "currency": "USD",
+          "unit": "organization",
+          "minimumQuantity": null,
+          "scope": "vendor commercial cloud",
+          "notes": "Custom user and guest quotas; adds SCIM, domain invite enforcement, compliance assurance, contract legal review, success manager, SLA. Get a tailored quote.",
+          "sources": [
+            "https://www.digify.com/pricing"
+          ]
+        }
+      ],
+      "moats": [
+        {
+          "claim": "Persistent protection after download and rights-management controls differentiate from plain link trackers, but depend on a proprietary viewer and cannot be reproduced by link-sharing tools alone.",
+          "basis": "assessment",
+          "sources": [
+            "https://www.digify.com/pricing"
+          ]
+        }
+      ],
+      "productReasons": [
+        {
+          "claim": "Rights-management features (dynamic watermark, Screen Shield, persistent protection after download, one-time sharing, file expiry) control documents after delivery.",
+          "basis": "assessment",
+          "sources": [
+            "https://www.digify.com/pricing"
+          ]
+        },
+        {
+          "claim": "Virtual data rooms with role-based and file-level permissions, guest groups, Q&A and activity logs cover diligence workflows within one account.",
+          "basis": "assessment",
+          "sources": [
+            "https://www.digify.com/pricing"
+          ]
+        },
+        {
+          "claim": "API, Zapier integration, storage-sync add-on and SSO/SCIM on higher plans fit embedded or automated sharing.",
+          "basis": "assessment",
+          "sources": [
+            "https://www.digify.com/pricing"
+          ]
+        }
+      ],
+      "alternativeDetails": null
+    }
+  },
+  {
     "id": "docebo",
     "name": "Docebo",
     "url": "https://www.docebo.com",
@@ -11237,6 +11974,150 @@
           "hasVerifiedOneClick": false
         }
       }
+    }
+  },
+  {
+    "id": "docsend",
+    "name": "DocSend",
+    "url": "https://www.docsend.com",
+    "categories": [
+      "document-sharing"
+    ],
+    "kind": "paid",
+    "pricing": {
+      "model": "per-seat",
+      "entryAmount": 10,
+      "currency": "USD",
+      "period": "month",
+      "unit": "seat",
+      "billing": "annual",
+      "note": "Personal USD 10 per user per month on annual billing (USD 15 monthly); 1 user, 4 eSignatures a month. Advanced USD 150 a month with 3 users is marked Most Popular; Advanced Data Rooms USD 180 a month; custom plans via sales. Owned by Dropbox.",
+      "source": "https://www.docsend.com/pricing/"
+    },
+    "profile": {
+      "id": "docsend",
+      "checkedAt": "2026-11-30",
+      "organization": {
+        "name": "DocSend, Inc.",
+        "kind": "business",
+        "foundedYear": 2013,
+        "ageBasis": "company-founded",
+        "ownership": "public-subsidiary",
+        "parent": "Dropbox, Inc. (NASDAQ: DBX)",
+        "stockSymbols": [
+          "NASDAQ:DBX (parent)"
+        ],
+        "funding": "funded",
+        "investors": [],
+        "notes": "Founded 2013 by Russ Heddleston, Dave Koslow and Tony Cassanego. Dropbox announced it would acquire DocSend for $165 million on 2021-03-09 and completed the acquisition on 2021-03-22; DocSend remains a product brand of Dropbox. TechCrunch, citing Crunchbase, reports about $15.3 million raised; no investor names were found in first-party or reviewed sources, so none are listed.",
+        "sources": [
+          "https://www.docsend.com/blog/docsend-joins-dropbox/",
+          "https://www.businesswire.com/news/home/20210322005648/en/Dropbox-Completes-Acquisition-of-DocSend",
+          "https://techcrunch.com/2021/03/09/dropbox-to-acquire-secure-document-sharing-startup-docsend-for-165m/"
+        ],
+        "yearsActive": 13,
+        "yearsInBusiness": 13
+      },
+      "pricingTiers": [
+        {
+          "role": "entry",
+          "name": "Personal",
+          "status": "published",
+          "monthlyPrice": 15,
+          "annualPrice": 120,
+          "oneTimePrice": null,
+          "currency": "USD",
+          "unit": "user (1 user; 4 eSignatures/month)",
+          "minimumQuantity": null,
+          "scope": "vendor commercial cloud",
+          "notes": "Annual billing shows USD 10 per user per month (USD 120 a year); monthly billing shows USD 15 per user per month. Unlimited visitors, document-level analytics, basic sharing controls.",
+          "sources": [
+            "https://www.docsend.com/pricing/"
+          ]
+        },
+        {
+          "role": "popular",
+          "name": "Advanced",
+          "status": "published",
+          "monthlyPrice": 250,
+          "annualPrice": 1800,
+          "oneTimePrice": null,
+          "currency": "USD",
+          "unit": "account (3 users included)",
+          "minimumQuantity": null,
+          "scope": "vendor commercial cloud",
+          "notes": "Marked Most Popular. Annual billing USD 150 a month (USD 1,800 a year); monthly billing USD 250 a month. Adds lightweight data rooms (Spaces), visitor email authentication, dynamic watermarking, NDAs and gating agreements, screenshot protection.",
+          "sources": [
+            "https://www.docsend.com/pricing/"
+          ]
+        },
+        {
+          "role": "business",
+          "name": "Advanced Data Rooms",
+          "status": "published",
+          "monthlyPrice": 300,
+          "annualPrice": 2160,
+          "oneTimePrice": null,
+          "currency": "USD",
+          "unit": "account (3 users included)",
+          "minimumQuantity": null,
+          "scope": "vendor commercial cloud",
+          "notes": "Annual billing USD 180 a month (USD 2,160 a year); monthly billing USD 300 a month. Adds enhanced data rooms, group visitor permissions, due-diligence tracking, data room audit log, automatic file indexing, data room analytics. A Standard plan at USD 45 (annual) or USD 65 (monthly) per user per month sits between Personal and Advanced.",
+          "sources": [
+            "https://www.docsend.com/pricing/"
+          ]
+        },
+        {
+          "role": "enterprise",
+          "name": "Custom plans",
+          "status": "quote",
+          "monthlyPrice": null,
+          "annualPrice": null,
+          "oneTimePrice": null,
+          "currency": "USD",
+          "unit": "organization",
+          "minimumQuantity": null,
+          "scope": "vendor commercial cloud",
+          "notes": "Page offers Contact Sales for customizable solutions; no fixed public price. Salesforce and SSO (Okta, OneLogin, Azure) are add-ons at additional cost on higher plans.",
+          "sources": [
+            "https://www.docsend.com/pricing/"
+          ]
+        }
+      ],
+      "moats": [
+        {
+          "claim": "Brand recognition among founders and investors for pitch-deck sharing, bundled with the Dropbox and HelloSign document workflow, raises switching familiarity; the core link-tracking loop is broadly reproducible.",
+          "basis": "assessment",
+          "sources": [
+            "https://www.docsend.com/blog/docsend-joins-dropbox/",
+            "https://www.docsend.com/pricing/"
+          ]
+        }
+      ],
+      "productReasons": [
+        {
+          "claim": "Document-level and page-level visitor analytics with email capture and visit notifications show who opened a deck and for how long.",
+          "basis": "assessment",
+          "sources": [
+            "https://www.docsend.com/pricing/"
+          ]
+        },
+        {
+          "claim": "Tiered security controls (watermarking, NDAs, gating agreements, screenshot protection, visitor allow and block lists) scale from simple links to lightweight data rooms.",
+          "basis": "assessment",
+          "sources": [
+            "https://www.docsend.com/pricing/"
+          ]
+        },
+        {
+          "claim": "Enhanced data rooms add group permissions, due-diligence tracking, audit log and automatic file indexing for deal workflows.",
+          "basis": "assessment",
+          "sources": [
+            "https://www.docsend.com/pricing/"
+          ]
+        }
+      ],
+      "alternativeDetails": null
     }
   },
   {
@@ -36765,6 +37646,308 @@
           "notes": "Official script and manual Compose reviewed; no verified graphical provider template added.",
           "sources": [
             "https://raw.githubusercontent.com/paperless-ngx/paperless-ngx/v3.3.3/docs/setup.md"
+          ],
+          "hasVerifiedOneClick": false
+        }
+      }
+    }
+  },
+  {
+    "id": "papermark",
+    "name": "Papermark",
+    "url": "https://www.papermark.com",
+    "categories": [
+      "document-sharing"
+    ],
+    "kind": "oss",
+    "repo": "https://github.com/papermark/papermark",
+    "license": "AGPL-3.0-only",
+    "osi": true,
+    "selfHostable": true,
+    "tier": "C",
+    "locked": [
+      "Data rooms, Q&A conversations and advanced permissions are in commercially licensed ee folders; production use needs an Enterprise subscription",
+      "Plan limits (documents, links, data rooms) and enterprise SSO, workflows, templates and AI features are defined in ee code",
+      "Self-hosting is offered by the vendor only on the Enterprise plan"
+    ],
+    "hostedOffer": true,
+    "classificationReason": "Root license is AGPLv3 except ee and app/(ee), which fall under a commercial license allowing production use only with an Enterprise subscription. The ee README lists Data Rooms, Q&A Conversations and Advanced Permissions as Enterprise Edition features and non-ee UI components import ee modules, so the daily virtual-data-room workflow and plan limits depend on commercial code. Classified C. OSI status describes the AGPL core only.",
+    "serviceLimitations": [
+      "Self-host stack needs Postgres, S3 or Vercel Blob, Resend and Tinybird, which are separate paid or free-tier services."
+    ],
+    "sources": {
+      "license": "https://github.com/papermark/papermark/blob/ed19717ec02a1ac79aecf5569159aa9d2d869312/LICENSE",
+      "features": "https://github.com/papermark/papermark/blob/ed19717ec02a1ac79aecf5569159aa9d2d869312/ee/README.md",
+      "hosting": "https://www.papermark.com/pricing"
+    },
+    "health": {
+      "archived": false,
+      "disabled": false,
+      "pushedAt": "2026-08-28T15:58:25Z",
+      "lastRelease": "v0.22.0",
+      "lastReleaseAt": "2025-12-06T12:44:04Z",
+      "commit": "ed19717ec02a1ac79aecf5569159aa9d2d869312",
+      "checkedAt": "2026-11-30",
+      "source": "https://api.github.com/repos/papermark/papermark",
+      "rsx": "Quick analysis: 5.5/10; balanced policy passed. Automated repository signals; not a version-specific security audit.",
+      "lastCommitAt": "2026-08-28T15:58:23Z",
+      "releaseSource": "https://github.com/papermark/papermark/releases/tag/v0.22.0"
+    },
+    "profile": {
+      "id": "papermark",
+      "checkedAt": "2026-11-30",
+      "organization": {
+        "name": "Papermark, Inc.",
+        "kind": "business",
+        "foundedYear": 2023,
+        "ageBasis": "project-started",
+        "ownership": "unknown",
+        "parent": null,
+        "stockSymbols": [],
+        "funding": "unknown",
+        "investors": [],
+        "notes": "LICENSE names Papermark, Inc. as copyright holder (2023-present). Repository created 2023-05-29; GitHub organization created 2023-09-16, dated as project start, not incorporation. The About page states the project started as open source and gives no founding year, founders, location, investors or funding; none found in reviewed sources.",
+        "sources": [
+          "https://github.com/papermark/papermark/blob/ed19717ec02a1ac79aecf5569159aa9d2d869312/LICENSE",
+          "https://www.papermark.com/about",
+          "https://github.com/papermark/papermark"
+        ],
+        "yearsActive": 3,
+        "yearsInBusiness": null
+      },
+      "pricingTiers": [
+        {
+          "role": "entry",
+          "name": "Community edition (AGPL core)",
+          "status": "free",
+          "monthlyPrice": 0,
+          "annualPrice": null,
+          "oneTimePrice": null,
+          "currency": "EUR",
+          "unit": "site",
+          "minimumQuantity": null,
+          "scope": "free self-hosted core",
+          "notes": "Software license cost is zero for code outside the ee directories; infrastructure and external services (Postgres, S3 or Vercel Blob, Resend, Tinybird) cost extra. Code under ee and app/(ee) may be used in production only with a Papermark Enterprise subscription.",
+          "sources": [
+            "https://github.com/papermark/papermark/blob/ed19717ec02a1ac79aecf5569159aa9d2d869312/LICENSE",
+            "https://github.com/papermark/papermark/blob/ed19717ec02a1ac79aecf5569159aa9d2d869312/ee/LICENSE.md"
+          ]
+        },
+        {
+          "role": "popular",
+          "name": null,
+          "status": "unknown",
+          "monthlyPrice": null,
+          "annualPrice": null,
+          "oneTimePrice": null,
+          "currency": "EUR",
+          "unit": "team",
+          "minimumQuantity": null,
+          "scope": "vendor commercial cloud",
+          "notes": "Pricing page marks no plan as most popular.",
+          "sources": [
+            "https://www.papermark.com/pricing"
+          ]
+        },
+        {
+          "role": "business",
+          "name": "Business",
+          "status": "published",
+          "monthlyPrice": 79,
+          "annualPrice": 708,
+          "oneTimePrice": null,
+          "currency": "EUR",
+          "unit": "team (3 members)",
+          "minimumQuantity": null,
+          "scope": "vendor commercial cloud",
+          "notes": "Annual billing EUR 59 a month (EUR 708 a year); monthly billing EUR 79. 1,000 documents, multi-file sharing, custom domain for documents, screenshot protection, API, CLI, MCP. Data Rooms plan (3 members): EUR 99 annual / EUR 149 monthly; higher Data Rooms Plus, Premium and Unlimited plans up to EUR 999 / EUR 1,499. Additional user EUR 19 / 26.",
+          "sources": [
+            "https://www.papermark.com/pricing"
+          ]
+        },
+        {
+          "role": "enterprise",
+          "name": "Enterprise",
+          "status": "quote",
+          "monthlyPrice": null,
+          "annualPrice": null,
+          "oneTimePrice": null,
+          "currency": "EUR",
+          "unit": "organization",
+          "minimumQuantity": null,
+          "scope": "paid self-host license or commercial cloud",
+          "notes": "Custom quote on request; page lists self-hosting (open source), SSO, full white-label, custom features and dedicated support. Managed self-hosting and support are offered only on this plan.",
+          "sources": [
+            "https://www.papermark.com/pricing",
+            "https://www.papermark.com/enterprise"
+          ]
+        }
+      ],
+      "moats": [
+        {
+          "claim": "Largest community in the category (about 9,500 GitHub stars) and a hosted product used across many companies, but the commercial ee boundary and a stack reliant on external services make independent self-hosting heavier than the open core implies.",
+          "basis": "assessment",
+          "sources": [
+            "https://github.com/papermark/papermark",
+            "https://www.papermark.com/about"
+          ]
+        }
+      ],
+      "productReasons": [
+        {
+          "claim": "Shareable links with page-level analytics, custom domain and branding cover the core DocSend loop on the free self-hostable code path.",
+          "basis": "assessment",
+          "sources": [
+            "https://github.com/papermark/papermark/blob/ed19717ec02a1ac79aecf5569159aa9d2d869312/README.md",
+            "https://www.papermark.com/pricing"
+          ]
+        },
+        {
+          "claim": "Data rooms, Q&A conversations and granular permissions exist in the repository but are licensed commercially under ee, giving a clear upgrade route to a full virtual data room.",
+          "basis": "assessment",
+          "sources": [
+            "https://github.com/papermark/papermark/blob/ed19717ec02a1ac79aecf5569159aa9d2d869312/ee/README.md",
+            "https://www.papermark.com/pricing"
+          ]
+        },
+        {
+          "claim": "Active public development (about 100 commits between June and August 2026, issues updated in the last week) and an API, CLI and MCP surface on cloud plans.",
+          "basis": "assessment",
+          "sources": [
+            "https://github.com/papermark/papermark",
+            "https://www.papermark.com/pricing"
+          ]
+        }
+      ],
+      "alternativeDetails": {
+        "sponsorship": {
+          "status": "business-fallback",
+          "organizations": [
+            {
+              "name": "Papermark, Inc.",
+              "url": "https://www.papermark.com",
+              "relationship": "business-steward",
+              "source": "https://github.com/papermark/papermark/blob/ed19717ec02a1ac79aecf5569159aa9d2d869312/LICENSE"
+            }
+          ],
+          "notes": "No corporate sponsor named in README or repository files reviewed. Papermark, Inc. holds the copyright, sells hosted plans and the Enterprise license, and develops the project. Not proof that no sponsors exist.",
+          "sources": [
+            "https://github.com/papermark/papermark/blob/ed19717ec02a1ac79aecf5569159aa9d2d869312/LICENSE",
+            "https://www.papermark.com/pricing"
+          ]
+        },
+        "selfHosting": {
+          "mode": "server",
+          "requirements": [
+            {
+              "component": "Node.js 18.17 or newer",
+              "necessity": "required",
+              "group": null,
+              "condition": "Always",
+              "notes": "Next.js application per README prerequisites.",
+              "sources": [
+                "https://github.com/papermark/papermark/blob/ed19717ec02a1ac79aecf5569159aa9d2d869312/README.md"
+              ]
+            },
+            {
+              "component": "PostgreSQL",
+              "necessity": "required",
+              "group": null,
+              "condition": "Always",
+              "notes": "Prisma ORM; connection strings POSTGRES_PRISMA_URL and POSTGRES_PRISMA_URL_NON_POOLING.",
+              "sources": [
+                "https://github.com/papermark/papermark/blob/ed19717ec02a1ac79aecf5569159aa9d2d869312/README.md",
+                "https://github.com/papermark/papermark/blob/ed19717ec02a1ac79aecf5569159aa9d2d869312/.env.example"
+              ]
+            },
+            {
+              "component": "AWS S3",
+              "necessity": "one-of",
+              "group": "blob-storage",
+              "condition": "Document storage",
+              "notes": "README: blob storage currently AWS S3 or Vercel Blob; .env.example lists NEXT_PRIVATE_UPLOAD_* S3 variables.",
+              "sources": [
+                "https://github.com/papermark/papermark/blob/ed19717ec02a1ac79aecf5569159aa9d2d869312/README.md",
+                "https://github.com/papermark/papermark/blob/ed19717ec02a1ac79aecf5569159aa9d2d869312/.env.example"
+              ]
+            },
+            {
+              "component": "Vercel Blob",
+              "necessity": "one-of",
+              "group": "blob-storage",
+              "condition": "Document storage",
+              "notes": "Alternative to S3 via BLOB_READ_WRITE_TOKEN.",
+              "sources": [
+                "https://github.com/papermark/papermark/blob/ed19717ec02a1ac79aecf5569159aa9d2d869312/README.md",
+                "https://github.com/papermark/papermark/blob/ed19717ec02a1ac79aecf5569159aa9d2d869312/.env.example"
+              ]
+            },
+            {
+              "component": "Resend",
+              "necessity": "required",
+              "group": null,
+              "condition": "Sending email",
+              "notes": "README prerequisite for sending emails; no SMTP alternative documented in the README.",
+              "sources": [
+                "https://github.com/papermark/papermark/blob/ed19717ec02a1ac79aecf5569159aa9d2d869312/README.md",
+                "https://github.com/papermark/papermark/blob/ed19717ec02a1ac79aecf5569159aa9d2d869312/.env.example"
+              ]
+            },
+            {
+              "component": "Tinybird",
+              "necessity": "required",
+              "group": null,
+              "condition": "View analytics",
+              "notes": "README includes Tinybird database preparation steps and TINYBIRD_TOKEN is in .env.example; analytics depend on this external service.",
+              "sources": [
+                "https://github.com/papermark/papermark/blob/ed19717ec02a1ac79aecf5569159aa9d2d869312/README.md",
+                "https://github.com/papermark/papermark/blob/ed19717ec02a1ac79aecf5569159aa9d2d869312/.env.example"
+              ]
+            },
+            {
+              "component": "Trigger.dev, Upstash QStash and Upstash Redis",
+              "necessity": "optional",
+              "group": null,
+              "condition": "Background jobs, queues and locking",
+              "notes": "Variables listed in .env.example; required scope for a minimal install not established.",
+              "sources": [
+                "https://github.com/papermark/papermark/blob/ed19717ec02a1ac79aecf5569159aa9d2d869312/.env.example"
+              ]
+            },
+            {
+              "component": "Google OAuth or Hanko passkeys",
+              "necessity": "optional",
+              "group": null,
+              "condition": "Sign-in methods",
+              "notes": "Optional login providers listed in .env.example; email login also exists.",
+              "sources": [
+                "https://github.com/papermark/papermark/blob/ed19717ec02a1ac79aecf5569159aa9d2d869312/.env.example"
+              ]
+            }
+          ],
+          "resources": {
+            "cpu": null,
+            "memory": null,
+            "storage": null,
+            "os": null,
+            "notes": "No hardware minimum or operating system requirement found in README. No Dockerfile or Compose file in the repository tree at the pinned commit.",
+            "sources": [
+              "https://github.com/papermark/papermark/blob/ed19717ec02a1ac79aecf5569159aa9d2d869312/README.md"
+            ]
+          },
+          "notes": "README gives a source install: clone, copy .env.example, run Prisma initialization, start Next.js; Vercel is listed as the hosting platform. Pricing page says self-hosting is an Enterprise feature; ee-licensed folders are imported by core UI components, so a build without a commercial agreement is not clearly separable. Not executed.",
+          "sources": [
+            "https://github.com/papermark/papermark/blob/ed19717ec02a1ac79aecf5569159aa9d2d869312/README.md",
+            "https://github.com/papermark/papermark/blob/ed19717ec02a1ac79aecf5569159aa9d2d869312/ee/LICENSE.md",
+            "https://www.papermark.com/pricing"
+          ]
+        },
+        "oneClickInstall": {
+          "status": "none-found",
+          "options": [],
+          "notes": "No deploy button, Compose file or marketplace listing in the README or repository tree at the pinned commit. A third-party Docker Swarm repository exists but is not official.",
+          "sources": [
+            "https://github.com/papermark/papermark/blob/ed19717ec02a1ac79aecf5569159aa9d2d869312/README.md"
           ],
           "hasVerifiedOneClick": false
         }

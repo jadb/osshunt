@@ -1,0 +1,260 @@
+{
+  "id": "coneshare",
+  "checkedAt": "2026-11-30",
+  "organization": {
+    "name": "Coneshare",
+    "kind": "business",
+    "foundedYear": 2025,
+    "ageBasis": "project-started",
+    "ownership": "unknown",
+    "parent": null,
+    "stockSymbols": [],
+    "funding": "unknown",
+    "investors": [],
+    "notes": "MIT LICENSE names Coneshare as copyright holder (2025-2026). Repository created 2025-09-13, dated as project start. Pricing page sells services and Pro/Enterprise licenses under the Coneshare name; legal entity, location, founders, ownership, funding and investors not stated in reviewed sources.",
+    "sources": [
+      "https://github.com/coneshare/coneshare/blob/77487b5f2e21a29f184ab1bad254eac159c096c6/LICENSE",
+      "https://www.coneshare.com/pricing",
+      "https://github.com/coneshare/coneshare"
+    ]
+  },
+  "pricingTiers": [
+    {
+      "role": "entry",
+      "name": "Community",
+      "status": "free",
+      "monthlyPrice": 0,
+      "annualPrice": null,
+      "oneTimePrice": null,
+      "currency": "USD",
+      "unit": "site",
+      "minimumQuantity": null,
+      "scope": "free self-hosted core",
+      "notes": "MIT open source, self-hosted via Docker, unlimited seats, datarooms and share links; no license key. Infrastructure, SMTP and storage costs are separate.",
+      "sources": [
+        "https://www.coneshare.com/pricing",
+        "https://github.com/coneshare/coneshare/blob/77487b5f2e21a29f184ab1bad254eac159c096c6/LICENSE"
+      ]
+    },
+    {
+      "role": "popular",
+      "name": null,
+      "status": "unknown",
+      "monthlyPrice": null,
+      "annualPrice": null,
+      "oneTimePrice": null,
+      "currency": "USD",
+      "unit": "site",
+      "minimumQuantity": null,
+      "scope": "vendor commercial offer",
+      "notes": "No plan marked most popular or recommended on the pricing page.",
+      "sources": [
+        "https://www.coneshare.com/pricing"
+      ]
+    },
+    {
+      "role": "business",
+      "name": "Pro",
+      "status": "published",
+      "monthlyPrice": null,
+      "annualPrice": 2999,
+      "oneTimePrice": null,
+      "currency": "USD",
+      "unit": "site (self-hosted license)",
+      "minimumQuantity": null,
+      "scope": "paid self-host license",
+      "notes": "Page labels the tier Early Access / Contact Sales. Adds full white-labeling, AD/LDAP/ADFS sync, cross-document full-text search and compliance audit log export. Paid services alongside: Done-For-You Setup USD 299 one time; Managed BYOC USD 1,999 a year or USD 199 a month (3-month minimum); support USD 150 an hour.",
+      "sources": [
+        "https://www.coneshare.com/pricing"
+      ]
+    },
+    {
+      "role": "enterprise",
+      "name": "Enterprise",
+      "status": "quote",
+      "monthlyPrice": null,
+      "annualPrice": null,
+      "oneTimePrice": null,
+      "currency": "USD",
+      "unit": "organization",
+      "minimumQuantity": null,
+      "scope": "paid self-host license",
+      "notes": "Page states Enterprise from USD 9,999 a year for multi-tenancy, HA clusters or air-gapped delivery, 24-hour Slack SLA and co-development; contact required, so no base price is recorded.",
+      "sources": [
+        "https://www.coneshare.com/pricing"
+      ]
+    }
+  ],
+  "moats": [
+    {
+      "claim": "Most complete open-source virtual data room feature set found (datarooms, watermarks, NDA gates, Q&A, analytics, MCP server) without seat fees, but a young single-vendor project with unknown legal backing.",
+      "basis": "assessment",
+      "sources": [
+        "https://www.coneshare.com/pricing",
+        "https://github.com/coneshare/coneshare"
+      ]
+    }
+  ],
+  "productReasons": [
+    {
+      "claim": "Virtual datarooms with dynamic watermarks, NDA gates, Q&A and page-by-page analytics are in the MIT community edition.",
+      "basis": "assessment",
+      "sources": [
+        "https://www.coneshare.com/pricing",
+        "https://github.com/coneshare/coneshare/blob/77487b5f2e21a29f184ab1bad254eac159c096c6/README.md"
+      ]
+    },
+    {
+      "claim": "Imports files from Nextcloud, Google Drive or Dropbox so teams keep existing storage while adding link controls and analytics.",
+      "basis": "assessment",
+      "sources": [
+        "https://github.com/coneshare/coneshare/blob/77487b5f2e21a29f184ab1bad254eac159c096c6/README.md"
+      ]
+    },
+    {
+      "claim": "Unlimited seats and viewers in every tier remove per-seat cost; a remote MCP server lets AI clients manage datarooms and links.",
+      "basis": "assessment",
+      "sources": [
+        "https://www.coneshare.com/pricing",
+        "https://github.com/coneshare/coneshare/blob/77487b5f2e21a29f184ab1bad254eac159c096c6/README.md"
+      ]
+    }
+  ],
+  "alternativeDetails": {
+    "sponsorship": {
+      "status": "business-fallback",
+      "organizations": [
+        {
+          "name": "Coneshare",
+          "url": "https://www.coneshare.com",
+          "relationship": "business-steward",
+          "source": "https://www.coneshare.com/pricing"
+        }
+      ],
+      "notes": "No corporate sponsor named. The copyright holder named Coneshare sells setup, managed hosting, support and Pro/Enterprise licenses; its legal entity is not stated. Not proof that no sponsors exist.",
+      "sources": [
+        "https://www.coneshare.com/pricing",
+        "https://github.com/coneshare/coneshare/blob/77487b5f2e21a29f184ab1bad254eac159c096c6/LICENSE"
+      ]
+    },
+    "selfHosting": {
+      "mode": "server",
+      "requirements": [
+        {
+          "component": "Linux host with Docker 19.03.6+ and Compose 2.13+",
+          "necessity": "required",
+          "group": null,
+          "condition": "Always",
+          "notes": "Compose repository README: install on Linux; recommended Ubuntu/Debian or CentOS.",
+          "sources": [
+            "https://github.com/coneshare/coneshare-compose/blob/main/README.md"
+          ]
+        },
+        {
+          "component": "PostgreSQL 14",
+          "necessity": "required",
+          "group": null,
+          "condition": "Always",
+          "notes": "Bundled as postgres:14-bullseye container in docker-compose.yaml.",
+          "sources": [
+            "https://github.com/coneshare/coneshare-compose/blob/main/docker-compose.yaml"
+          ]
+        },
+        {
+          "component": "Redis 6.2",
+          "necessity": "required",
+          "group": null,
+          "condition": "Always",
+          "notes": "Bundled as redis:6.2.14-alpine container.",
+          "sources": [
+            "https://github.com/coneshare/coneshare-compose/blob/main/docker-compose.yaml"
+          ]
+        },
+        {
+          "component": "Web, Celery, video worker and beat containers",
+          "necessity": "required",
+          "group": null,
+          "condition": "Always",
+          "notes": "Application image conesharedev/coneshare (rolling tag) runs these roles.",
+          "sources": [
+            "https://github.com/coneshare/coneshare-compose/blob/main/docker-compose.yaml"
+          ]
+        },
+        {
+          "component": "SMTP server",
+          "necessity": "required",
+          "group": null,
+          "condition": "Invitations and notifications",
+          "notes": "README says to set email settings in app.env; no managed mail service bundled.",
+          "sources": [
+            "https://github.com/coneshare/coneshare-compose/blob/main/README.md"
+          ]
+        },
+        {
+          "component": "Reverse proxy with TLS",
+          "necessity": "conditional",
+          "group": null,
+          "condition": "Production",
+          "notes": "README strongly recommends a reverse proxy; example Nginx and Certbot configuration given.",
+          "sources": [
+            "https://github.com/coneshare/coneshare-compose/blob/main/README.md"
+          ]
+        },
+        {
+          "component": "ClamAV",
+          "necessity": "optional",
+          "group": null,
+          "condition": "Malware scanning (Compose profile malware)",
+          "notes": "Started with ./start.sh --profile malware.",
+          "sources": [
+            "https://github.com/coneshare/coneshare-compose/blob/main/README.md"
+          ]
+        },
+        {
+          "component": "Nextcloud, Google Drive or Dropbox",
+          "necessity": "optional",
+          "group": null,
+          "condition": "Importing files from existing storage",
+          "notes": "Storage connectors; local upload also works.",
+          "sources": [
+            "https://github.com/coneshare/coneshare/blob/77487b5f2e21a29f184ab1bad254eac159c096c6/README.md"
+          ]
+        },
+        {
+          "component": "MCP server container",
+          "necessity": "optional",
+          "group": null,
+          "condition": "AI client access",
+          "notes": "mcp_server service in Compose file.",
+          "sources": [
+            "https://github.com/coneshare/coneshare-compose/blob/main/docker-compose.yaml"
+          ]
+        }
+      ],
+      "resources": {
+        "cpu": "2 cores",
+        "memory": "4 GB",
+        "storage": "20 GB",
+        "os": "Linux (Ubuntu/Debian or CentOS recommended)",
+        "notes": "Recommended resources from the Compose README; video transcoding and large files add load.",
+        "sources": [
+          "https://github.com/coneshare/coneshare-compose/blob/main/README.md"
+        ]
+      },
+      "notes": "Production route: clone coneshare-compose, run install.sh, edit app.env (SITE_DOMAIN, email), run start.sh, create a superuser with manage.py. The source repository documents a make-based development build. Not executed.",
+      "sources": [
+        "https://github.com/coneshare/coneshare-compose/blob/main/README.md",
+        "https://github.com/coneshare/coneshare/blob/77487b5f2e21a29f184ab1bad254eac159c096c6/README.md"
+      ]
+    },
+    "oneClickInstall": {
+      "status": "none-found",
+      "options": [],
+      "notes": "Install script plus Compose files are a manual self-host route, not a browser one-click or marketplace listing. A paid Done-For-You Setup service exists.",
+      "sources": [
+        "https://github.com/coneshare/coneshare-compose/blob/main/README.md",
+        "https://www.coneshare.com/pricing"
+      ]
+    }
+  }
+}

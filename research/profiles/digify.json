@@ -1,0 +1,119 @@
+{
+  "id": "digify",
+  "checkedAt": "2026-11-30",
+  "organization": {
+    "name": "Digify Inc.",
+    "kind": "business",
+    "foundedYear": 2011,
+    "ageBasis": "product-launched",
+    "ownership": "unknown",
+    "parent": null,
+    "stockSymbols": [],
+    "funding": "unknown",
+    "investors": [],
+    "notes": "Privacy policy names Digify Inc. as the operating company. About page says customers have protected information \"since 2011\"; read as product launch year, not incorporation. Headquarters, ownership and funding are not stated on first-party pages. Third-party aggregators disagree on funding totals and were not used.",
+    "sources": [
+      "https://digify.com/privacy.html",
+      "https://www.digify.com/about.html"
+    ]
+  },
+  "pricingTiers": [
+    {
+      "role": "entry",
+      "name": "Pro",
+      "status": "published",
+      "monthlyPrice": 200,
+      "annualPrice": 1800,
+      "oneTimePrice": null,
+      "currency": "USD",
+      "unit": "account (1 user; 3 data rooms; 50 guests)",
+      "minimumQuantity": null,
+      "scope": "vendor commercial cloud",
+      "notes": "Annual billing shows USD 150 a month (USD 1,800 a year); monthly billing USD 200 a month. Includes document security, custom terms of access/NDA, folder-level permissions, data room branding.",
+      "sources": [
+        "https://www.digify.com/pricing"
+      ]
+    },
+    {
+      "role": "popular",
+      "name": "Team",
+      "status": "published",
+      "monthlyPrice": 530,
+      "annualPrice": 4500,
+      "oneTimePrice": null,
+      "currency": "USD",
+      "unit": "account (3 users; 10 data rooms; 200 guests)",
+      "minimumQuantity": null,
+      "scope": "vendor commercial cloud",
+      "notes": "Marked Recommended (not a Most Popular label). Annual billing USD 375 a month (USD 4,500 a year); monthly USD 530 a month. Adds dynamic watermark, Screen Shield, persistent protection after download, MS Office editing, Q&A, file-level permissions.",
+      "sources": [
+        "https://www.digify.com/pricing"
+      ]
+    },
+    {
+      "role": "business",
+      "name": "Business",
+      "status": "published",
+      "monthlyPrice": 2000,
+      "annualPrice": 18000,
+      "oneTimePrice": null,
+      "currency": "USD",
+      "unit": "account (5 users; unlimited data rooms; 500 guests)",
+      "minimumQuantity": null,
+      "scope": "vendor commercial cloud",
+      "notes": "Annual billing USD 1,500 a month (USD 18,000 a year); monthly USD 2,000 a month. Adds data room file storage location, white-label URL and login, SSO, site-integration APIs.",
+      "sources": [
+        "https://www.digify.com/pricing"
+      ]
+    },
+    {
+      "role": "enterprise",
+      "name": "Enterprise",
+      "status": "quote",
+      "monthlyPrice": null,
+      "annualPrice": null,
+      "oneTimePrice": null,
+      "currency": "USD",
+      "unit": "organization",
+      "minimumQuantity": null,
+      "scope": "vendor commercial cloud",
+      "notes": "Custom user and guest quotas; adds SCIM, domain invite enforcement, compliance assurance, contract legal review, success manager, SLA. Get a tailored quote.",
+      "sources": [
+        "https://www.digify.com/pricing"
+      ]
+    }
+  ],
+  "moats": [
+    {
+      "claim": "Persistent protection after download and rights-management controls differentiate from plain link trackers, but depend on a proprietary viewer and cannot be reproduced by link-sharing tools alone.",
+      "basis": "assessment",
+      "sources": [
+        "https://www.digify.com/pricing"
+      ]
+    }
+  ],
+  "productReasons": [
+    {
+      "claim": "Rights-management features (dynamic watermark, Screen Shield, persistent protection after download, one-time sharing, file expiry) control documents after delivery.",
+      "basis": "assessment",
+      "sources": [
+        "https://www.digify.com/pricing"
+      ]
+    },
+    {
+      "claim": "Virtual data rooms with role-based and file-level permissions, guest groups, Q&A and activity logs cover diligence workflows within one account.",
+      "basis": "assessment",
+      "sources": [
+        "https://www.digify.com/pricing"
+      ]
+    },
+    {
+      "claim": "API, Zapier integration, storage-sync add-on and SSO/SCIM on higher plans fit embedded or automated sharing.",
+      "basis": "assessment",
+      "sources": [
+        "https://www.digify.com/pricing"
+      ]
+    }
+  ],
+  "alternativeDetails": null
+}

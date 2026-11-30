@@ -168,6 +168,19 @@
     ]
   },
   {
+    "id": "ansarada--coneshare",
+    "from": "ansarada",
+    "to": "coneshare",
+    "fit": "partial",
+    "migrationNotes": "Covers a basic deal room (datarooms, Q&A, watermarks, NDA gates, analytics). Ansarada AI sorting and AI-Redact, task management, data gauge and its ISO 27001 and SOC 2 attestations have no equivalent identified. No migration path found; recreate rooms and user permissions.",
+    "sources": [
+      "https://github.com/coneshare/coneshare/blob/77487b5f2e21a29f184ab1bad254eac159c096c6/README.md",
+      "https://www.coneshare.com/pricing",
+      "https://www.ansarada.com/pricing",
+      "https://www.ansarada.com/about"
+    ]
+  },
+  {
     "id": "asana--huly",
     "from": "asana",
     "to": "huly",
@@ -450,6 +463,43 @@
     ]
   },
   {
+    "id": "datasite--coneshare",
+    "from": "datasite",
+    "to": "coneshare",
+    "fit": "partial",
+    "migrationNotes": "Suits small, self-run diligence rooms: datarooms, watermarks, NDA gates, Q&A and engagement analytics. Datasite market intelligence, AI diligence tools, managed services and the compliance certifications large transactions expect have no equivalent identified. Self-hosting shifts security responsibility to the operator. No data room export or import path verified.",
+    "sources": [
+      "https://github.com/coneshare/coneshare/blob/77487b5f2e21a29f184ab1bad254eac159c096c6/README.md",
+      "https://www.coneshare.com/pricing",
+      "https://www.datasite.com/en/company/about"
+    ]
+  },
+  {
+    "id": "digify--coneshare",
+    "from": "digify",
+    "to": "coneshare",
+    "fit": "partial",
+    "migrationNotes": "Datarooms, dynamic watermarks, NDA gates, Q&A and analytics are in the community edition. No equivalent found for Digify persistent protection after download or Screen Shield; SSO via Dex only, directory sync and audit export are Pro. No import path; recreate rooms.",
+    "sources": [
+      "https://github.com/coneshare/coneshare/blob/77487b5f2e21a29f184ab1bad254eac159c096c6/README.md",
+      "https://www.coneshare.com/pricing",
+      "https://www.digify.com/pricing"
+    ]
+  },
+  {
+    "id": "digify--papermark",
+    "from": "digify",
+    "to": "papermark",
+    "fit": "partial",
+    "migrationNotes": "Covers link sharing, analytics and branded data rooms (data rooms need commercial ee code). No equivalent found for Digify persistent protection after download, Screen Shield or rights management. No import path; recreate rooms, permissions and links.",
+    "sources": [
+      "https://github.com/papermark/papermark/blob/ed19717ec02a1ac79aecf5569159aa9d2d869312/README.md",
+      "https://github.com/papermark/papermark/blob/ed19717ec02a1ac79aecf5569159aa9d2d869312/ee/README.md",
+      "https://www.papermark.com/pricing",
+      "https://www.digify.com/pricing"
+    ]
+  },
+  {
     "id": "docebo--moodle",
     "from": "docebo",
     "to": "moodle",
@@ -472,6 +522,30 @@
       "https://www.docebo.com/pricing/",
       "https://openedx.org/get-started/",
       "https://openedx.org/platform/features/"
+    ]
+  },
+  {
+    "id": "docsend--coneshare",
+    "from": "docsend",
+    "to": "coneshare",
+    "fit": "partial",
+    "migrationNotes": "Community edition lists datarooms, dynamic watermarks, NDA gates, Q&A, page-by-page analytics, password, expiry and email verification, comparable to DocSend Advanced and data room tiers. No DocSend import or eSignature found; DocSend Salesforce integration has no listed equivalent. Compliance audit log export is Pro-only. Project is self-operated with Postgres, Redis and SMTP.",
+    "sources": [
+      "https://github.com/coneshare/coneshare/blob/77487b5f2e21a29f184ab1bad254eac159c096c6/README.md",
+      "https://www.coneshare.com/pricing",
+      "https://github.com/coneshare/coneshare-compose/blob/main/README.md"
+    ]
+  },
+  {
+    "id": "docsend--papermark",
+    "from": "docsend",
+    "to": "papermark",
+    "fit": "partial",
+    "migrationNotes": "Shareable links, page-level analytics, custom domain and branding match the core DocSend loop; hosted Free and Pro plans show page-by-page analytics. DocSend data rooms, NDA gating, watermarking and group permissions correspond to Papermark Data Rooms features that sit in commercial ee code. No DocSend import found; re-upload documents and recreate links. Self-hosting needs Postgres, S3 or Vercel Blob, Resend and Tinybird; vendor offers self-hosting only on Enterprise.",
+    "sources": [
+      "https://github.com/papermark/papermark/blob/ed19717ec02a1ac79aecf5569159aa9d2d869312/README.md",
+      "https://github.com/papermark/papermark/blob/ed19717ec02a1ac79aecf5569159aa9d2d869312/ee/README.md",
+      "https://www.papermark.com/pricing"
     ]
   },
   {

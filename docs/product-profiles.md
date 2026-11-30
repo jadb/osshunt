@@ -16,6 +16,7 @@ Sourced organization history, ownership, funding, investors and pricing; product
 | [Airtable](products/airtable.md) | Airtable | public-subsidiary | funded | 2012 | company-founded |
 | [Akaunting](products/akaunting.md) | Akaunting | private | funded | 2017 | product-launched |
 | [Algolia](products/algolia.md) | Algolia, Inc. | private | funded | 2012 | company-founded |
+| [Ansarada](products/ansarada.md) | Ansarada Pty Ltd | private | unknown | 2005 | product-launched |
 | [Apache Superset](products/apache-superset.md) | Apache Software Foundation / Superset PMC | nonprofit | not-applicable | 1999 | company-founded |
 | [AppFlowy client core](products/appflowy.md) | AppFlowy | private | funded | 2021 | project-started |
 | [Appsmith](products/appsmith.md) | Appsmith, Inc. | private | funded | 2019 | company-founded |
@@ -45,13 +46,17 @@ Sourced organization history, ownership, funding, investors and pricing; product
 | [Chatwoot](products/chatwoot.md) | Chatwoot Inc. | private | funded | 2020 | company-founded |
 | [Cloudflare Access](products/cloudflare-access.md) | Cloudflare, Inc. | public | funded | 2009 | company-founded |
 | [Collabora Online (CODE)](products/collabora-online.md) | Collabora Productivity | unknown | unknown | 2013 | company-founded |
+| [Coneshare](products/coneshare.md) | Coneshare | unknown | unknown | 2025 | project-started |
 | [Confluence](products/confluence.md) | Atlassian Corporation | public | mixed | 2002 | company-founded |
 | [Coolify](products/coolify.md) | coolLabs Solutions Kft. | private | bootstrapped | unknown | unknown |
 | [copyparty](products/copyparty.md) | 9001 and copyparty contributors | individual | unknown | unknown | unknown |
 | [darktable](products/darktable.md) | darktable community | community | not-applicable | 2009 | product-launched |
 | [Datadog](products/datadog.md) | Datadog, Inc. | public | funded | 2010 | company-founded |
+| [Datasite](products/datasite.md) | Datasite | private | funded | 1968 | company-founded |
+| [Digify](products/digify.md) | Digify Inc. | unknown | unknown | 2011 | product-launched |
 | [Docebo](products/docebo.md) | Docebo Inc. | public | funded | 2005 | company-founded |
 | [Docmost Community](products/docmost.md) | Docmost, Inc. | unknown | unknown | 2024 | product-launched |
+| [DocSend](products/docsend.md) | DocSend, Inc. | public-subsidiary | funded | 2013 | company-founded |
 | [Documenso](products/documenso.md) | Documenso, Inc. | private | funded | 2022 | project-started |
 | [DocuSeal](products/docuseal.md) | DocuSeal LLC | private | bootstrapped | 2023 | product-launched |
 | [Docusign](products/docusign.md) | Docusign, Inc. | public | funded | 2003 | company-founded |
@@ -157,6 +162,7 @@ Sourced organization history, ownership, funding, investors and pricing; product
 | [Outline (source-available)](products/outline.md) | General Outline, Inc. | private | bootstrapped | 2020 | company-founded |
 | [ownCloud Infinite Scale (oCIS source edition)](products/owncloud-ocis.md) | ownCloud GmbH (Kiteworks company) | private | funded | 2011 | company-founded |
 | [Paperless-ngx](products/paperless-ngx.md) | Paperless-ngx community | community | not-applicable | unknown | unknown |
+| [Papermark](products/papermark.md) | Papermark, Inc. | unknown | unknown | 2023 | project-started |
 | [Passbolt Community Edition](products/passbolt.md) | Passbolt S.A. | private | funded | 2016 | company-founded |
 | [PDF Arranger](products/pdf-arranger.md) | PDF Arranger community | community | not-applicable | unknown | unknown |
 | [PDFsam Basic](products/pdfsam-basic.md) | Sober Lemur S.r.l. | private | unknown | unknown | unknown |

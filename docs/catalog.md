@@ -26,29 +26,30 @@ Checked 2026-10-21. Audience order is an editorial estimate of potential busines
 | 20 | [Accounting and ERP](categories/accounting-erp.md) | QuickBooks Online, Xero | ERPNext **A** · Odoo Community **C** · Akaunting **S** · Invoice Ninja **S** |
 | 21 | [Time tracking](categories/time-tracking.md) | Harvest, Toggl Track | Kimai **C** · solidtime **C** |
 | 22 | [Learning management](categories/learning-management.md) | Docebo, TalentLMS | Open edX **A** · Moodle LMS **B** |
-| 23 | [CRM](categories/crm.md) | HubSpot, Salesforce | SuiteCRM **A** · Twenty **B** · EspoCRM **C** · Odoo Community **C** |
-| 24 | [Support and helpdesk](categories/support-helpdesk.md) | Intercom, Zendesk | Zammad **A** · Chatwoot **C** · FreeScout **C** |
-| 25 | [Email marketing](categories/email-marketing.md) | Mailchimp | Keila **A** · listmonk **A** · Mautic **A** |
-| 26 | [Spreadsheet databases](categories/spreadsheet-database.md) | Airtable | Baserow Open Source Edition **C** · Grist Community **C** · NocoDB Community **S** · Teable Community **S** |
-| 27 | [Ecommerce](categories/ecommerce.md) | BigCommerce, Shopify | PrestaShop **A** · Medusa **B** · WooCommerce **C** |
-| 28 | [Image editing](categories/image-editing.md) | Adobe Lightroom, Adobe Photoshop | darktable **A** · GIMP **A** · Krita **A** |
-| 29 | [Diagramming](categories/diagramming.md) | Lucidchart, Microsoft Visio | draw.io **A** · Mermaid **A** |
-| 30 | [Video editing](categories/video-editing.md) | Adobe Premiere Pro, Final Cut Pro | Kdenlive **A** · Shotcut **A** |
-| 31 | [Social publishing](categories/social-publishing.md) | Buffer, Hootsuite | Mixpost Lite **C** · Postiz **C** |
-| 32 | [Workflow automation](categories/automation.md) | Make, Zapier | Node-RED **A** · Windmill (OSS source build) **C** · n8n (source available) **S** · Activepieces **U** |
-| 33 | [Web analytics](categories/web-analytics.md) | Google Analytics 360 | Matomo **C** · Plausible Community Edition **C** · PostHog core **C** · Umami **C** |
-| 34 | [Screen recording and asynchronous video](categories/screen-recording.md) | Loom | OBS Studio **A** · Screenity **C** · Cap **U** |
-| 35 | [Human resources](categories/hr.md) | BambooHR | Frappe HR **A** · OrangeHRM Starter **C** |
-| 36 | [Telephony](categories/telephony.md) | Aircall, RingCentral RingEX | Asterisk **C** · FreeSWITCH **C** |
-| 37 | [Digital Asset Management](categories/digital-assets.md) | Brandfolder, Bynder | Phraseanet **A** · ResourceSpace **U** |
-| 38 | [Business intelligence](categories/business-intelligence.md) | Looker, Metabase Pro, Power BI, Tableau | Apache Superset **A** · Metabase Open Source Edition **C** |
-| 39 | [Recruiting and applicant tracking](categories/recruiting.md) | Greenhouse, Lever | Frappe HR **A** · OpenCATS **S** |
-| 40 | [Business email hosting](categories/email-hosting.md) | Fastmail Business, Google Workspace, Microsoft 365, Zoho Mail | mailcow: dockerized **A** · Stalwart Community **C** |
-| 41 | [Login and single sign-on](categories/login-sso.md) | Auth0, Okta Workforce Identity | Authelia **A** · Keycloak **A** · ZITADEL **A** · authentik **B** |
-| 42 | [VPN and private network access](categories/vpn-access.md) | Cloudflare Access, Tailscale | Headscale **A** · NetBird Community Edition **B** |
-| 43 | [IT asset management](categories/it-assets.md) | Freshservice IT Asset Management, Lansweeper | Snipe-IT **A** · GLPI **C** |
-| 44 | [Application hosting and backends](categories/hosting-backend.md) | Firebase, Heroku, Vercel | Coolify **A** · PocketBase **A** · Supabase self-hosted stack **A** · Appwrite **B** · Dokku **C** |
-| 45 | [Monitoring and observability](categories/monitoring.md) | Datadog, Pingdom, Sentry | GlitchTip **A** · Uptime Kuma **A** · Grafana OSS **C** |
-| 46 | [Internal tools and low-code apps](categories/internal-tools.md) | Retool | Appsmith **C** · Budibase **C** · ToolJet **C** |
-| 47 | [API clients and testing](categories/api-testing.md) | Insomnia paid plans, Postman | Hoppscotch Community Edition **B** · Bruno **C** |
-| 48 | [Search infrastructure](categories/search-infrastructure.md) | Algolia, Elastic Cloud | OpenSearch **A** · Typesense **C** |
+| 23 | [Document sharing and data rooms](categories/document-sharing.md) | Ansarada, Datasite, Digify, DocSend | Coneshare **B** · Papermark **C** |
+| 24 | [CRM](categories/crm.md) | HubSpot, Salesforce | SuiteCRM **A** · Twenty **B** · EspoCRM **C** · Odoo Community **C** |
+| 25 | [Support and helpdesk](categories/support-helpdesk.md) | Intercom, Zendesk | Zammad **A** · Chatwoot **C** · FreeScout **C** |
+| 26 | [Email marketing](categories/email-marketing.md) | Mailchimp | Keila **A** · listmonk **A** · Mautic **A** |
+| 27 | [Spreadsheet databases](categories/spreadsheet-database.md) | Airtable | Baserow Open Source Edition **C** · Grist Community **C** · NocoDB Community **S** · Teable Community **S** |
+| 28 | [Ecommerce](categories/ecommerce.md) | BigCommerce, Shopify | PrestaShop **A** · Medusa **B** · WooCommerce **C** |
+| 29 | [Image editing](categories/image-editing.md) | Adobe Lightroom, Adobe Photoshop | darktable **A** · GIMP **A** · Krita **A** |
+| 30 | [Diagramming](categories/diagramming.md) | Lucidchart, Microsoft Visio | draw.io **A** · Mermaid **A** |
+| 31 | [Video editing](categories/video-editing.md) | Adobe Premiere Pro, Final Cut Pro | Kdenlive **A** · Shotcut **A** |
+| 32 | [Social publishing](categories/social-publishing.md) | Buffer, Hootsuite | Mixpost Lite **C** · Postiz **C** |
+| 33 | [Workflow automation](categories/automation.md) | Make, Zapier | Node-RED **A** · Windmill (OSS source build) **C** · n8n (source available) **S** · Activepieces **U** |
+| 34 | [Web analytics](categories/web-analytics.md) | Google Analytics 360 | Matomo **C** · Plausible Community Edition **C** · PostHog core **C** · Umami **C** |
+| 35 | [Screen recording and asynchronous video](categories/screen-recording.md) | Loom | OBS Studio **A** · Screenity **C** · Cap **U** |
+| 36 | [Human resources](categories/hr.md) | BambooHR | Frappe HR **A** · OrangeHRM Starter **C** |
+| 37 | [Telephony](categories/telephony.md) | Aircall, RingCentral RingEX | Asterisk **C** · FreeSWITCH **C** |
+| 38 | [Digital Asset Management](categories/digital-assets.md) | Brandfolder, Bynder | Phraseanet **A** · ResourceSpace **U** |
+| 39 | [Business intelligence](categories/business-intelligence.md) | Looker, Metabase Pro, Power BI, Tableau | Apache Superset **A** · Metabase Open Source Edition **C** |
+| 40 | [Recruiting and applicant tracking](categories/recruiting.md) | Greenhouse, Lever | Frappe HR **A** · OpenCATS **S** |
+| 41 | [Business email hosting](categories/email-hosting.md) | Fastmail Business, Google Workspace, Microsoft 365, Zoho Mail | mailcow: dockerized **A** · Stalwart Community **C** |
+| 42 | [Login and single sign-on](categories/login-sso.md) | Auth0, Okta Workforce Identity | Authelia **A** · Keycloak **A** · ZITADEL **A** · authentik **B** |
+| 43 | [VPN and private network access](categories/vpn-access.md) | Cloudflare Access, Tailscale | Headscale **A** · NetBird Community Edition **B** |
+| 44 | [IT asset management](categories/it-assets.md) | Freshservice IT Asset Management, Lansweeper | Snipe-IT **A** · GLPI **C** |
+| 45 | [Application hosting and backends](categories/hosting-backend.md) | Firebase, Heroku, Vercel | Coolify **A** · PocketBase **A** · Supabase self-hosted stack **A** · Appwrite **B** · Dokku **C** |
+| 46 | [Monitoring and observability](categories/monitoring.md) | Datadog, Pingdom, Sentry | GlitchTip **A** · Uptime Kuma **A** · Grafana OSS **C** |
+| 47 | [Internal tools and low-code apps](categories/internal-tools.md) | Retool | Appsmith **C** · Budibase **C** · ToolJet **C** |
+| 48 | [API clients and testing](categories/api-testing.md) | Insomnia paid plans, Postman | Hoppscotch Community Edition **B** · Bruno **C** |
+| 49 | [Search infrastructure](categories/search-infrastructure.md) | Algolia, Elastic Cloud | OpenSearch **A** · Typesense **C** |

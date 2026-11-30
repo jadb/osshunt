@@ -1,0 +1,301 @@
+{
+  "category": {
+    "id": "document-sharing",
+    "name": "Document sharing and data rooms",
+    "description": "Share documents through tracked links and secured virtual data rooms, with page-level analytics and access controls for fundraising, sales and deal work.",
+    "audience": "Founders raising capital, sales and business development teams, investor relations, and legal and finance teams running diligence or transactions",
+    "audienceReach": "functional",
+    "audienceRationale": "Used by teams sending sensitive documents to outside parties for fundraising, sales or transactions; narrower than agreement or file-exchange workflows used across every department. Buying intent differs from file transfer (delivering large files), document management (internal records) and e-signature (executing agreements): the purchase is visibility and control over external readers, such as page-level analytics, expiry, watermarks, NDA gates and data room permissions.",
+    "audienceSources": [
+      "https://www.docsend.com/pricing/",
+      "https://www.digify.com/pricing",
+      "https://www.papermark.com/pricing",
+      "https://www.datasite.com/en/company/about"
+    ]
+  },
+  "paid": [
+    {
+      "id": "docsend",
+      "name": "DocSend",
+      "url": "https://www.docsend.com",
+      "categories": [
+        "document-sharing"
+      ],
+      "kind": "paid",
+      "pricing": {
+        "model": "per-seat",
+        "entryAmount": 10,
+        "currency": "USD",
+        "period": "month",
+        "unit": "seat",
+        "billing": "annual",
+        "note": "Personal USD 10 per user per month on annual billing (USD 15 monthly); 1 user, 4 eSignatures a month. Advanced USD 150 a month with 3 users is marked Most Popular; Advanced Data Rooms USD 180 a month; custom plans via sales. Owned by Dropbox.",
+        "source": "https://www.docsend.com/pricing/"
+      }
+    },
+    {
+      "id": "digify",
+      "name": "Digify",
+      "url": "https://www.digify.com",
+      "categories": [
+        "document-sharing"
+      ],
+      "kind": "paid",
+      "pricing": {
+        "model": "flat",
+        "entryAmount": 150,
+        "currency": "USD",
+        "period": "month",
+        "unit": "account",
+        "billing": "annual",
+        "note": "Pro USD 150 a month billed annually (USD 200 monthly) for 1 user, 3 data rooms, 50 guests. Team USD 375 (Recommended), Business USD 1,500 a month annual; Enterprise custom.",
+        "source": "https://www.digify.com/pricing"
+      }
+    },
+    {
+      "id": "datasite",
+      "name": "Datasite",
+      "url": "https://www.datasite.com",
+      "categories": [
+        "document-sharing"
+      ],
+      "kind": "paid",
+      "pricing": {
+        "model": "quote",
+        "entryAmount": null,
+        "currency": "USD",
+        "period": "quote",
+        "unit": "organization",
+        "billing": "quote",
+        "note": "No public price or plan list; sales-led quote through Book a demo. Do not substitute third-party price estimates.",
+        "source": "https://www.datasite.com/en"
+      }
+    },
+    {
+      "id": "ansarada",
+      "name": "Ansarada",
+      "url": "https://www.ansarada.com",
+      "categories": [
+        "document-sharing"
+      ],
+      "kind": "paid",
+      "pricing": {
+        "model": "quote",
+        "entryAmount": null,
+        "currency": "USD",
+        "period": "quote",
+        "unit": "organization",
+        "billing": "quote",
+        "note": "Instant quote builder; room is free to set up and prepare, payment when it goes live or after 90 days. Data overage billed at peak usage; prices exclude GST. Owned by Datasite since September 2024.",
+        "source": "https://www.ansarada.com/pricing"
+      }
+    }
+  ],
+  "oss": [
+    {
+      "id": "papermark",
+      "name": "Papermark",
+      "url": "https://www.papermark.com",
+      "categories": [
+        "document-sharing"
+      ],
+      "kind": "oss",
+      "repo": "https://github.com/papermark/papermark",
+      "license": "AGPL-3.0-only",
+      "osi": true,
+      "selfHostable": true,
+      "tier": "C",
+      "locked": [
+        "Data rooms, Q&A conversations and advanced permissions are in commercially licensed ee folders; production use needs an Enterprise subscription",
+        "Plan limits (documents, links, data rooms) and enterprise SSO, workflows, templates and AI features are defined in ee code",
+        "Self-hosting is offered by the vendor only on the Enterprise plan"
+      ],
+      "hostedOffer": true,
+      "classificationReason": "Root license is AGPLv3 except ee and app/(ee), which fall under a commercial license allowing production use only with an Enterprise subscription. The ee README lists Data Rooms, Q&A Conversations and Advanced Permissions as Enterprise Edition features and non-ee UI components import ee modules, so the daily virtual-data-room workflow and plan limits depend on commercial code. Classified C. OSI status describes the AGPL core only.",
+      "serviceLimitations": [
+        "Self-host stack needs Postgres, S3 or Vercel Blob, Resend and Tinybird, which are separate paid or free-tier services."
+      ],
+      "sources": {
+        "license": "https://github.com/papermark/papermark/blob/ed19717ec02a1ac79aecf5569159aa9d2d869312/LICENSE",
+        "features": "https://github.com/papermark/papermark/blob/ed19717ec02a1ac79aecf5569159aa9d2d869312/ee/README.md",
+        "hosting": "https://www.papermark.com/pricing"
+      },
+      "health": {
+        "archived": false,
+        "disabled": false,
+        "pushedAt": "2026-08-28T15:58:25Z",
+        "lastRelease": "v0.22.0",
+        "lastReleaseAt": "2025-12-06T12:44:04Z",
+        "commit": "ed19717ec02a1ac79aecf5569159aa9d2d869312",
+        "checkedAt": "2026-11-30",
+        "source": "https://api.github.com/repos/papermark/papermark",
+        "rsx": "Central rsx quick analysis succeeded; overall 5.5/10; informational health signal only."
+      }
+    },
+    {
+      "id": "coneshare",
+      "name": "Coneshare",
+      "url": "https://www.coneshare.com",
+      "categories": [
+        "document-sharing"
+      ],
+      "kind": "oss",
+      "repo": "https://github.com/coneshare/coneshare",
+      "license": "MIT",
+      "osi": true,
+      "selfHostable": true,
+      "tier": "B",
+      "locked": [
+        "AD/LDAP and ADFS directory sync (Pro)",
+        "Full white-labeling (Pro)",
+        "Compliance audit log export (Pro)",
+        "Cross-document full-text search (Pro)",
+        "Multi-tenancy, HA clusters and air-gapped delivery (Enterprise)"
+      ],
+      "hostedOffer": false,
+      "classificationReason": "MIT root license pinned at observed commit with no enterprise directory in the tree. The pricing page states the community edition has the full core virtual data room (datarooms, watermarks, NDA gates, Q&A, page analytics, Dex SSO, unlimited seats); Pro adds directory sync, full white-labeling, audit log export and cross-document search, and Enterprise adds multi-tenancy and HA. Identity, audit and branding extras give tier B. Pro code is not in the public tree; the contents of the published image were not inspected.",
+      "serviceLimitations": [
+        "Setup (USD 299 one time), managed BYOC (from USD 1,999 a year) and support (USD 150 an hour) are paid services, not code gates.",
+        "Needs an SMTP server, Postgres and Redis (bundled in Compose)."
+      ],
+      "sources": {
+        "license": "https://github.com/coneshare/coneshare/blob/77487b5f2e21a29f184ab1bad254eac159c096c6/LICENSE",
+        "features": "https://www.coneshare.com/pricing",
+        "hosting": "https://github.com/coneshare/coneshare-compose/blob/main/README.md"
+      },
+      "health": {
+        "archived": false,
+        "disabled": false,
+        "pushedAt": "2026-11-30T02:43:15Z",
+        "lastRelease": "v1.11.2",
+        "lastReleaseAt": "2026-11-14T14:01:40Z",
+        "commit": "77487b5f2e21a29f184ab1bad254eac159c096c6",
+        "checkedAt": "2026-11-30",
+        "source": "https://api.github.com/repos/coneshare/coneshare",
+        "rsx": "Central rsx quick analysis succeeded; overall 6.3/10; informational health signal only."
+      }
+    }
+  ],
+  "alternatives": [
+    {
+      "id": "docsend--papermark",
+      "from": "docsend",
+      "to": "papermark",
+      "fit": "partial",
+      "migrationNotes": "Shareable links, page-level analytics, custom domain and branding match the core DocSend loop; hosted Free and Pro plans show page-by-page analytics. DocSend data rooms, NDA gating, watermarking and group permissions correspond to Papermark Data Rooms features that sit in commercial ee code. No DocSend import found; re-upload documents and recreate links. Self-hosting needs Postgres, S3 or Vercel Blob, Resend and Tinybird; vendor offers self-hosting only on Enterprise.",
+      "sources": [
+        "https://github.com/papermark/papermark/blob/ed19717ec02a1ac79aecf5569159aa9d2d869312/README.md",
+        "https://github.com/papermark/papermark/blob/ed19717ec02a1ac79aecf5569159aa9d2d869312/ee/README.md",
+        "https://www.papermark.com/pricing"
+      ]
+    },
+    {
+      "id": "docsend--coneshare",
+      "from": "docsend",
+      "to": "coneshare",
+      "fit": "partial",
+      "migrationNotes": "Community edition lists datarooms, dynamic watermarks, NDA gates, Q&A, page-by-page analytics, password, expiry and email verification, comparable to DocSend Advanced and data room tiers. No DocSend import or eSignature found; DocSend Salesforce integration has no listed equivalent. Compliance audit log export is Pro-only. Project is self-operated with Postgres, Redis and SMTP.",
+      "sources": [
+        "https://github.com/coneshare/coneshare/blob/77487b5f2e21a29f184ab1bad254eac159c096c6/README.md",
+        "https://www.coneshare.com/pricing",
+        "https://github.com/coneshare/coneshare-compose/blob/main/README.md"
+      ]
+    },
+    {
+      "id": "digify--papermark",
+      "from": "digify",
+      "to": "papermark",
+      "fit": "partial",
+      "migrationNotes": "Covers link sharing, analytics and branded data rooms (data rooms need commercial ee code). No equivalent found for Digify persistent protection after download, Screen Shield or rights management. No import path; recreate rooms, permissions and links.",
+      "sources": [
+        "https://github.com/papermark/papermark/blob/ed19717ec02a1ac79aecf5569159aa9d2d869312/README.md",
+        "https://github.com/papermark/papermark/blob/ed19717ec02a1ac79aecf5569159aa9d2d869312/ee/README.md",
+        "https://www.papermark.com/pricing",
+        "https://www.digify.com/pricing"
+      ]
+    },
+    {
+      "id": "digify--coneshare",
+      "from": "digify",
+      "to": "coneshare",
+      "fit": "partial",
+      "migrationNotes": "Datarooms, dynamic watermarks, NDA gates, Q&A and analytics are in the community edition. No equivalent found for Digify persistent protection after download or Screen Shield; SSO via Dex only, directory sync and audit export are Pro. No import path; recreate rooms.",
+      "sources": [
+        "https://github.com/coneshare/coneshare/blob/77487b5f2e21a29f184ab1bad254eac159c096c6/README.md",
+        "https://www.coneshare.com/pricing",
+        "https://www.digify.com/pricing"
+      ]
+    },
+    {
+      "id": "datasite--coneshare",
+      "from": "datasite",
+      "to": "coneshare",
+      "fit": "partial",
+      "migrationNotes": "Suits small, self-run diligence rooms: datarooms, watermarks, NDA gates, Q&A and engagement analytics. Datasite market intelligence, AI diligence tools, managed services and the compliance certifications large transactions expect have no equivalent identified. Self-hosting shifts security responsibility to the operator. No data room export or import path verified.",
+      "sources": [
+        "https://github.com/coneshare/coneshare/blob/77487b5f2e21a29f184ab1bad254eac159c096c6/README.md",
+        "https://www.coneshare.com/pricing",
+        "https://www.datasite.com/en/company/about"
+      ]
+    },
+    {
+      "id": "ansarada--coneshare",
+      "from": "ansarada",
+      "to": "coneshare",
+      "fit": "partial",
+      "migrationNotes": "Covers a basic deal room (datarooms, Q&A, watermarks, NDA gates, analytics). Ansarada AI sorting and AI-Redact, task management, data gauge and its ISO 27001 and SOC 2 attestations have no equivalent identified. No migration path found; recreate rooms and user permissions.",
+      "sources": [
+        "https://github.com/coneshare/coneshare/blob/77487b5f2e21a29f184ab1bad254eac159c096c6/README.md",
+        "https://www.coneshare.com/pricing",
+        "https://www.ansarada.com/pricing",
+        "https://www.ansarada.com/about"
+      ]
+    }
+  ],
+  "exclusions": [
+    {
+      "name": "Hashdocs",
+      "reason": "Repository (Apache-2.0) has had no commits since 2024-07 and no release since 2023-07; README lists multi-document uploads and folders as unfinished. Not archived, but not an actively maintained deployable product.",
+      "sources": [
+        "https://github.com/hashdocs/hashdocs"
+      ]
+    },
+    {
+      "name": "Docbase",
+      "reason": "MIT-licensed, but the README states the hosted site was shut down on 2026-11-12 and the stack needs Supabase, OpenAI, Braintrust and Google Maps keys; single-maintainer project with no releases.",
+      "sources": [
+        "https://github.com/alanagoyal/docbase"
+      ]
+    },
+    {
+      "name": "SendFolio",
+      "reason": "Apache-2.0 repository created 2026-11-25 with one release (v0.1.0) and three stars; too new to evaluate. Revisit after it matures.",
+      "sources": [
+        "https://github.com/MurrayCMY/sendfolio"
+      ]
+    },
+    {
+      "name": "Nextcloud, ownCloud Infinite Scale, Seafile and Pydio Cells",
+      "reason": "General file-sync platforms; Nextcloud markets a data-room configuration built from guest accounts, Secure View and audit log (2019 announcement). Nextcloud and the others are already catalogued under office-files; no page-level tracking or NDA gating identified. Not duplicated here.",
+      "sources": [
+        "https://nextcloud.com/blog/nextcloud-announces-virtual-data-room-solution-for-ultimate-protection-of-data-during-sensitive-dealmaking/"
+      ]
+    },
+    {
+      "name": "Intralinks, Firmex, DealRoom, iDeals and Box",
+      "reason": "Paid virtual data rooms not researched in this pass; incumbents limited to DocSend, Digify, Datasite and Ansarada, which span link tracking, SMB data rooms and M&A rooms.",
+      "sources": [
+        "https://www.datasite.com/en"
+      ]
+    }
+  ],
+  "uncertainties": [
+    "No migration or import was executed; all mappings are partial. No import tool from any paid incumbent to either alternative was found.",
+    "DocSend, Digify and Papermark pricing pages are rendered by JavaScript; plan text and billing toggles were read from the live pages on 2026-11-30 and are not archived as replayable bodies. DocSend blocks scripted fetches (HTTP 403).",
+    "Datasite publishes no price or plan list; Ansarada exposes only an interactive quote builder. Both stay null.",
+    "DocSend completion of the Dropbox acquisition (2021-03-22) rests on the Business Wire release headline surfaced by search; its page returned HTTP 403.",
+    "Papermark: ee code is imported by non-ee UI components, so a build without commercial code was not verified. Whether the free plan limits (50 documents, 50 links) are enforced on self-hosted installs was not tested. Latest release v0.22.0 dates from 2025-12-06 and the last commit from 2026-08-28; that is a signal, not evidence of abandonment, as issues were active in late November 2026.",
+    "Coneshare: Pro and Enterprise code and the published image contents were not inspected; the Pro tier is labelled Early Access on the pricing page. The compare-table icons were read from rendered markup. Legal entity, ownership and funding are unknown; repository is about 14 months old.",
+    "Datasite ownership by funds managed by CapVest comes from a February 2024 ASX announcement and was not re-verified."
+  ]
+}

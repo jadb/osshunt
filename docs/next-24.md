@@ -14,17 +14,17 @@ Completed additions from the original next-24 research list. Global reach positi
 | 18 | [Transcription & Meeting Notes](categories/transcription.md) | Fireflies.ai, Otter.ai | Vosk **A** · Whisper **A** |
 | 21 | [Time tracking](categories/time-tracking.md) | Harvest, Toggl Track | Kimai **C** · solidtime **C** |
 | 22 | [Learning management](categories/learning-management.md) | Docebo, TalentLMS | Open edX **A** · Moodle LMS **B** |
-| 27 | [Ecommerce](categories/ecommerce.md) | BigCommerce, Shopify | PrestaShop **A** · Medusa **B** · WooCommerce **C** |
-| 28 | [Image editing](categories/image-editing.md) | Adobe Lightroom, Adobe Photoshop | darktable **A** · GIMP **A** · Krita **A** |
-| 29 | [Diagramming](categories/diagramming.md) | Lucidchart, Microsoft Visio | draw.io **A** · Mermaid **A** |
-| 30 | [Video editing](categories/video-editing.md) | Adobe Premiere Pro, Final Cut Pro | Kdenlive **A** · Shotcut **A** |
-| 31 | [Social publishing](categories/social-publishing.md) | Buffer, Hootsuite | Mixpost Lite **C** · Postiz **C** |
-| 36 | [Telephony](categories/telephony.md) | Aircall, RingCentral RingEX | Asterisk **C** · FreeSWITCH **C** |
-| 37 | [Digital Asset Management](categories/digital-assets.md) | Brandfolder, Bynder | Phraseanet **A** · ResourceSpace **U** |
-| 38 | [Business intelligence](categories/business-intelligence.md) | Looker, Metabase Pro, Power BI, Tableau | Apache Superset **A** · Metabase Open Source Edition **C** |
-| 39 | [Recruiting and applicant tracking](categories/recruiting.md) | Greenhouse, Lever | Frappe HR **A** · OpenCATS **S** |
-| 40 | [Business email hosting](categories/email-hosting.md) | Fastmail Business, Google Workspace, Microsoft 365, Zoho Mail | mailcow: dockerized **A** · Stalwart Community **C** |
-| 42 | [VPN and private network access](categories/vpn-access.md) | Cloudflare Access, Tailscale | Headscale **A** · NetBird Community Edition **B** |
-| 43 | [IT asset management](categories/it-assets.md) | Freshservice IT Asset Management, Lansweeper | Snipe-IT **A** · GLPI **C** |
-| 47 | [API clients and testing](categories/api-testing.md) | Insomnia paid plans, Postman | Hoppscotch Community Edition **B** · Bruno **C** |
-| 48 | [Search infrastructure](categories/search-infrastructure.md) | Algolia, Elastic Cloud | OpenSearch **A** · Typesense **C** |
+| 28 | [Ecommerce](categories/ecommerce.md) | BigCommerce, Shopify | PrestaShop **A** · Medusa **B** · WooCommerce **C** |
+| 29 | [Image editing](categories/image-editing.md) | Adobe Lightroom, Adobe Photoshop | darktable **A** · GIMP **A** · Krita **A** |
+| 30 | [Diagramming](categories/diagramming.md) | Lucidchart, Microsoft Visio | draw.io **A** · Mermaid **A** |
+| 31 | [Video editing](categories/video-editing.md) | Adobe Premiere Pro, Final Cut Pro | Kdenlive **A** · Shotcut **A** |
+| 32 | [Social publishing](categories/social-publishing.md) | Buffer, Hootsuite | Mixpost Lite **C** · Postiz **C** |
+| 37 | [Telephony](categories/telephony.md) | Aircall, RingCentral RingEX | Asterisk **C** · FreeSWITCH **C** |
+| 38 | [Digital Asset Management](categories/digital-assets.md) | Brandfolder, Bynder | Phraseanet **A** · ResourceSpace **U** |
+| 39 | [Business intelligence](categories/business-intelligence.md) | Looker, Metabase Pro, Power BI, Tableau | Apache Superset **A** · Metabase Open Source Edition **C** |
+| 40 | [Recruiting and applicant tracking](categories/recruiting.md) | Greenhouse, Lever | Frappe HR **A** · OpenCATS **S** |
+| 41 | [Business email hosting](categories/email-hosting.md) | Fastmail Business, Google Workspace, Microsoft 365, Zoho Mail | mailcow: dockerized **A** · Stalwart Community **C** |
+| 43 | [VPN and private network access](categories/vpn-access.md) | Cloudflare Access, Tailscale | Headscale **A** · NetBird Community Edition **B** |
+| 44 | [IT asset management](categories/it-assets.md) | Freshservice IT Asset Management, Lansweeper | Snipe-IT **A** · GLPI **C** |
+| 48 | [API clients and testing](categories/api-testing.md) | Insomnia paid plans, Postman | Hoppscotch Community Edition **B** · Bruno **C** |
+| 49 | [Search infrastructure](categories/search-infrastructure.md) | Algolia, Elastic Cloud | OpenSearch **A** · Typesense **C** |

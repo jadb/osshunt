@@ -1,0 +1,123 @@
+{
+  "id": "docsend",
+  "checkedAt": "2026-11-30",
+  "organization": {
+    "name": "DocSend, Inc.",
+    "kind": "business",
+    "foundedYear": 2013,
+    "ageBasis": "company-founded",
+    "ownership": "public-subsidiary",
+    "parent": "Dropbox, Inc. (NASDAQ: DBX)",
+    "stockSymbols": [
+      "NASDAQ:DBX (parent)"
+    ],
+    "funding": "funded",
+    "investors": [],
+    "notes": "Founded 2013 by Russ Heddleston, Dave Koslow and Tony Cassanego. Dropbox announced it would acquire DocSend for $165 million on 2021-03-09 and completed the acquisition on 2021-03-22; DocSend remains a product brand of Dropbox. TechCrunch, citing Crunchbase, reports about $15.3 million raised; no investor names were found in first-party or reviewed sources, so none are listed.",
+    "sources": [
+      "https://www.docsend.com/blog/docsend-joins-dropbox/",
+      "https://www.businesswire.com/news/home/20210322005648/en/Dropbox-Completes-Acquisition-of-DocSend",
+      "https://techcrunch.com/2021/03/09/dropbox-to-acquire-secure-document-sharing-startup-docsend-for-165m/"
+    ]
+  },
+  "pricingTiers": [
+    {
+      "role": "entry",
+      "name": "Personal",
+      "status": "published",
+      "monthlyPrice": 15,
+      "annualPrice": 120,
+      "oneTimePrice": null,
+      "currency": "USD",
+      "unit": "user (1 user; 4 eSignatures/month)",
+      "minimumQuantity": null,
+      "scope": "vendor commercial cloud",
+      "notes": "Annual billing shows USD 10 per user per month (USD 120 a year); monthly billing shows USD 15 per user per month. Unlimited visitors, document-level analytics, basic sharing controls.",
+      "sources": [
+        "https://www.docsend.com/pricing/"
+      ]
+    },
+    {
+      "role": "popular",
+      "name": "Advanced",
+      "status": "published",
+      "monthlyPrice": 250,
+      "annualPrice": 1800,
+      "oneTimePrice": null,
+      "currency": "USD",
+      "unit": "account (3 users included)",
+      "minimumQuantity": null,
+      "scope": "vendor commercial cloud",
+      "notes": "Marked Most Popular. Annual billing USD 150 a month (USD 1,800 a year); monthly billing USD 250 a month. Adds lightweight data rooms (Spaces), visitor email authentication, dynamic watermarking, NDAs and gating agreements, screenshot protection.",
+      "sources": [
+        "https://www.docsend.com/pricing/"
+      ]
+    },
+    {
+      "role": "business",
+      "name": "Advanced Data Rooms",
+      "status": "published",
+      "monthlyPrice": 300,
+      "annualPrice": 2160,
+      "oneTimePrice": null,
+      "currency": "USD",
+      "unit": "account (3 users included)",
+      "minimumQuantity": null,
+      "scope": "vendor commercial cloud",
+      "notes": "Annual billing USD 180 a month (USD 2,160 a year); monthly billing USD 300 a month. Adds enhanced data rooms, group visitor permissions, due-diligence tracking, data room audit log, automatic file indexing, data room analytics. A Standard plan at USD 45 (annual) or USD 65 (monthly) per user per month sits between Personal and Advanced.",
+      "sources": [
+        "https://www.docsend.com/pricing/"
+      ]
+    },
+    {
+      "role": "enterprise",
+      "name": "Custom plans",
+      "status": "quote",
+      "monthlyPrice": null,
+      "annualPrice": null,
+      "oneTimePrice": null,
+      "currency": "USD",
+      "unit": "organization",
+      "minimumQuantity": null,
+      "scope": "vendor commercial cloud",
+      "notes": "Page offers Contact Sales for customizable solutions; no fixed public price. Salesforce and SSO (Okta, OneLogin, Azure) are add-ons at additional cost on higher plans.",
+      "sources": [
+        "https://www.docsend.com/pricing/"
+      ]
+    }
+  ],
+  "moats": [
+    {
+      "claim": "Brand recognition among founders and investors for pitch-deck sharing, bundled with the Dropbox and HelloSign document workflow, raises switching familiarity; the core link-tracking loop is broadly reproducible.",
+      "basis": "assessment",
+      "sources": [
+        "https://www.docsend.com/blog/docsend-joins-dropbox/",
+        "https://www.docsend.com/pricing/"
+      ]
+    }
+  ],
+  "productReasons": [
+    {
+      "claim": "Document-level and page-level visitor analytics with email capture and visit notifications show who opened a deck and for how long.",
+      "basis": "assessment",
+      "sources": [
+        "https://www.docsend.com/pricing/"
+      ]
+    },
+    {
+      "claim": "Tiered security controls (watermarking, NDAs, gating agreements, screenshot protection, visitor allow and block lists) scale from simple links to lightweight data rooms.",
+      "basis": "assessment",
+      "sources": [
+        "https://www.docsend.com/pricing/"
+      ]
+    },
+    {
+      "claim": "Enhanced data rooms add group permissions, due-diligence tracking, audit log and automatic file indexing for deal workflows.",
+      "basis": "assessment",
+      "sources": [
+        "https://www.docsend.com/pricing/"
+      ]
+    }
+  ],
+  "alternativeDetails": null
+}

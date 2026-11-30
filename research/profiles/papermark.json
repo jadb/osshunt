@@ -1,0 +1,257 @@
+{
+  "id": "papermark",
+  "checkedAt": "2026-11-30",
+  "organization": {
+    "name": "Papermark, Inc.",
+    "kind": "business",
+    "foundedYear": 2023,
+    "ageBasis": "project-started",
+    "ownership": "unknown",
+    "parent": null,
+    "stockSymbols": [],
+    "funding": "unknown",
+    "investors": [],
+    "notes": "LICENSE names Papermark, Inc. as copyright holder (2023-present). Repository created 2023-05-29; GitHub organization created 2023-09-16, dated as project start, not incorporation. The About page states the project started as open source and gives no founding year, founders, location, investors or funding; none found in reviewed sources.",
+    "sources": [
+      "https://github.com/papermark/papermark/blob/ed19717ec02a1ac79aecf5569159aa9d2d869312/LICENSE",
+      "https://www.papermark.com/about",
+      "https://github.com/papermark/papermark"
+    ]
+  },
+  "pricingTiers": [
+    {
+      "role": "entry",
+      "name": "Community edition (AGPL core)",
+      "status": "free",
+      "monthlyPrice": 0,
+      "annualPrice": null,
+      "oneTimePrice": null,
+      "currency": "EUR",
+      "unit": "site",
+      "minimumQuantity": null,
+      "scope": "free self-hosted core",
+      "notes": "Software license cost is zero for code outside the ee directories; infrastructure and external services (Postgres, S3 or Vercel Blob, Resend, Tinybird) cost extra. Code under ee and app/(ee) may be used in production only with a Papermark Enterprise subscription.",
+      "sources": [
+        "https://github.com/papermark/papermark/blob/ed19717ec02a1ac79aecf5569159aa9d2d869312/LICENSE",
+        "https://github.com/papermark/papermark/blob/ed19717ec02a1ac79aecf5569159aa9d2d869312/ee/LICENSE.md"
+      ]
+    },
+    {
+      "role": "popular",
+      "name": null,
+      "status": "unknown",
+      "monthlyPrice": null,
+      "annualPrice": null,
+      "oneTimePrice": null,
+      "currency": "EUR",
+      "unit": "team",
+      "minimumQuantity": null,
+      "scope": "vendor commercial cloud",
+      "notes": "Pricing page marks no plan as most popular.",
+      "sources": [
+        "https://www.papermark.com/pricing"
+      ]
+    },
+    {
+      "role": "business",
+      "name": "Business",
+      "status": "published",
+      "monthlyPrice": 79,
+      "annualPrice": 708,
+      "oneTimePrice": null,
+      "currency": "EUR",
+      "unit": "team (3 members)",
+      "minimumQuantity": null,
+      "scope": "vendor commercial cloud",
+      "notes": "Annual billing EUR 59 a month (EUR 708 a year); monthly billing EUR 79. 1,000 documents, multi-file sharing, custom domain for documents, screenshot protection, API, CLI, MCP. Data Rooms plan (3 members): EUR 99 annual / EUR 149 monthly; higher Data Rooms Plus, Premium and Unlimited plans up to EUR 999 / EUR 1,499. Additional user EUR 19 / 26.",
+      "sources": [
+        "https://www.papermark.com/pricing"
+      ]
+    },
+    {
+      "role": "enterprise",
+      "name": "Enterprise",
+      "status": "quote",
+      "monthlyPrice": null,
+      "annualPrice": null,
+      "oneTimePrice": null,
+      "currency": "EUR",
+      "unit": "organization",
+      "minimumQuantity": null,
+      "scope": "paid self-host license or commercial cloud",
+      "notes": "Custom quote on request; page lists self-hosting (open source), SSO, full white-label, custom features and dedicated support. Managed self-hosting and support are offered only on this plan.",
+      "sources": [
+        "https://www.papermark.com/pricing",
+        "https://www.papermark.com/enterprise"
+      ]
+    }
+  ],
+  "moats": [
+    {
+      "claim": "Largest community in the category (about 9,500 GitHub stars) and a hosted product used across many companies, but the commercial ee boundary and a stack reliant on external services make independent self-hosting heavier than the open core implies.",
+      "basis": "assessment",
+      "sources": [
+        "https://github.com/papermark/papermark",
+        "https://www.papermark.com/about"
+      ]
+    }
+  ],
+  "productReasons": [
+    {
+      "claim": "Shareable links with page-level analytics, custom domain and branding cover the core DocSend loop on the free self-hostable code path.",
+      "basis": "assessment",
+      "sources": [
+        "https://github.com/papermark/papermark/blob/ed19717ec02a1ac79aecf5569159aa9d2d869312/README.md",
+        "https://www.papermark.com/pricing"
+      ]
+    },
+    {
+      "claim": "Data rooms, Q&A conversations and granular permissions exist in the repository but are licensed commercially under ee, giving a clear upgrade route to a full virtual data room.",
+      "basis": "assessment",
+      "sources": [
+        "https://github.com/papermark/papermark/blob/ed19717ec02a1ac79aecf5569159aa9d2d869312/ee/README.md",
+        "https://www.papermark.com/pricing"
+      ]
+    },
+    {
+      "claim": "Active public development (about 100 commits between June and August 2026, issues updated in the last week) and an API, CLI and MCP surface on cloud plans.",
+      "basis": "assessment",
+      "sources": [
+        "https://github.com/papermark/papermark",
+        "https://www.papermark.com/pricing"
+      ]
+    }
+  ],
+  "alternativeDetails": {
+    "sponsorship": {
+      "status": "business-fallback",
+      "organizations": [
+        {
+          "name": "Papermark, Inc.",
+          "url": "https://www.papermark.com",
+          "relationship": "business-steward",
+          "source": "https://github.com/papermark/papermark/blob/ed19717ec02a1ac79aecf5569159aa9d2d869312/LICENSE"
+        }
+      ],
+      "notes": "No corporate sponsor named in README or repository files reviewed. Papermark, Inc. holds the copyright, sells hosted plans and the Enterprise license, and develops the project. Not proof that no sponsors exist.",
+      "sources": [
+        "https://github.com/papermark/papermark/blob/ed19717ec02a1ac79aecf5569159aa9d2d869312/LICENSE",
+        "https://www.papermark.com/pricing"
+      ]
+    },
+    "selfHosting": {
+      "mode": "server",
+      "requirements": [
+        {
+          "component": "Node.js 18.17 or newer",
+          "necessity": "required",
+          "group": null,
+          "condition": "Always",
+          "notes": "Next.js application per README prerequisites.",
+          "sources": [
+            "https://github.com/papermark/papermark/blob/ed19717ec02a1ac79aecf5569159aa9d2d869312/README.md"
+          ]
+        },
+        {
+          "component": "PostgreSQL",
+          "necessity": "required",
+          "group": null,
+          "condition": "Always",
+          "notes": "Prisma ORM; connection strings POSTGRES_PRISMA_URL and POSTGRES_PRISMA_URL_NON_POOLING.",
+          "sources": [
+            "https://github.com/papermark/papermark/blob/ed19717ec02a1ac79aecf5569159aa9d2d869312/README.md",
+            "https://github.com/papermark/papermark/blob/ed19717ec02a1ac79aecf5569159aa9d2d869312/.env.example"
+          ]
+        },
+        {
+          "component": "AWS S3",
+          "necessity": "one-of",
+          "group": "blob-storage",
+          "condition": "Document storage",
+          "notes": "README: blob storage currently AWS S3 or Vercel Blob; .env.example lists NEXT_PRIVATE_UPLOAD_* S3 variables.",
+          "sources": [
+            "https://github.com/papermark/papermark/blob/ed19717ec02a1ac79aecf5569159aa9d2d869312/README.md",
+            "https://github.com/papermark/papermark/blob/ed19717ec02a1ac79aecf5569159aa9d2d869312/.env.example"
+          ]
+        },
+        {
+          "component": "Vercel Blob",
+          "necessity": "one-of",
+          "group": "blob-storage",
+          "condition": "Document storage",
+          "notes": "Alternative to S3 via BLOB_READ_WRITE_TOKEN.",
+          "sources": [
+            "https://github.com/papermark/papermark/blob/ed19717ec02a1ac79aecf5569159aa9d2d869312/README.md",
+            "https://github.com/papermark/papermark/blob/ed19717ec02a1ac79aecf5569159aa9d2d869312/.env.example"
+          ]
+        },
+        {
+          "component": "Resend",
+          "necessity": "required",
+          "group": null,
+          "condition": "Sending email",
+          "notes": "README prerequisite for sending emails; no SMTP alternative documented in the README.",
+          "sources": [
+            "https://github.com/papermark/papermark/blob/ed19717ec02a1ac79aecf5569159aa9d2d869312/README.md",
+            "https://github.com/papermark/papermark/blob/ed19717ec02a1ac79aecf5569159aa9d2d869312/.env.example"
+          ]
+        },
+        {
+          "component": "Tinybird",
+          "necessity": "required",
+          "group": null,
+          "condition": "View analytics",
+          "notes": "README includes Tinybird database preparation steps and TINYBIRD_TOKEN is in .env.example; analytics depend on this external service.",
+          "sources": [
+            "https://github.com/papermark/papermark/blob/ed19717ec02a1ac79aecf5569159aa9d2d869312/README.md",
+            "https://github.com/papermark/papermark/blob/ed19717ec02a1ac79aecf5569159aa9d2d869312/.env.example"
+          ]
+        },
+        {
+          "component": "Trigger.dev, Upstash QStash and Upstash Redis",
+          "necessity": "optional",
+          "group": null,
+          "condition": "Background jobs, queues and locking",
+          "notes": "Variables listed in .env.example; required scope for a minimal install not established.",
+          "sources": [
+            "https://github.com/papermark/papermark/blob/ed19717ec02a1ac79aecf5569159aa9d2d869312/.env.example"
+          ]
+        },
+        {
+          "component": "Google OAuth or Hanko passkeys",
+          "necessity": "optional",
+          "group": null,
+          "condition": "Sign-in methods",
+          "notes": "Optional login providers listed in .env.example; email login also exists.",
+          "sources": [
+            "https://github.com/papermark/papermark/blob/ed19717ec02a1ac79aecf5569159aa9d2d869312/.env.example"
+          ]
+        }
+      ],
+      "resources": {
+        "cpu": null,
+        "memory": null,
+        "storage": null,
+        "os": null,
+        "notes": "No hardware minimum or operating system requirement found in README. No Dockerfile or Compose file in the repository tree at the pinned commit.",
+        "sources": [
+          "https://github.com/papermark/papermark/blob/ed19717ec02a1ac79aecf5569159aa9d2d869312/README.md"
+        ]
+      },
+      "notes": "README gives a source install: clone, copy .env.example, run Prisma initialization, start Next.js; Vercel is listed as the hosting platform. Pricing page says self-hosting is an Enterprise feature; ee-licensed folders are imported by core UI components, so a build without a commercial agreement is not clearly separable. Not executed.",
+      "sources": [
+        "https://github.com/papermark/papermark/blob/ed19717ec02a1ac79aecf5569159aa9d2d869312/README.md",
+        "https://github.com/papermark/papermark/blob/ed19717ec02a1ac79aecf5569159aa9d2d869312/ee/LICENSE.md",
+        "https://www.papermark.com/pricing"
+      ]
+    },
+    "oneClickInstall": {
+      "status": "none-found",
+      "options": [],
+      "notes": "No deploy button, Compose file or marketplace listing in the README or repository tree at the pinned commit. A third-party Docker Swarm repository exists but is not official.",
+      "sources": [
+        "https://github.com/papermark/papermark/blob/ed19717ec02a1ac79aecf5569159aa9d2d869312/README.md"
+      ]
+    }
+  }
+}

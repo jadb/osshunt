@@ -8,7 +8,7 @@ from pathlib import Path
 ORDER = ['office-files', 'email-clients', 'passwords', 'pdf-tools', 'team-chat', 'video-calls', 'website-cms',
  'backup-recovery', 'docs-wiki', 'project-management', 'file-transfer', 'forms-surveys', 'kanban',
  'scheduling', 'e-signature', 'expense-reimbursements', 'document-management', 'transcription',
- 'whiteboard-design', 'accounting-erp', 'time-tracking', 'learning-management', 'crm',
+ 'whiteboard-design', 'accounting-erp', 'time-tracking', 'learning-management', 'document-sharing', 'crm',
  'support-helpdesk', 'email-marketing', 'spreadsheet-database', 'ecommerce', 'image-editing',
  'diagramming', 'video-editing', 'social-publishing', 'automation', 'web-analytics', 'screen-recording',
  'hr', 'telephony', 'digital-assets', 'business-intelligence', 'recruiting', 'email-hosting',
