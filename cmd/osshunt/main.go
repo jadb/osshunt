@@ -19,6 +19,7 @@ func main() {
 		Source:   source(version),
 		Wiring:   wiring(),
 		Settings: settings,
+		Keys:     keys(version),
 	})
 	if err := root.Execute(context.Background()); err != nil {
 		os.Exit(commands.ExitCode(err))

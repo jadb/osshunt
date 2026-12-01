@@ -16,10 +16,24 @@ commands:
         contract: {idempotent: true, side_effects: []}
         safety: {level: safe}
         output_schema: {format: json}
+      - name: set
+        children:
+          - name: api-key
+            contract: {idempotent: true, side_effects: [write-local]}
+            safety: {level: safe}
+            preview_modes: ["--dry-run"]
+            output_schema: {format: json}
   - name: status
     contract: {idempotent: true, side_effects: []}
     safety: {level: safe}
     output_schema: {format: json}
+  - name: key
+    children:
+      - name: request
+        contract: {idempotent: false, side_effects: [write-shared]}
+        safety: {level: safe}
+        preview_modes: ["--dry-run"]
+        output_schema: {format: json}
   - name: catalog
     children:
       - name: info

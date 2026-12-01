@@ -25,6 +25,9 @@ type Options struct {
 	// Settings reports the effective runtime settings for `config show`.
 	// Nil reports only the version.
 	Settings func(*cobra.Command) Settings
+	// Keys enables `config set api-key` and `key request`; nil on the
+	// server build, which has no key to keep.
+	Keys *Keys
 }
 
 // Settings is what `config show` prints: where this build gets its data
@@ -35,6 +38,7 @@ type Settings struct {
 	API     string `json:"api,omitempty" table:"API"` // base URL, remote only
 	Cache   string `json:"cache,omitempty" table:"CACHE"`
 	TTL     string `json:"cacheTTL,omitempty" table:"TTL"`
+	APIKey  string `json:"apiKey,omitempty" table:"API KEY"` // masked, with where it comes from
 }
 
 // New builds the osshunt command tree.
@@ -137,6 +141,11 @@ func New(o Options) *cli.Root {
 	)
 	show := configShow(root, o)
 	cfg := group("config", "Effective settings", show)
+	if o.Keys != nil {
+		cfg.AddCommand(configSet(root, o.Keys))
+		cli.SetHierarchical(cfg) // `config set api-key` is three deep
+		root.Cmd.AddCommand(keyGroup(root, o.Keys))
+	}
 	// `osshunt config` is `osshunt config show`.
 	cfg.Long, cfg.Args, cfg.RunE = show.Long, cobra.NoArgs, show.RunE
 	cli.SetTopLevelVerb(cfg)

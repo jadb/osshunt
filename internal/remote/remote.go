@@ -43,6 +43,7 @@ type Config struct {
 	Refresh   bool          // bypass the cache for this client
 	Offline   bool          // never touch the network; cached answers only
 	UserAgent string
+	APIKey    string            // sent as X-API-Key; default $OSSHUNT_API_KEY, then the saved key
 	Inner     http.RoundTripper // default http.DefaultTransport
 }
 
@@ -51,6 +52,7 @@ type Client struct {
 	base string
 	http *http.Client
 	ua   string
+	key  string
 	done func()
 }
 
@@ -67,7 +69,11 @@ func New(cfg Config) (*Client, error) {
 	if inner == nil {
 		inner = http.DefaultTransport
 	}
-	c := &Client{base: strings.TrimRight(base, "/"), ua: cfg.UserAgent, done: func() {}}
+	key := cfg.APIKey
+	if key == "" {
+		key = Key()
+	}
+	c := &Client{base: strings.TrimRight(base, "/"), ua: cfg.UserAgent, key: key, done: func() {}}
 	if cfg.Offline {
 		inner = offline{}
 	}
@@ -163,6 +169,11 @@ func (c *Client) Call(ctx context.Context, r catalog.Request) (json.RawMessage, 
 	if c.ua != "" {
 		req.Header.Set("User-Agent", c.ua)
 	}
+	if c.key != "" {
+		// X-API-Key, not Authorization: the local cache stores a response to
+		// a request with Authorization only when it is marked public.
+		req.Header.Set("X-API-Key", c.key)
+	}
 	resp, err := c.http.Do(req)
 	if err != nil {
 		return nil, &catalog.Error{Kind: catalog.KindTransient, Msg: fmt.Sprintf("api unreachable: %v", err)}
@@ -174,6 +185,9 @@ func (c *Client) Call(ctx context.Context, r catalog.Request) (json.RawMessage, 
 	}
 	var env envelope
 	_ = json.Unmarshal(body, &env)
+	if resp.StatusCode == http.StatusUnauthorized {
+		return nil, authFailure(c.key != "", body)
+	}
 	if resp.StatusCode == http.StatusOK && env.ExitCode != nil && *env.ExitCode == 0 && len(env.Data) > 0 {
 		return env.Data, nil
 	}
@@ -208,4 +222,22 @@ func failure(status int, env envelope) error {
 		kind = catalog.KindTransient
 	}
 	return &catalog.Error{Kind: kind, Msg: msg}
+}
+
+// authFailure explains a 401: no key sent, or the key is not valid. The
+// Worker's answer carries the reason; the hint on how to get a key is ours.
+func authFailure(sent bool, body []byte) error {
+	var b struct {
+		Message string `json:"message"`
+	}
+	_ = json.Unmarshal(body, &b)
+	msg := strings.TrimSpace(b.Message)
+	if msg == "" {
+		msg = "the API refused the request: an API key is required"
+		if sent {
+			msg = "the API refused the request: the API key is not valid"
+		}
+	}
+	hint := "set OSSHUNT_API_KEY or run `osshunt config set api-key` (key on stdin); get a key with `osshunt key request --email <newsletter address>`"
+	return &catalog.Error{Kind: catalog.KindAuth, Msg: msg + " " + hint}
 }

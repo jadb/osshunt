@@ -3,6 +3,8 @@
 package main
 
 import (
+	"context"
+
 	"github.com/spf13/cobra"
 
 	"hop.top/kit/go/console/cli"
@@ -33,8 +35,24 @@ func flagSet(cmd *cobra.Command, name string) bool {
 
 // settings reports the thin client's configuration.
 func settings(*cobra.Command) commands.Settings {
-	return commands.Settings{
+	st := commands.Settings{
 		Source: "remote", API: remote.Base(), Cache: remote.CachePath(), TTL: remote.DefaultTTL.String(),
+		APIKey: "(none)",
+	}
+	if k, from := remote.KeySource(); k != "" {
+		st.APIKey = remote.Mask(k) + " (" + from + ")"
+	}
+	return st
+}
+
+// keys wires the key commands to the config file and the API.
+func keys(version string) *commands.Keys {
+	return &commands.Keys{
+		Save: func(key string) (string, error) { return remote.ConfigPath(), remote.SaveKey(key) },
+		Request: func(ctx context.Context, email string) (string, error) {
+			return remote.RequestKey(ctx, email, "osshunt/"+version)
+		},
+		Mask: remote.Mask,
 	}
 }
 

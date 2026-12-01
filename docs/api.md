@@ -6,7 +6,18 @@ One Go binary, `osshunt`, projects the same read-only commands onto a CLI, a RES
 - MCP (streamable HTTP): `https://api.osshunt.com/mcp`
 - CLI and local MCP (stdio): `osshunt`, a thin client of the API
 
-No key, no auth. Responses are CORS-open, cached at the edge per deploy, and rate limited per client (120 requests a minute).
+Every call needs an API key (`/openapi.json` and `/healthz` stay open). Responses are CORS-open, cached at the edge per deploy, and rate limited per key (120 requests a minute).
+
+## API key
+
+Keys go to confirmed OSSHunt newsletter subscribers, by email.
+
+- Request one: `osshunt key request --email you@example.com`, or `POST https://api.osshunt.com/v1/keys` with `{"email": "you@example.com"}`. The answer is always `202`, whoever the address is; a confirmed subscriber gets the key in a mail, anyone else gets nothing. Malformed JSON or address is `400`; more than 3 requests an hour or 15 a day per address or per client IP is `429` with `Retry-After`.
+- Requesting again for the same address mints a new key and the old one stops working. A lost key is handled the same way.
+- Keys never expire. A key works as long as the address stays a confirmed subscriber: the API re-checks this at most once a day, and an unsubscribe revokes the key. A failed re-check leaves the key as it is.
+- Only a hash of the key is stored; it cannot be shown again.
+- Send it as `Authorization: Bearer osh_...` or `X-API-Key: osh_...`, on REST and on MCP (`"headers": {"Authorization": "Bearer osh_..."}` in the host config). A missing or invalid key is `401` with a body that says how to get one.
+- CLI: `export OSSHUNT_API_KEY=osh_...`, or save it with `osshunt config set api-key < keyfile` (the key is read from stdin, never an argument; file mode 0600 under the user config dir). The environment variable wins over the saved key. `config show` prints the key masked. A refused key is exit code 5.
 
 ## Commands
 
@@ -19,7 +30,9 @@ No key, no auth. Responses are CORS-open, cached at the edge per deploy, and rat
 | `alternative list [--for <paid-id>] [--category <id>] [--tier A,B,C,S] [--fit drop-in\|partial\|different-approach] [--osi[=false]] [--self-hostable[=false]] [--full] [--limit N]` | open-source alternatives |
 | `alternative get <id>` | one open-source alternative |
 | `mapping get <paid>--<oss>` / `mapping list [--from <paid-id>] [--full] [--limit N]` | mappings; `get` joins both products (the compare-page data) |
-| `config show` | where this build gets its data, API base URL, cache path (CLI only) |
+| `config show` | where this build gets its data, API base URL, cache path, masked API key (CLI only) |
+| `config set api-key` | save the API key read from stdin (CLI only; `--dry-run` previews) |
+| `key request --email <address>` | mail an API key to a newsletter address (CLI only; replaces an earlier key; `--dry-run` previews) |
 
 The usual question, what replaces a tool: `alternative list --for docsend`. Results come best fit first.
 
@@ -63,14 +76,14 @@ The CLI calls the API and keeps answers in a local cache (`<user cache dir>/ossh
 Every read command is a GET at `/v1/commands/<noun>/<verb>`. Flags go in the query string, the positional argument in `arg`:
 
 ```
-curl 'https://api.osshunt.com/v1/commands/alternative/list?for=docsend'
-curl 'https://api.osshunt.com/v1/commands/software/get?arg=docsend'
-curl 'https://api.osshunt.com/v1/commands/alternative/list?tier=A,B&osi=true'
-curl https://api.osshunt.com/v1/commands          # discovery
+curl -H "Authorization: Bearer $OSSHUNT_API_KEY" 'https://api.osshunt.com/v1/commands/alternative/list?for=docsend'
+curl -H "Authorization: Bearer $OSSHUNT_API_KEY" 'https://api.osshunt.com/v1/commands/software/get?arg=docsend'
+curl -H "Authorization: Bearer $OSSHUNT_API_KEY" 'https://api.osshunt.com/v1/commands/alternative/list?tier=A,B&osi=true'
+curl -H "Authorization: Bearer $OSSHUNT_API_KEY" https://api.osshunt.com/v1/commands   # discovery
 curl https://api.osshunt.com/openapi.json         # OpenAPI
 ```
 
-Success is `{"exit_code":0,"data":...}`. Failure carries the exit code and the error object in `stderr`, with the matching HTTP status (400 usage, 404 not found). The `data` of a REST call is the same JSON the CLI prints; object keys come back sorted.
+Success is `{"exit_code":0,"data":...}`. Failure carries the exit code and the error object in `stderr`, with the matching HTTP status (400 usage, 401 key missing or invalid, 404 not found). The `data` of a REST call is the same JSON the CLI prints; object keys come back sorted.
 
 ## MCP
 
@@ -79,7 +92,7 @@ Tools are named `<noun>_<verb>`: `alternative_list`, `alternative_get`, `softwar
 Remote, for hosts that speak streamable HTTP:
 
 ```json
-{ "mcpServers": { "osshunt": { "type": "http", "url": "https://api.osshunt.com/mcp" } } }
+{ "mcpServers": { "osshunt": { "type": "http", "url": "https://api.osshunt.com/mcp", "headers": { "Authorization": "Bearer osh_..." } } } }
 ```
 
 Local over stdio, for hosts that spawn a command (Claude Code `.mcp.json`, Claude Desktop, Cursor):
@@ -92,7 +105,7 @@ Local over stdio, for hosts that spawn a command (Claude Code `.mcp.json`, Claud
 }
 ```
 
-Give `command` an absolute path where the host does not inherit your `PATH`. The stdio tools call the API through the same local cache as the CLI.
+Give `command` an absolute path where the host does not inherit your `PATH`. The stdio tools call the API through the same local cache as the CLI, with the same key (`OSSHUNT_API_KEY` in the host's `env`, or the saved one).
 
 ## How it is built
 
@@ -112,4 +125,4 @@ Give `command` an absolute path where the host does not inherit your `PATH`. The
 
 ## Tests
 
-`make go-test` (vet, then `go test ./...`). Highlights: counts and tier-U rules on the real snapshots; remote-versus-embedded parity for every command over a live REST service; MCP `tools/list` and `tools/call` on both builds and over stdio from the built binary; the 12-factor gate (`hop.top/kit/go/core/compliance`) against the built binary with `cmd/osshunt/toolspec.yaml` (9 of 12; Observable Ops, Provenance and Auth Lifecycle are skipped by the gate as runtime-only or not applicable, none fail).
+`make go-test` (vet, then `go test ./...`). Highlights: counts and tier-U rules on the real snapshots; remote-versus-embedded parity for every command over a live REST service; MCP `tools/list` and `tools/call` on both builds and over stdio from the built binary; the 12-factor gate (`hop.top/kit/go/core/compliance`) against the built binary with `cmd/osshunt/toolspec.yaml` (9 of 12 or better; Observable Ops, Provenance and Auth Lifecycle are skipped by the gate as runtime-only or not applicable, none fail).

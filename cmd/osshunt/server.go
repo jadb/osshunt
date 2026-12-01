@@ -43,3 +43,6 @@ func wiring() []func(*cli.Root) { return serve.Wiring(version) }
 
 // settings reports the embedded build's configuration.
 func settings(*cobra.Command) commands.Settings { return commands.Settings{Source: "embedded"} }
+
+// keys: the server build keeps no key.
+func keys(string) *commands.Keys { return nil }

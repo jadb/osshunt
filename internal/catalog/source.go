@@ -31,6 +31,8 @@ const (
 	KindTransient
 	// KindGeneric is any other failure (exit 1).
 	KindGeneric
+	// KindAuth is a missing or rejected API key (exit 5, HTTP 401).
+	KindAuth
 )
 
 // Error is a classified source failure.
