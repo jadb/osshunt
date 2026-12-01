@@ -6,6 +6,9 @@ export const HOUR_MS = 60 * 60 * 1000;
 export const DAY_MS = 24 * HOUR_MS;
 export const LIMITS = { hour: 3, day: 15 };
 export const RECHECK_MS = DAY_MS;
+// Distinct client addresses one key may use inside the window.
+export const ADDRESS_WINDOW_MS = 10 * 60 * 1000;
+export const ADDRESS_LIMIT = 3;
 
 export class KeyStoreCore {
   #sql;
@@ -26,6 +29,12 @@ export class KeyStoreCore {
       at INTEGER NOT NULL
     )`);
     sql.exec('CREATE INDEX IF NOT EXISTS rate_hits_subject ON rate_hits (subject, at)');
+    sql.exec(`CREATE TABLE IF NOT EXISTS key_addresses (
+      key_hash TEXT NOT NULL,
+      addr_hash TEXT NOT NULL,
+      last_at INTEGER NOT NULL,
+      PRIMARY KEY (key_hash, addr_hash)
+    )`);
   }
 
   #rows(query, ...bindings) {
@@ -53,6 +62,26 @@ export class KeyStoreCore {
     if (retryMs > 0) return { ok: false, retryAfterS: Math.max(1, Math.ceil(retryMs / 1000)) };
     for (const subject of subjects) this.#sql.exec('INSERT INTO rate_hits (subject, at) VALUES (?, ?)', subject, now);
     this.#sql.exec('DELETE FROM rate_hits WHERE at <= ?', now - DAY_MS);
+    return { ok: true };
+  }
+
+  // One request of a key from an address (hash). A key may use ADDRESS_LIMIT
+  // distinct addresses inside the sliding ADDRESS_WINDOW_MS; an address seen
+  // in the window always passes, a new one is refused while the window is
+  // full, until the least recently seen address ages out. Never revokes.
+  touchAddress(keyHash, addrHash, now) {
+    const since = now - ADDRESS_WINDOW_MS;
+    this.#sql.exec('DELETE FROM key_addresses WHERE key_hash = ? AND last_at <= ?', keyHash, since);
+    const rows = this.#rows('SELECT addr_hash, last_at FROM key_addresses WHERE key_hash = ? ORDER BY last_at ASC', keyHash);
+    const known = rows.some((r) => r.addr_hash === addrHash);
+    if (!known && rows.length >= ADDRESS_LIMIT) {
+      const retryMs = rows[0].last_at + ADDRESS_WINDOW_MS - now;
+      return { ok: false, retryAfterS: Math.max(1, Math.ceil(retryMs / 1000)) };
+    }
+    this.#sql.exec(
+      'INSERT INTO key_addresses (key_hash, addr_hash, last_at) VALUES (?, ?, ?) ON CONFLICT (key_hash, addr_hash) DO UPDATE SET last_at = excluded.last_at',
+      keyHash, addrHash, now,
+    );
     return { ok: true };
   }
 

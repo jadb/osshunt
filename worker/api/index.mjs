@@ -50,6 +50,7 @@ export class KeyStore extends DurableObject {
   }
   rateLimit(subjects, now) { return this.core.rateLimit(subjects, now); }
   mint(email, keyHash, now) { return this.core.mint(email, keyHash, now); }
+  touchAddress(keyHash, addrHash, now) { return this.core.touchAddress(keyHash, addrHash, now); }
   verify(keyHash, now) { return this.core.verify(keyHash, now); }
   markChecked(keyHash, now) { return this.core.markChecked(keyHash, now); }
   revokeEmail(email, now) { return this.core.revokeEmail(email, now); }
