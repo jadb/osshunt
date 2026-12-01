@@ -60,14 +60,16 @@ func New(o Options) *cli.Root {
 				long:     "Find paid and open-source products whose id or name contains the query, case-insensitively. Exact matches come first.",
 				args:     cobra.ExactArgs(1),
 				argNames: "query",
-				schema:   &[]catalog.Hit{}, rows: hitRows, ttl: cacheTTL,
+				flags:    func(f *pflag.FlagSet) { paging(f, false) },
+				schema:   &catalog.List[catalog.Hit]{}, rows: hitRows, ttl: cacheTTL,
 			}),
 		),
 		group("category", "Software categories",
 			leaf(root, o.Source, "category list", spec{
 				use: "list", short: "List categories by audience rank",
 				long: "List every category, ordered by audienceRank.", args: cobra.NoArgs,
-				schema: &[]catalog.Record{}, rows: categoryRows, ttl: cacheTTL,
+				flags:  func(f *pflag.FlagSet) { paging(f, true) },
+				schema: &catalog.List[catalog.Record]{}, rows: categoryRows, ttl: cacheTTL,
 			}),
 			leaf(root, o.Source, "category get", spec{
 				use: "get <id>", short: "Show one category",
@@ -79,8 +81,11 @@ func New(o Options) *cli.Root {
 			leaf(root, o.Source, "software list", spec{
 				use: "list", short: "List paid products",
 				long: "List paid products, optionally within one category.", args: cobra.NoArgs,
-				flags:  func(f *pflag.FlagSet) { f.String("category", "", "Only products in this category id") },
-				schema: &[]catalog.Record{}, rows: softwareRows, ttl: cacheTTL,
+				flags: func(f *pflag.FlagSet) {
+					f.String("category", "", "Only products in this category id")
+					paging(f, true)
+				},
+				schema: &catalog.List[catalog.Record]{}, rows: softwareRows, ttl: cacheTTL,
 			}),
 			leaf(root, o.Source, "software get", spec{
 				use: "get <id>", short: "Show one paid product",
@@ -101,8 +106,9 @@ func New(o Options) *cli.Root {
 					f.String("fit", "", "Only this mapping fit: drop-in, partial, different-approach")
 					f.Bool("osi", false, "Only alternatives whose license is (true) or is not (false) OSI-approved")
 					f.Bool("self-hostable", false, "Only alternatives that can (true) or cannot (false) be self-hosted")
+					paging(f, true)
 				},
-				schema: &[]catalog.Record{}, rows: alternativeRows, ttl: cacheTTL,
+				schema: &catalog.List[catalog.Record]{}, rows: alternativeRows, ttl: cacheTTL,
 			}),
 			leaf(root, o.Source, "alternative get", spec{
 				use: "get <id>", short: "Show one open-source alternative",
@@ -121,8 +127,11 @@ func New(o Options) *cli.Root {
 			leaf(root, o.Source, "mapping list", spec{
 				use: "list", short: "List mappings",
 				long: "List mappings, optionally from one paid product.", args: cobra.NoArgs,
-				flags:  func(f *pflag.FlagSet) { f.String("from", "", "Only mappings from this paid product id") },
-				schema: &[]catalog.Record{}, rows: mappingRows, ttl: cacheTTL,
+				flags: func(f *pflag.FlagSet) {
+					f.String("from", "", "Only mappings from this paid product id")
+					paging(f, true)
+				},
+				schema: &catalog.List[catalog.Record]{}, rows: mappingRows, ttl: cacheTTL,
 			}),
 		),
 	)
@@ -162,6 +171,14 @@ func configShow(root *cli.Root, o Options) *cobra.Command {
 		panic(err)
 	}
 	return c
+}
+
+// paging adds the flags every list shares.
+func paging(f *pflag.FlagSet, full bool) {
+	if full {
+		f.Bool("full", false, "Return full snapshot records instead of the compact fields")
+	}
+	f.Int("limit", catalog.DefaultLimit, "Return at most this many items; 0 means no limit. The output reports the total")
 }
 
 func group(use, short string, children ...*cobra.Command) *cobra.Command {

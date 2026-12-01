@@ -85,12 +85,20 @@ func (e Embedded) Call(_ context.Context, req Request) (json.RawMessage, error) 
 		if len(req.Args) != 1 || strings.TrimSpace(req.Args[0]) == "" {
 			return nil, usage("catalog search takes one query")
 		}
-		return json.Marshal(c.Search(req.Args[0]))
+		o, err := parseListOpts(req.Flags, false)
+		if err != nil {
+			return nil, err
+		}
+		return json.Marshal(page(c.Search(req.Args[0]), o))
 	case "category list":
 		if err := none(); err != nil {
 			return nil, err
 		}
-		return json.Marshal(c.Categories())
+		o, err := parseListOpts(req.Flags, true)
+		if err != nil {
+			return nil, err
+		}
+		return json.Marshal(records(c.Categories(), o, func(r Record) Record { return project(r, categoryFields...) }))
 	case "category get":
 		id, err := one()
 		if err != nil {
@@ -109,7 +117,11 @@ func (e Embedded) Call(_ context.Context, req Request) (json.RawMessage, error) 
 		if cat != "" && !c.HasCategory(cat) {
 			return nil, notFound("category %q not found", cat)
 		}
-		return json.Marshal(c.Software(cat))
+		o, err := parseListOpts(req.Flags, true)
+		if err != nil {
+			return nil, err
+		}
+		return json.Marshal(records(c.Software(cat), o, compactSoftware))
 	case "software get":
 		id, err := one()
 		if err != nil {
@@ -128,7 +140,11 @@ func (e Embedded) Call(_ context.Context, req Request) (json.RawMessage, error) 
 		if err != nil {
 			return nil, err
 		}
-		return json.Marshal(c.Alternatives(f))
+		o, err := parseListOpts(req.Flags, true)
+		if err != nil {
+			return nil, err
+		}
+		return json.Marshal(records(c.Alternatives(f), o, compactAlternative))
 	case "alternative get":
 		id, err := one()
 		if err != nil {
@@ -157,7 +173,11 @@ func (e Embedded) Call(_ context.Context, req Request) (json.RawMessage, error) 
 		if from != "" && !c.HasSoftware(from) {
 			return nil, notFound("software %q not found", from)
 		}
-		return json.Marshal(c.Mappings(from))
+		o, err := parseListOpts(req.Flags, true)
+		if err != nil {
+			return nil, err
+		}
+		return json.Marshal(records(c.Mappings(from), o, func(r Record) Record { return project(r, mappingFields...) }))
 	}
 	return nil, notFound("unknown command %q", req.Path)
 }
