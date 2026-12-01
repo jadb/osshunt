@@ -17,3 +17,14 @@ The Astro site in `site/` builds to static files in `site/dist` and is served by
 For a new site, the `cfsite` helper (`~/.agents/scripts/cfsite`) scaffolds the workflow, creates the zone, checks and sets the registrar nameservers, creates the scoped deploy token, sets the repo secrets and deploys.
 
 The history backend in `worker/history/` is a separate Worker and is not deployed by this workflow.
+
+## API server
+
+`api.osshunt.com` is a separate Worker, `osshunt-api` (`worker/api/`), in front of one Cloudflare Container that runs the server build of `osshunt` (`Dockerfile`, `go build -tags server`). [What the API serves](api.md).
+
+- Container: Durable Object Container API (`containers` with `scheduling_policy: durable_object`, class `ApiContainer`), image built from `../../Dockerfile` by wrangler with Docker on the machine. Instance type `lite` (1/16 vCPU, 256 MiB, 2 GB), the smallest; the process uses about 50 MB. The container sleeps after 10 minutes without a request (`setInactivityTimeout`) and a cold start answers the first request after the health check passes.
+- Ports: REST and OpenAPI on 8080, MCP on 8081. The Worker sends `/mcp` to 8081 and everything else to 8080 (`ctx.container.getTcpPort(port).fetch`). Two services cannot share one listener.
+- Edge: the Worker adds CORS `*`, a per-client rate limit (`ratelimits` binding `LIMITER`, 120 a minute, no resource to create), and caches GET responses in the Cache API under a key that includes `CF_VERSION.id`, so every deploy starts a clean cache. Only GET/HEAD, plus POST/DELETE on `/mcp`, are allowed.
+- Workflow: `.github/workflows/deploy-api.yml`. Tests run on every change; pull requests do `wrangler deploy --dry-run` (builds the image); main deploys. It uses the same two repository secrets as the site. Wrangler is pinned to 4.148.0.
+- Custom domain: `routes` with `custom_domain: true` for `api.osshunt.com`; the zone is the one that serves `osshunt.com`. `workers_dev` stays on for the workers.dev address.
+- Local: `cd worker/api && npx wrangler@4.148.0 deploy --dry-run` needs a running Docker. The server build alone: `make go-build`, then `bin/osshunt-server service start --enable mcp --addr 127.0.0.1:8080 --mcp-addr 127.0.0.1:8081`.
