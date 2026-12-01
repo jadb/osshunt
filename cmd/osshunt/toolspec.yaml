@@ -1,0 +1,72 @@
+# Toolspec for the 12-factor conformance gate (internal/commands compliance test).
+name: osshunt
+schema_version: "1.0"
+state_introspection:
+  config_commands: ["config show", "status"]
+commands:
+  # Listed first: the gate probes the first read command it finds, as one
+  # argv token. `config` answers a JSON list, which the provenance probe
+  # skips by design (it needs an object).
+  - name: config
+    contract: {idempotent: true, side_effects: []}
+    safety: {level: safe}
+    output_schema: {format: json}
+    children:
+      - name: show
+        contract: {idempotent: true, side_effects: []}
+        safety: {level: safe}
+        output_schema: {format: json}
+  - name: status
+    contract: {idempotent: true, side_effects: []}
+    safety: {level: safe}
+    output_schema: {format: json}
+  - name: catalog
+    children:
+      - name: info
+        contract: {idempotent: true, side_effects: []}
+        safety: {level: safe}
+        output_schema: {format: json}
+      - name: search
+        contract: {idempotent: true, side_effects: []}
+        safety: {level: safe}
+        output_schema: {format: json}
+  - name: category
+    children:
+      - name: list
+        contract: {idempotent: true, side_effects: []}
+        safety: {level: safe}
+        output_schema: {format: json}
+      - name: get
+        contract: {idempotent: true, side_effects: []}
+        safety: {level: safe}
+        output_schema: {format: json}
+  - name: software
+    children:
+      - name: list
+        contract: {idempotent: true, side_effects: []}
+        safety: {level: safe}
+        output_schema: {format: json}
+      - name: get
+        contract: {idempotent: true, side_effects: []}
+        safety: {level: safe}
+        output_schema: {format: json}
+  - name: alternative
+    children:
+      - name: list
+        contract: {idempotent: true, side_effects: []}
+        safety: {level: safe}
+        output_schema: {format: json}
+      - name: get
+        contract: {idempotent: true, side_effects: []}
+        safety: {level: safe}
+        output_schema: {format: json}
+  - name: mapping
+    children:
+      - name: get
+        contract: {idempotent: true, side_effects: []}
+        safety: {level: safe}
+        output_schema: {format: json}
+      - name: list
+        contract: {idempotent: true, side_effects: []}
+        safety: {level: safe}
+        output_schema: {format: json}
