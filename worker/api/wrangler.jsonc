@@ -10,8 +10,19 @@
   "version_metadata": { "binding": "CF_VERSION" },
   // Per-client request budget, enforced in the Worker. No resource to create: the namespace id is a label.
   "ratelimits": [{ "name": "LIMITER", "namespace_id": "1701", "simple": { "limit": 120, "period": 60 } }],
-  "durable_objects": { "bindings": [{ "name": "API", "class_name": "ApiContainer" }] },
-  "exports": { "ApiContainer": { "type": "durable-object", "storage": "sqlite" } },
+  "durable_objects": { "bindings": [
+    { "name": "API", "class_name": "ApiContainer" },
+    // API keys (hashes) and request counters: SQLite in one Durable Object, no resource to create.
+    { "name": "KEYS", "class_name": "KeyStore" }
+  ] },
+  // Declares the classes and their storage; wrangler treats this as the migration (exclusive with "migrations").
+  "exports": {
+    "ApiContainer": { "type": "durable-object", "storage": "sqlite" },
+    "KeyStore": { "type": "durable-object", "storage": "sqlite" }
+  },
+  // Secrets, set with `wrangler secret put`: AAARRR_LEADS_KEY, LISTMONK_USER, LISTMONK_TOKEN,
+  // CF_ACCESS_CLIENT_ID, CF_ACCESS_CLIENT_SECRET. Not secret, set here:
+  "vars": { "LISTMONK_URL": "https://lists.aaarrr.tools", "LISTMONK_TX_TEMPLATE_ID": "5" },
   "containers": [{
     "class_name": "ApiContainer",
     "scheduling_policy": "durable_object",
