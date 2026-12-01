@@ -1,23 +1,16 @@
 // api.osshunt.com: a Worker in front of one container running the server
 // build (REST + OpenAPI on :8080, MCP on :8081; two listeners, one image).
-// The catalog is public and read-only, so there is no auth; the Worker
-// adds CORS, a per-client rate limit and an edge cache keyed on the
-// deploy version, because the data only changes when we deploy.
+// Callers hold an API key, mailed to confirmed newsletter subscribers. The
+// Worker checks it, adds CORS, a per-key rate limit and an edge cache keyed
+// on the deploy version, because the data only changes when we deploy.
+// Request handling lives in lib/app.mjs, key storage in the KeyStore class.
 import { DurableObject } from 'cloudflare:workers';
+import { createApp, isMcp } from './lib/app.mjs';
+import { KeyStoreCore } from './lib/store.mjs';
 
 const REST_PORT = 8080;
 const MCP_PORT = 8081;
 const INACTIVITY_MS = 10 * 60 * 1000;
-const EDGE_TTL_S = 24 * 60 * 60;
-const CORS = {
-  'access-control-allow-origin': '*',
-  'access-control-allow-methods': 'GET, HEAD, POST, DELETE, OPTIONS',
-  'access-control-allow-headers': 'content-type, accept, mcp-session-id, mcp-protocol-version, last-event-id, if-none-match',
-  'access-control-expose-headers': 'mcp-session-id, etag, cache-control',
-  'access-control-max-age': '86400',
-};
-
-const isMcp = (path) => path === '/mcp' || path.startsWith('/mcp/');
 const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
 export class ApiContainer extends DurableObject {
@@ -48,54 +41,27 @@ export class ApiContainer extends DurableObject {
   }
 }
 
-function withCors(response) {
-  const r = new Response(response.body, response);
-  for (const [k, v] of Object.entries(CORS)) r.headers.set(k, v);
-  return r;
+// Key hashes, rate counters. One instance; every method is synchronous
+// SQL, so each call is atomic.
+export class KeyStore extends DurableObject {
+  constructor(ctx, env) {
+    super(ctx, env);
+    this.core = new KeyStoreCore(ctx.storage.sql);
+  }
+  rateLimit(subjects, now) { return this.core.rateLimit(subjects, now); }
+  mint(email, keyHash, now) { return this.core.mint(email, keyHash, now); }
+  verify(keyHash, now) { return this.core.verify(keyHash, now); }
+  markChecked(keyHash, now) { return this.core.markChecked(keyHash, now); }
+  revokeEmail(email, now) { return this.core.revokeEmail(email, now); }
 }
 
-function json(status, body) {
-  return withCors(Response.json(body, { status, headers: { 'cache-control': 'no-store' } }));
-}
+const handle = createApp({
+  store: (env) => env.KEYS?.getByName('keys'),
+  // One container per deploy: a running container keeps its image, so a
+  // fixed name would serve the previous build until it went idle. The old
+  // one stops after INACTIVITY_MS without traffic.
+  backend: (env, request) => env.API.getByName(`api-${env.CF_VERSION?.id ?? 'dev'}`).fetch(request),
+  cache: { match: (k) => caches.default.match(k), put: (k, v) => caches.default.put(k, v) },
+});
 
-export default {
-  async fetch(request, env, ctx) {
-    const url = new URL(request.url);
-    if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers: CORS });
-    const mcp = isMcp(url.pathname);
-    const readOnly = request.method === 'GET' || request.method === 'HEAD';
-    if (!readOnly && !(mcp && (request.method === 'POST' || request.method === 'DELETE'))) {
-      return json(405, { error: 'method_not_allowed' });
-    }
-
-    if (env.LIMITER) {
-      const key = request.headers.get('cf-connecting-ip') ?? 'unknown';
-      const { success } = await env.LIMITER.limit({ key });
-      if (!success) return json(429, { error: 'rate_limited', retry: 'after a minute' });
-    }
-
-    const cacheable = readOnly && !mcp;
-    const cache = caches.default;
-    const key = new Request(`${url.origin}/__v/${env.CF_VERSION?.id ?? 'dev'}${url.pathname}${url.search}`);
-    if (cacheable) {
-      const hit = await cache.match(key);
-      if (hit) return withCors(hit);
-    }
-
-    let response;
-    try {
-      // One container per deploy: a running container keeps its image, so a
-      // fixed name would serve the previous build until it went idle. The old
-      // one stops after INACTIVITY_MS without traffic.
-      response = await env.API.getByName(`api-${env.CF_VERSION?.id ?? 'dev'}`).fetch(request);
-    } catch (err) {
-      return json(503, { error: 'unavailable', detail: 'the API container is starting; retry shortly' });
-    }
-    if (cacheable && response.status === 200) {
-      const stored = new Response(response.clone().body, response);
-      stored.headers.set('cache-control', `public, max-age=${EDGE_TTL_S}`);
-      ctx.waitUntil(cache.put(key, stored));
-    }
-    return withCors(response);
-  },
-};
+export default { fetch: handle };
