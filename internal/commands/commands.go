@@ -96,6 +96,8 @@ func classify(err error) error {
 		return output.NotFoundError(msg)
 	case catalog.KindTransient:
 		return output.TransientError(msg)
+	case catalog.KindAuth:
+		return output.UnauthorizedError(msg)
 	}
 	return output.GenericError(msg)
 }
