@@ -1,0 +1,110 @@
+---
+import Page from '../layouts/Page.astro';
+import Newsletter from '../components/Newsletter.astro';
+
+const API = 'https://api.osshunt.com';
+const DOCS = 'https://github.com/jadb/osshunt/blob/main/docs/api.md';
+---
+<Page title="API and agents | OSSHunt" description="Use the OSSHunt catalog from scripts, the command line and AI agents: REST with OpenAPI, MCP and a CLI. Free API key for newsletter subscribers.">
+<main id="main" class="api">
+<div class="wrap api-text">
+  <h1>API and agents</h1>
+  <p>The catalog behind this site is available to scripts and AI agents: the same paid tools, open-source alternatives, fit and migration notes, as data.</p>
+  <ul>
+    <li><b>REST</b> at <code>{API}</code>, described by <a href={`${API}/openapi.json`}>OpenAPI</a>.</li>
+    <li><b>MCP</b> for AI agents at <code>{API}/mcp</code> (streamable HTTP).</li>
+    <li><b>CLI</b>: <code>go install github.com/jadb/osshunt/cmd/osshunt@latest</code>; it also serves MCP over stdio.</li>
+  </ul>
+
+  <h2 id="key">Get an API key</h2>
+  <p>Keys are free for confirmed subscribers of the weekly newsletter. Enter your newsletter address and the key arrives by email. Lost it? Request again: you get a new key and the old one stops working.</p>
+  <form class="key-form" data-key-form novalidate>
+    <label class="sr" for="key-email">Newsletter email address</label>
+    <div class="key-row">
+      <input id="key-email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="you@example.com" required />
+      <button type="submit">Email me a key</button>
+    </div>
+    <p class="key-msg" role="status" data-key-msg hidden></p>
+  </form>
+  <p>Not subscribed yet? Subscribe below, confirm the email we send, then request your key here.</p>
+</div>
+
+<Newsletter id="newsletter-api" />
+
+<div class="wrap api-text">
+  <h2>Use the key</h2>
+  <p>Send it as a header on every request: <code>Authorization: Bearer osh_…</code> (or <code>X-API-Key</code>).</p>
+  <pre>curl -H "Authorization: Bearer $OSSHUNT_API_KEY" \
+  "{API}/v1/commands/alternative/list?for=docsend"</pre>
+  <p>CLI: set <code>OSSHUNT_API_KEY</code>, or put the key in a file and run <code>osshunt config set api-key &lt; keyfile</code>. Then, for example, <code>osshunt alternative list --for docsend</code>.</p>
+  <p>MCP host config:</p>
+  <pre>{`{ "mcpServers": { "osshunt": { "type": "http", "url": "${API}/mcp",
+  "headers": { "Authorization": "Bearer osh_…" } } } }`}</pre>
+
+  <h2>Limits</h2>
+  <ul>
+    <li>Keys never expire. A key works while you stay subscribed; unsubscribing revokes it.</li>
+    <li>120 requests a minute per key. A key can be used from up to 3 different network addresses in any 10 minutes, so one key per person.</li>
+    <li>Key requests: 3 an hour and 15 a day, per address and per network.</li>
+  </ul>
+  <p>Commands, output format and flags: <a href={DOCS}>API documentation</a>.</p>
+</div>
+</main>
+</Page>
+
+<style>
+  .api { padding-block: 48px 64px; }
+  .api-text { max-width: 760px; }
+  .api-text h1 { font-size: clamp(2.25rem, 5vw, 4rem); font-family: var(--display); font-weight: 900; line-height: 1; margin-bottom: 24px; }
+  .api-text h2 { display: block; font-size: 1.0625rem; font-family: var(--display); font-weight: 900; text-transform: uppercase; letter-spacing: 0.02em; border-bottom: 3px solid var(--ink); padding-bottom: 6px; margin: 32px 0 10px; }
+  .api-text p, .api-text li { max-width: 68ch; }
+  .api-text li { margin-bottom: 6px; }
+  .key-form { margin: 16px 0 12px; max-width: 560px; }
+  .key-row { display: flex; border: 3px solid var(--ink); }
+  .key-row input { flex: 1; min-width: 0; border: 0; padding: 12px 14px; font: inherit; background: var(--paper); }
+  .key-row button { border: 0; border-left: 3px solid var(--ink); padding: 0 18px; font: inherit; font-weight: 800; background: var(--ink); color: var(--paper); cursor: pointer; }
+  .key-row button:disabled { opacity: 0.6; cursor: wait; }
+  .key-msg { margin: 10px 0 0; font-weight: 700; }
+  .key-msg[data-kind='error'] { color: #a40000; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  pre { overflow-x: auto; padding: 12px 14px; border: 3px solid var(--ink); font-size: 0.8125rem; }
+</style>
+
+<script>
+  const API = 'https://api.osshunt.com';
+  const form = document.querySelector<HTMLFormElement>('[data-key-form]');
+  const msg = form?.querySelector<HTMLElement>('[data-key-msg]');
+  const say = (text: string, kind: 'ok' | 'error') => {
+    if (!msg) return;
+    msg.textContent = text;
+    msg.dataset.kind = kind;
+    msg.hidden = false;
+  };
+  form?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const input = form.querySelector<HTMLInputElement>('input[name=email]')!;
+    const button = form.querySelector<HTMLButtonElement>('button')!;
+    const email = input.value.trim();
+    if (!input.checkValidity() || !email) { say('Enter a valid email address.', 'error'); input.focus(); return; }
+    button.disabled = true;
+    try {
+      const r = await fetch(`${API}/v1/keys`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ email }) });
+      if (r.status === 202) {
+        say('If this address is a confirmed newsletter subscriber, your key is on its way. Check your inbox.', 'ok');
+        form.reset();
+      } else if (r.status === 429) {
+        const wait = Number(r.headers.get('retry-after'));
+        const minutes = Number.isFinite(wait) && wait > 0 ? Math.ceil(wait / 60) : null;
+        say(minutes ? `Too many requests. Try again in about ${minutes} minute${minutes === 1 ? '' : 's'}.` : 'Too many requests. Try again later.', 'error');
+      } else if (r.status === 400) {
+        say('Enter a valid email address.', 'error');
+      } else {
+        say('Something went wrong. Try again in a moment.', 'error');
+      }
+    } catch {
+      say('Could not reach the API. Check your connection and try again.', 'error');
+    } finally {
+      button.disabled = false;
+    }
+  });
+</script>
