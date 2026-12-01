@@ -12,6 +12,7 @@ A sourced seed for discovering open-source alternatives to software businesses p
 - [Website history player, preview and deployment](docs/website-history.md)
 - [Embed a player on any page — snippets and requirements](docs/embedding.md)
 - [README badges for listed alternatives — eligibility, endpoints, preview](docs/badges.md)
+- [Use the catalog from agents and scripts — CLI, REST, OpenAPI, MCP](docs/api.md)
 - [Historical pricing — six-month checks, evidence review and deployment](docs/pricing-history.md)
 
 Audience positions are editorial reach estimates, not measured market-size counts. A/B/C describe paid feature restrictions; S/U entries stay outside default OSS recommendations. Migration fit is recorded per mapping. A does not mean feature parity with the paid incumbent or free infrastructure.
@@ -42,6 +43,10 @@ make ci
 The gate assembles source records, generates snapshots/schemas/docs and the history gallery catalog, validates data and runs contract and history tests. Regression guards verified by restoring defects, observing failures and restoring fixes. [Catalog mutation evidence](research/mutation-results.json), [dependency vetting](docs/dependencies.md).
 
 Research refresh additionally uses authenticated `gh` and optional repository health analysis; neither is required for ordinary builds or queries.
+
+## Use it from agents
+
+`osshunt` exposes the catalog as a CLI, a REST API with OpenAPI (`https://api.osshunt.com`) and MCP (`https://api.osshunt.com/mcp`, or `osshunt service start mcp --stdio`). Example: `osshunt alternative list --for docsend --format json`. [Commands, REST, MCP configs](docs/api.md).
 
 ## Website histories
 
