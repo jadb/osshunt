@@ -6,7 +6,7 @@ Use the catalog to discover potential replacements. Confirm the particular workf
 
 Audience rank estimates potential business reach across roles and company sizes. Cross-functional tools precede tools for a specific department; specialist developer/operator tools follow. Sources establish the intended use cases, not comparable population counts. No headcount, market-share or numerical TAM claim is made. Adjacent positions are editorial judgments, with overlapping audiences. Do not sum audiences: the same person uses several categories.
 
-The catalog contains 49 researched categories across two batches and a later addition. Narrower categories can overlap broad suites where the buying/search intent differs; shared products retain one stable ID and explicit category/mapping relationships.
+The catalog contains 50 researched categories across two batches and later additions. Narrower categories can overlap broad suites where the buying/search intent differs; shared products retain one stable ID and explicit category/mapping relationships.
 
 ## Openness and preference
 

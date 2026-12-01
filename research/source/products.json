@@ -6126,6 +6126,152 @@
     }
   },
   {
+    "id": "bitly",
+    "name": "Bitly",
+    "url": "https://bitly.com",
+    "categories": [
+      "url-shortening"
+    ],
+    "kind": "paid",
+    "pricing": {
+      "model": "flat",
+      "entryAmount": 10,
+      "currency": "USD",
+      "period": "month",
+      "unit": "account",
+      "billing": "annual",
+      "note": "Core USD 10 a month, annual billing only (USD 120 a year): 100 links, 5 QR codes, 5 landing pages a month, 30 days of click data. Growth USD 29 annual or USD 35 monthly is marked Recommended and includes a custom domain, branded links and bulk creation; Premium USD 199 annual or USD 300 monthly; Teams quote. Free plan shows ads. Owned by Spectrum Equity.",
+      "source": "https://bitly.com/pages/pricing"
+    },
+    "profile": {
+      "id": "bitly",
+      "checkedAt": "2026-11-30",
+      "organization": {
+        "name": "Bitly, Inc.",
+        "kind": "business",
+        "foundedYear": 2008,
+        "ageBasis": "company-founded",
+        "ownership": "private",
+        "parent": null,
+        "stockSymbols": [],
+        "funding": "funded",
+        "investors": [
+          {
+            "name": "Spectrum Equity",
+            "source": "https://techcrunch.com/2017/07/12/bitly-spectrum-equity"
+          }
+        ],
+        "notes": "Founded 2008 in New York. Spectrum Equity invested USD 63 million in July 2017 for a majority stake, per TechCrunch and Wikipedia; the company is privately held. Earlier venture investors exist but the reviewed pages do not name them, so only Spectrum Equity is listed. Wikipedia reports the December 2021 acquisition of Egoditor GmbH, developer of QR Code Generator.",
+        "sources": [
+          "https://techcrunch.com/2017/07/12/bitly-spectrum-equity",
+          "https://en.wikipedia.org/wiki/Bitly"
+        ],
+        "yearsActive": 18,
+        "yearsInBusiness": 18
+      },
+      "pricingTiers": [
+        {
+          "role": "entry",
+          "name": "Core",
+          "status": "published",
+          "monthlyPrice": null,
+          "annualPrice": 120,
+          "oneTimePrice": null,
+          "currency": "USD",
+          "unit": "account",
+          "minimumQuantity": null,
+          "scope": "vendor commercial cloud",
+          "notes": "Core is listed at USD 10 a month with annual billing only (annual charge USD 120): 100 links, 5 QR codes, 5 landing pages a month, 30 days of click and scan data. Free plan (5 links, 2 QR codes a month) shows ads.",
+          "sources": [
+            "https://bitly.com/pages/pricing"
+          ]
+        },
+        {
+          "role": "popular",
+          "name": "Growth",
+          "status": "published",
+          "monthlyPrice": 35,
+          "annualPrice": 348,
+          "oneTimePrice": null,
+          "currency": "USD",
+          "unit": "account",
+          "minimumQuantity": null,
+          "scope": "vendor commercial cloud",
+          "notes": "Marked Recommended, not literally most popular. USD 29 a month on annual billing (USD 348 a year) or USD 35 monthly: 500 links, 10 QR codes, 10 landing pages a month, custom domain included, branded links, bulk creation, 4 months of data.",
+          "sources": [
+            "https://bitly.com/pages/pricing"
+          ]
+        },
+        {
+          "role": "business",
+          "name": "Premium",
+          "status": "published",
+          "monthlyPrice": 300,
+          "annualPrice": 2388,
+          "oneTimePrice": null,
+          "currency": "USD",
+          "unit": "account",
+          "minimumQuantity": null,
+          "scope": "vendor commercial cloud",
+          "notes": "USD 199 a month on annual billing (USD 2,388 a year) or USD 300 monthly: 3,000 links, 200 QR codes, 20 landing pages a month, 1 year of data, campaign tracking, city and device data, mobile deep linking.",
+          "sources": [
+            "https://bitly.com/pages/pricing"
+          ]
+        },
+        {
+          "role": "enterprise",
+          "name": "Teams",
+          "status": "quote",
+          "monthlyPrice": null,
+          "annualPrice": null,
+          "oneTimePrice": null,
+          "currency": "USD",
+          "unit": "organization",
+          "minimumQuantity": null,
+          "scope": "vendor commercial cloud",
+          "notes": "Custom pricing through Get Quote: multiple users and group permissions, at-scale generation, SSO, high-volume API and webhooks, 99.99% uptime, dedicated success manager.",
+          "sources": [
+            "https://bitly.com/pages/pricing"
+          ]
+        }
+      ],
+      "moats": [
+        {
+          "claim": "Brand recognition and a very large installed base of short links on bit.ly make it the default name in the category, but custom-domain redirects and click analytics are reproducible by other products.",
+          "basis": "assessment",
+          "sources": [
+            "https://bitly.com/pages/pricing",
+            "https://en.wikipedia.org/wiki/Bitly"
+          ]
+        }
+      ],
+      "productReasons": [
+        {
+          "claim": "Branded links on a custom domain with per-link click and scan analytics, from a plan that includes the domain registration.",
+          "basis": "assessment",
+          "sources": [
+            "https://bitly.com/pages/pricing"
+          ]
+        },
+        {
+          "claim": "QR codes and link-in-bio style landing pages in the same account as the links, with bulk creation on higher plans.",
+          "basis": "assessment",
+          "sources": [
+            "https://bitly.com/pages/pricing"
+          ]
+        },
+        {
+          "claim": "Enterprise controls (multiple users, group permissions, SSO, high-volume API and webhooks) with a stated 99.99 percent uptime.",
+          "basis": "assessment",
+          "sources": [
+            "https://bitly.com/pages/pricing"
+          ]
+        }
+      ],
+      "alternativeDetails": null
+    }
+  },
+  {
     "id": "bitwarden",
     "name": "Bitwarden",
     "url": "https://bitwarden.com",
@@ -14145,6 +14291,320 @@
           "sources": [
             "https://www.drupal.org/docs/user_guide/en/install-run.html",
             "https://new.drupal.org/try-hosting"
+          ],
+          "hasVerifiedOneClick": false
+        }
+      }
+    }
+  },
+  {
+    "id": "dub",
+    "name": "Dub",
+    "url": "https://dub.co",
+    "categories": [
+      "url-shortening"
+    ],
+    "kind": "oss",
+    "repo": "https://github.com/dubinc/dub.link",
+    "license": "AGPL-3.0-only",
+    "osi": true,
+    "selfHostable": true,
+    "tier": "C",
+    "locked": [
+      "Conversion tracking and attribution endpoints (track, events, customers, Stripe, Shopify, HubSpot, Google Ads integrations), SAML SSO and SCIM are in commercially licensed (ee) folders",
+      "Bitly, Rebrandly, Short.io and CSV import workers and domain verification cron jobs are in the commercially licensed (ee) folder",
+      "Production use of ee code requires a Dub Enterprise subscription; hosted plan limits (links, events, domains, users) apply only to the vendor cloud"
+    ],
+    "hostedOffer": true,
+    "classificationReason": "LICENSE.md pinned at the observed commit: AGPLv3 except apps/web/app/(ee) and the dashboard (ee) folder, which fall under the Dub.co Commercial License allowing production use only with an Enterprise subscription. The ee tree contains conversion tracking, third-party integrations, SAML and SCIM, link import workers and domain verification and renewal jobs, so conversion tracking and migration workflows depend on commercial code. Classified C. OSI status describes the AGPL core only. The repository is now dubinc/dub.link (dubinc/dub redirects) and a 2026-10-26 commit titled Simplify Dub deleted about 373,000 lines; the README now describes Dub Links only.",
+    "serviceLimitations": [
+      "Self-host guide needs Tinybird, Upstash Redis and QStash, a MySQL database (PlanetScale or Railway), Vercel and Cloudflare R2 or AWS S3; Docker is not supported by the guide."
+    ],
+    "sources": {
+      "license": "https://github.com/dubinc/dub.link/blob/6b463b4bdd9ed2fd9aa416f67b5b77d317b1471e/LICENSE.md",
+      "features": "https://github.com/dubinc/dub.link/blob/6b463b4bdd9ed2fd9aa416f67b5b77d317b1471e/apps/web/app/(ee)/README.md",
+      "hosting": "https://dub.co/docs/self-hosting/guide"
+    },
+    "health": {
+      "archived": false,
+      "disabled": false,
+      "pushedAt": "2026-10-27T02:24:37Z",
+      "lastRelease": null,
+      "lastReleaseAt": null,
+      "commit": "6b463b4bdd9ed2fd9aa416f67b5b77d317b1471e",
+      "checkedAt": "2026-11-30",
+      "source": "https://api.github.com/repos/dubinc/dub.link",
+      "rsx": "Quick analysis: 5.3/10; balanced policy passed. Automated repository signals; not a version-specific security audit.",
+      "lastCommitAt": "2026-10-26T16:39:24Z"
+    },
+    "profile": {
+      "id": "dub",
+      "checkedAt": "2026-11-30",
+      "organization": {
+        "name": "Dub Technologies, Inc.",
+        "kind": "business",
+        "foundedYear": 2022,
+        "ageBasis": "project-started",
+        "ownership": "private",
+        "parent": null,
+        "stockSymbols": [],
+        "funding": "funded",
+        "investors": [
+          {
+            "name": "Joseph Jacks (OSS Capital)",
+            "source": "https://dub.co/about"
+          },
+          {
+            "name": "Guillermo Rauch",
+            "source": "https://dub.co/about"
+          },
+          {
+            "name": "Balaji Srinivasan",
+            "source": "https://dub.co/about"
+          },
+          {
+            "name": "Koen Bok",
+            "source": "https://dub.co/about"
+          },
+          {
+            "name": "Eoghan McCabe",
+            "source": "https://dub.co/about"
+          }
+        ],
+        "notes": "Launched in 2022 as a side project and became a company in 2024 (LICENSE copyright Dub Technologies, Inc. 2024-present); repository created 2022-08-27. The About page names notable backers, 20 in total, and no round size. Listed names are those shown on the page, not a cap table. Fully remote team.",
+        "sources": [
+          "https://dub.co/about",
+          "https://github.com/dubinc/dub.link/blob/6b463b4bdd9ed2fd9aa416f67b5b77d317b1471e/LICENSE.md",
+          "https://github.com/dubinc/dub.link"
+        ],
+        "yearsActive": 4,
+        "yearsInBusiness": null
+      },
+      "pricingTiers": [
+        {
+          "role": "entry",
+          "name": "Community edition (AGPL core)",
+          "status": "free",
+          "monthlyPrice": 0,
+          "annualPrice": null,
+          "oneTimePrice": null,
+          "currency": "USD",
+          "unit": "site",
+          "minimumQuantity": null,
+          "scope": "free self-hosted core",
+          "notes": "Code outside the ee folders is AGPLv3 with no license fee; infrastructure and external services (Tinybird, Upstash, MySQL, Vercel, R2 or S3) cost extra. ee code needs an Enterprise subscription for production use.",
+          "sources": [
+            "https://github.com/dubinc/dub.link/blob/6b463b4bdd9ed2fd9aa416f67b5b77d317b1471e/LICENSE.md"
+          ]
+        },
+        {
+          "role": "popular",
+          "name": "Links Business",
+          "status": "published",
+          "monthlyPrice": 90,
+          "annualPrice": 972,
+          "oneTimePrice": null,
+          "currency": "USD",
+          "unit": "workspace (10 users, 10,000 new links a month)",
+          "minimumQuantity": null,
+          "scope": "vendor commercial cloud",
+          "notes": "Business is labelled Most popular without saying which price point; shown is the lower one: USD 90 a month or USD 972 a year (USD 81 a month annual), 250,000 tracked events, 100 domains. Larger Business step USD 180 and 25,000 links.",
+          "sources": [
+            "https://dub.co/pricing"
+          ]
+        },
+        {
+          "role": "business",
+          "name": "Links Advanced",
+          "status": "published",
+          "monthlyPrice": 300,
+          "annualPrice": 3240,
+          "oneTimePrice": null,
+          "currency": "USD",
+          "unit": "workspace (20 users, 50,000 new links a month)",
+          "minimumQuantity": null,
+          "scope": "vendor commercial cloud",
+          "notes": "USD 300 a month or USD 3,240 a year (USD 270 a month annual): 1 million tracked events, 250 domains. Higher steps USD 600 and USD 900. Pro starts at USD 30 a month.",
+          "sources": [
+            "https://dub.co/pricing"
+          ]
+        },
+        {
+          "role": "enterprise",
+          "name": "Enterprise",
+          "status": "quote",
+          "monthlyPrice": null,
+          "annualPrice": null,
+          "oneTimePrice": null,
+          "currency": "USD",
+          "unit": "organization",
+          "minimumQuantity": null,
+          "scope": "vendor commercial cloud or paid ee license",
+          "notes": "Unlimited links, events, domains, users, SAML SSO, audit logs, dedicated Slack support; quote through sales.",
+          "sources": [
+            "https://dub.co/pricing"
+          ]
+        }
+      ],
+      "moats": [
+        {
+          "claim": "Largest community in the category (about 25,000 GitHub stars) and a hosted product with many named customers, but the self-host path depends on four managed services and a commercial ee boundary.",
+          "basis": "assessment",
+          "sources": [
+            "https://github.com/dubinc/dub.link",
+            "https://dub.co/pricing"
+          ]
+        }
+      ],
+      "productReasons": [
+        {
+          "claim": "Modern link attribution stack: links, custom domains, tags, folders, QR codes, analytics and an OpenAPI-documented API in the AGPL core.",
+          "basis": "assessment",
+          "sources": [
+            "https://github.com/dubinc/dub.link/blob/6b463b4bdd9ed2fd9aa416f67b5b77d317b1471e/README.md",
+            "https://dub.co/docs/self-hosting/guide"
+          ]
+        },
+        {
+          "claim": "Clear open-core boundary: ee folders hold conversion tracking, integrations, SSO and import workers.",
+          "basis": "assessment",
+          "sources": [
+            "https://github.com/dubinc/dub.link/blob/6b463b4bdd9ed2fd9aa416f67b5b77d317b1471e/apps/web/app/(ee)/README.md"
+          ]
+        },
+        {
+          "claim": "Very active development: commits through 2026-10-26 and official SDKs in six languages maintained under the same organization.",
+          "basis": "assessment",
+          "sources": [
+            "https://github.com/dubinc/dub.link",
+            "https://github.com/dubinc"
+          ]
+        }
+      ],
+      "alternativeDetails": {
+        "sponsorship": {
+          "status": "business-fallback",
+          "organizations": [
+            {
+              "name": "Dub Technologies, Inc.",
+              "url": "https://dub.co",
+              "relationship": "business-steward",
+              "source": "https://github.com/dubinc/dub.link/blob/6b463b4bdd9ed2fd9aa416f67b5b77d317b1471e/LICENSE.md"
+            }
+          ],
+          "notes": "LICENSE names Dub Technologies, Inc.; the README says its full-time engineering team builds the enterprise features. No corporate sponsor named. Not proof none exists.",
+          "sources": [
+            "https://github.com/dubinc/dub.link/blob/6b463b4bdd9ed2fd9aa416f67b5b77d317b1471e/LICENSE.md",
+            "https://github.com/dubinc/dub.link/blob/6b463b4bdd9ed2fd9aa416f67b5b77d317b1471e/README.md"
+          ]
+        },
+        "selfHosting": {
+          "mode": "server",
+          "requirements": [
+            {
+              "component": "Vercel",
+              "necessity": "required",
+              "group": null,
+              "condition": "Hosting and Edge Middleware",
+              "notes": "Guide deploys apps/web to Vercel.",
+              "sources": [
+                "https://dub.co/docs/self-hosting/guide"
+              ]
+            },
+            {
+              "component": "MySQL (PlanetScale or Railway)",
+              "necessity": "required",
+              "group": null,
+              "condition": "User and link data",
+              "notes": "Guide notes PlanetScale has no free tier and suggests a MySQL database on Railway.",
+              "sources": [
+                "https://dub.co/docs/self-hosting/guide"
+              ]
+            },
+            {
+              "component": "Upstash Redis and QStash",
+              "necessity": "required",
+              "group": null,
+              "condition": "Link metadata cache, redirects and queue",
+              "notes": "Required by the guide.",
+              "sources": [
+                "https://dub.co/docs/self-hosting/guide"
+              ]
+            },
+            {
+              "component": "Tinybird",
+              "necessity": "required",
+              "group": null,
+              "condition": "Click event analytics",
+              "notes": "ClickHouse-backed time-series click events.",
+              "sources": [
+                "https://dub.co/docs/self-hosting/guide"
+              ]
+            },
+            {
+              "component": "Cloudflare R2",
+              "necessity": "one-of",
+              "group": "object-storage",
+              "condition": "Object storage for logos, avatars and social cards",
+              "notes": "Guide recommends R2 as cheaper.",
+              "sources": [
+                "https://dub.co/docs/self-hosting/guide"
+              ]
+            },
+            {
+              "component": "AWS S3",
+              "necessity": "one-of",
+              "group": "object-storage",
+              "condition": "Object storage for logos, avatars and social cards",
+              "notes": "Alternative to R2.",
+              "sources": [
+                "https://dub.co/docs/self-hosting/guide"
+              ]
+            },
+            {
+              "component": "Resend",
+              "necessity": "optional",
+              "group": null,
+              "condition": "Magic-link email sign-in",
+              "notes": "Required only for magic links.",
+              "sources": [
+                "https://dub.co/docs/self-hosting/guide"
+              ]
+            },
+            {
+              "component": "GitHub OAuth app and Unsplash",
+              "necessity": "optional",
+              "group": null,
+              "condition": "GitHub sign-in and custom social cards",
+              "notes": "Both optional.",
+              "sources": [
+                "https://dub.co/docs/self-hosting/guide"
+              ]
+            }
+          ],
+          "resources": {
+            "cpu": null,
+            "memory": null,
+            "storage": null,
+            "os": null,
+            "notes": "No hardware minimum; the stack is managed services and serverless hosting. The bundled docker-compose.yml is marked local development only.",
+            "sources": [
+              "https://dub.co/docs/self-hosting/guide",
+              "https://github.com/dubinc/dub.link/blob/6b463b4bdd9ed2fd9aa416f67b5b77d317b1471e/apps/web/docker-compose.yml"
+            ]
+          },
+          "notes": "Guide says Docker is not supported and the maintainers plan to make services optional later (native MySQL, Redis, ClickHouse, GeoLite2). The guide was written before the 2026-10-26 repository simplification and was not executed. Conversion tracking and SSO need commercial ee code.",
+          "sources": [
+            "https://dub.co/docs/self-hosting/guide",
+            "https://github.com/dubinc/dub.link/blob/6b463b4bdd9ed2fd9aa416f67b5b77d317b1471e/LICENSE.md"
+          ]
+        },
+        "oneClickInstall": {
+          "status": "none-found",
+          "options": [],
+          "notes": "Guide uses manual clone, environment configuration and Vercel deployment; no one-click deploy or marketplace listing found in the guide.",
+          "sources": [
+            "https://dub.co/docs/self-hosting/guide"
           ],
           "hasVerifiedOneClick": false
         }
@@ -25835,6 +26295,284 @@
             "https://krita.org/en/download/"
           ],
           "hasVerifiedOneClick": true
+        }
+      }
+    }
+  },
+  {
+    "id": "kutt",
+    "name": "Kutt",
+    "url": "https://kutt.to",
+    "categories": [
+      "url-shortening"
+    ],
+    "kind": "oss",
+    "repo": "https://github.com/thedevs-network/kutt",
+    "license": "MIT",
+    "osi": true,
+    "selfHostable": true,
+    "tier": "A",
+    "locked": [],
+    "hostedOffer": true,
+    "classificationReason": "MIT license pinned at the observed commit; the repository has no enterprise directory and the README states no paid editions. The kutt.to Premium tiers are a hosted service with higher quotas (links a month, tracked stats, domains), so quotas, not code, are what is purchased. Self-hosted instances are bounded by operator capacity only.",
+    "serviceLimitations": [
+      "kutt.to hosted Premium plans (Silver to Platinum, Enterprise on request) sell quotas and support; they are service costs, not code gates."
+    ],
+    "sources": {
+      "license": "https://github.com/thedevs-network/kutt/blob/029da42b2459693681886665589fd9512d6b473c/LICENSE",
+      "features": "https://github.com/thedevs-network/kutt/blob/029da42b2459693681886665589fd9512d6b473c/README.md",
+      "hosting": "https://kutt.to/premium"
+    },
+    "health": {
+      "archived": false,
+      "disabled": false,
+      "pushedAt": "2026-10-19T07:55:33Z",
+      "lastRelease": "v3.2.6",
+      "lastReleaseAt": "2026-07-05T10:38:58Z",
+      "commit": "029da42b2459693681886665589fd9512d6b473c",
+      "checkedAt": "2026-11-30",
+      "source": "https://api.github.com/repos/thedevs-network/kutt",
+      "rsx": "Quick analysis: 6.4/10; balanced policy passed. Automated repository signals; not a version-specific security audit.",
+      "lastCommitAt": "2026-10-19T07:55:32Z",
+      "releaseSource": "https://github.com/thedevs-network/kutt/releases/tag/v3.2.6"
+    },
+    "profile": {
+      "id": "kutt",
+      "checkedAt": "2026-11-30",
+      "organization": {
+        "name": "Kutt (thedevs-network)",
+        "kind": "community",
+        "foundedYear": 2018,
+        "ageBasis": "project-started",
+        "ownership": "community",
+        "parent": null,
+        "stockSymbols": [],
+        "funding": "unknown",
+        "investors": [],
+        "notes": "Repository created 2018-02-13 under the thedevs-network organization; LICENSE copyright 2020 Kutt. The README links crypto-funded donations and sponsorship; no investors found. The kutt.to service sells hosted Premium plans.",
+        "sources": [
+          "https://github.com/thedevs-network/kutt/blob/029da42b2459693681886665589fd9512d6b473c/LICENSE",
+          "https://github.com/thedevs-network/kutt/blob/029da42b2459693681886665589fd9512d6b473c/README.md",
+          "https://kutt.to/premium"
+        ],
+        "yearsActive": 8,
+        "yearsInBusiness": null
+      },
+      "pricingTiers": [
+        {
+          "role": "entry",
+          "name": "Self-hosted (MIT)",
+          "status": "free",
+          "monthlyPrice": 0,
+          "annualPrice": null,
+          "oneTimePrice": null,
+          "currency": "USD",
+          "unit": "site",
+          "minimumQuantity": null,
+          "scope": "free self-hosted",
+          "notes": "No software license cost; SQLite default means no database service needed.",
+          "sources": [
+            "https://github.com/thedevs-network/kutt/blob/029da42b2459693681886665589fd9512d6b473c/LICENSE"
+          ]
+        },
+        {
+          "role": "popular",
+          "name": null,
+          "status": "unknown",
+          "monthlyPrice": null,
+          "annualPrice": null,
+          "oneTimePrice": null,
+          "currency": "USD",
+          "unit": "account",
+          "minimumQuantity": null,
+          "scope": "vendor commercial cloud",
+          "notes": "Premium page marks no plan as most popular.",
+          "sources": [
+            "https://kutt.to/premium"
+          ]
+        },
+        {
+          "role": "business",
+          "name": "Gold (kutt.to)",
+          "status": "published",
+          "monthlyPrice": 29,
+          "annualPrice": 299,
+          "oneTimePrice": null,
+          "currency": "USD",
+          "unit": "account",
+          "minimumQuantity": null,
+          "scope": "vendor commercial cloud",
+          "notes": "Hosted service: USD 29 a month or USD 299 a year, 10,000 links and 100,000 tracked stats a month, 5 domains. Silver USD 9 or USD 99; Platinum USD 129 or USD 1,299. Quotas and support, not code.",
+          "sources": [
+            "https://kutt.to/premium"
+          ]
+        },
+        {
+          "role": "enterprise",
+          "name": "Enterprise (kutt.to)",
+          "status": "quote",
+          "monthlyPrice": null,
+          "annualPrice": null,
+          "oneTimePrice": null,
+          "currency": "USD",
+          "unit": "organization",
+          "minimumQuantity": null,
+          "scope": "vendor commercial cloud",
+          "notes": "Custom pricing: separate fast servers, custom modifications, enterprise support.",
+          "sources": [
+            "https://kutt.to/premium"
+          ]
+        }
+      ],
+      "moats": [
+        {
+          "claim": "Simple Node.js application with no build step that runs on SQLite by default; official Docker image and Compose variants for Postgres and MariaDB.",
+          "basis": "assessment",
+          "sources": [
+            "https://github.com/thedevs-network/kutt/blob/029da42b2459693681886665589fd9512d6b473c/README.md"
+          ]
+        }
+      ],
+      "productReasons": [
+        {
+          "claim": "Custom domains per user, link passwords, expiry and private statistics in the open code, with an admin page.",
+          "basis": "assessment",
+          "sources": [
+            "https://github.com/thedevs-network/kutt/blob/029da42b2459693681886665589fd9512d6b473c/README.md"
+          ]
+        },
+        {
+          "claim": "OpenID Connect login and the ability to disable registration suit private instances.",
+          "basis": "assessment",
+          "sources": [
+            "https://github.com/thedevs-network/kutt/blob/029da42b2459693681886665589fd9512d6b473c/README.md"
+          ]
+        },
+        {
+          "claim": "Theming through a custom folder without forking.",
+          "basis": "assessment",
+          "sources": [
+            "https://github.com/thedevs-network/kutt/blob/029da42b2459693681886665589fd9512d6b473c/README.md"
+          ]
+        }
+      ],
+      "alternativeDetails": {
+        "sponsorship": {
+          "status": "unknown",
+          "organizations": [],
+          "notes": "README links a donation and sponsorship page; sponsor names were not retrieved. Not proof none exist.",
+          "sources": [
+            "https://github.com/thedevs-network/kutt/blob/029da42b2459693681886665589fd9512d6b473c/README.md"
+          ]
+        },
+        "selfHosting": {
+          "mode": "server",
+          "requirements": [
+            {
+              "component": "Node.js 20 or newer",
+              "necessity": "one-of",
+              "group": "runtime",
+              "condition": "Runtime",
+              "notes": "Required for the manual route; Docker image is the alternative.",
+              "sources": [
+                "https://github.com/thedevs-network/kutt/blob/029da42b2459693681886665589fd9512d6b473c/README.md"
+              ]
+            },
+            {
+              "component": "Docker",
+              "necessity": "one-of",
+              "group": "runtime",
+              "condition": "Runtime",
+              "notes": "Compose files provided; image on Docker Hub.",
+              "sources": [
+                "https://github.com/thedevs-network/kutt/blob/029da42b2459693681886665589fd9512d6b473c/README.md"
+              ]
+            },
+            {
+              "component": "SQLite",
+              "necessity": "one-of",
+              "group": "database",
+              "condition": "Database",
+              "notes": "Default.",
+              "sources": [
+                "https://github.com/thedevs-network/kutt/blob/029da42b2459693681886665589fd9512d6b473c/README.md"
+              ]
+            },
+            {
+              "component": "PostgreSQL or MySQL/MariaDB",
+              "necessity": "one-of",
+              "group": "database",
+              "condition": "Database",
+              "notes": "DB_CLIENT selects pg, mysql2 or sqlite.",
+              "sources": [
+                "https://github.com/thedevs-network/kutt/blob/029da42b2459693681886665589fd9512d6b473c/README.md"
+              ]
+            },
+            {
+              "component": "Redis",
+              "necessity": "optional",
+              "group": null,
+              "condition": "Cache and rate limiting",
+              "notes": "REDIS_ENABLED.",
+              "sources": [
+                "https://github.com/thedevs-network/kutt/blob/029da42b2459693681886665589fd9512d6b473c/README.md"
+              ]
+            },
+            {
+              "component": "SMTP server",
+              "necessity": "conditional",
+              "group": null,
+              "condition": "User registration and email flows",
+              "notes": "Registration relies on email; with MAIL_ENABLED false it stays disabled.",
+              "sources": [
+                "https://github.com/thedevs-network/kutt/blob/029da42b2459693681886665589fd9512d6b473c/README.md"
+              ]
+            },
+            {
+              "component": "JWT_SECRET",
+              "necessity": "required",
+              "group": null,
+              "condition": "Production",
+              "notes": "Only required variable.",
+              "sources": [
+                "https://github.com/thedevs-network/kutt/blob/029da42b2459693681886665589fd9512d6b473c/README.md"
+              ]
+            }
+          ],
+          "resources": {
+            "cpu": null,
+            "memory": null,
+            "storage": null,
+            "os": null,
+            "notes": "No hardware minimum found.",
+            "sources": [
+              "https://github.com/thedevs-network/kutt/blob/029da42b2459693681886665589fd9512d6b473c/README.md"
+            ]
+          },
+          "notes": "Custom domain TLS certificates are generated by the operator. First start prompts for an admin account. Not executed.",
+          "sources": [
+            "https://github.com/thedevs-network/kutt/blob/029da42b2459693681886665589fd9512d6b473c/README.md"
+          ]
+        },
+        "oneClickInstall": {
+          "status": "offered",
+          "options": [
+            {
+              "name": "docker compose up (SQLite default)",
+              "url": "https://github.com/thedevs-network/kutt#docker",
+              "kind": "one-command",
+              "officialStatus": "first-party",
+              "notes": "Compose variants for SQLite, Redis, Postgres and MariaDB.",
+              "sources": [
+                "https://github.com/thedevs-network/kutt/blob/029da42b2459693681886665589fd9512d6b473c/README.md"
+              ]
+            }
+          ],
+          "notes": "No browser one-click or marketplace listing found.",
+          "sources": [
+            "https://github.com/thedevs-network/kutt/blob/029da42b2459693681886665589fd9512d6b473c/README.md"
+          ],
+          "hasVerifiedOneClick": false
         }
       }
     }
@@ -42416,6 +43154,151 @@
     }
   },
   {
+    "id": "rebrandly",
+    "name": "Rebrandly",
+    "url": "https://www.rebrandly.com",
+    "categories": [
+      "url-shortening"
+    ],
+    "kind": "paid",
+    "pricing": {
+      "model": "flat",
+      "entryAmount": 11,
+      "currency": "USD",
+      "period": "month",
+      "unit": "account",
+      "billing": "annual",
+      "note": "Essentials USD 11 a month on annual billing or USD 16 monthly (250 links, 250 QR codes, 2 custom domains). Professional USD 32 annual or USD 39 monthly is marked Recommended; Growth USD 149 annual or USD 179 monthly; Enterprise quote. Rebrandly and IntelligenceBank announced a combination under Radiate in November 2026.",
+      "source": "https://www.rebrandly.com/pricing"
+    },
+    "profile": {
+      "id": "rebrandly",
+      "checkedAt": "2026-11-30",
+      "organization": {
+        "name": "Rebrandly (Radiate)",
+        "kind": "business",
+        "foundedYear": null,
+        "ageBasis": "unknown",
+        "ownership": "private",
+        "parent": "Radiate",
+        "stockSymbols": [],
+        "funding": "funded",
+        "investors": [
+          {
+            "name": "Five Elms Capital",
+            "source": "https://martechedge.com/news/intelligencebank-and-rebrandly-merge-to-form-radiate-connecting-the-content-lifecycle"
+          }
+        ],
+        "notes": "Rebrandly and IntelligenceBank announced on 2026-11-18 that they combine under a new parent, Radiate, led by former Rebrandly CEO Maria Thomas; both products continue separately. The announcement names Five Elms Capital as a shared investor; amounts and terms were not disclosed. Rebrandly founding year not found in reviewed sources.",
+        "sources": [
+          "https://martechedge.com/news/intelligencebank-and-rebrandly-merge-to-form-radiate-connecting-the-content-lifecycle",
+          "https://www.rebrandly.com/pricing"
+        ],
+        "yearsActive": null,
+        "yearsInBusiness": null
+      },
+      "pricingTiers": [
+        {
+          "role": "entry",
+          "name": "Essentials",
+          "status": "published",
+          "monthlyPrice": 16,
+          "annualPrice": 132,
+          "oneTimePrice": null,
+          "currency": "USD",
+          "unit": "account",
+          "minimumQuantity": null,
+          "scope": "vendor commercial cloud",
+          "notes": "USD 11 a month on annual billing (USD 132 a year) or USD 16 monthly: 250 links and 250 QR codes a month, 2 custom domains, 3 link galleries, basic audience data. Free plan: 10 links, 10 QR codes a month, 1 custom domain.",
+          "sources": [
+            "https://www.rebrandly.com/pricing"
+          ]
+        },
+        {
+          "role": "popular",
+          "name": "Professional",
+          "status": "published",
+          "monthlyPrice": 39,
+          "annualPrice": 384,
+          "oneTimePrice": null,
+          "currency": "USD",
+          "unit": "account (2 workspaces and teammates)",
+          "minimumQuantity": null,
+          "scope": "vendor commercial cloud",
+          "notes": "Marked Recommended. USD 32 a month annual (USD 384 a year) or USD 39 monthly: 1,500 links and QR codes, conversion tracking, 3 custom domains, link expiration, password-protected links.",
+          "sources": [
+            "https://www.rebrandly.com/pricing"
+          ]
+        },
+        {
+          "role": "business",
+          "name": "Growth",
+          "status": "published",
+          "monthlyPrice": 179,
+          "annualPrice": 1788,
+          "oneTimePrice": null,
+          "currency": "USD",
+          "unit": "account (5 workspaces and teammates)",
+          "minimumQuantity": null,
+          "scope": "vendor commercial cloud",
+          "notes": "USD 149 a month annual (USD 1,788 a year) or USD 179 monthly: 3,500 links and QR codes, 10 custom domains, advanced role permissions, mobile deep linking.",
+          "sources": [
+            "https://www.rebrandly.com/pricing"
+          ]
+        },
+        {
+          "role": "enterprise",
+          "name": "Enterprise",
+          "status": "quote",
+          "monthlyPrice": null,
+          "annualPrice": null,
+          "oneTimePrice": null,
+          "currency": "USD",
+          "unit": "organization",
+          "minimumQuantity": null,
+          "scope": "vendor commercial cloud",
+          "notes": "Get a quote: custom volumes, SSO (SAML) and SCIM provisioning, SOC 2 Type 2, HIPAA, dedicated infrastructure, 99.99% uptime, clickstream.",
+          "sources": [
+            "https://www.rebrandly.com/pricing"
+          ]
+        }
+      ],
+      "moats": [
+        {
+          "claim": "Workspace-level controls, conversion tracking and compliance attestations (SOC 2 Type 2, HIPAA) on enterprise plans are hard to reproduce by self-hosting a shortener.",
+          "basis": "assessment",
+          "sources": [
+            "https://www.rebrandly.com/pricing"
+          ]
+        }
+      ],
+      "productReasons": [
+        {
+          "claim": "Branded links with custom domains, QR codes and link galleries priced per monthly link volume.",
+          "basis": "assessment",
+          "sources": [
+            "https://www.rebrandly.com/pricing"
+          ]
+        },
+        {
+          "claim": "Conversion tracking and mobile deep linking on mid-tier plans.",
+          "basis": "assessment",
+          "sources": [
+            "https://www.rebrandly.com/pricing"
+          ]
+        },
+        {
+          "claim": "Enterprise SSO, SCIM, SOC 2 Type 2 and HIPAA claims for regulated buyers.",
+          "basis": "assessment",
+          "sources": [
+            "https://www.rebrandly.com/pricing"
+          ]
+        }
+      ],
+      "alternativeDetails": null
+    }
+  },
+  {
     "id": "resourcespace",
     "name": "ResourceSpace",
     "url": "https://www.resourcespace.com/",
@@ -44889,6 +45772,277 @@
     }
   },
   {
+    "id": "shlink",
+    "name": "Shlink",
+    "url": "https://getshlink.org",
+    "categories": [
+      "url-shortening"
+    ],
+    "kind": "oss",
+    "repo": "https://github.com/shlinkio/shlink",
+    "license": "MIT",
+    "osi": true,
+    "selfHostable": true,
+    "tier": "A",
+    "locked": [],
+    "hostedOffer": false,
+    "classificationReason": "MIT license pinned at the observed commit (copyright Alejandro Celaya); no enterprise directory, edition comparison or paid module found. The REST API server is the deployable core; the browser UI is the separate MIT shlink-web-client or shlink-dashboard (v0.3.3, adds user accounts and roles). QR code generation was removed from the server in 5.0 and lives in those web clients. No hosted offer found.",
+    "sources": {
+      "license": "https://github.com/shlinkio/shlink/blob/80599b89ff9b4ae0f9d19e849e6b747a94dde99c/LICENSE",
+      "features": "https://getshlink.org/",
+      "hosting": "https://getshlink.org/documentation/install-docker-image/"
+    },
+    "health": {
+      "archived": false,
+      "disabled": false,
+      "pushedAt": "2026-11-22T12:18:47Z",
+      "lastRelease": "v5.1.9",
+      "lastReleaseAt": "2026-11-21T08:32:34Z",
+      "commit": "80599b89ff9b4ae0f9d19e849e6b747a94dde99c",
+      "checkedAt": "2026-11-30",
+      "source": "https://api.github.com/repos/shlinkio/shlink",
+      "rsx": "Quick analysis: 6.6/10; balanced policy passed. Automated repository signals; not a version-specific security audit.",
+      "lastCommitAt": "2026-11-22T12:18:47Z",
+      "releaseSource": "https://github.com/shlinkio/shlink/releases/tag/v5.1.9"
+    },
+    "profile": {
+      "id": "shlink",
+      "checkedAt": "2026-11-30",
+      "organization": {
+        "name": "Alejandro Celaya (Shlink)",
+        "kind": "individual",
+        "foundedYear": 2016,
+        "ageBasis": "project-started",
+        "ownership": "individual",
+        "parent": null,
+        "stockSymbols": [],
+        "funding": "not-applicable",
+        "investors": [],
+        "notes": "LICENSE copyright 2016-2026 Alejandro Celaya; repository created 2016-04-08 under the shlinkio organization. Website footer credits the same maintainer and links a donation page. No company, investors or funding found.",
+        "sources": [
+          "https://github.com/shlinkio/shlink/blob/80599b89ff9b4ae0f9d19e849e6b747a94dde99c/LICENSE",
+          "https://getshlink.org/"
+        ],
+        "yearsActive": 10,
+        "yearsInBusiness": null
+      },
+      "pricingTiers": [
+        {
+          "role": "entry",
+          "name": "Self-hosted (MIT)",
+          "status": "free",
+          "monthlyPrice": 0,
+          "annualPrice": null,
+          "oneTimePrice": null,
+          "currency": "USD",
+          "unit": "site",
+          "minimumQuantity": null,
+          "scope": "free self-hosted",
+          "notes": "Software license cost is zero; operator pays for hosting, database and optional GeoLite2 account.",
+          "sources": [
+            "https://github.com/shlinkio/shlink/blob/80599b89ff9b4ae0f9d19e849e6b747a94dde99c/LICENSE"
+          ]
+        },
+        {
+          "role": "popular",
+          "name": null,
+          "status": "not-offered",
+          "monthlyPrice": null,
+          "annualPrice": null,
+          "oneTimePrice": null,
+          "currency": "USD",
+          "unit": "organization",
+          "minimumQuantity": null,
+          "scope": "none identified",
+          "notes": "No hosted or paid edition identified.",
+          "sources": [
+            "https://getshlink.org/"
+          ]
+        },
+        {
+          "role": "business",
+          "name": null,
+          "status": "not-offered",
+          "monthlyPrice": null,
+          "annualPrice": null,
+          "oneTimePrice": null,
+          "currency": "USD",
+          "unit": "organization",
+          "minimumQuantity": null,
+          "scope": "none identified",
+          "notes": "No paid edition identified.",
+          "sources": [
+            "https://getshlink.org/"
+          ]
+        },
+        {
+          "role": "enterprise",
+          "name": null,
+          "status": "not-offered",
+          "monthlyPrice": null,
+          "annualPrice": null,
+          "oneTimePrice": null,
+          "currency": "USD",
+          "unit": "organization",
+          "minimumQuantity": null,
+          "scope": "none identified",
+          "notes": "No paid support or enterprise edition identified.",
+          "sources": [
+            "https://getshlink.org/"
+          ]
+        }
+      ],
+      "moats": [
+        {
+          "claim": "Mature project (since 2016) with a full ecosystem of MIT clients and SDKs (web client, dashboard, PHP, Python and JS SDKs, importers) under one organization.",
+          "basis": "assessment",
+          "sources": [
+            "https://github.com/shlinkio",
+            "https://github.com/shlinkio/shlink/blob/80599b89ff9b4ae0f9d19e849e6b747a94dde99c/CHANGELOG.md"
+          ]
+        }
+      ],
+      "productReasons": [
+        {
+          "claim": "API-first design with API keys and role-limited access, plus separate web client and dashboard UIs and official SDKs.",
+          "basis": "assessment",
+          "sources": [
+            "https://getshlink.org/documentation/api-docs/",
+            "https://github.com/shlinkio/shlink-dashboard/blob/main/README.md"
+          ]
+        },
+        {
+          "claim": "Importers for Bitly, YOURLS, Kutt and CSV reduce migration work, including visits where the source exposes them.",
+          "basis": "assessment",
+          "sources": [
+            "https://github.com/shlinkio/shlink-importer/blob/main/README.md"
+          ]
+        },
+        {
+          "claim": "Release cadence of roughly monthly patch versions in 2026 (5.1.x) and wide database support, including SQLite, MySQL, MariaDB, PostgreSQL and SQL Server.",
+          "basis": "assessment",
+          "sources": [
+            "https://github.com/shlinkio/shlink/blob/80599b89ff9b4ae0f9d19e849e6b747a94dde99c/CHANGELOG.md",
+            "https://getshlink.org/documentation/install-docker-image/"
+          ]
+        }
+      ],
+      "alternativeDetails": {
+        "sponsorship": {
+          "status": "none-found",
+          "organizations": [],
+          "notes": "Website offers a donation link and names the maintainer; no corporate sponsor identified in reviewed pages.",
+          "sources": [
+            "https://getshlink.org/",
+            "https://github.com/shlinkio/shlink/blob/80599b89ff9b4ae0f9d19e849e6b747a94dde99c/README.md"
+          ]
+        },
+        "selfHosting": {
+          "mode": "server",
+          "requirements": [
+            {
+              "component": "Official Docker image shlinkio/shlink or PHP 8.4/8.5 with required extensions",
+              "necessity": "one-of",
+              "group": "runtime",
+              "condition": "Runtime",
+              "notes": "Docker image includes all dependencies; the dist-file route needs PHP extensions json, curl, pdo, intl, gd and gmp or bcmath.",
+              "sources": [
+                "https://getshlink.org/documentation/install-docker-image/",
+                "https://github.com/shlinkio/shlink/blob/80599b89ff9b4ae0f9d19e849e6b747a94dde99c/README.md"
+              ]
+            },
+            {
+              "component": "SQLite",
+              "necessity": "one-of",
+              "group": "database",
+              "condition": "Database",
+              "notes": "Built in to the image; docs strongly recommend a distributed database in production.",
+              "sources": [
+                "https://getshlink.org/documentation/install-docker-image/"
+              ]
+            },
+            {
+              "component": "MySQL, MariaDB, PostgreSQL or Microsoft SQL Server",
+              "necessity": "one-of",
+              "group": "database",
+              "condition": "Database",
+              "notes": "Selected with DB_DRIVER; PostgreSQL needs Shlink 1.16.1 or newer and SQL Server 2.1.0 or newer.",
+              "sources": [
+                "https://getshlink.org/documentation/install-docker-image/"
+              ]
+            },
+            {
+              "component": "MaxMind GeoLite2 licence key",
+              "necessity": "required",
+              "group": null,
+              "condition": "Visit geolocation",
+              "notes": "Docker docs list GEOLITE_LICENSE_KEY as mandatory.",
+              "sources": [
+                "https://getshlink.org/documentation/install-docker-image/"
+              ]
+            },
+            {
+              "component": "Redis or Valkey",
+              "necessity": "conditional",
+              "group": null,
+              "condition": "Multiple instances",
+              "notes": "Optional for a single instance; share locks with REDIS_SERVERS across instances.",
+              "sources": [
+                "https://getshlink.org/documentation/install-docker-image/"
+              ]
+            },
+            {
+              "component": "shlink-web-client or shlink-dashboard",
+              "necessity": "optional",
+              "group": null,
+              "condition": "Browser UI",
+              "notes": "The server exposes a REST API and CLI; web UIs are separate MIT projects.",
+              "sources": [
+                "https://github.com/shlinkio/shlink/blob/80599b89ff9b4ae0f9d19e849e6b747a94dde99c/README.md",
+                "https://github.com/shlinkio/shlink-web-client/blob/main/README.md"
+              ]
+            }
+          ],
+          "resources": {
+            "cpu": null,
+            "memory": null,
+            "storage": null,
+            "os": null,
+            "notes": "No hardware minimum found in README or Docker documentation.",
+            "sources": [
+              "https://getshlink.org/documentation/install-docker-image/"
+            ]
+          },
+          "notes": "Docker is the documented simplest route; dist zip with the shlink-installer is the alternative. Not executed.",
+          "sources": [
+            "https://getshlink.org/documentation/install-docker-image/",
+            "https://github.com/shlinkio/shlink/blob/80599b89ff9b4ae0f9d19e849e6b747a94dde99c/README.md"
+          ]
+        },
+        "oneClickInstall": {
+          "status": "offered",
+          "options": [
+            {
+              "name": "Official Docker image shlinkio/shlink:stable",
+              "url": "https://getshlink.org/documentation/install-docker-image/",
+              "kind": "one-command",
+              "officialStatus": "first-party",
+              "notes": "docker run with DEFAULT_DOMAIN, IS_HTTPS_ENABLED and GEOLITE_LICENSE_KEY.",
+              "sources": [
+                "https://getshlink.org/documentation/install-docker-image/"
+              ]
+            }
+          ],
+          "notes": "No browser one-click or marketplace listing found.",
+          "sources": [
+            "https://getshlink.org/documentation/install-docker-image/"
+          ],
+          "hasVerifiedOneClick": false
+        }
+      }
+    }
+  },
+  {
     "id": "shopify",
     "name": "Shopify",
     "url": "https://www.shopify.com",
@@ -45030,6 +46184,147 @@
           "basis": "assessment",
           "sources": [
             "https://www.shopify.com/pos"
+          ]
+        }
+      ],
+      "alternativeDetails": null
+    }
+  },
+  {
+    "id": "short-io",
+    "name": "Short.io",
+    "url": "https://short.io",
+    "categories": [
+      "url-shortening"
+    ],
+    "kind": "paid",
+    "pricing": {
+      "model": "flat",
+      "entryAmount": 5,
+      "currency": "USD",
+      "period": "month",
+      "unit": "account",
+      "billing": "monthly",
+      "note": "Hobby USD 5 a month or USD 50 a year (7 domains, 100,000 tracked clicks a month); Pro USD 18 or USD 180; Team USD 48 or USD 480 is marked Most popular; Enterprise USD 148 or USD 1,480 with SSO and raw click export. Free plan: 1 user, 5 domains, 1,000 branded links. Operated by Short.cm Inc.",
+      "source": "https://short.io/pricing"
+    },
+    "profile": {
+      "id": "short-io",
+      "checkedAt": "2026-11-30",
+      "organization": {
+        "name": "Short.cm Inc. (Short.io)",
+        "kind": "business",
+        "foundedYear": null,
+        "ageBasis": "unknown",
+        "ownership": "unknown",
+        "parent": null,
+        "stockSymbols": [],
+        "funding": "unknown",
+        "investors": [],
+        "notes": "Site footer names Short.cm Inc. with copyright 2015-2025 and claims more than 10 years on the market and 1.2 million users; founding year, location, ownership and funding are not stated in reviewed pages. Dated only by the footer copyright range, so no founding year is recorded.",
+        "sources": [
+          "https://short.io",
+          "https://short.io/pricing"
+        ],
+        "yearsActive": null,
+        "yearsInBusiness": null
+      },
+      "pricingTiers": [
+        {
+          "role": "entry",
+          "name": "Hobby",
+          "status": "published",
+          "monthlyPrice": 5,
+          "annualPrice": 50,
+          "oneTimePrice": null,
+          "currency": "USD",
+          "unit": "account",
+          "minimumQuantity": null,
+          "scope": "vendor commercial cloud",
+          "notes": "USD 5 a month or USD 50 a year (annual toggle says save 17 percent): 7 custom domains, 2,500 branded links, 100,000 tracked clicks a month, country targeting. Free plan: 1 user, 5 domains, 1,000 links, 50,000 clicks a month.",
+          "sources": [
+            "https://short.io/pricing"
+          ]
+        },
+        {
+          "role": "popular",
+          "name": "Team",
+          "status": "published",
+          "monthlyPrice": 48,
+          "annualPrice": 480,
+          "oneTimePrice": null,
+          "currency": "USD",
+          "unit": "account (unlimited users)",
+          "minimumQuantity": null,
+          "scope": "vendor commercial cloud",
+          "notes": "Marked Most popular. USD 48 a month or USD 480 a year: unlimited users, 50 domains, city and region targeting, mobile deep links, end-to-end encryption, 99.9% uptime SLA.",
+          "sources": [
+            "https://short.io/pricing"
+          ]
+        },
+        {
+          "role": "business",
+          "name": "Pro",
+          "status": "published",
+          "monthlyPrice": 18,
+          "annualPrice": 180,
+          "oneTimePrice": null,
+          "currency": "USD",
+          "unit": "account (1 user)",
+          "minimumQuantity": null,
+          "scope": "vendor commercial cloud",
+          "notes": "USD 18 a month or USD 180 a year: 10 domains, unlimited branded links and tracked clicks, password protection, link expiration, link cloaking.",
+          "sources": [
+            "https://short.io/pricing"
+          ]
+        },
+        {
+          "role": "enterprise",
+          "name": "Enterprise",
+          "status": "published",
+          "monthlyPrice": 148,
+          "annualPrice": 1480,
+          "oneTimePrice": null,
+          "currency": "USD",
+          "unit": "account (unlimited users)",
+          "minimumQuantity": null,
+          "scope": "vendor commercial cloud",
+          "notes": "Self-serve top plan at USD 148 a month or USD 1,480 a year: multiple teams, SSO, raw click data export to S3, dedicated IP, 200 GB storage. No separate sales-quoted tier on the page; custom agreements are listed as a feature.",
+          "sources": [
+            "https://short.io/pricing"
+          ]
+        }
+      ],
+      "moats": [
+        {
+          "claim": "Broad international footprint (1.2 million users claimed, 19 currencies and many UI languages) and a published API rate limit of 50 requests per second on every plan.",
+          "basis": "assessment",
+          "sources": [
+            "https://short.io/pricing",
+            "https://short.io"
+          ]
+        }
+      ],
+      "productReasons": [
+        {
+          "claim": "Every plan, including free, has custom domains and click analytics; paid tiers add link expiry, password protection and cloaking in steps.",
+          "basis": "assessment",
+          "sources": [
+            "https://short.io/pricing"
+          ]
+        },
+        {
+          "claim": "Team plan adds city and region targeting, mobile deep links and end-to-end encryption with an uptime SLA.",
+          "basis": "assessment",
+          "sources": [
+            "https://short.io/pricing"
+          ]
+        },
+        {
+          "claim": "Top self-serve plan includes SSO, raw click export to S3 and a dedicated IP without a sales process.",
+          "basis": "assessment",
+          "sources": [
+            "https://short.io/pricing"
           ]
         }
       ],
@@ -45261,6 +46556,282 @@
           "notes": "Desktop/package installers are distinguished from server one-click hosting; only officially linked package/command options included.",
           "sources": [
             "https://shotcut.org/FAQ/"
+          ],
+          "hasVerifiedOneClick": false
+        }
+      }
+    }
+  },
+  {
+    "id": "sink",
+    "name": "Sink",
+    "url": "https://sink.cool",
+    "categories": [
+      "url-shortening"
+    ],
+    "kind": "oss",
+    "repo": "https://github.com/miantiao-me/Sink",
+    "license": "AGPL-3.0-only",
+    "osi": true,
+    "selfHostable": true,
+    "tier": "A",
+    "locked": [],
+    "hostedOffer": false,
+    "classificationReason": "AGPLv3 LICENSE pinned at the observed commit with no ee directory or edition split; README states AGPL-3.0-only for the whole repository. Aimed at individuals and small teams; the README points business needs such as multi-user to a separate managed service (S.EE), so authentication is a single site token, not accounts. Runs only on Cloudflare (Workers or Pages), which is an infrastructure dependency, not a feature gate.",
+    "serviceLimitations": [
+      "Runs on Cloudflare Workers or Pages and needs D1 and KV, with Analytics Engine for statistics; these are Cloudflare account services with their own free-tier and paid limits."
+    ],
+    "sources": {
+      "license": "https://github.com/miantiao-me/Sink/blob/6718f0a5eeaddd9b0347cd18b4ff9f2de48e6fea/LICENSE",
+      "features": "https://github.com/miantiao-me/Sink/blob/6718f0a5eeaddd9b0347cd18b4ff9f2de48e6fea/README.md",
+      "hosting": "https://docs.sink.cool/"
+    },
+    "health": {
+      "archived": false,
+      "disabled": false,
+      "pushedAt": "2026-10-27T06:01:00Z",
+      "lastRelease": "v0.3.1",
+      "lastReleaseAt": "2026-09-27T04:13:04Z",
+      "commit": "6718f0a5eeaddd9b0347cd18b4ff9f2de48e6fea",
+      "checkedAt": "2026-11-30",
+      "source": "https://api.github.com/repos/miantiao-me/Sink",
+      "rsx": "Quick analysis: 5.7/10; balanced policy passed. Automated repository signals; not a version-specific security audit.",
+      "lastCommitAt": "2026-10-27T05:00:10Z",
+      "releaseSource": "https://github.com/miantiao-me/Sink/releases/tag/v0.3.1"
+    },
+    "profile": {
+      "id": "sink",
+      "checkedAt": "2026-11-30",
+      "organization": {
+        "name": "miantiao-me (Sink)",
+        "kind": "individual",
+        "foundedYear": 2024,
+        "ageBasis": "project-started",
+        "ownership": "individual",
+        "parent": null,
+        "stockSymbols": [],
+        "funding": "not-applicable",
+        "investors": [],
+        "notes": "Repository created 2024-05-05 under a personal GitHub account; README states AGPL-3.0-only copyright miantiao-me and a GitHub Sponsors link. README recommends the managed S.EE service for business needs; the relationship between the author and S.EE was not established.",
+        "sources": [
+          "https://github.com/miantiao-me/Sink/blob/6718f0a5eeaddd9b0347cd18b4ff9f2de48e6fea/README.md",
+          "https://github.com/miantiao-me/Sink"
+        ],
+        "yearsActive": 2,
+        "yearsInBusiness": null
+      },
+      "pricingTiers": [
+        {
+          "role": "entry",
+          "name": "Self-hosted (AGPL)",
+          "status": "free",
+          "monthlyPrice": 0,
+          "annualPrice": null,
+          "oneTimePrice": null,
+          "currency": "USD",
+          "unit": "site",
+          "minimumQuantity": null,
+          "scope": "free self-hosted",
+          "notes": "No license cost; runs on Cloudflare account services whose usage can be billed by Cloudflare.",
+          "sources": [
+            "https://github.com/miantiao-me/Sink/blob/6718f0a5eeaddd9b0347cd18b4ff9f2de48e6fea/README.md"
+          ]
+        },
+        {
+          "role": "popular",
+          "name": null,
+          "status": "not-offered",
+          "monthlyPrice": null,
+          "annualPrice": null,
+          "oneTimePrice": null,
+          "currency": "USD",
+          "unit": "organization",
+          "minimumQuantity": null,
+          "scope": "none identified",
+          "notes": "No hosted edition of Sink itself identified.",
+          "sources": [
+            "https://github.com/miantiao-me/Sink/blob/6718f0a5eeaddd9b0347cd18b4ff9f2de48e6fea/README.md"
+          ]
+        },
+        {
+          "role": "business",
+          "name": "S.EE managed service",
+          "status": "unknown",
+          "monthlyPrice": null,
+          "annualPrice": null,
+          "oneTimePrice": null,
+          "currency": "USD",
+          "unit": "account",
+          "minimumQuantity": null,
+          "scope": "separate managed service",
+          "notes": "README points business needs to S.EE; the page shows a monthly plan list loaded by script and structured data hinting from USD 5.99 a month. Not confirmed as Sink hosting.",
+          "sources": [
+            "https://s.ee/"
+          ]
+        },
+        {
+          "role": "enterprise",
+          "name": null,
+          "status": "not-offered",
+          "monthlyPrice": null,
+          "annualPrice": null,
+          "oneTimePrice": null,
+          "currency": "USD",
+          "unit": "organization",
+          "minimumQuantity": null,
+          "scope": "none identified",
+          "notes": "No enterprise edition identified.",
+          "sources": [
+            "https://github.com/miantiao-me/Sink/blob/6718f0a5eeaddd9b0347cd18b4ff9f2de48e6fea/README.md"
+          ]
+        }
+      ],
+      "moats": [
+        {
+          "claim": "Zero-server deployment on Cloudflare with built-in analytics and an MCP endpoint, but tied to Cloudflare and aimed at individuals and small teams.",
+          "basis": "assessment",
+          "sources": [
+            "https://github.com/miantiao-me/Sink/blob/6718f0a5eeaddd9b0347cd18b4ff9f2de48e6fea/README.md"
+          ]
+        }
+      ],
+      "productReasons": [
+        {
+          "claim": "Near-real-time analytics, device and country routing, passwords, expiry and QR codes with a one-token dashboard.",
+          "basis": "assessment",
+          "sources": [
+            "https://github.com/miantiao-me/Sink/blob/6718f0a5eeaddd9b0347cd18b4ff9f2de48e6fea/README.md"
+          ]
+        },
+        {
+          "claim": "Serverless deployment through Cloudflare Workers Git integration with D1 and KV, no VM to patch.",
+          "basis": "assessment",
+          "sources": [
+            "https://docs.sink.cool/"
+          ]
+        },
+        {
+          "claim": "JSON import and export and CSV analytics export ease moving links in and out.",
+          "basis": "assessment",
+          "sources": [
+            "https://github.com/miantiao-me/Sink/blob/6718f0a5eeaddd9b0347cd18b4ff9f2de48e6fea/README.md"
+          ]
+        }
+      ],
+      "alternativeDetails": {
+        "sponsorship": {
+          "status": "none-found",
+          "organizations": [],
+          "notes": "README credits Cloudflare, NuxtHub and design templates, which are acknowledgements, not sponsorship; GitHub Sponsors link for the author.",
+          "sources": [
+            "https://github.com/miantiao-me/Sink/blob/6718f0a5eeaddd9b0347cd18b4ff9f2de48e6fea/README.md"
+          ]
+        },
+        "selfHosting": {
+          "mode": "server",
+          "requirements": [
+            {
+              "component": "Cloudflare account (Workers or Pages)",
+              "necessity": "required",
+              "group": null,
+              "condition": "Hosting",
+              "notes": "Workers recommended; Pages deprecated.",
+              "sources": [
+                "https://docs.sink.cool/",
+                "https://github.com/miantiao-me/Sink/blob/6718f0a5eeaddd9b0347cd18b4ff9f2de48e6fea/README.md"
+              ]
+            },
+            {
+              "component": "Cloudflare D1",
+              "necessity": "required",
+              "group": null,
+              "condition": "Authoritative link store",
+              "notes": "Binding DB.",
+              "sources": [
+                "https://docs.sink.cool/",
+                "https://github.com/miantiao-me/Sink/blob/6718f0a5eeaddd9b0347cd18b4ff9f2de48e6fea/README.md"
+              ]
+            },
+            {
+              "component": "Cloudflare Workers KV",
+              "necessity": "required",
+              "group": null,
+              "condition": "Read cache for redirects",
+              "notes": "Binding KV.",
+              "sources": [
+                "https://docs.sink.cool/",
+                "https://github.com/miantiao-me/Sink/blob/6718f0a5eeaddd9b0347cd18b4ff9f2de48e6fea/README.md"
+              ]
+            },
+            {
+              "component": "Cloudflare Analytics Engine",
+              "necessity": "optional",
+              "group": null,
+              "condition": "Visit statistics",
+              "notes": "Recommended; links work without it. Needs an account API token to read.",
+              "sources": [
+                "https://docs.sink.cool/",
+                "https://github.com/miantiao-me/Sink/blob/6718f0a5eeaddd9b0347cd18b4ff9f2de48e6fea/README.md"
+              ]
+            },
+            {
+              "component": "Cloudflare R2",
+              "necessity": "optional",
+              "group": null,
+              "condition": "Backups and social images",
+              "notes": "Optional.",
+              "sources": [
+                "https://docs.sink.cool/",
+                "https://github.com/miantiao-me/Sink/blob/6718f0a5eeaddd9b0347cd18b4ff9f2de48e6fea/README.md"
+              ]
+            },
+            {
+              "component": "Cloudflare Workers AI",
+              "necessity": "optional",
+              "group": null,
+              "condition": "Slug and metadata suggestions",
+              "notes": "Optional.",
+              "sources": [
+                "https://docs.sink.cool/",
+                "https://github.com/miantiao-me/Sink/blob/6718f0a5eeaddd9b0347cd18b4ff9f2de48e6fea/README.md"
+              ]
+            },
+            {
+              "component": "Node.js and pnpm",
+              "necessity": "conditional",
+              "group": null,
+              "condition": "Build and CLI deploy",
+              "notes": "pnpm build and pnpm deploy:worker through Workers Builds.",
+              "sources": [
+                "https://docs.sink.cool/",
+                "https://github.com/miantiao-me/Sink/blob/6718f0a5eeaddd9b0347cd18b4ff9f2de48e6fea/README.md"
+              ]
+            }
+          ],
+          "resources": {
+            "cpu": null,
+            "memory": null,
+            "storage": null,
+            "os": null,
+            "notes": "Serverless; limits come from the Cloudflare plan.",
+            "sources": [
+              "https://docs.sink.cool/",
+              "https://github.com/miantiao-me/Sink/blob/6718f0a5eeaddd9b0347cd18b4ff9f2de48e6fea/README.md"
+            ]
+          },
+          "notes": "Deployment is by forking the repository and connecting Workers Builds; a single NUXT_SITE_TOKEN secret protects the dashboard and API. Not executed.",
+          "sources": [
+            "https://docs.sink.cool/",
+            "https://github.com/miantiao-me/Sink/blob/6718f0a5eeaddd9b0347cd18b4ff9f2de48e6fea/README.md"
+          ]
+        },
+        "oneClickInstall": {
+          "status": "none-found",
+          "options": [],
+          "notes": "Git-integration deployment steps documented; no deploy button or marketplace listing found in the README or Workers guide.",
+          "sources": [
+            "https://docs.sink.cool/",
+            "https://github.com/miantiao-me/Sink/blob/6718f0a5eeaddd9b0347cd18b4ff9f2de48e6fea/README.md"
           ],
           "hasVerifiedOneClick": false
         }
@@ -49080,6 +50651,147 @@
           "hasVerifiedOneClick": false
         }
       }
+    }
+  },
+  {
+    "id": "tinyurl",
+    "name": "TinyURL",
+    "url": "https://tinyurl.com",
+    "categories": [
+      "url-shortening"
+    ],
+    "kind": "paid",
+    "pricing": {
+      "model": "mixed",
+      "entryAmount": 9,
+      "currency": "USD",
+      "period": "month",
+      "unit": "account",
+      "billing": "annual",
+      "note": "Pro USD 9 a month on annual billing (USD 108 a year) or USD 11 monthly: 125 links a month with extra links at USD 1.50 per 10, unlimited tracked clicks, 3 branded domains. Bulk 50K USD 69 annual or USD 83 monthly. Enterprise quote, starts at USD 3,999 a year. A 40 percent first-year promotion was excluded.",
+      "source": "https://tinyurl.com/app/pricing"
+    },
+    "profile": {
+      "id": "tinyurl",
+      "checkedAt": "2026-11-30",
+      "organization": {
+        "name": "TinyURL LLC",
+        "kind": "business",
+        "foundedYear": 2002,
+        "ageBasis": "product-launched",
+        "ownership": "private",
+        "parent": null,
+        "stockSymbols": [],
+        "funding": "unknown",
+        "investors": [],
+        "notes": "Service launched in January 2002 by Kevin Gilbertson; Wikipedia lists TinyURL LLC as owner and mentions no ownership change. No funding information found. Dated from product launch, not incorporation.",
+        "sources": [
+          "https://en.wikipedia.org/wiki/TinyURL",
+          "https://tinyurl.com/app/pricing"
+        ],
+        "yearsActive": 24,
+        "yearsInBusiness": null
+      },
+      "pricingTiers": [
+        {
+          "role": "entry",
+          "name": "Pro",
+          "status": "published",
+          "monthlyPrice": 11,
+          "annualPrice": 108,
+          "oneTimePrice": null,
+          "currency": "USD",
+          "unit": "account (125 links a month)",
+          "minimumQuantity": null,
+          "scope": "vendor commercial cloud",
+          "notes": "Annual list USD 9 a month (USD 108 a year) or USD 11 monthly: 125 links a month, extra links USD 1.50 per 10, unlimited tracked clicks, 3 branded domains. A 40 percent first-year promotion was shown and excluded. Free plan: 30 links a month, 1 domain.",
+          "sources": [
+            "https://tinyurl.com/app/pricing"
+          ]
+        },
+        {
+          "role": "popular",
+          "name": null,
+          "status": "unknown",
+          "monthlyPrice": null,
+          "annualPrice": null,
+          "oneTimePrice": null,
+          "currency": "USD",
+          "unit": "account",
+          "minimumQuantity": null,
+          "scope": "vendor commercial cloud",
+          "notes": "No plan is marked as recommended or most popular on the pricing page.",
+          "sources": [
+            "https://tinyurl.com/app/pricing"
+          ]
+        },
+        {
+          "role": "business",
+          "name": "Bulk 50K",
+          "status": "published",
+          "monthlyPrice": 83,
+          "annualPrice": 828,
+          "oneTimePrice": null,
+          "currency": "USD",
+          "unit": "account (50,000 links a month)",
+          "minimumQuantity": null,
+          "scope": "vendor commercial cloud",
+          "notes": "USD 69 a month annual list (USD 828 a year) or USD 83 monthly: 50,000 links and 50,000 tracked clicks a month, overage USD 2 per 1,000 links and USD 0.60 per 1,000 clicks, 3 branded domains.",
+          "sources": [
+            "https://tinyurl.com/app/pricing"
+          ]
+        },
+        {
+          "role": "enterprise",
+          "name": "Enterprise",
+          "status": "quote",
+          "monthlyPrice": null,
+          "annualPrice": null,
+          "oneTimePrice": null,
+          "currency": "USD",
+          "unit": "organization",
+          "minimumQuantity": null,
+          "scope": "vendor commercial cloud",
+          "notes": "Custom plan; page states it starts at USD 3,999 a year. Quoted base stays null. 99.9% SLA, compliance solutions, dedicated account manager.",
+          "sources": [
+            "https://tinyurl.com/app/pricing"
+          ]
+        }
+      ],
+      "moats": [
+        {
+          "claim": "Oldest and most widely recognised short-link domain, with a free tier; premium branded domains and bulk creation are sold in volume steps.",
+          "basis": "assessment",
+          "sources": [
+            "https://en.wikipedia.org/wiki/TinyURL",
+            "https://tinyurl.com/app/pricing"
+          ]
+        }
+      ],
+      "productReasons": [
+        {
+          "claim": "Simple volume-based pricing: Pro for branded links with unlimited tracked clicks, Bulk 50K for programmatic volume.",
+          "basis": "assessment",
+          "sources": [
+            "https://tinyurl.com/app/pricing"
+          ]
+        },
+        {
+          "claim": "Two years of link analytics history with referrer, geography, device and browser breakdowns on paid plans.",
+          "basis": "assessment",
+          "sources": [
+            "https://tinyurl.com/app/pricing"
+          ]
+        },
+        {
+          "claim": "Enterprise tier with SLA-backed uptime, dedicated account manager and compliance support.",
+          "basis": "assessment",
+          "sources": [
+            "https://tinyurl.com/app/pricing"
+          ]
+        }
+      ],
+      "alternativeDetails": null
     }
   },
   {
@@ -54143,6 +55855,242 @@
         }
       ],
       "alternativeDetails": null
+    }
+  },
+  {
+    "id": "yourls",
+    "name": "YOURLS",
+    "url": "https://yourls.org",
+    "categories": [
+      "url-shortening"
+    ],
+    "kind": "oss",
+    "repo": "https://github.com/YOURLS/YOURLS",
+    "license": "MIT",
+    "osi": true,
+    "selfHostable": true,
+    "tier": "A",
+    "locked": [],
+    "hostedOffer": false,
+    "classificationReason": "MIT license pinned at the observed commit (copyright The YOURLS Contributors); community project with no paid edition or hosted offer found. Core is a single-instance shortener with stats, an API and a plugin system; capabilities such as QR codes, multiple domains or teams depend on plugins or are not documented in core.",
+    "sources": {
+      "license": "https://github.com/YOURLS/YOURLS/blob/84f9ac0b91b5c987bf4cd87da458556904f8a4dd/LICENSE",
+      "features": "https://yourls.org/",
+      "hosting": "https://yourls.org/docs/"
+    },
+    "health": {
+      "archived": false,
+      "disabled": false,
+      "pushedAt": "2026-11-29T14:26:34Z",
+      "lastRelease": "1.10.6",
+      "lastReleaseAt": "2026-08-30T08:24:15Z",
+      "commit": "84f9ac0b91b5c987bf4cd87da458556904f8a4dd",
+      "checkedAt": "2026-11-30",
+      "source": "https://api.github.com/repos/YOURLS/YOURLS",
+      "rsx": "Quick analysis: 6.6/10; balanced policy passed. Automated repository signals; not a version-specific security audit.",
+      "lastCommitAt": "2026-11-29T14:26:31Z",
+      "releaseSource": "https://github.com/YOURLS/YOURLS/releases/tag/1.10.6"
+    },
+    "profile": {
+      "id": "yourls",
+      "checkedAt": "2026-11-30",
+      "organization": {
+        "name": "The YOURLS Contributors",
+        "kind": "community",
+        "foundedYear": 2009,
+        "ageBasis": "project-started",
+        "ownership": "community",
+        "parent": null,
+        "stockSymbols": [],
+        "funding": "not-applicable",
+        "investors": [],
+        "notes": "LICENSE copyright 2009-present The YOURLS Contributors; the GitHub organization repository was created 2012-08-22, so 2009 comes from the license notice. Backers and sponsors donate through Open Collective; no investors.",
+        "sources": [
+          "https://github.com/YOURLS/YOURLS/blob/84f9ac0b91b5c987bf4cd87da458556904f8a4dd/LICENSE",
+          "https://yourls.org/"
+        ],
+        "yearsActive": 17,
+        "yearsInBusiness": null
+      },
+      "pricingTiers": [
+        {
+          "role": "entry",
+          "name": "Self-hosted (MIT)",
+          "status": "free",
+          "monthlyPrice": 0,
+          "annualPrice": null,
+          "oneTimePrice": null,
+          "currency": "USD",
+          "unit": "site",
+          "minimumQuantity": null,
+          "scope": "free self-hosted",
+          "notes": "No license cost; operator provides web server, PHP and MySQL.",
+          "sources": [
+            "https://github.com/YOURLS/YOURLS/blob/84f9ac0b91b5c987bf4cd87da458556904f8a4dd/LICENSE"
+          ]
+        },
+        {
+          "role": "popular",
+          "name": null,
+          "status": "not-offered",
+          "monthlyPrice": null,
+          "annualPrice": null,
+          "oneTimePrice": null,
+          "currency": "USD",
+          "unit": "organization",
+          "minimumQuantity": null,
+          "scope": "none identified",
+          "notes": "No hosted or paid edition identified.",
+          "sources": [
+            "https://yourls.org/"
+          ]
+        },
+        {
+          "role": "business",
+          "name": null,
+          "status": "not-offered",
+          "monthlyPrice": null,
+          "annualPrice": null,
+          "oneTimePrice": null,
+          "currency": "USD",
+          "unit": "organization",
+          "minimumQuantity": null,
+          "scope": "none identified",
+          "notes": "No paid edition identified.",
+          "sources": [
+            "https://yourls.org/"
+          ]
+        },
+        {
+          "role": "enterprise",
+          "name": null,
+          "status": "not-offered",
+          "monthlyPrice": null,
+          "annualPrice": null,
+          "oneTimePrice": null,
+          "currency": "USD",
+          "unit": "organization",
+          "minimumQuantity": null,
+          "scope": "none identified",
+          "notes": "No enterprise edition or paid support identified.",
+          "sources": [
+            "https://yourls.org/"
+          ]
+        }
+      ],
+      "moats": [
+        {
+          "claim": "Longest-running option here (license from 2009) with a large plugin ecosystem and about 12,000 stars, so most one-off needs have a community plugin.",
+          "basis": "assessment",
+          "sources": [
+            "https://yourls.org/",
+            "https://github.com/YOURLS/YOURLS"
+          ]
+        }
+      ],
+      "productReasons": [
+        {
+          "claim": "Runs on ordinary PHP and MySQL shared hosting; no container or cloud account needed.",
+          "basis": "assessment",
+          "sources": [
+            "https://yourls.org/docs/"
+          ]
+        },
+        {
+          "claim": "Historical click reports with referrers and geolocation, plus a developer API.",
+          "basis": "assessment",
+          "sources": [
+            "https://yourls.org/"
+          ]
+        },
+        {
+          "claim": "Plugin architecture extends the core without forking.",
+          "basis": "assessment",
+          "sources": [
+            "https://yourls.org/"
+          ]
+        }
+      ],
+      "alternativeDetails": {
+        "sponsorship": {
+          "status": "unknown",
+          "organizations": [],
+          "notes": "Website lists Featured Sponsors and Open Collective donors, but company names were not enumerated in the reviewed text; README only shows avatar images. Not proof none exist.",
+          "sources": [
+            "https://yourls.org/",
+            "https://github.com/YOURLS/YOURLS/blob/84f9ac0b91b5c987bf4cd87da458556904f8a4dd/README.md"
+          ]
+        },
+        "selfHosting": {
+          "mode": "server",
+          "requirements": [
+            {
+              "component": "Apache 2.4 or newer with mod_rewrite",
+              "necessity": "required",
+              "group": null,
+              "condition": "Web server",
+              "notes": "Documentation requirement.",
+              "sources": [
+                "https://yourls.org/docs/"
+              ]
+            },
+            {
+              "component": "PHP 8.1 or newer",
+              "necessity": "required",
+              "group": null,
+              "condition": "Runtime",
+              "notes": "cURL extension needed for the API.",
+              "sources": [
+                "https://yourls.org/docs/"
+              ]
+            },
+            {
+              "component": "MySQL 5.5+ or MariaDB 10.0+",
+              "necessity": "one-of",
+              "group": "database",
+              "condition": "Database",
+              "notes": "Only these engines are listed.",
+              "sources": [
+                "https://yourls.org/docs/"
+              ]
+            },
+            {
+              "component": "HTTPS",
+              "necessity": "optional",
+              "group": null,
+              "condition": "Transport security",
+              "notes": "Recommended by documentation.",
+              "sources": [
+                "https://yourls.org/docs/"
+              ]
+            }
+          ],
+          "resources": {
+            "cpu": null,
+            "memory": null,
+            "storage": null,
+            "os": null,
+            "notes": "No hardware minimum found.",
+            "sources": [
+              "https://yourls.org/docs/"
+            ]
+          },
+          "notes": "Manual install: upload files, edit user/config.php, run the web installer. Config-file users share one credential store; multi-user, domains and QR depend on plugins not evaluated. Not executed.",
+          "sources": [
+            "https://yourls.org/docs/",
+            "https://github.com/YOURLS/YOURLS/blob/84f9ac0b91b5c987bf4cd87da458556904f8a4dd/readme.html"
+          ]
+        },
+        "oneClickInstall": {
+          "status": "none-found",
+          "options": [],
+          "notes": "No first-party one-click or container option found in the reviewed documentation pages; a Docker Hub library image was not checked.",
+          "sources": [
+            "https://yourls.org/docs/"
+          ],
+          "hasVerifiedOneClick": false
+        }
+      }
     }
   },
   {

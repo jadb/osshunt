@@ -2,7 +2,7 @@
 
 A sourced seed for discovering open-source alternatives to software businesses pay for.
 
-49 categories, ordered by estimated potential business audience. 99 paid incumbents, 115 identified OSS alternatives, 19 separately labelled source-available/unresolved candidates, 216 explicit many-to-many mappings. Checked 2026-10-21; document sharing and data rooms added 2026-11-30.
+50 categories, ordered by estimated potential business audience. 103 paid incumbents, 120 identified OSS alternatives, 19 separately labelled source-available/unresolved candidates, 227 explicit many-to-many mappings. Checked 2026-10-21; document sharing and data rooms and URL shortening and branded links added 2026-11-30.
 
 - [Browse every category and candidate](docs/catalog.md)
 - [The second 24 categories — completed](docs/next-24.md)
@@ -19,13 +19,13 @@ Audience positions are editorial reach estimates, not measured market-size count
 
 ## Product profiles
 
-All 233 catalog products researched as of 2026-11-30, including 134 alternative candidates. [Browse profiles](docs/product-profiles.md), [field definitions and limits](docs/product-profile-methodology.md), [coverage manifest](research/enrichment-manifest.json). Profiles include four pricing roles, ownership/funding/history, investors, product reasons and moat assessments. Alternative profiles add sponsors, deployment requirements and installation shortcuts. 5,509 dated profile claims and per-product command/website audits retained. Unknowns stay explicit.
+All 242 catalog products researched as of 2026-11-30, including 139 alternative candidates. [Browse profiles](docs/product-profiles.md), [field definitions and limits](docs/product-profile-methodology.md), [coverage manifest](research/enrichment-manifest.json). Profiles include four pricing roles, ownership/funding/history, investors, product reasons and moat assessments. Alternative profiles add sponsors, deployment requirements and installation shortcuts. 5,559 dated profile claims and per-product command/website audits retained. Unknowns stay explicit.
 
 ## Data
 
 `data/collections/categories.json`, `products.json`, `alternatives.json`: sorted arrays with stable IDs and adjacent generated JSON Schemas. Shared zod factories, reusable object loaders, RFC 7386 overrides and an Astro consumption example included. Snapshots build offline.
 
-Reviewed category inputs and uncertainty notes: `research/categories/`. Portable chronological command/website audits: `research/audits/`. Captured repository evidence: `research/github/`, `research/gitlab/`, `research/rsx/`; request log: `research/github-commands.jsonl`. Claim ledgers: `research/claims/` — 461 dated claims (second batch and document sharing) with page locators and evidence. Exact machine-local transcripts stay local; published paths are normalized.
+Reviewed category inputs and uncertainty notes: `research/categories/`. Portable chronological command/website audits: `research/audits/`. Captured repository evidence: `research/github/`, `research/gitlab/`, `research/rsx/`; request log: `research/github-commands.jsonl`. Claim ledgers: `research/claims/` — 489 dated claims (second batch, document sharing and URL shortening) with page locators and evidence. Exact machine-local transcripts stay local; published paths are normalized.
 
 Website claims retain source URLs and decisions; second-batch claims also retain structured locators and evidence. Not every live pricing/edition page is archived as a replayable body. Repository license evidence is pinned where available. [Known evidence improvements](docs/research-workflow.md#evidence-improvements-still-needed).
 
@@ -55,7 +55,7 @@ npm run history:serve
 # Open http://127.0.0.1:4173
 ```
 
-Gallery for all 233 products and alternatives. Existing Internet Archive screenshot images only, actual dates at least 30 days apart, playback, stepping, scrubbing, speed and archive links. Initial history discovery on first visit; immutable image copies on demand. Shared persisted checks prevent repeated archive requests within 30 days, including failed checks. Local cache survives server restarts in `.local/history/`. [Operation, embedding and Cloudflare setup](docs/website-history.md).
+Gallery for all 242 products and alternatives. Existing Internet Archive screenshot images only, actual dates at least 30 days apart, playback, stepping, scrubbing, speed and archive links. Initial history discovery on first visit; immutable image copies on demand. Shared persisted checks prevent repeated archive requests within 30 days, including failed checks. Local cache survives server restarts in `.local/history/`. [Operation, embedding and Cloudflare setup](docs/website-history.md).
 
 The gallery and iframe also include an independent pricing timeline. Archived HTML proposes plans, exact prices, billing terms and feature limits; only explicitly confirmed observations publish. Pricing uses six calendar months independently of images. Ten-tool verification produced eight reviewed observations (32 plans): three have matching landing/pricing archive digests; five retain an explicit legacy integrity qualification. Slack and Linear remain gaps. [Review workflow and coverage](docs/pricing-history.md).
 

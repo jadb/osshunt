@@ -19,12 +19,12 @@ Completed additions from the original next-24 research list. Global reach positi
 | 30 | [Diagramming](categories/diagramming.md) | Lucidchart, Microsoft Visio | draw.io **A** · Mermaid **A** |
 | 31 | [Video editing](categories/video-editing.md) | Adobe Premiere Pro, Final Cut Pro | Kdenlive **A** · Shotcut **A** |
 | 32 | [Social publishing](categories/social-publishing.md) | Buffer, Hootsuite | Mixpost Lite **C** · Postiz **C** |
-| 37 | [Telephony](categories/telephony.md) | Aircall, RingCentral RingEX | Asterisk **C** · FreeSWITCH **C** |
-| 38 | [Digital Asset Management](categories/digital-assets.md) | Brandfolder, Bynder | Phraseanet **A** · ResourceSpace **U** |
-| 39 | [Business intelligence](categories/business-intelligence.md) | Looker, Metabase Pro, Power BI, Tableau | Apache Superset **A** · Metabase Open Source Edition **C** |
-| 40 | [Recruiting and applicant tracking](categories/recruiting.md) | Greenhouse, Lever | Frappe HR **A** · OpenCATS **S** |
-| 41 | [Business email hosting](categories/email-hosting.md) | Fastmail Business, Google Workspace, Microsoft 365, Zoho Mail | mailcow: dockerized **A** · Stalwart Community **C** |
-| 43 | [VPN and private network access](categories/vpn-access.md) | Cloudflare Access, Tailscale | Headscale **A** · NetBird Community Edition **B** |
-| 44 | [IT asset management](categories/it-assets.md) | Freshservice IT Asset Management, Lansweeper | Snipe-IT **A** · GLPI **C** |
-| 48 | [API clients and testing](categories/api-testing.md) | Insomnia paid plans, Postman | Hoppscotch Community Edition **B** · Bruno **C** |
-| 49 | [Search infrastructure](categories/search-infrastructure.md) | Algolia, Elastic Cloud | OpenSearch **A** · Typesense **C** |
+| 38 | [Telephony](categories/telephony.md) | Aircall, RingCentral RingEX | Asterisk **C** · FreeSWITCH **C** |
+| 39 | [Digital Asset Management](categories/digital-assets.md) | Brandfolder, Bynder | Phraseanet **A** · ResourceSpace **U** |
+| 40 | [Business intelligence](categories/business-intelligence.md) | Looker, Metabase Pro, Power BI, Tableau | Apache Superset **A** · Metabase Open Source Edition **C** |
+| 41 | [Recruiting and applicant tracking](categories/recruiting.md) | Greenhouse, Lever | Frappe HR **A** · OpenCATS **S** |
+| 42 | [Business email hosting](categories/email-hosting.md) | Fastmail Business, Google Workspace, Microsoft 365, Zoho Mail | mailcow: dockerized **A** · Stalwart Community **C** |
+| 44 | [VPN and private network access](categories/vpn-access.md) | Cloudflare Access, Tailscale | Headscale **A** · NetBird Community Edition **B** |
+| 45 | [IT asset management](categories/it-assets.md) | Freshservice IT Asset Management, Lansweeper | Snipe-IT **A** · GLPI **C** |
+| 49 | [API clients and testing](categories/api-testing.md) | Insomnia paid plans, Postman | Hoppscotch Community Edition **B** · Bruno **C** |
+| 50 | [Search infrastructure](categories/search-infrastructure.md) | Algolia, Elastic Cloud | OpenSearch **A** · Typesense **C** |

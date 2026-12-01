@@ -31,6 +31,7 @@ Sourced organization history, ownership, funding, investors and pricing; product
 | [Baserow Open Source Edition](products/baserow.md) | Baserow | private | funded | 2020 | company-founded |
 | [BigBlueButton](products/bigbluebutton.md) | BigBlueButton project | community | unknown | 2007 | project-started |
 | [BigCommerce](products/bigcommerce.md) | BigCommerce; Commerce.com, Inc. | public | funded | 2009 | product-launched |
+| [Bitly](products/bitly.md) | Bitly, Inc. | private | funded | 2008 | company-founded |
 | [Bitwarden](products/bitwarden.md) | Bitwarden, Inc. | private | funded | 2016 | company-founded |
 | [BookStack](products/bookstack.md) | Dan Brown / BookStack contributors | individual | bootstrapped | 2015 | project-started |
 | [BorgBackup](products/borgbackup.md) | The Borg Collective / BorgBackup project | community | not-applicable | 2015 | project-started |
@@ -65,6 +66,7 @@ Sourced organization history, ownership, funding, investors and pricing; product
 | [draw.io](products/drawio.md) | draw.io Ltd and draw.io AG | private | unknown | unknown | unknown |
 | [Dropbox](products/dropbox.md) | Dropbox, Inc. | public | funded | 2007 | company-founded |
 | [Drupal](products/drupal.md) | Drupal project; Drupal Association supporting nonprofit | community | not-applicable | 2001 | project-started |
+| [Dub](products/dub.md) | Dub Technologies, Inc. | private | funded | 2022 | project-started |
 | [Easy!Appointments](products/easyappointments.md) | Alex Tselegidis / AT Software Development Agency | individual | unknown | 2013 | project-started |
 | [Elastic Cloud](products/elastic-cloud.md) | Elastic N.V. | public | funded | 2012 | company-founded |
 | [Element Server Suite Community](products/element.md) | Element | unknown | funded | 2017 | company-founded |
@@ -114,6 +116,7 @@ Sourced organization history, ownership, funding, investors and pricing; product
 | [Kimai](products/kimai.md) | Kevin Papst / Kimai business | individual | bootstrapped | 2018 | company-founded |
 | [Kopia](products/kopia.md) | Kopia project | community | unknown | unknown | unknown |
 | [Krita](products/krita.md) | Krita Foundation | nonprofit | not-applicable | 2012 | company-founded |
+| [Kutt](products/kutt.md) | Kutt (thedevs-network) | community | unknown | 2018 | project-started |
 | [Lansweeper](products/lansweeper.md) | Lansweeper NV | private | funded | 2004 | company-founded |
 | [Lever](products/lever.md) | Lever / Employ Inc. | private | funded | 2012 | company-founded |
 | [LimeSurvey Community Edition](products/limesurvey.md) | LimeSurvey GmbH | private | unknown | unknown | unknown |
@@ -180,6 +183,7 @@ Sourced organization history, ownership, funding, investors and pricing; product
 | [PrestaShop](products/prestashop.md) | PrestaShop SA | public-subsidiary | funded | 2007 | company-founded |
 | [ProjectSend](products/projectsend.md) | ProjectSend project / Gallifrey AI Inc. | private | unknown | 2011 | project-started |
 | [QuickBooks Online](products/quickbooks-online.md) | Intuit Inc. | public | funded | 1983 | company-founded |
+| [Rebrandly](products/rebrandly.md) | Rebrandly (Radiate) | private | funded | unknown | unknown |
 | [ResourceSpace](products/resourcespace.md) | Montala Limited / ResourceSpace project | private | unknown | 2006 | project-started |
 | [restic](products/restic.md) | restic project | community | unknown | unknown | unknown |
 | [Retool](products/retool.md) | Retool, Inc. | private | funded | 2017 | company-founded |
@@ -191,8 +195,11 @@ Sourced organization history, ownership, funding, investors and pricing; product
 | [Screenity](products/screenity.md) | Alyssa X / Screenity | individual | unknown | unknown | unknown |
 | [Seafile Community Edition](products/seafile.md) | Seafile Ltd. / SeaCloud Labs Pte. Ltd. | private | unknown | 2012 | company-founded |
 | [Sentry](products/sentry.md) | Sentry | private | funded | unknown | unknown |
+| [Shlink](products/shlink.md) | Alejandro Celaya (Shlink) | individual | not-applicable | 2016 | project-started |
 | [Shopify](products/shopify.md) | Shopify Inc. | public | funded | 2006 | company-founded |
+| [Short.io](products/short-io.md) | Short.cm Inc. (Short.io) | unknown | unknown | unknown | unknown |
 | [Shotcut](products/shotcut.md) | Meltytech, LLC | private | unknown | unknown | unknown |
+| [Sink](products/sink.md) | miantiao-me (Sink) | individual | not-applicable | 2024 | project-started |
 | [Slack](products/slack.md) | Slack (Salesforce) | public-subsidiary | funded | 2014 | product-launched |
 | [Smallpdf](products/smallpdf.md) | Smallpdf AG | unknown | unknown | 2013 | company-founded |
 | [Snipe-IT](products/snipe-it.md) | Grokability, Inc. | private | unknown | 2013 | project-started |
@@ -209,6 +216,7 @@ Sourced organization history, ownership, funding, investors and pricing; product
 | [TalentLMS](products/talentlms.md) | Epignosis | private | funded | 2012 | company-founded |
 | [Teable Community](products/teable.md) | Teable AI, Inc. | private | funded | unknown | unknown |
 | [Thunderbird](products/thunderbird.md) | Thunderbird / MZLA Technologies Corporation | private | unknown | 2003 | project-started |
+| [TinyURL](products/tinyurl.md) | TinyURL LLC | private | unknown | 2002 | product-launched |
 | [tldraw SDK](products/tldraw.md) | tldraw | private | funded | 2021 | project-started |
 | [Toggl Track](products/toggl-track.md) | Toggl | private | bootstrapped | 2006 | company-founded |
 | [ToolJet](products/tooljet.md) | ToolJet Solutions Inc. | private | funded | 2021 | product-launched |
@@ -230,6 +238,7 @@ Sourced organization history, ownership, funding, investors and pricing; product
 | [WooCommerce](products/woocommerce.md) | Woo; Automattic Inc. | private | funded | 2008 | company-founded |
 | [WordPress](products/wordpress.md) | WordPress open-source project | community | not-applicable | 2003 | project-started |
 | [Xero](products/xero.md) | Xero Limited | public | funded | 2006 | company-founded |
+| [YOURLS](products/yourls.md) | The YOURLS Contributors | community | not-applicable | 2009 | project-started |
 | [Zammad](products/zammad.md) | Zammad Foundation; commercial development by Zammad GmbH | nonprofit | unknown | 2014 | company-founded |
 | [Zapier](products/zapier.md) | Zapier, Inc. | private | funded | 2011 | company-founded |
 | [Zendesk](products/zendesk.md) | Zendesk, Inc. | private | funded | 2007 | company-founded |

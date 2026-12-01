@@ -1,0 +1,198 @@
+{
+  "id": "yourls",
+  "checkedAt": "2026-11-30",
+  "organization": {
+    "name": "The YOURLS Contributors",
+    "kind": "community",
+    "foundedYear": 2009,
+    "ageBasis": "project-started",
+    "ownership": "community",
+    "parent": null,
+    "stockSymbols": [],
+    "funding": "not-applicable",
+    "investors": [],
+    "notes": "LICENSE copyright 2009-present The YOURLS Contributors; the GitHub organization repository was created 2012-08-22, so 2009 comes from the license notice. Backers and sponsors donate through Open Collective; no investors.",
+    "sources": [
+      "https://github.com/YOURLS/YOURLS/blob/84f9ac0b91b5c987bf4cd87da458556904f8a4dd/LICENSE",
+      "https://yourls.org/"
+    ]
+  },
+  "pricingTiers": [
+    {
+      "role": "entry",
+      "name": "Self-hosted (MIT)",
+      "status": "free",
+      "monthlyPrice": 0,
+      "annualPrice": null,
+      "oneTimePrice": null,
+      "currency": "USD",
+      "unit": "site",
+      "minimumQuantity": null,
+      "scope": "free self-hosted",
+      "notes": "No license cost; operator provides web server, PHP and MySQL.",
+      "sources": [
+        "https://github.com/YOURLS/YOURLS/blob/84f9ac0b91b5c987bf4cd87da458556904f8a4dd/LICENSE"
+      ]
+    },
+    {
+      "role": "popular",
+      "name": null,
+      "status": "not-offered",
+      "monthlyPrice": null,
+      "annualPrice": null,
+      "oneTimePrice": null,
+      "currency": "USD",
+      "unit": "organization",
+      "minimumQuantity": null,
+      "scope": "none identified",
+      "notes": "No hosted or paid edition identified.",
+      "sources": [
+        "https://yourls.org/"
+      ]
+    },
+    {
+      "role": "business",
+      "name": null,
+      "status": "not-offered",
+      "monthlyPrice": null,
+      "annualPrice": null,
+      "oneTimePrice": null,
+      "currency": "USD",
+      "unit": "organization",
+      "minimumQuantity": null,
+      "scope": "none identified",
+      "notes": "No paid edition identified.",
+      "sources": [
+        "https://yourls.org/"
+      ]
+    },
+    {
+      "role": "enterprise",
+      "name": null,
+      "status": "not-offered",
+      "monthlyPrice": null,
+      "annualPrice": null,
+      "oneTimePrice": null,
+      "currency": "USD",
+      "unit": "organization",
+      "minimumQuantity": null,
+      "scope": "none identified",
+      "notes": "No enterprise edition or paid support identified.",
+      "sources": [
+        "https://yourls.org/"
+      ]
+    }
+  ],
+  "moats": [
+    {
+      "claim": "Longest-running option here (license from 2009) with a large plugin ecosystem and about 12,000 stars, so most one-off needs have a community plugin.",
+      "basis": "assessment",
+      "sources": [
+        "https://yourls.org/",
+        "https://github.com/YOURLS/YOURLS"
+      ]
+    }
+  ],
+  "productReasons": [
+    {
+      "claim": "Runs on ordinary PHP and MySQL shared hosting; no container or cloud account needed.",
+      "basis": "assessment",
+      "sources": [
+        "https://yourls.org/docs/"
+      ]
+    },
+    {
+      "claim": "Historical click reports with referrers and geolocation, plus a developer API.",
+      "basis": "assessment",
+      "sources": [
+        "https://yourls.org/"
+      ]
+    },
+    {
+      "claim": "Plugin architecture extends the core without forking.",
+      "basis": "assessment",
+      "sources": [
+        "https://yourls.org/"
+      ]
+    }
+  ],
+  "alternativeDetails": {
+    "sponsorship": {
+      "status": "unknown",
+      "organizations": [],
+      "notes": "Website lists Featured Sponsors and Open Collective donors, but company names were not enumerated in the reviewed text; README only shows avatar images. Not proof none exist.",
+      "sources": [
+        "https://yourls.org/",
+        "https://github.com/YOURLS/YOURLS/blob/84f9ac0b91b5c987bf4cd87da458556904f8a4dd/README.md"
+      ]
+    },
+    "selfHosting": {
+      "mode": "server",
+      "requirements": [
+        {
+          "component": "Apache 2.4 or newer with mod_rewrite",
+          "necessity": "required",
+          "group": null,
+          "condition": "Web server",
+          "notes": "Documentation requirement.",
+          "sources": [
+            "https://yourls.org/docs/"
+          ]
+        },
+        {
+          "component": "PHP 8.1 or newer",
+          "necessity": "required",
+          "group": null,
+          "condition": "Runtime",
+          "notes": "cURL extension needed for the API.",
+          "sources": [
+            "https://yourls.org/docs/"
+          ]
+        },
+        {
+          "component": "MySQL 5.5+ or MariaDB 10.0+",
+          "necessity": "one-of",
+          "group": "database",
+          "condition": "Database",
+          "notes": "Only these engines are listed.",
+          "sources": [
+            "https://yourls.org/docs/"
+          ]
+        },
+        {
+          "component": "HTTPS",
+          "necessity": "optional",
+          "group": null,
+          "condition": "Transport security",
+          "notes": "Recommended by documentation.",
+          "sources": [
+            "https://yourls.org/docs/"
+          ]
+        }
+      ],
+      "resources": {
+        "cpu": null,
+        "memory": null,
+        "storage": null,
+        "os": null,
+        "notes": "No hardware minimum found.",
+        "sources": [
+          "https://yourls.org/docs/"
+        ]
+      },
+      "notes": "Manual install: upload files, edit user/config.php, run the web installer. Config-file users share one credential store; multi-user, domains and QR depend on plugins not evaluated. Not executed.",
+      "sources": [
+        "https://yourls.org/docs/",
+        "https://github.com/YOURLS/YOURLS/blob/84f9ac0b91b5c987bf4cd87da458556904f8a4dd/readme.html"
+      ]
+    },
+    "oneClickInstall": {
+      "status": "none-found",
+      "options": [],
+      "notes": "No first-party one-click or container option found in the reviewed documentation pages; a Docker Hub library image was not checked.",
+      "sources": [
+        "https://yourls.org/docs/"
+      ]
+    }
+  }
+}

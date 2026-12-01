@@ -1,0 +1,120 @@
+{
+  "id": "tinyurl",
+  "checkedAt": "2026-11-30",
+  "organization": {
+    "name": "TinyURL LLC",
+    "kind": "business",
+    "foundedYear": 2002,
+    "ageBasis": "product-launched",
+    "ownership": "private",
+    "parent": null,
+    "stockSymbols": [],
+    "funding": "unknown",
+    "investors": [],
+    "notes": "Service launched in January 2002 by Kevin Gilbertson; Wikipedia lists TinyURL LLC as owner and mentions no ownership change. No funding information found. Dated from product launch, not incorporation.",
+    "sources": [
+      "https://en.wikipedia.org/wiki/TinyURL",
+      "https://tinyurl.com/app/pricing"
+    ]
+  },
+  "pricingTiers": [
+    {
+      "role": "entry",
+      "name": "Pro",
+      "status": "published",
+      "monthlyPrice": 11,
+      "annualPrice": 108,
+      "oneTimePrice": null,
+      "currency": "USD",
+      "unit": "account (125 links a month)",
+      "minimumQuantity": null,
+      "scope": "vendor commercial cloud",
+      "notes": "Annual list USD 9 a month (USD 108 a year) or USD 11 monthly: 125 links a month, extra links USD 1.50 per 10, unlimited tracked clicks, 3 branded domains. A 40 percent first-year promotion was shown and excluded. Free plan: 30 links a month, 1 domain.",
+      "sources": [
+        "https://tinyurl.com/app/pricing"
+      ]
+    },
+    {
+      "role": "popular",
+      "name": null,
+      "status": "unknown",
+      "monthlyPrice": null,
+      "annualPrice": null,
+      "oneTimePrice": null,
+      "currency": "USD",
+      "unit": "account",
+      "minimumQuantity": null,
+      "scope": "vendor commercial cloud",
+      "notes": "No plan is marked as recommended or most popular on the pricing page.",
+      "sources": [
+        "https://tinyurl.com/app/pricing"
+      ]
+    },
+    {
+      "role": "business",
+      "name": "Bulk 50K",
+      "status": "published",
+      "monthlyPrice": 83,
+      "annualPrice": 828,
+      "oneTimePrice": null,
+      "currency": "USD",
+      "unit": "account (50,000 links a month)",
+      "minimumQuantity": null,
+      "scope": "vendor commercial cloud",
+      "notes": "USD 69 a month annual list (USD 828 a year) or USD 83 monthly: 50,000 links and 50,000 tracked clicks a month, overage USD 2 per 1,000 links and USD 0.60 per 1,000 clicks, 3 branded domains.",
+      "sources": [
+        "https://tinyurl.com/app/pricing"
+      ]
+    },
+    {
+      "role": "enterprise",
+      "name": "Enterprise",
+      "status": "quote",
+      "monthlyPrice": null,
+      "annualPrice": null,
+      "oneTimePrice": null,
+      "currency": "USD",
+      "unit": "organization",
+      "minimumQuantity": null,
+      "scope": "vendor commercial cloud",
+      "notes": "Custom plan; page states it starts at USD 3,999 a year. Quoted base stays null. 99.9% SLA, compliance solutions, dedicated account manager.",
+      "sources": [
+        "https://tinyurl.com/app/pricing"
+      ]
+    }
+  ],
+  "moats": [
+    {
+      "claim": "Oldest and most widely recognised short-link domain, with a free tier; premium branded domains and bulk creation are sold in volume steps.",
+      "basis": "assessment",
+      "sources": [
+        "https://en.wikipedia.org/wiki/TinyURL",
+        "https://tinyurl.com/app/pricing"
+      ]
+    }
+  ],
+  "productReasons": [
+    {
+      "claim": "Simple volume-based pricing: Pro for branded links with unlimited tracked clicks, Bulk 50K for programmatic volume.",
+      "basis": "assessment",
+      "sources": [
+        "https://tinyurl.com/app/pricing"
+      ]
+    },
+    {
+      "claim": "Two years of link analytics history with referrer, geography, device and browser breakdowns on paid plans.",
+      "basis": "assessment",
+      "sources": [
+        "https://tinyurl.com/app/pricing"
+      ]
+    },
+    {
+      "claim": "Enterprise tier with SLA-backed uptime, dedicated account manager and compliance support.",
+      "basis": "assessment",
+      "sources": [
+        "https://tinyurl.com/app/pricing"
+      ]
+    }
+  ],
+  "alternativeDetails": null
+}

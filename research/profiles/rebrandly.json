@@ -1,0 +1,124 @@
+{
+  "id": "rebrandly",
+  "checkedAt": "2026-11-30",
+  "organization": {
+    "name": "Rebrandly (Radiate)",
+    "kind": "business",
+    "foundedYear": null,
+    "ageBasis": "unknown",
+    "ownership": "private",
+    "parent": "Radiate",
+    "stockSymbols": [],
+    "funding": "funded",
+    "investors": [
+      {
+        "name": "Five Elms Capital",
+        "source": "https://martechedge.com/news/intelligencebank-and-rebrandly-merge-to-form-radiate-connecting-the-content-lifecycle"
+      }
+    ],
+    "notes": "Rebrandly and IntelligenceBank announced on 2026-11-18 that they combine under a new parent, Radiate, led by former Rebrandly CEO Maria Thomas; both products continue separately. The announcement names Five Elms Capital as a shared investor; amounts and terms were not disclosed. Rebrandly founding year not found in reviewed sources.",
+    "sources": [
+      "https://martechedge.com/news/intelligencebank-and-rebrandly-merge-to-form-radiate-connecting-the-content-lifecycle",
+      "https://www.rebrandly.com/pricing"
+    ]
+  },
+  "pricingTiers": [
+    {
+      "role": "entry",
+      "name": "Essentials",
+      "status": "published",
+      "monthlyPrice": 16,
+      "annualPrice": 132,
+      "oneTimePrice": null,
+      "currency": "USD",
+      "unit": "account",
+      "minimumQuantity": null,
+      "scope": "vendor commercial cloud",
+      "notes": "USD 11 a month on annual billing (USD 132 a year) or USD 16 monthly: 250 links and 250 QR codes a month, 2 custom domains, 3 link galleries, basic audience data. Free plan: 10 links, 10 QR codes a month, 1 custom domain.",
+      "sources": [
+        "https://www.rebrandly.com/pricing"
+      ]
+    },
+    {
+      "role": "popular",
+      "name": "Professional",
+      "status": "published",
+      "monthlyPrice": 39,
+      "annualPrice": 384,
+      "oneTimePrice": null,
+      "currency": "USD",
+      "unit": "account (2 workspaces and teammates)",
+      "minimumQuantity": null,
+      "scope": "vendor commercial cloud",
+      "notes": "Marked Recommended. USD 32 a month annual (USD 384 a year) or USD 39 monthly: 1,500 links and QR codes, conversion tracking, 3 custom domains, link expiration, password-protected links.",
+      "sources": [
+        "https://www.rebrandly.com/pricing"
+      ]
+    },
+    {
+      "role": "business",
+      "name": "Growth",
+      "status": "published",
+      "monthlyPrice": 179,
+      "annualPrice": 1788,
+      "oneTimePrice": null,
+      "currency": "USD",
+      "unit": "account (5 workspaces and teammates)",
+      "minimumQuantity": null,
+      "scope": "vendor commercial cloud",
+      "notes": "USD 149 a month annual (USD 1,788 a year) or USD 179 monthly: 3,500 links and QR codes, 10 custom domains, advanced role permissions, mobile deep linking.",
+      "sources": [
+        "https://www.rebrandly.com/pricing"
+      ]
+    },
+    {
+      "role": "enterprise",
+      "name": "Enterprise",
+      "status": "quote",
+      "monthlyPrice": null,
+      "annualPrice": null,
+      "oneTimePrice": null,
+      "currency": "USD",
+      "unit": "organization",
+      "minimumQuantity": null,
+      "scope": "vendor commercial cloud",
+      "notes": "Get a quote: custom volumes, SSO (SAML) and SCIM provisioning, SOC 2 Type 2, HIPAA, dedicated infrastructure, 99.99% uptime, clickstream.",
+      "sources": [
+        "https://www.rebrandly.com/pricing"
+      ]
+    }
+  ],
+  "moats": [
+    {
+      "claim": "Workspace-level controls, conversion tracking and compliance attestations (SOC 2 Type 2, HIPAA) on enterprise plans are hard to reproduce by self-hosting a shortener.",
+      "basis": "assessment",
+      "sources": [
+        "https://www.rebrandly.com/pricing"
+      ]
+    }
+  ],
+  "productReasons": [
+    {
+      "claim": "Branded links with custom domains, QR codes and link galleries priced per monthly link volume.",
+      "basis": "assessment",
+      "sources": [
+        "https://www.rebrandly.com/pricing"
+      ]
+    },
+    {
+      "claim": "Conversion tracking and mobile deep linking on mid-tier plans.",
+      "basis": "assessment",
+      "sources": [
+        "https://www.rebrandly.com/pricing"
+      ]
+    },
+    {
+      "claim": "Enterprise SSO, SCIM, SOC 2 Type 2 and HIPAA claims for regulated buyers.",
+      "basis": "assessment",
+      "sources": [
+        "https://www.rebrandly.com/pricing"
+      ]
+    }
+  ],
+  "alternativeDetails": null
+}

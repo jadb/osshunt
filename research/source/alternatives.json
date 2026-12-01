@@ -308,6 +308,44 @@
     "from": "bigcommerce"
   },
   {
+    "id": "bitly--dub",
+    "from": "bitly",
+    "to": "dub",
+    "fit": "partial",
+    "migrationNotes": "AGPL core offers links, custom domains, tags, folders, an API, analytics and QR codes through the web app and API; Bitly import endpoints exist but the import and domain verification workers sit in commercially licensed ee code, as do conversion tracking and SSO. Self-hosting needs Tinybird, Upstash, MySQL and Vercel, and Docker is not supported by the guide. Does not replace Bitly landing pages or digital business cards.",
+    "sources": [
+      "https://github.com/dubinc/dub.link/blob/6b463b4bdd9ed2fd9aa416f67b5b77d317b1471e/apps/web/app/(ee)/README.md",
+      "https://dub.co/pricing",
+      "https://dub.co/docs/self-hosting/guide",
+      "https://bitly.com/pages/pricing"
+    ]
+  },
+  {
+    "id": "bitly--kutt",
+    "from": "bitly",
+    "to": "kutt",
+    "fit": "partial",
+    "migrationNotes": "Covers short links, custom domains, link passwords and expiry, per-link statistics, API and OIDC login. No QR codes, landing pages, bulk creation or team workspaces identified in the README; the shlink-importer reads Kutt, not the reverse. Recreate links by API; domain TLS certificates are the operator's job.",
+    "sources": [
+      "https://github.com/thedevs-network/kutt/blob/029da42b2459693681886665589fd9512d6b473c/README.md",
+      "https://bitly.com/pages/pricing"
+    ]
+  },
+  {
+    "id": "bitly--shlink",
+    "from": "bitly",
+    "to": "shlink",
+    "fit": "partial",
+    "migrationNotes": "Covers branded short links on your own domains, tags, visit analytics with geolocation, API keys and a REST API; the importer reads the Bitly API v4 with an access token. No equivalent found for Bitly landing pages, link-in-bio, digital business cards or Bitly Assist. QR codes moved out of the server in Shlink 5.0 into shlink-web-client and shlink-dashboard. Team permissions come from API key roles or the pre-1.0 shlink-dashboard (v0.3.3). Operator provides the database, GeoLite2 key and hosting.",
+    "sources": [
+      "https://github.com/shlinkio/shlink/blob/80599b89ff9b4ae0f9d19e849e6b747a94dde99c/CHANGELOG.md",
+      "https://getshlink.org/",
+      "https://github.com/shlinkio/shlink-importer/blob/main/README.md",
+      "https://github.com/shlinkio/shlink-dashboard/blob/main/README.md",
+      "https://bitly.com/pages/pricing"
+    ]
+  },
+  {
     "id": "brandfolder--phraseanet",
     "from": "brandfolder",
     "to": "phraseanet",
@@ -1806,6 +1844,32 @@
     ]
   },
   {
+    "id": "rebrandly--dub",
+    "from": "rebrandly",
+    "to": "dub",
+    "fit": "partial",
+    "migrationNotes": "Closest on workspaces, link folders, tags, UTM handling and analytics; Rebrandly import exists but its worker is in the ee folder. Conversion tracking is ee as well. Rebrandly SOC 2, HIPAA and SCIM commitments are not provided by self-hosting the AGPL core.",
+    "sources": [
+      "https://github.com/dubinc/dub.link/blob/6b463b4bdd9ed2fd9aa416f67b5b77d317b1471e/apps/web/app/(ee)/README.md",
+      "https://dub.co/pricing",
+      "https://dub.co/docs/self-hosting/guide",
+      "https://www.rebrandly.com/pricing"
+    ]
+  },
+  {
+    "id": "rebrandly--shlink",
+    "from": "rebrandly",
+    "to": "shlink",
+    "fit": "partial",
+    "migrationNotes": "Covers branded domains, tags, per-link visit analytics, redirect rules (including date, device and geography conditions) and an API. No Rebrandly import path found; use CSV with Long URL and Short code columns, or the API. No equivalent found for Rebrandly link galleries, conversion tracking, HubSpot integration or SOC 2 and HIPAA attestations.",
+    "sources": [
+      "https://github.com/shlinkio/shlink/blob/80599b89ff9b4ae0f9d19e849e6b747a94dde99c/CHANGELOG.md",
+      "https://getshlink.org/",
+      "https://github.com/shlinkio/shlink-importer/blob/main/README.md",
+      "https://www.rebrandly.com/pricing"
+    ]
+  },
+  {
     "id": "retool--appsmith",
     "from": "retool",
     "to": "appsmith",
@@ -1948,6 +2012,44 @@
       "https://woocommerce.com/document/product-csv-importer-exporter/"
     ],
     "from": "shopify"
+  },
+  {
+    "id": "short-io--dub",
+    "from": "short-io",
+    "to": "dub",
+    "fit": "partial",
+    "migrationNotes": "Custom domains, link expiry, geo and device targeting, QR codes and click analytics map to the AGPL core; a Short.io import worker exists but sits in the ee folder. Short.io per-domain E2E encryption and link cloaking were not identified in Dub.",
+    "sources": [
+      "https://github.com/dubinc/dub.link/blob/6b463b4bdd9ed2fd9aa416f67b5b77d317b1471e/apps/web/app/(ee)/README.md",
+      "https://dub.co/pricing",
+      "https://dub.co/docs/self-hosting/guide",
+      "https://short.io/pricing"
+    ]
+  },
+  {
+    "id": "short-io--shlink",
+    "from": "short-io",
+    "to": "shlink",
+    "fit": "partial",
+    "migrationNotes": "Custom domains, QR (via web clients), geolocated visit statistics, redirect rules by device and location, and an API are covered. Short.io password protection, link cloaking, deep links, end-to-end encryption and raw click export to S3 have no identified equivalent. No Short.io import in shlink-importer; use CSV or API.",
+    "sources": [
+      "https://github.com/shlinkio/shlink/blob/80599b89ff9b4ae0f9d19e849e6b747a94dde99c/CHANGELOG.md",
+      "https://getshlink.org/",
+      "https://github.com/shlinkio/shlink-importer/blob/main/README.md",
+      "https://short.io/pricing"
+    ]
+  },
+  {
+    "id": "short-io--sink",
+    "from": "short-io",
+    "to": "sink",
+    "fit": "partial",
+    "migrationNotes": "Overlaps on device and country routing, expiry, passwords, QR codes and analytics on your own domain. No multi-user workspaces, deep links or SSO identified; hosting requires a Cloudflare account. Import by JSON or API after exporting from Short.io.",
+    "sources": [
+      "https://github.com/miantiao-me/Sink/blob/6718f0a5eeaddd9b0347cd18b4ff9f2de48e6fea/README.md",
+      "https://docs.sink.cool/",
+      "https://short.io/pricing"
+    ]
   },
   {
     "id": "slack--element",
@@ -2124,6 +2226,42 @@
       "https://www.talentlms.com/prices",
       "https://openedx.org/get-started/",
       "https://openedx.org/platform/features/"
+    ]
+  },
+  {
+    "id": "tinyurl--kutt",
+    "from": "tinyurl",
+    "to": "kutt",
+    "fit": "partial",
+    "migrationNotes": "Covers custom aliases, custom domains, link expiry, per-link statistics and an API; small teams can run it with SQLite. No bulk link tool or QR codes identified; TinyURL tracked-click volumes and SLA do not carry over.",
+    "sources": [
+      "https://github.com/thedevs-network/kutt/blob/029da42b2459693681886665589fd9512d6b473c/README.md",
+      "https://tinyurl.com/app/pricing"
+    ]
+  },
+  {
+    "id": "tinyurl--sink",
+    "from": "tinyurl",
+    "to": "sink",
+    "fit": "partial",
+    "migrationNotes": "Serverless Cloudflare deployment with custom slugs, QR codes, expiry, passwords, device and country routing and analytics. Single site-token login (no team accounts) and Cloudflare-only hosting; no TinyURL import path, so use the JSON import after exporting links.",
+    "sources": [
+      "https://github.com/miantiao-me/Sink/blob/6718f0a5eeaddd9b0347cd18b4ff9f2de48e6fea/README.md",
+      "https://docs.sink.cool/",
+      "https://tinyurl.com/app/pricing"
+    ]
+  },
+  {
+    "id": "tinyurl--yourls",
+    "from": "tinyurl",
+    "to": "yourls",
+    "fit": "partial",
+    "migrationNotes": "Suits a plain shortener: custom keywords and stats on one domain with a plugin ecosystem. Core docs list one site URL with no branded multi-domain or QR support; TinyURL branded domains, bulk volumes and analytics history need plugins or are not provided. shlink-importer can read YOURLS if you later move to Shlink.",
+    "sources": [
+      "https://yourls.org/",
+      "https://yourls.org/docs/",
+      "https://github.com/shlinkio/shlink-importer/blob/main/README.md",
+      "https://tinyurl.com/app/pricing"
     ]
   },
   {

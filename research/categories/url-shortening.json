@@ -1,0 +1,491 @@
+{
+  "category": {
+    "id": "url-shortening",
+    "name": "URL shortening and branded links",
+    "description": "Create short and branded links on custom domains, with click analytics, QR codes, API access and team management for campaigns, messaging and product links.",
+    "audience": "Marketing, communications and growth teams, product and support teams sending links by SMS, email and print, and developers generating links through an API",
+    "audienceReach": "functional",
+    "audienceRationale": "Used mainly by marketing, communications and growth staff, plus developers who automate link creation; narrower than tools every department uses. Buying intent differs from social publishing (scheduling and posting content) and web analytics (measuring visits to a site you control): the purchase is a branded redirect layer with per-link click and scan data, QR codes and custom domains. Placed immediately after social publishing, which shares the same marketing and communications buyers.",
+    "audienceSources": [
+      "https://bitly.com/pages/pricing",
+      "https://www.rebrandly.com/pricing",
+      "https://short.io/pricing",
+      "https://tinyurl.com/app/pricing"
+    ]
+  },
+  "paid": [
+    {
+      "id": "bitly",
+      "name": "Bitly",
+      "url": "https://bitly.com",
+      "categories": [
+        "url-shortening"
+      ],
+      "kind": "paid",
+      "pricing": {
+        "model": "flat",
+        "entryAmount": 10,
+        "currency": "USD",
+        "period": "month",
+        "unit": "account",
+        "billing": "annual",
+        "note": "Core USD 10 a month, annual billing only (USD 120 a year): 100 links, 5 QR codes, 5 landing pages a month, 30 days of click data. Growth USD 29 annual or USD 35 monthly is marked Recommended and includes a custom domain, branded links and bulk creation; Premium USD 199 annual or USD 300 monthly; Teams quote. Free plan shows ads. Owned by Spectrum Equity.",
+        "source": "https://bitly.com/pages/pricing"
+      }
+    },
+    {
+      "id": "rebrandly",
+      "name": "Rebrandly",
+      "url": "https://www.rebrandly.com",
+      "categories": [
+        "url-shortening"
+      ],
+      "kind": "paid",
+      "pricing": {
+        "model": "flat",
+        "entryAmount": 11,
+        "currency": "USD",
+        "period": "month",
+        "unit": "account",
+        "billing": "annual",
+        "note": "Essentials USD 11 a month on annual billing or USD 16 monthly (250 links, 250 QR codes, 2 custom domains). Professional USD 32 annual or USD 39 monthly is marked Recommended; Growth USD 149 annual or USD 179 monthly; Enterprise quote. Rebrandly and IntelligenceBank announced a combination under Radiate in November 2026.",
+        "source": "https://www.rebrandly.com/pricing"
+      }
+    },
+    {
+      "id": "short-io",
+      "name": "Short.io",
+      "url": "https://short.io",
+      "categories": [
+        "url-shortening"
+      ],
+      "kind": "paid",
+      "pricing": {
+        "model": "flat",
+        "entryAmount": 5,
+        "currency": "USD",
+        "period": "month",
+        "unit": "account",
+        "billing": "monthly",
+        "note": "Hobby USD 5 a month or USD 50 a year (7 domains, 100,000 tracked clicks a month); Pro USD 18 or USD 180; Team USD 48 or USD 480 is marked Most popular; Enterprise USD 148 or USD 1,480 with SSO and raw click export. Free plan: 1 user, 5 domains, 1,000 branded links. Operated by Short.cm Inc.",
+        "source": "https://short.io/pricing"
+      }
+    },
+    {
+      "id": "tinyurl",
+      "name": "TinyURL",
+      "url": "https://tinyurl.com",
+      "categories": [
+        "url-shortening"
+      ],
+      "kind": "paid",
+      "pricing": {
+        "model": "mixed",
+        "entryAmount": 9,
+        "currency": "USD",
+        "period": "month",
+        "unit": "account",
+        "billing": "annual",
+        "note": "Pro USD 9 a month on annual billing (USD 108 a year) or USD 11 monthly: 125 links a month with extra links at USD 1.50 per 10, unlimited tracked clicks, 3 branded domains. Bulk 50K USD 69 annual or USD 83 monthly. Enterprise quote, starts at USD 3,999 a year. A 40 percent first-year promotion was excluded.",
+        "source": "https://tinyurl.com/app/pricing"
+      }
+    }
+  ],
+  "oss": [
+    {
+      "id": "dub",
+      "name": "Dub",
+      "url": "https://dub.co",
+      "categories": [
+        "url-shortening"
+      ],
+      "kind": "oss",
+      "repo": "https://github.com/dubinc/dub.link",
+      "license": "AGPL-3.0-only",
+      "osi": true,
+      "selfHostable": true,
+      "tier": "C",
+      "locked": [
+        "Conversion tracking and attribution endpoints (track, events, customers, Stripe, Shopify, HubSpot, Google Ads integrations), SAML SSO and SCIM are in commercially licensed (ee) folders",
+        "Bitly, Rebrandly, Short.io and CSV import workers and domain verification cron jobs are in the commercially licensed (ee) folder",
+        "Production use of ee code requires a Dub Enterprise subscription; hosted plan limits (links, events, domains, users) apply only to the vendor cloud"
+      ],
+      "hostedOffer": true,
+      "classificationReason": "LICENSE.md pinned at the observed commit: AGPLv3 except apps/web/app/(ee) and the dashboard (ee) folder, which fall under the Dub.co Commercial License allowing production use only with an Enterprise subscription. The ee tree contains conversion tracking, third-party integrations, SAML and SCIM, link import workers and domain verification and renewal jobs, so conversion tracking and migration workflows depend on commercial code. Classified C. OSI status describes the AGPL core only. The repository is now dubinc/dub.link (dubinc/dub redirects) and a 2026-10-26 commit titled Simplify Dub deleted about 373,000 lines; the README now describes Dub Links only.",
+      "serviceLimitations": [
+        "Self-host guide needs Tinybird, Upstash Redis and QStash, a MySQL database (PlanetScale or Railway), Vercel and Cloudflare R2 or AWS S3; Docker is not supported by the guide."
+      ],
+      "sources": {
+        "license": "https://github.com/dubinc/dub.link/blob/6b463b4bdd9ed2fd9aa416f67b5b77d317b1471e/LICENSE.md",
+        "features": "https://github.com/dubinc/dub.link/blob/6b463b4bdd9ed2fd9aa416f67b5b77d317b1471e/apps/web/app/(ee)/README.md",
+        "hosting": "https://dub.co/docs/self-hosting/guide"
+      },
+      "health": {
+        "archived": false,
+        "disabled": false,
+        "pushedAt": "2026-10-27T02:24:37Z",
+        "lastRelease": null,
+        "lastReleaseAt": null,
+        "commit": "6b463b4bdd9ed2fd9aa416f67b5b77d317b1471e",
+        "checkedAt": "2026-11-30",
+        "source": "https://api.github.com/repos/dubinc/dub.link",
+        "rsx": "Central rsx quick analysis succeeded; overall 5.3/10; informational health signal only."
+      }
+    },
+    {
+      "id": "shlink",
+      "name": "Shlink",
+      "url": "https://getshlink.org",
+      "categories": [
+        "url-shortening"
+      ],
+      "kind": "oss",
+      "repo": "https://github.com/shlinkio/shlink",
+      "license": "MIT",
+      "osi": true,
+      "selfHostable": true,
+      "tier": "A",
+      "locked": [],
+      "hostedOffer": false,
+      "classificationReason": "MIT license pinned at the observed commit (copyright Alejandro Celaya); no enterprise directory, edition comparison or paid module found. The REST API server is the deployable core; the browser UI is the separate MIT shlink-web-client or shlink-dashboard (v0.3.3, adds user accounts and roles). QR code generation was removed from the server in 5.0 and lives in those web clients. No hosted offer found.",
+      "sources": {
+        "license": "https://github.com/shlinkio/shlink/blob/80599b89ff9b4ae0f9d19e849e6b747a94dde99c/LICENSE",
+        "features": "https://getshlink.org/",
+        "hosting": "https://getshlink.org/documentation/install-docker-image/"
+      },
+      "health": {
+        "archived": false,
+        "disabled": false,
+        "pushedAt": "2026-11-22T12:18:47Z",
+        "lastRelease": "v5.1.9",
+        "lastReleaseAt": "2026-11-21T08:32:34Z",
+        "commit": "80599b89ff9b4ae0f9d19e849e6b747a94dde99c",
+        "checkedAt": "2026-11-30",
+        "source": "https://api.github.com/repos/shlinkio/shlink",
+        "rsx": "Central rsx quick analysis succeeded; overall 6.6/10; informational health signal only."
+      }
+    },
+    {
+      "id": "yourls",
+      "name": "YOURLS",
+      "url": "https://yourls.org",
+      "categories": [
+        "url-shortening"
+      ],
+      "kind": "oss",
+      "repo": "https://github.com/YOURLS/YOURLS",
+      "license": "MIT",
+      "osi": true,
+      "selfHostable": true,
+      "tier": "A",
+      "locked": [],
+      "hostedOffer": false,
+      "classificationReason": "MIT license pinned at the observed commit (copyright The YOURLS Contributors); community project with no paid edition or hosted offer found. Core is a single-instance shortener with stats, an API and a plugin system; capabilities such as QR codes, multiple domains or teams depend on plugins or are not documented in core.",
+      "sources": {
+        "license": "https://github.com/YOURLS/YOURLS/blob/84f9ac0b91b5c987bf4cd87da458556904f8a4dd/LICENSE",
+        "features": "https://yourls.org/",
+        "hosting": "https://yourls.org/docs/"
+      },
+      "health": {
+        "archived": false,
+        "disabled": false,
+        "pushedAt": "2026-11-29T14:26:34Z",
+        "lastRelease": "1.10.6",
+        "lastReleaseAt": "2026-08-30T08:24:15Z",
+        "commit": "84f9ac0b91b5c987bf4cd87da458556904f8a4dd",
+        "checkedAt": "2026-11-30",
+        "source": "https://api.github.com/repos/YOURLS/YOURLS",
+        "rsx": "Central rsx quick analysis succeeded; overall 6.6/10; informational health signal only."
+      }
+    },
+    {
+      "id": "kutt",
+      "name": "Kutt",
+      "url": "https://kutt.to",
+      "categories": [
+        "url-shortening"
+      ],
+      "kind": "oss",
+      "repo": "https://github.com/thedevs-network/kutt",
+      "license": "MIT",
+      "osi": true,
+      "selfHostable": true,
+      "tier": "A",
+      "locked": [],
+      "hostedOffer": true,
+      "classificationReason": "MIT license pinned at the observed commit; the repository has no enterprise directory and the README states no paid editions. The kutt.to Premium tiers are a hosted service with higher quotas (links a month, tracked stats, domains), so quotas, not code, are what is purchased. Self-hosted instances are bounded by operator capacity only.",
+      "serviceLimitations": [
+        "kutt.to hosted Premium plans (Silver to Platinum, Enterprise on request) sell quotas and support; they are service costs, not code gates."
+      ],
+      "sources": {
+        "license": "https://github.com/thedevs-network/kutt/blob/029da42b2459693681886665589fd9512d6b473c/LICENSE",
+        "features": "https://github.com/thedevs-network/kutt/blob/029da42b2459693681886665589fd9512d6b473c/README.md",
+        "hosting": "https://kutt.to/premium"
+      },
+      "health": {
+        "archived": false,
+        "disabled": false,
+        "pushedAt": "2026-10-19T07:55:33Z",
+        "lastRelease": "v3.2.6",
+        "lastReleaseAt": "2026-07-05T10:38:58Z",
+        "commit": "029da42b2459693681886665589fd9512d6b473c",
+        "checkedAt": "2026-11-30",
+        "source": "https://api.github.com/repos/thedevs-network/kutt",
+        "rsx": "Central rsx quick analysis succeeded; overall 6.4/10; informational health signal only."
+      }
+    },
+    {
+      "id": "sink",
+      "name": "Sink",
+      "url": "https://sink.cool",
+      "categories": [
+        "url-shortening"
+      ],
+      "kind": "oss",
+      "repo": "https://github.com/miantiao-me/Sink",
+      "license": "AGPL-3.0-only",
+      "osi": true,
+      "selfHostable": true,
+      "tier": "A",
+      "locked": [],
+      "hostedOffer": false,
+      "classificationReason": "AGPLv3 LICENSE pinned at the observed commit with no ee directory or edition split; README states AGPL-3.0-only for the whole repository. Aimed at individuals and small teams; the README points business needs such as multi-user to a separate managed service (S.EE), so authentication is a single site token, not accounts. Runs only on Cloudflare (Workers or Pages), which is an infrastructure dependency, not a feature gate.",
+      "serviceLimitations": [
+        "Runs on Cloudflare Workers or Pages and needs D1 and KV, with Analytics Engine for statistics; these are Cloudflare account services with their own free-tier and paid limits."
+      ],
+      "sources": {
+        "license": "https://github.com/miantiao-me/Sink/blob/6718f0a5eeaddd9b0347cd18b4ff9f2de48e6fea/LICENSE",
+        "features": "https://github.com/miantiao-me/Sink/blob/6718f0a5eeaddd9b0347cd18b4ff9f2de48e6fea/README.md",
+        "hosting": "https://docs.sink.cool/"
+      },
+      "health": {
+        "archived": false,
+        "disabled": false,
+        "pushedAt": "2026-10-27T06:01:00Z",
+        "lastRelease": "v0.3.1",
+        "lastReleaseAt": "2026-09-27T04:13:04Z",
+        "commit": "6718f0a5eeaddd9b0347cd18b4ff9f2de48e6fea",
+        "checkedAt": "2026-11-30",
+        "source": "https://api.github.com/repos/miantiao-me/Sink",
+        "rsx": "Central rsx quick analysis succeeded; overall 5.7/10; informational health signal only."
+      }
+    }
+  ],
+  "alternatives": [
+    {
+      "id": "bitly--shlink",
+      "from": "bitly",
+      "to": "shlink",
+      "fit": "partial",
+      "migrationNotes": "Covers branded short links on your own domains, tags, visit analytics with geolocation, API keys and a REST API; the importer reads the Bitly API v4 with an access token. No equivalent found for Bitly landing pages, link-in-bio, digital business cards or Bitly Assist. QR codes moved out of the server in Shlink 5.0 into shlink-web-client and shlink-dashboard. Team permissions come from API key roles or the pre-1.0 shlink-dashboard (v0.3.3). Operator provides the database, GeoLite2 key and hosting.",
+      "sources": [
+        "https://github.com/shlinkio/shlink/blob/80599b89ff9b4ae0f9d19e849e6b747a94dde99c/CHANGELOG.md",
+        "https://getshlink.org/",
+        "https://github.com/shlinkio/shlink-importer/blob/main/README.md",
+        "https://github.com/shlinkio/shlink-dashboard/blob/main/README.md",
+        "https://bitly.com/pages/pricing"
+      ]
+    },
+    {
+      "id": "bitly--dub",
+      "from": "bitly",
+      "to": "dub",
+      "fit": "partial",
+      "migrationNotes": "AGPL core offers links, custom domains, tags, folders, an API, analytics and QR codes through the web app and API; Bitly import endpoints exist but the import and domain verification workers sit in commercially licensed ee code, as do conversion tracking and SSO. Self-hosting needs Tinybird, Upstash, MySQL and Vercel, and Docker is not supported by the guide. Does not replace Bitly landing pages or digital business cards.",
+      "sources": [
+        "https://github.com/dubinc/dub.link/blob/6b463b4bdd9ed2fd9aa416f67b5b77d317b1471e/apps/web/app/(ee)/README.md",
+        "https://dub.co/pricing",
+        "https://dub.co/docs/self-hosting/guide",
+        "https://bitly.com/pages/pricing"
+      ]
+    },
+    {
+      "id": "bitly--kutt",
+      "from": "bitly",
+      "to": "kutt",
+      "fit": "partial",
+      "migrationNotes": "Covers short links, custom domains, link passwords and expiry, per-link statistics, API and OIDC login. No QR codes, landing pages, bulk creation or team workspaces identified in the README; the shlink-importer reads Kutt, not the reverse. Recreate links by API; domain TLS certificates are the operator's job.",
+      "sources": [
+        "https://github.com/thedevs-network/kutt/blob/029da42b2459693681886665589fd9512d6b473c/README.md",
+        "https://bitly.com/pages/pricing"
+      ]
+    },
+    {
+      "id": "rebrandly--shlink",
+      "from": "rebrandly",
+      "to": "shlink",
+      "fit": "partial",
+      "migrationNotes": "Covers branded domains, tags, per-link visit analytics, redirect rules (including date, device and geography conditions) and an API. No Rebrandly import path found; use CSV with Long URL and Short code columns, or the API. No equivalent found for Rebrandly link galleries, conversion tracking, HubSpot integration or SOC 2 and HIPAA attestations.",
+      "sources": [
+        "https://github.com/shlinkio/shlink/blob/80599b89ff9b4ae0f9d19e849e6b747a94dde99c/CHANGELOG.md",
+        "https://getshlink.org/",
+        "https://github.com/shlinkio/shlink-importer/blob/main/README.md",
+        "https://www.rebrandly.com/pricing"
+      ]
+    },
+    {
+      "id": "rebrandly--dub",
+      "from": "rebrandly",
+      "to": "dub",
+      "fit": "partial",
+      "migrationNotes": "Closest on workspaces, link folders, tags, UTM handling and analytics; Rebrandly import exists but its worker is in the ee folder. Conversion tracking is ee as well. Rebrandly SOC 2, HIPAA and SCIM commitments are not provided by self-hosting the AGPL core.",
+      "sources": [
+        "https://github.com/dubinc/dub.link/blob/6b463b4bdd9ed2fd9aa416f67b5b77d317b1471e/apps/web/app/(ee)/README.md",
+        "https://dub.co/pricing",
+        "https://dub.co/docs/self-hosting/guide",
+        "https://www.rebrandly.com/pricing"
+      ]
+    },
+    {
+      "id": "short-io--shlink",
+      "from": "short-io",
+      "to": "shlink",
+      "fit": "partial",
+      "migrationNotes": "Custom domains, QR (via web clients), geolocated visit statistics, redirect rules by device and location, and an API are covered. Short.io password protection, link cloaking, deep links, end-to-end encryption and raw click export to S3 have no identified equivalent. No Short.io import in shlink-importer; use CSV or API.",
+      "sources": [
+        "https://github.com/shlinkio/shlink/blob/80599b89ff9b4ae0f9d19e849e6b747a94dde99c/CHANGELOG.md",
+        "https://getshlink.org/",
+        "https://github.com/shlinkio/shlink-importer/blob/main/README.md",
+        "https://short.io/pricing"
+      ]
+    },
+    {
+      "id": "short-io--dub",
+      "from": "short-io",
+      "to": "dub",
+      "fit": "partial",
+      "migrationNotes": "Custom domains, link expiry, geo and device targeting, QR codes and click analytics map to the AGPL core; a Short.io import worker exists but sits in the ee folder. Short.io per-domain E2E encryption and link cloaking were not identified in Dub.",
+      "sources": [
+        "https://github.com/dubinc/dub.link/blob/6b463b4bdd9ed2fd9aa416f67b5b77d317b1471e/apps/web/app/(ee)/README.md",
+        "https://dub.co/pricing",
+        "https://dub.co/docs/self-hosting/guide",
+        "https://short.io/pricing"
+      ]
+    },
+    {
+      "id": "tinyurl--yourls",
+      "from": "tinyurl",
+      "to": "yourls",
+      "fit": "partial",
+      "migrationNotes": "Suits a plain shortener: custom keywords and stats on one domain with a plugin ecosystem. Core docs list one site URL with no branded multi-domain or QR support; TinyURL branded domains, bulk volumes and analytics history need plugins or are not provided. shlink-importer can read YOURLS if you later move to Shlink.",
+      "sources": [
+        "https://yourls.org/",
+        "https://yourls.org/docs/",
+        "https://github.com/shlinkio/shlink-importer/blob/main/README.md",
+        "https://tinyurl.com/app/pricing"
+      ]
+    },
+    {
+      "id": "tinyurl--kutt",
+      "from": "tinyurl",
+      "to": "kutt",
+      "fit": "partial",
+      "migrationNotes": "Covers custom aliases, custom domains, link expiry, per-link statistics and an API; small teams can run it with SQLite. No bulk link tool or QR codes identified; TinyURL tracked-click volumes and SLA do not carry over.",
+      "sources": [
+        "https://github.com/thedevs-network/kutt/blob/029da42b2459693681886665589fd9512d6b473c/README.md",
+        "https://tinyurl.com/app/pricing"
+      ]
+    },
+    {
+      "id": "tinyurl--sink",
+      "from": "tinyurl",
+      "to": "sink",
+      "fit": "partial",
+      "migrationNotes": "Serverless Cloudflare deployment with custom slugs, QR codes, expiry, passwords, device and country routing and analytics. Single site-token login (no team accounts) and Cloudflare-only hosting; no TinyURL import path, so use the JSON import after exporting links.",
+      "sources": [
+        "https://github.com/miantiao-me/Sink/blob/6718f0a5eeaddd9b0347cd18b4ff9f2de48e6fea/README.md",
+        "https://docs.sink.cool/",
+        "https://tinyurl.com/app/pricing"
+      ]
+    },
+    {
+      "id": "short-io--sink",
+      "from": "short-io",
+      "to": "sink",
+      "fit": "partial",
+      "migrationNotes": "Overlaps on device and country routing, expiry, passwords, QR codes and analytics on your own domain. No multi-user workspaces, deep links or SSO identified; hosting requires a Cloudflare account. Import by JSON or API after exporting from Short.io.",
+      "sources": [
+        "https://github.com/miantiao-me/Sink/blob/6718f0a5eeaddd9b0347cd18b4ff9f2de48e6fea/README.md",
+        "https://docs.sink.cool/",
+        "https://short.io/pricing"
+      ]
+    }
+  ],
+  "exclusions": [
+    {
+      "name": "Polr",
+      "reason": "GPL-2.0, not archived, but the latest release is 2.3.0b from January 2021 and the last push was May 2024. Not an actively maintained deployable product.",
+      "sources": [
+        "https://github.com/cydrobolt/polr"
+      ]
+    },
+    {
+      "name": "Lstu",
+      "reason": "WTFPL, last push 2025-09, about 215 stars and no published GitHub release; too small and release-less to anchor a business workflow mapping. Revisit if it gains releases.",
+      "sources": [
+        "https://github.com/ldidry/lstu"
+      ]
+    },
+    {
+      "name": "Chhoto URL",
+      "reason": "MIT and very active (release 7.11.11 on 2026-11-30) but a small single-purpose Rust shortener; its documentation was not reviewed for the branded-domain, team and analytics workflows, so it is left for a later pass.",
+      "sources": [
+        "https://github.com/SinTan1729/chhoto-url"
+      ]
+    },
+    {
+      "name": "UrlHub",
+      "reason": "MIT and active (v1.21.2, 2026-11-29) with about 540 stars; not reviewed against the paid workflows in this pass. Left for a later pass.",
+      "sources": [
+        "https://github.com/realodix/urlhub"
+      ]
+    },
+    {
+      "name": "Lua (luadotsh/lua)",
+      "reason": "AGPL-3.0 link manager with about 340 stars; latest release 1.0.5 is from January 2025 and the last push was September 2026. Not reviewed against the paid workflows in this pass. Revisit.",
+      "sources": [
+        "https://github.com/luadotsh/lua"
+      ]
+    },
+    {
+      "name": "BL.INK",
+      "reason": "Bitly competitor whose pricing page now redirects (HTTP 301) to a Loftware product page after acquisition; no public price list, so not a usable incumbent.",
+      "sources": [
+        "https://www.bl.ink/pricing"
+      ]
+    },
+    {
+      "name": "Sniply",
+      "reason": "Not researched: call-to-action overlay on shared links rather than a general branded-link platform; narrower workflow than the four incumbents.",
+      "sources": [
+        "https://snip.ly"
+      ]
+    },
+    {
+      "name": "Dub hosted plans",
+      "reason": "Hosted Dub Links plans are recorded on the OSS product dub (pricing profile), not as a separate paid incumbent, so one stable ID covers the open-core product and its cloud.",
+      "sources": [
+        "https://dub.co/pricing"
+      ]
+    },
+    {
+      "name": "Slite",
+      "reason": "Node.js and Docker sibling of Sink by the same author; not researched separately because repository, license and activity were not captured in this pass.",
+      "sources": [
+        "https://github.com/miantiao-me/Slite"
+      ]
+    }
+  ],
+  "uncertainties": [
+    "No migration was executed; all mappings are partial. Importers were read from documentation and code listings only: shlink-importer lists Bitly API v4, YOURLS (plugin required), Kutt and CSV sources; Dub lists Bitly, Rebrandly, Short.io and CSV import routes.",
+    "Bitly, Rebrandly, Short.io and TinyURL pricing pages are JavaScript-rendered; plans and billing toggles were read in a rendered browser on 2026-11-30 and are not archived as replayable bodies. Short.io prices are shown in the visitor currency by default; USD was selected explicitly. TinyURL displayed a 40 percent first-year promotion, excluded from list prices.",
+    "Bitly Core is annual-only; the entry amount is the annual-billing monthly equivalent. Short.io annual price is the posted yearly total, not a posted monthly equivalent.",
+    "Dub: whether a build without the ee folders runs the core link redirect and analytics paths was not tested. The main repository was renamed and a 2026-10-26 commit deleted about 373,000 lines; the self-hosting guide was not checked against that change. Dub publishes no GitHub releases; latest evidence is the commit history. Dub Partners plans are out of scope for this category.",
+    "Dub funding amounts and investors come from the company About page; no round sizes were found. Rebrandly founding date, Short.io ownership and founding date, and TinyURL funding were not found in public sources reviewed.",
+    "Shlink 5.0 removed QR generation from the server; the claim that QR codes work through shlink-web-client and shlink-dashboard comes from the changelog and was not exercised. shlink-dashboard is v0.3.3, a pre-1.0 release.",
+    "Kutt: the README does not mention QR codes or teams; absence was not exhaustively checked against the source. Kutt hosted Premium pricing (kutt.to) is recorded in the profile only.",
+    "Sink: relation between the Sink author and the managed S.EE service was not established from public sources; S.EE pricing was not rendered.",
+    "YOURLS multi-user, QR and bulk capabilities depend on plugins that were not evaluated.",
+    "Short.io, TinyURL, Rebrandly and Bitly compliance attestations and uptime commitments were taken from pricing pages and not verified independently."
+  ]
+}

@@ -1,0 +1,235 @@
+{
+  "id": "sink",
+  "checkedAt": "2026-11-30",
+  "organization": {
+    "name": "miantiao-me (Sink)",
+    "kind": "individual",
+    "foundedYear": 2024,
+    "ageBasis": "project-started",
+    "ownership": "individual",
+    "parent": null,
+    "stockSymbols": [],
+    "funding": "not-applicable",
+    "investors": [],
+    "notes": "Repository created 2024-05-05 under a personal GitHub account; README states AGPL-3.0-only copyright miantiao-me and a GitHub Sponsors link. README recommends the managed S.EE service for business needs; the relationship between the author and S.EE was not established.",
+    "sources": [
+      "https://github.com/miantiao-me/Sink/blob/6718f0a5eeaddd9b0347cd18b4ff9f2de48e6fea/README.md",
+      "https://github.com/miantiao-me/Sink"
+    ]
+  },
+  "pricingTiers": [
+    {
+      "role": "entry",
+      "name": "Self-hosted (AGPL)",
+      "status": "free",
+      "monthlyPrice": 0,
+      "annualPrice": null,
+      "oneTimePrice": null,
+      "currency": "USD",
+      "unit": "site",
+      "minimumQuantity": null,
+      "scope": "free self-hosted",
+      "notes": "No license cost; runs on Cloudflare account services whose usage can be billed by Cloudflare.",
+      "sources": [
+        "https://github.com/miantiao-me/Sink/blob/6718f0a5eeaddd9b0347cd18b4ff9f2de48e6fea/README.md"
+      ]
+    },
+    {
+      "role": "popular",
+      "name": null,
+      "status": "not-offered",
+      "monthlyPrice": null,
+      "annualPrice": null,
+      "oneTimePrice": null,
+      "currency": "USD",
+      "unit": "organization",
+      "minimumQuantity": null,
+      "scope": "none identified",
+      "notes": "No hosted edition of Sink itself identified.",
+      "sources": [
+        "https://github.com/miantiao-me/Sink/blob/6718f0a5eeaddd9b0347cd18b4ff9f2de48e6fea/README.md"
+      ]
+    },
+    {
+      "role": "business",
+      "name": "S.EE managed service",
+      "status": "unknown",
+      "monthlyPrice": null,
+      "annualPrice": null,
+      "oneTimePrice": null,
+      "currency": "USD",
+      "unit": "account",
+      "minimumQuantity": null,
+      "scope": "separate managed service",
+      "notes": "README points business needs to S.EE; the page shows a monthly plan list loaded by script and structured data hinting from USD 5.99 a month. Not confirmed as Sink hosting.",
+      "sources": [
+        "https://s.ee/"
+      ]
+    },
+    {
+      "role": "enterprise",
+      "name": null,
+      "status": "not-offered",
+      "monthlyPrice": null,
+      "annualPrice": null,
+      "oneTimePrice": null,
+      "currency": "USD",
+      "unit": "organization",
+      "minimumQuantity": null,
+      "scope": "none identified",
+      "notes": "No enterprise edition identified.",
+      "sources": [
+        "https://github.com/miantiao-me/Sink/blob/6718f0a5eeaddd9b0347cd18b4ff9f2de48e6fea/README.md"
+      ]
+    }
+  ],
+  "moats": [
+    {
+      "claim": "Zero-server deployment on Cloudflare with built-in analytics and an MCP endpoint, but tied to Cloudflare and aimed at individuals and small teams.",
+      "basis": "assessment",
+      "sources": [
+        "https://github.com/miantiao-me/Sink/blob/6718f0a5eeaddd9b0347cd18b4ff9f2de48e6fea/README.md"
+      ]
+    }
+  ],
+  "productReasons": [
+    {
+      "claim": "Near-real-time analytics, device and country routing, passwords, expiry and QR codes with a one-token dashboard.",
+      "basis": "assessment",
+      "sources": [
+        "https://github.com/miantiao-me/Sink/blob/6718f0a5eeaddd9b0347cd18b4ff9f2de48e6fea/README.md"
+      ]
+    },
+    {
+      "claim": "Serverless deployment through Cloudflare Workers Git integration with D1 and KV, no VM to patch.",
+      "basis": "assessment",
+      "sources": [
+        "https://docs.sink.cool/"
+      ]
+    },
+    {
+      "claim": "JSON import and export and CSV analytics export ease moving links in and out.",
+      "basis": "assessment",
+      "sources": [
+        "https://github.com/miantiao-me/Sink/blob/6718f0a5eeaddd9b0347cd18b4ff9f2de48e6fea/README.md"
+      ]
+    }
+  ],
+  "alternativeDetails": {
+    "sponsorship": {
+      "status": "none-found",
+      "organizations": [],
+      "notes": "README credits Cloudflare, NuxtHub and design templates, which are acknowledgements, not sponsorship; GitHub Sponsors link for the author.",
+      "sources": [
+        "https://github.com/miantiao-me/Sink/blob/6718f0a5eeaddd9b0347cd18b4ff9f2de48e6fea/README.md"
+      ]
+    },
+    "selfHosting": {
+      "mode": "server",
+      "requirements": [
+        {
+          "component": "Cloudflare account (Workers or Pages)",
+          "necessity": "required",
+          "group": null,
+          "condition": "Hosting",
+          "notes": "Workers recommended; Pages deprecated.",
+          "sources": [
+            "https://docs.sink.cool/",
+            "https://github.com/miantiao-me/Sink/blob/6718f0a5eeaddd9b0347cd18b4ff9f2de48e6fea/README.md"
+          ]
+        },
+        {
+          "component": "Cloudflare D1",
+          "necessity": "required",
+          "group": null,
+          "condition": "Authoritative link store",
+          "notes": "Binding DB.",
+          "sources": [
+            "https://docs.sink.cool/",
+            "https://github.com/miantiao-me/Sink/blob/6718f0a5eeaddd9b0347cd18b4ff9f2de48e6fea/README.md"
+          ]
+        },
+        {
+          "component": "Cloudflare Workers KV",
+          "necessity": "required",
+          "group": null,
+          "condition": "Read cache for redirects",
+          "notes": "Binding KV.",
+          "sources": [
+            "https://docs.sink.cool/",
+            "https://github.com/miantiao-me/Sink/blob/6718f0a5eeaddd9b0347cd18b4ff9f2de48e6fea/README.md"
+          ]
+        },
+        {
+          "component": "Cloudflare Analytics Engine",
+          "necessity": "optional",
+          "group": null,
+          "condition": "Visit statistics",
+          "notes": "Recommended; links work without it. Needs an account API token to read.",
+          "sources": [
+            "https://docs.sink.cool/",
+            "https://github.com/miantiao-me/Sink/blob/6718f0a5eeaddd9b0347cd18b4ff9f2de48e6fea/README.md"
+          ]
+        },
+        {
+          "component": "Cloudflare R2",
+          "necessity": "optional",
+          "group": null,
+          "condition": "Backups and social images",
+          "notes": "Optional.",
+          "sources": [
+            "https://docs.sink.cool/",
+            "https://github.com/miantiao-me/Sink/blob/6718f0a5eeaddd9b0347cd18b4ff9f2de48e6fea/README.md"
+          ]
+        },
+        {
+          "component": "Cloudflare Workers AI",
+          "necessity": "optional",
+          "group": null,
+          "condition": "Slug and metadata suggestions",
+          "notes": "Optional.",
+          "sources": [
+            "https://docs.sink.cool/",
+            "https://github.com/miantiao-me/Sink/blob/6718f0a5eeaddd9b0347cd18b4ff9f2de48e6fea/README.md"
+          ]
+        },
+        {
+          "component": "Node.js and pnpm",
+          "necessity": "conditional",
+          "group": null,
+          "condition": "Build and CLI deploy",
+          "notes": "pnpm build and pnpm deploy:worker through Workers Builds.",
+          "sources": [
+            "https://docs.sink.cool/",
+            "https://github.com/miantiao-me/Sink/blob/6718f0a5eeaddd9b0347cd18b4ff9f2de48e6fea/README.md"
+          ]
+        }
+      ],
+      "resources": {
+        "cpu": null,
+        "memory": null,
+        "storage": null,
+        "os": null,
+        "notes": "Serverless; limits come from the Cloudflare plan.",
+        "sources": [
+          "https://docs.sink.cool/",
+          "https://github.com/miantiao-me/Sink/blob/6718f0a5eeaddd9b0347cd18b4ff9f2de48e6fea/README.md"
+        ]
+      },
+      "notes": "Deployment is by forking the repository and connecting Workers Builds; a single NUXT_SITE_TOKEN secret protects the dashboard and API. Not executed.",
+      "sources": [
+        "https://docs.sink.cool/",
+        "https://github.com/miantiao-me/Sink/blob/6718f0a5eeaddd9b0347cd18b4ff9f2de48e6fea/README.md"
+      ]
+    },
+    "oneClickInstall": {
+      "status": "none-found",
+      "options": [],
+      "notes": "Git-integration deployment steps documented; no deploy button or marketplace listing found in the README or Workers guide.",
+      "sources": [
+        "https://docs.sink.cool/",
+        "https://github.com/miantiao-me/Sink/blob/6718f0a5eeaddd9b0347cd18b4ff9f2de48e6fea/README.md"
+      ]
+    }
+  }
+}

@@ -1,0 +1,237 @@
+{
+  "id": "kutt",
+  "checkedAt": "2026-11-30",
+  "organization": {
+    "name": "Kutt (thedevs-network)",
+    "kind": "community",
+    "foundedYear": 2018,
+    "ageBasis": "project-started",
+    "ownership": "community",
+    "parent": null,
+    "stockSymbols": [],
+    "funding": "unknown",
+    "investors": [],
+    "notes": "Repository created 2018-02-13 under the thedevs-network organization; LICENSE copyright 2020 Kutt. The README links crypto-funded donations and sponsorship; no investors found. The kutt.to service sells hosted Premium plans.",
+    "sources": [
+      "https://github.com/thedevs-network/kutt/blob/029da42b2459693681886665589fd9512d6b473c/LICENSE",
+      "https://github.com/thedevs-network/kutt/blob/029da42b2459693681886665589fd9512d6b473c/README.md",
+      "https://kutt.to/premium"
+    ]
+  },
+  "pricingTiers": [
+    {
+      "role": "entry",
+      "name": "Self-hosted (MIT)",
+      "status": "free",
+      "monthlyPrice": 0,
+      "annualPrice": null,
+      "oneTimePrice": null,
+      "currency": "USD",
+      "unit": "site",
+      "minimumQuantity": null,
+      "scope": "free self-hosted",
+      "notes": "No software license cost; SQLite default means no database service needed.",
+      "sources": [
+        "https://github.com/thedevs-network/kutt/blob/029da42b2459693681886665589fd9512d6b473c/LICENSE"
+      ]
+    },
+    {
+      "role": "popular",
+      "name": null,
+      "status": "unknown",
+      "monthlyPrice": null,
+      "annualPrice": null,
+      "oneTimePrice": null,
+      "currency": "USD",
+      "unit": "account",
+      "minimumQuantity": null,
+      "scope": "vendor commercial cloud",
+      "notes": "Premium page marks no plan as most popular.",
+      "sources": [
+        "https://kutt.to/premium"
+      ]
+    },
+    {
+      "role": "business",
+      "name": "Gold (kutt.to)",
+      "status": "published",
+      "monthlyPrice": 29,
+      "annualPrice": 299,
+      "oneTimePrice": null,
+      "currency": "USD",
+      "unit": "account",
+      "minimumQuantity": null,
+      "scope": "vendor commercial cloud",
+      "notes": "Hosted service: USD 29 a month or USD 299 a year, 10,000 links and 100,000 tracked stats a month, 5 domains. Silver USD 9 or USD 99; Platinum USD 129 or USD 1,299. Quotas and support, not code.",
+      "sources": [
+        "https://kutt.to/premium"
+      ]
+    },
+    {
+      "role": "enterprise",
+      "name": "Enterprise (kutt.to)",
+      "status": "quote",
+      "monthlyPrice": null,
+      "annualPrice": null,
+      "oneTimePrice": null,
+      "currency": "USD",
+      "unit": "organization",
+      "minimumQuantity": null,
+      "scope": "vendor commercial cloud",
+      "notes": "Custom pricing: separate fast servers, custom modifications, enterprise support.",
+      "sources": [
+        "https://kutt.to/premium"
+      ]
+    }
+  ],
+  "moats": [
+    {
+      "claim": "Simple Node.js application with no build step that runs on SQLite by default; official Docker image and Compose variants for Postgres and MariaDB.",
+      "basis": "assessment",
+      "sources": [
+        "https://github.com/thedevs-network/kutt/blob/029da42b2459693681886665589fd9512d6b473c/README.md"
+      ]
+    }
+  ],
+  "productReasons": [
+    {
+      "claim": "Custom domains per user, link passwords, expiry and private statistics in the open code, with an admin page.",
+      "basis": "assessment",
+      "sources": [
+        "https://github.com/thedevs-network/kutt/blob/029da42b2459693681886665589fd9512d6b473c/README.md"
+      ]
+    },
+    {
+      "claim": "OpenID Connect login and the ability to disable registration suit private instances.",
+      "basis": "assessment",
+      "sources": [
+        "https://github.com/thedevs-network/kutt/blob/029da42b2459693681886665589fd9512d6b473c/README.md"
+      ]
+    },
+    {
+      "claim": "Theming through a custom folder without forking.",
+      "basis": "assessment",
+      "sources": [
+        "https://github.com/thedevs-network/kutt/blob/029da42b2459693681886665589fd9512d6b473c/README.md"
+      ]
+    }
+  ],
+  "alternativeDetails": {
+    "sponsorship": {
+      "status": "unknown",
+      "organizations": [],
+      "notes": "README links a donation and sponsorship page; sponsor names were not retrieved. Not proof none exist.",
+      "sources": [
+        "https://github.com/thedevs-network/kutt/blob/029da42b2459693681886665589fd9512d6b473c/README.md"
+      ]
+    },
+    "selfHosting": {
+      "mode": "server",
+      "requirements": [
+        {
+          "component": "Node.js 20 or newer",
+          "necessity": "one-of",
+          "group": "runtime",
+          "condition": "Runtime",
+          "notes": "Required for the manual route; Docker image is the alternative.",
+          "sources": [
+            "https://github.com/thedevs-network/kutt/blob/029da42b2459693681886665589fd9512d6b473c/README.md"
+          ]
+        },
+        {
+          "component": "Docker",
+          "necessity": "one-of",
+          "group": "runtime",
+          "condition": "Runtime",
+          "notes": "Compose files provided; image on Docker Hub.",
+          "sources": [
+            "https://github.com/thedevs-network/kutt/blob/029da42b2459693681886665589fd9512d6b473c/README.md"
+          ]
+        },
+        {
+          "component": "SQLite",
+          "necessity": "one-of",
+          "group": "database",
+          "condition": "Database",
+          "notes": "Default.",
+          "sources": [
+            "https://github.com/thedevs-network/kutt/blob/029da42b2459693681886665589fd9512d6b473c/README.md"
+          ]
+        },
+        {
+          "component": "PostgreSQL or MySQL/MariaDB",
+          "necessity": "one-of",
+          "group": "database",
+          "condition": "Database",
+          "notes": "DB_CLIENT selects pg, mysql2 or sqlite.",
+          "sources": [
+            "https://github.com/thedevs-network/kutt/blob/029da42b2459693681886665589fd9512d6b473c/README.md"
+          ]
+        },
+        {
+          "component": "Redis",
+          "necessity": "optional",
+          "group": null,
+          "condition": "Cache and rate limiting",
+          "notes": "REDIS_ENABLED.",
+          "sources": [
+            "https://github.com/thedevs-network/kutt/blob/029da42b2459693681886665589fd9512d6b473c/README.md"
+          ]
+        },
+        {
+          "component": "SMTP server",
+          "necessity": "conditional",
+          "group": null,
+          "condition": "User registration and email flows",
+          "notes": "Registration relies on email; with MAIL_ENABLED false it stays disabled.",
+          "sources": [
+            "https://github.com/thedevs-network/kutt/blob/029da42b2459693681886665589fd9512d6b473c/README.md"
+          ]
+        },
+        {
+          "component": "JWT_SECRET",
+          "necessity": "required",
+          "group": null,
+          "condition": "Production",
+          "notes": "Only required variable.",
+          "sources": [
+            "https://github.com/thedevs-network/kutt/blob/029da42b2459693681886665589fd9512d6b473c/README.md"
+          ]
+        }
+      ],
+      "resources": {
+        "cpu": null,
+        "memory": null,
+        "storage": null,
+        "os": null,
+        "notes": "No hardware minimum found.",
+        "sources": [
+          "https://github.com/thedevs-network/kutt/blob/029da42b2459693681886665589fd9512d6b473c/README.md"
+        ]
+      },
+      "notes": "Custom domain TLS certificates are generated by the operator. First start prompts for an admin account. Not executed.",
+      "sources": [
+        "https://github.com/thedevs-network/kutt/blob/029da42b2459693681886665589fd9512d6b473c/README.md"
+      ]
+    },
+    "oneClickInstall": {
+      "status": "offered",
+      "options": [
+        {
+          "name": "docker compose up (SQLite default)",
+          "url": "https://github.com/thedevs-network/kutt#docker",
+          "kind": "one-command",
+          "officialStatus": "first-party",
+          "notes": "Compose variants for SQLite, Redis, Postgres and MariaDB.",
+          "sources": [
+            "https://github.com/thedevs-network/kutt/blob/029da42b2459693681886665589fd9512d6b473c/README.md"
+          ]
+        }
+      ],
+      "notes": "No browser one-click or marketplace listing found.",
+      "sources": [
+        "https://github.com/thedevs-network/kutt/blob/029da42b2459693681886665589fd9512d6b473c/README.md"
+      ]
+    }
+  }
+}

@@ -36,20 +36,21 @@ Checked 2026-10-21. Audience order is an editorial estimate of potential busines
 | 30 | [Diagramming](categories/diagramming.md) | Lucidchart, Microsoft Visio | draw.io **A** · Mermaid **A** |
 | 31 | [Video editing](categories/video-editing.md) | Adobe Premiere Pro, Final Cut Pro | Kdenlive **A** · Shotcut **A** |
 | 32 | [Social publishing](categories/social-publishing.md) | Buffer, Hootsuite | Mixpost Lite **C** · Postiz **C** |
-| 33 | [Workflow automation](categories/automation.md) | Make, Zapier | Node-RED **A** · Windmill (OSS source build) **C** · n8n (source available) **S** · Activepieces **U** |
-| 34 | [Web analytics](categories/web-analytics.md) | Google Analytics 360 | Matomo **C** · Plausible Community Edition **C** · PostHog core **C** · Umami **C** |
-| 35 | [Screen recording and asynchronous video](categories/screen-recording.md) | Loom | OBS Studio **A** · Screenity **C** · Cap **U** |
-| 36 | [Human resources](categories/hr.md) | BambooHR | Frappe HR **A** · OrangeHRM Starter **C** |
-| 37 | [Telephony](categories/telephony.md) | Aircall, RingCentral RingEX | Asterisk **C** · FreeSWITCH **C** |
-| 38 | [Digital Asset Management](categories/digital-assets.md) | Brandfolder, Bynder | Phraseanet **A** · ResourceSpace **U** |
-| 39 | [Business intelligence](categories/business-intelligence.md) | Looker, Metabase Pro, Power BI, Tableau | Apache Superset **A** · Metabase Open Source Edition **C** |
-| 40 | [Recruiting and applicant tracking](categories/recruiting.md) | Greenhouse, Lever | Frappe HR **A** · OpenCATS **S** |
-| 41 | [Business email hosting](categories/email-hosting.md) | Fastmail Business, Google Workspace, Microsoft 365, Zoho Mail | mailcow: dockerized **A** · Stalwart Community **C** |
-| 42 | [Login and single sign-on](categories/login-sso.md) | Auth0, Okta Workforce Identity | Authelia **A** · Keycloak **A** · ZITADEL **A** · authentik **B** |
-| 43 | [VPN and private network access](categories/vpn-access.md) | Cloudflare Access, Tailscale | Headscale **A** · NetBird Community Edition **B** |
-| 44 | [IT asset management](categories/it-assets.md) | Freshservice IT Asset Management, Lansweeper | Snipe-IT **A** · GLPI **C** |
-| 45 | [Application hosting and backends](categories/hosting-backend.md) | Firebase, Heroku, Vercel | Coolify **A** · PocketBase **A** · Supabase self-hosted stack **A** · Appwrite **B** · Dokku **C** |
-| 46 | [Monitoring and observability](categories/monitoring.md) | Datadog, Pingdom, Sentry | GlitchTip **A** · Uptime Kuma **A** · Grafana OSS **C** |
-| 47 | [Internal tools and low-code apps](categories/internal-tools.md) | Retool | Appsmith **C** · Budibase **C** · ToolJet **C** |
-| 48 | [API clients and testing](categories/api-testing.md) | Insomnia paid plans, Postman | Hoppscotch Community Edition **B** · Bruno **C** |
-| 49 | [Search infrastructure](categories/search-infrastructure.md) | Algolia, Elastic Cloud | OpenSearch **A** · Typesense **C** |
+| 33 | [URL shortening and branded links](categories/url-shortening.md) | Bitly, Rebrandly, Short.io, TinyURL | Kutt **A** · Shlink **A** · Sink **A** · YOURLS **A** · Dub **C** |
+| 34 | [Workflow automation](categories/automation.md) | Make, Zapier | Node-RED **A** · Windmill (OSS source build) **C** · n8n (source available) **S** · Activepieces **U** |
+| 35 | [Web analytics](categories/web-analytics.md) | Google Analytics 360 | Matomo **C** · Plausible Community Edition **C** · PostHog core **C** · Umami **C** |
+| 36 | [Screen recording and asynchronous video](categories/screen-recording.md) | Loom | OBS Studio **A** · Screenity **C** · Cap **U** |
+| 37 | [Human resources](categories/hr.md) | BambooHR | Frappe HR **A** · OrangeHRM Starter **C** |
+| 38 | [Telephony](categories/telephony.md) | Aircall, RingCentral RingEX | Asterisk **C** · FreeSWITCH **C** |
+| 39 | [Digital Asset Management](categories/digital-assets.md) | Brandfolder, Bynder | Phraseanet **A** · ResourceSpace **U** |
+| 40 | [Business intelligence](categories/business-intelligence.md) | Looker, Metabase Pro, Power BI, Tableau | Apache Superset **A** · Metabase Open Source Edition **C** |
+| 41 | [Recruiting and applicant tracking](categories/recruiting.md) | Greenhouse, Lever | Frappe HR **A** · OpenCATS **S** |
+| 42 | [Business email hosting](categories/email-hosting.md) | Fastmail Business, Google Workspace, Microsoft 365, Zoho Mail | mailcow: dockerized **A** · Stalwart Community **C** |
+| 43 | [Login and single sign-on](categories/login-sso.md) | Auth0, Okta Workforce Identity | Authelia **A** · Keycloak **A** · ZITADEL **A** · authentik **B** |
+| 44 | [VPN and private network access](categories/vpn-access.md) | Cloudflare Access, Tailscale | Headscale **A** · NetBird Community Edition **B** |
+| 45 | [IT asset management](categories/it-assets.md) | Freshservice IT Asset Management, Lansweeper | Snipe-IT **A** · GLPI **C** |
+| 46 | [Application hosting and backends](categories/hosting-backend.md) | Firebase, Heroku, Vercel | Coolify **A** · PocketBase **A** · Supabase self-hosted stack **A** · Appwrite **B** · Dokku **C** |
+| 47 | [Monitoring and observability](categories/monitoring.md) | Datadog, Pingdom, Sentry | GlitchTip **A** · Uptime Kuma **A** · Grafana OSS **C** |
+| 48 | [Internal tools and low-code apps](categories/internal-tools.md) | Retool | Appsmith **C** · Budibase **C** · ToolJet **C** |
+| 49 | [API clients and testing](categories/api-testing.md) | Insomnia paid plans, Postman | Hoppscotch Community Edition **B** · Bruno **C** |
+| 50 | [Search infrastructure](categories/search-infrastructure.md) | Algolia, Elastic Cloud | OpenSearch **A** · Typesense **C** |

@@ -1,0 +1,125 @@
+{
+  "id": "bitly",
+  "checkedAt": "2026-11-30",
+  "organization": {
+    "name": "Bitly, Inc.",
+    "kind": "business",
+    "foundedYear": 2008,
+    "ageBasis": "company-founded",
+    "ownership": "private",
+    "parent": null,
+    "stockSymbols": [],
+    "funding": "funded",
+    "investors": [
+      {
+        "name": "Spectrum Equity",
+        "source": "https://techcrunch.com/2017/07/12/bitly-spectrum-equity"
+      }
+    ],
+    "notes": "Founded 2008 in New York. Spectrum Equity invested USD 63 million in July 2017 for a majority stake, per TechCrunch and Wikipedia; the company is privately held. Earlier venture investors exist but the reviewed pages do not name them, so only Spectrum Equity is listed. Wikipedia reports the December 2021 acquisition of Egoditor GmbH, developer of QR Code Generator.",
+    "sources": [
+      "https://techcrunch.com/2017/07/12/bitly-spectrum-equity",
+      "https://en.wikipedia.org/wiki/Bitly"
+    ]
+  },
+  "pricingTiers": [
+    {
+      "role": "entry",
+      "name": "Core",
+      "status": "published",
+      "monthlyPrice": null,
+      "annualPrice": 120,
+      "oneTimePrice": null,
+      "currency": "USD",
+      "unit": "account",
+      "minimumQuantity": null,
+      "scope": "vendor commercial cloud",
+      "notes": "Core is listed at USD 10 a month with annual billing only (annual charge USD 120): 100 links, 5 QR codes, 5 landing pages a month, 30 days of click and scan data. Free plan (5 links, 2 QR codes a month) shows ads.",
+      "sources": [
+        "https://bitly.com/pages/pricing"
+      ]
+    },
+    {
+      "role": "popular",
+      "name": "Growth",
+      "status": "published",
+      "monthlyPrice": 35,
+      "annualPrice": 348,
+      "oneTimePrice": null,
+      "currency": "USD",
+      "unit": "account",
+      "minimumQuantity": null,
+      "scope": "vendor commercial cloud",
+      "notes": "Marked Recommended, not literally most popular. USD 29 a month on annual billing (USD 348 a year) or USD 35 monthly: 500 links, 10 QR codes, 10 landing pages a month, custom domain included, branded links, bulk creation, 4 months of data.",
+      "sources": [
+        "https://bitly.com/pages/pricing"
+      ]
+    },
+    {
+      "role": "business",
+      "name": "Premium",
+      "status": "published",
+      "monthlyPrice": 300,
+      "annualPrice": 2388,
+      "oneTimePrice": null,
+      "currency": "USD",
+      "unit": "account",
+      "minimumQuantity": null,
+      "scope": "vendor commercial cloud",
+      "notes": "USD 199 a month on annual billing (USD 2,388 a year) or USD 300 monthly: 3,000 links, 200 QR codes, 20 landing pages a month, 1 year of data, campaign tracking, city and device data, mobile deep linking.",
+      "sources": [
+        "https://bitly.com/pages/pricing"
+      ]
+    },
+    {
+      "role": "enterprise",
+      "name": "Teams",
+      "status": "quote",
+      "monthlyPrice": null,
+      "annualPrice": null,
+      "oneTimePrice": null,
+      "currency": "USD",
+      "unit": "organization",
+      "minimumQuantity": null,
+      "scope": "vendor commercial cloud",
+      "notes": "Custom pricing through Get Quote: multiple users and group permissions, at-scale generation, SSO, high-volume API and webhooks, 99.99% uptime, dedicated success manager.",
+      "sources": [
+        "https://bitly.com/pages/pricing"
+      ]
+    }
+  ],
+  "moats": [
+    {
+      "claim": "Brand recognition and a very large installed base of short links on bit.ly make it the default name in the category, but custom-domain redirects and click analytics are reproducible by other products.",
+      "basis": "assessment",
+      "sources": [
+        "https://bitly.com/pages/pricing",
+        "https://en.wikipedia.org/wiki/Bitly"
+      ]
+    }
+  ],
+  "productReasons": [
+    {
+      "claim": "Branded links on a custom domain with per-link click and scan analytics, from a plan that includes the domain registration.",
+      "basis": "assessment",
+      "sources": [
+        "https://bitly.com/pages/pricing"
+      ]
+    },
+    {
+      "claim": "QR codes and link-in-bio style landing pages in the same account as the links, with bulk creation on higher plans.",
+      "basis": "assessment",
+      "sources": [
+        "https://bitly.com/pages/pricing"
+      ]
+    },
+    {
+      "claim": "Enterprise controls (multiple users, group permissions, SSO, high-volume API and webhooks) with a stated 99.99 percent uptime.",
+      "basis": "assessment",
+      "sources": [
+        "https://bitly.com/pages/pricing"
+      ]
+    }
+  ],
+  "alternativeDetails": null
+}
