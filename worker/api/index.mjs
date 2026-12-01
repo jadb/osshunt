@@ -84,7 +84,10 @@ export default {
 
     let response;
     try {
-      response = await env.API.getByName('api').fetch(request);
+      // One container per deploy: a running container keeps its image, so a
+      // fixed name would serve the previous build until it went idle. The old
+      // one stops after INACTIVITY_MS without traffic.
+      response = await env.API.getByName(`api-${env.CF_VERSION?.id ?? 'dev'}`).fetch(request);
     } catch (err) {
       return json(503, { error: 'unavailable', detail: 'the API container is starting; retry shortly' });
     }
