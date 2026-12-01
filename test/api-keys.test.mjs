@@ -395,3 +395,13 @@ test('address limit: public paths and 401s do not count addresses', async () => 
   await h.call('/v1/commands/catalog/info', { headers: { 'cf-connecting-ip': '1.1.1.1' } });
   assert.equal(touches.length, 0);
 });
+
+test('key email: CLI line reads the key from stdin, never as an argument', async () => {
+  const { keyMessage } = await import('../worker/api/lib/services.mjs');
+  const key = newKey();
+  const { text, html } = keyMessage(key);
+  for (const body of [text, html]) {
+    assert.ok(!body.includes(`config set api-key ${key}`), 'key passed as an argument');
+    assert.ok(body.includes('config set api-key &lt; keyfile') || body.includes('config set api-key < keyfile'));
+  }
+});
