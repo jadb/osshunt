@@ -100,6 +100,30 @@ func checkTools(t *testing.T, endpoint string) {
 		t.Errorf("software_get nope: isError=%v %q, want a not-found error result", res.IsError, text)
 	}
 
+	res, text = call(t, sess, "alternative_list", map[string]any{"limit": 2})
+	if res.IsError {
+		t.Fatalf("alternative_list limit: %s", text)
+	}
+	var env struct {
+		Total, Count int
+		Truncated    bool
+		Items        []map[string]any
+	}
+	raw := toJSON(res.StructuredContent)
+	if res.StructuredContent == nil {
+		raw = text
+	}
+	if err := json.Unmarshal([]byte(raw), &env); err != nil || env.Count != 2 || len(env.Items) != 2 || env.Total <= 2 || !env.Truncated {
+		t.Errorf("alternative_list limit=2: %v %+v", err, env)
+	}
+	if _, has := env.Items[0]["profile"]; has {
+		t.Error("compact alternative_list carries the full profile")
+	}
+	res, text = call(t, sess, "alternative_list", map[string]any{"limit": 1, "full": true})
+	if res.IsError || !strings.Contains(text+toJSON(res.StructuredContent), `"profile"`) {
+		t.Errorf("alternative_list full=true lacks full records: %.200s", text)
+	}
+
 	res, text = call(t, sess, "alternative_list", map[string]any{"tier": "U"})
 	if !res.IsError {
 		t.Errorf("tier U must be refused over MCP, got %.200s", text)

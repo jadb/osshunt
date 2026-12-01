@@ -60,6 +60,15 @@ type mappingRow struct {
 func many[T any](data json.RawMessage) ([]T, error) {
 	var out []T
 	if len(data) > 0 && data[0] == '{' {
+		var env struct {
+			Items json.RawMessage `json:"items"`
+		}
+		if json.Unmarshal(data, &env) == nil && env.Items != nil {
+			if err := json.Unmarshal(env.Items, &out); err != nil {
+				return nil, err
+			}
+			return out, nil
+		}
 		var one T
 		if err := json.Unmarshal(data, &one); err != nil {
 			return nil, err
@@ -134,6 +143,7 @@ func alternativeRows(data json.RawMessage) (any, error) {
 		ID, Name, Tier, License string
 		OSI                     bool
 		SelfHostable            bool
+		Fit                     string
 		Mapping                 *struct{ Fit string }
 	}](data)
 	if err != nil {
@@ -141,7 +151,7 @@ func alternativeRows(data json.RawMessage) (any, error) {
 	}
 	out := make([]alternativeRow, 0, len(in))
 	for _, x := range in {
-		fit := ""
+		fit := x.Fit
 		if x.Mapping != nil {
 			fit = x.Mapping.Fit
 		}

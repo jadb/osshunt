@@ -13,15 +13,35 @@ No key, no auth. Responses are CORS-open, cached at the edge per deploy, and rat
 | Command | Returns |
 |---|---|
 | `catalog info` | counts, data checked-at date, build version |
-| `catalog search <query>` | products whose id or name contains the query (id, name, kind, url, categories, tier) |
-| `category list` / `category get <id>` | categories, ordered by audience rank |
-| `software list [--category <id>]` / `software get <id>` | paid products |
-| `alternative list [--for <paid-id>] [--category <id>] [--tier A,B,C,S] [--fit drop-in\|partial\|different-approach] [--osi[=false]] [--self-hostable[=false]]` | open-source alternatives |
+| `catalog search <query> [--limit N]` | products whose id or name contains the query (id, name, kind, url, categories, tier) |
+| `category list [--full] [--limit N]` / `category get <id>` | categories, ordered by audience rank |
+| `software list [--category <id>] [--full] [--limit N]` / `software get <id>` | paid products |
+| `alternative list [--for <paid-id>] [--category <id>] [--tier A,B,C,S] [--fit drop-in\|partial\|different-approach] [--osi[=false]] [--self-hostable[=false]] [--full] [--limit N]` | open-source alternatives |
 | `alternative get <id>` | one open-source alternative |
-| `mapping get <paid>--<oss>` / `mapping list [--from <paid-id>]` | mappings; `get` joins both products (the compare-page data) |
+| `mapping get <paid>--<oss>` / `mapping list [--from <paid-id>] [--full] [--limit N]` | mappings; `get` joins both products (the compare-page data) |
 | `config show` | where this build gets its data, API base URL, cache path (CLI only) |
 
-The usual question, what replaces a tool: `alternative list --for docsend`. Each result is the alternative's snapshot record plus a `mapping` object (fit, migration notes, sources), best fit first.
+The usual question, what replaces a tool: `alternative list --for docsend`. Results come best fit first.
+
+### List output: compact, paged
+
+Every `list` and `search` answers with an envelope, so one call stays small:
+
+```json
+{ "total": 124, "count": 50, "truncated": true, "items": [ ... ] }
+```
+
+`total` is how many matched, `count` how many are in `items`, `truncated` says the limit cut some off. `--limit N` caps `items` (default 50; `0` means no limit). Items are compact by default; `--full` returns the full snapshot records. The flags are the same on the CLI, as REST query parameters (`?limit=10&full=true`) and as MCP tool arguments. A table on the CLI shows the items and prints a "showing N of M" line to stderr when cut.
+
+| List | Compact fields |
+|---|---|
+| `alternative list` | id, name, url, repo, license, osi, tier, selfHostable, categories; with `--for` also fit, migrationNotes |
+| `software list` | id, name, url, categories, pricing (entryAmount, currency, period, unit) |
+| `mapping list` | id, from, to, fit |
+| `category list` | id, name, audienceReach, audienceRank |
+| `catalog search` | id, name, kind, url, categories, tier (no `--full`) |
+
+`get` commands always return the full record; for an alternative or software product that includes its profile, evidence and health. The unfiltered `alternative list` is about 1.08 MB in full and about 11 KB compact at the default limit (27 KB with `--limit 0`).
 
 Records are the snapshot JSON untouched. Field definitions are the schemas in `data/collections/*.schema.json`. `--tier U` is refused: that tier is held back.
 

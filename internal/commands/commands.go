@@ -112,6 +112,7 @@ func emit(cmd *cobra.Command, root *cli.Root, data json.RawMessage, rows func(js
 		if err != nil {
 			return output.GenericError(fmt.Sprintf("decode: %v", err))
 		}
+		note(cmd, data)
 		return output.Dispatch(cmd, root.Viper, r)
 	}
 	var v any = data
@@ -121,4 +122,15 @@ func emit(cmd *cobra.Command, root *cli.Root, data json.RawMessage, rows func(js
 		}
 	}
 	return output.Dispatch(cmd, root.Viper, v)
+}
+
+// note tells a person, on stderr, when a list was cut short.
+func note(cmd *cobra.Command, data json.RawMessage) {
+	var env struct {
+		Total, Count int
+		Truncated    bool
+	}
+	if len(data) > 0 && data[0] == '{' && json.Unmarshal(data, &env) == nil && env.Truncated {
+		fmt.Fprintf(cmd.ErrOrStderr(), "showing %d of %d; use --limit 0 for all\n", env.Count, env.Total)
+	}
 }
