@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { DatabaseSync } from 'node:sqlite';
 import { KeyStoreCore, HOUR_MS, DAY_MS } from '../worker/api/lib/store.mjs';
 import { createApp } from '../worker/api/lib/app.mjs';
-import { sha256Hex, newKey, looksLikeKey } from '../worker/api/lib/crypto.mjs';
+import { sha256Hex, newKey, looksLikeKey, normalizeAddress } from '../worker/api/lib/crypto.mjs';
 
 const T0 = Date.UTC(2026, 0, 1);
 const SECRETS = {
@@ -299,4 +299,99 @@ test('request budget is counted per key, public paths per ip', async () => {
   assert.deepEqual(seen, [`key:${await sha256Hex(k)}`, '9.9.9.9']);
   h.env.LIMITER = { limit: async () => ({ success: false }) };
   assert.equal((await h.call('/v1/commands/catalog/info', bearer(k))).status, 429);
+});
+
+// ---- per-key address limit (global, in the store) ----
+
+async function keyHarness() {
+  const h = harness({ 'a@x.io': 'confirmed' });
+  await h.requestKey('a@x.io', '7.7.7.7'); await h.settle();
+  const key = h.keyFromMail();
+  const touches = [];
+  const real = h.core.touchAddress.bind(h.core);
+  h.core.touchAddress = (...a) => { touches.push(a); return real(...a); };
+  const from = (ip) => h.call('/v1/commands/catalog/info', { headers: { authorization: `Bearer ${key}`, 'cf-connecting-ip': ip } });
+  return { h, key, from, touches };
+}
+const TEN_MIN = 10 * 60 * 1000;
+
+test('address limit: 3 addresses ok, 4th refused with 429 key_ip_limit', async () => {
+  const { h, from } = await keyHarness();
+  for (const ip of ['1.1.1.1', '2.2.2.2', '3.3.3.3']) assert.equal((await from(ip)).status, 200, ip);
+  const r = await from('4.4.4.4');
+  assert.equal(r.status, 429);
+  assert.equal((await r.json()).error, 'key_ip_limit');
+  assert.equal(r.headers.get('retry-after'), '600');
+  // already-seen addresses keep working
+  assert.equal((await from('2.2.2.2')).status, 200);
+  h.clock.t += 61_000; // pair cache expired, window still full
+  assert.equal((await from('2.2.2.2')).status, 200, 'seen address reaches the store and passes');
+  assert.equal((await from('4.4.4.4')).status, 429);
+});
+
+test('address limit: refused address passes once the oldest ages out; retry-after counts down', async () => {
+  const { h, from } = await keyHarness();
+  await from('1.1.1.1');
+  h.clock.t += 60_000; await from('2.2.2.2');
+  h.clock.t += 60_000; await from('3.3.3.3');
+  h.clock.t += 60_000;
+  const r = await from('4.4.4.4');
+  assert.equal(r.status, 429);
+  assert.equal(r.headers.get('retry-after'), String(7 * 60), 'oldest (1.1.1.1) frees in 10min - 3min');
+  h.clock.t += 7 * 60_000 - 1;
+  assert.equal((await from('4.4.4.4')).status, 429, 'one ms before the oldest ages out');
+  h.clock.t += 1;
+  assert.equal((await from('4.4.4.4')).status, 200, 'oldest aged out');
+});
+
+test('address limit: refusal does not revoke the key', async () => {
+  const { h, from, key } = await keyHarness();
+  for (const ip of ['1.1.1.1', '2.2.2.2', '3.3.3.3', '4.4.4.4', '5.5.5.5']) await from(ip);
+  assert.equal(h.sql.db.prepare('SELECT COUNT(*) AS n FROM keys WHERE revoked_at IS NOT NULL').get().n, 0);
+  assert.equal((await from('1.1.1.1')).status, 200);
+  h.clock.t += TEN_MIN + 1;
+  assert.equal((await from('9.9.9.9')).status, 200);
+  assert.ok(key);
+});
+
+test('address limit: IPv6 in one /64 counts once, different /64s count separately', async () => {
+  const { from } = await keyHarness();
+  assert.equal((await from('2001:db8:1:1::1')).status, 200);
+  assert.equal((await from('2001:db8:1:1:aaaa:bbbb:cccc:dddd')).status, 200);
+  assert.equal((await from('2001:0db8:0001:0001:0:0:0:2')).status, 200);
+  assert.equal((await from('2001:db8:1:2::1')).status, 200);
+  assert.equal((await from('2001:db8:1:3::1')).status, 200);
+  assert.equal((await from('2001:db8:1:4::1')).status, 429, 'fourth distinct /64');
+  assert.equal((await from('2001:db8:1:1::99')).status, 200, 'first /64 still fine');
+  assert.equal(normalizeAddress('2001:DB8:1:1::1'), normalizeAddress('2001:db8:1:1:ffff::1'));
+  assert.equal(normalizeAddress('1.2.3.4'), '1.2.3.4');
+  assert.notEqual(normalizeAddress('2001:db8:1:1::1'), normalizeAddress('2001:db8:1:2::1'));
+});
+
+test('address limit: a cached pair skips the store for 60s, then asks again', async () => {
+  const { h, from, touches } = await keyHarness();
+  await from('1.1.1.1'); await from('1.1.1.1'); await from('1.1.1.1');
+  assert.equal(touches.length, 1);
+  h.clock.t += 59_000; await from('1.1.1.1');
+  assert.equal(touches.length, 1, 'still cached');
+  h.clock.t += 1_000; await from('1.1.1.1');
+  assert.equal(touches.length, 2, 'cache expired');
+  await from('2.2.2.2');
+  assert.equal(touches.length, 3, 'new pair costs a call');
+});
+
+test('address limit: only hashes are stored, never the address', async () => {
+  const { h, from } = await keyHarness();
+  await from('203.0.113.9');
+  const rows = h.sql.db.prepare('SELECT * FROM key_addresses').all();
+  assert.equal(rows.length, 1);
+  assert.ok(!JSON.stringify(rows).includes('203.0.113.9'));
+  assert.match(rows[0].addr_hash, /^[0-9a-f]{64}$/);
+});
+
+test('address limit: public paths and 401s do not count addresses', async () => {
+  const { h, touches } = await keyHarness();
+  await h.call('/healthz', { headers: { 'cf-connecting-ip': '1.1.1.1' } });
+  await h.call('/v1/commands/catalog/info', { headers: { 'cf-connecting-ip': '1.1.1.1' } });
+  assert.equal(touches.length, 0);
 });

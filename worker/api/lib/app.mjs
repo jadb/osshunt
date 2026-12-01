@@ -1,10 +1,12 @@
 // The Worker's request handler, with its edges injected (cache, container,
 // key store, fetch, clock) so it runs under `node --test`.
 import { createAuth } from './auth.mjs';
+import { hashAddress, normalizeAddress } from './crypto.mjs';
 import { json, withCors, CORS } from './http.mjs';
 import { handleKeyRequest } from './keys-endpoint.mjs';
 
 const EDGE_TTL_S = 24 * 60 * 60;
+const PAIR_TTL_MS = 60_000;
 const PUBLIC_PATHS = new Set(['/openapi.json', '/healthz']);
 
 export const isMcp = (path) => path === '/mcp' || path.startsWith('/mcp/');
@@ -29,6 +31,7 @@ export function createApp(deps) {
   const fetchFn = deps.fetch ?? ((...a) => fetch(...a));
   const authCache = deps.authCache ?? new Map();
   const inflight = new Set();
+  const pairCache = deps.pairCache ?? new Map(); // key hash + address hash -> expiry
 
   return async function handle(request, env, ctx) {
     const url = new URL(request.url);
@@ -64,6 +67,35 @@ export function createApp(deps) {
           : unauthorized(auth.reason);
       }
       limiterKey = `key:${auth.hash}`;
+
+      // One key, few addresses: counted globally in the store (the
+      // `ratelimits` binding counts per location). A pair the store already
+      // accepted is trusted for a minute here, so only a new pair costs a call.
+      const addr = await hashAddress(normalizeAddress(request.headers.get('cf-connecting-ip')));
+      const pair = `${auth.hash}:${addr}`;
+      const t = now();
+      for (const [k, exp] of pairCache) if (exp <= t) pairCache.delete(k);
+      if (!pairCache.has(pair)) {
+        let v;
+        try {
+          v = await store.touchAddress(auth.hash, addr, t);
+        } catch (err) {
+          console.error(`osshunt-keys: store unavailable: ${err?.name ?? 'error'}`);
+          return json(503, { error: 'unavailable', message: 'Key check unavailable; retry shortly.' });
+        }
+        if (!v.ok) {
+          return json(
+            429,
+            {
+              error: 'key_ip_limit',
+              message: 'This API key was used from too many different addresses in the last 10 minutes (limit 3). Use it from fewer machines, or retry later.',
+              retry_after_s: v.retryAfterS,
+            },
+            { 'retry-after': String(v.retryAfterS) },
+          );
+        }
+        pairCache.set(pair, t + PAIR_TTL_MS);
+      }
     }
 
     if (env.LIMITER) {
