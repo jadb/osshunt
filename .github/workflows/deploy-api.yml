@@ -1,0 +1,48 @@
+name: deploy-api
+
+on:
+  push:
+    branches: [main]
+    paths: ['data/collections/**', 'cmd/**', 'internal/**', 'data/*.go', 'go.mod', 'go.sum', 'Dockerfile', 'worker/api/**', '.github/workflows/deploy-api.yml']
+  pull_request:
+    paths: ['data/collections/**', 'cmd/**', 'internal/**', 'data/*.go', 'go.mod', 'go.sum', 'Dockerfile', 'worker/api/**', '.github/workflows/deploy-api.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-api-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-go@v7
+        with:
+          go-version-file: go.mod
+      - run: make go-test
+
+  deploy:
+    needs: test
+    # Fork PRs get no secrets; only same-repo PRs and main deploy.
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+    steps:
+      - uses: actions/checkout@v7
+      # wrangler builds ../../Dockerfile with the runner's Docker.
+      - name: Check the Worker and container image (pull request)
+        if: github.event_name == 'pull_request'
+        working-directory: worker/api
+        run: npx --yes wrangler@4.148.0 deploy --dry-run --outdir "$RUNNER_TEMP/api-dry"
+      - name: Deploy production (main)
+        if: github.event_name != 'pull_request'
+        working-directory: worker/api
+        run: npx --yes wrangler@4.148.0 deploy
