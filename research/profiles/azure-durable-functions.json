@@ -37,7 +37,7 @@
       "unit": "action",
       "minimumQuantity": null,
       "scope": "vendor commercial cloud",
-      "notes": "USD 0.003 per action, no minimum, up to 500 actions a second, 30-day retention. Compute billed separately (Functions Consumption: USD 0.20 per million executions, 1 million free a month). Price read from a JS-rendered page; unit looks high, flagged.",
+      "notes": "USD 0.003 per action in US East, no minimum, up to 500 actions a second, 30-day retention; regional prices differ (the page carries a per-region table). Compute billed separately (Functions Consumption: USD 0.20 per million executions, 1 million free a month).",
       "sources": [
         "https://azure.microsoft.com/en-us/pricing/details/functions/",
         "https://learn.microsoft.com/en-us/azure/durable-task/scheduler/durable-task-scheduler-billing"
@@ -72,7 +72,7 @@
       "unit": "capacity unit",
       "minimumQuantity": 1,
       "scope": "vendor commercial cloud",
-      "notes": "USD 500 a month per capacity unit (page text '$500.001'); one CU required, three for high availability; 2,000 actions a second and 50 GB per CU; 90-day retention. Compute billed separately by the Functions hosting plan.",
+      "notes": "About USD 500 a month per capacity unit in US East (page shows '$500.001' to three decimals; the stored hourly rate 0.684932 times 730 hours is 500.0004, so the final digit is rounding, not a footnote); one CU required, three for high availability; 2,000 actions a second and 50 GB per CU; 90-day retention. Regional prices differ. Compute billed separately by the Functions hosting plan.",
       "sources": [
         "https://azure.microsoft.com/en-us/pricing/details/functions/",
         "https://learn.microsoft.com/en-us/azure/durable-task/scheduler/durable-task-scheduler-billing"

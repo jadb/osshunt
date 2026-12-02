@@ -2,19 +2,30 @@
   "id": "rivet",
   "checkedAt": "2026-12-02",
   "organization": {
-    "name": "Rivet (rivet-dev)",
+    "name": "Rivet Gaming, Inc. (Rivet; rivet-dev)",
     "kind": "business",
     "foundedYear": 2023,
-    "ageBasis": "project-started",
+    "ageBasis": "company-founded",
     "ownership": "private",
     "parent": null,
     "stockSymbols": [],
-    "funding": "unknown",
-    "investors": [],
-    "notes": "Repository created 2023-06-16 (renamed from rivet-gg; rivet.gg redirects to rivet.dev). Company founding and funding not established from a primary source in this run.",
+    "funding": "funded",
+    "investors": [
+      {
+        "name": "Y Combinator",
+        "source": "https://www.rivet.dev/pricing"
+      },
+      {
+        "name": "a16z Speedrun",
+        "source": "https://www.rivet.dev/pricing"
+      }
+    ],
+    "notes": "Site footer and structured data give the legal name Rivet Gaming, Inc.; the Y Combinator listing shows batch Winter 2023, founded 2023, founders Nicholas Kissel (CEO) and Nathaniel Flurry (CTO); the a16z Speedrun listing places Rivet in its Residency002 cohort. The pricing page footer reads 'Backed by Y Combinator, a16z Speedrun'; no round amounts, other investors or valuation published (search-aggregator totals conflict and were not used). Repository created 2023-06-16 (renamed from rivet-gg; rivet.gg redirects to rivet.dev). Investor names are historical, not a cap table.",
     "sources": [
-      "https://github.com/rivet-dev/rivet",
-      "https://www.rivet.dev/pricing"
+      "https://www.ycombinator.com/companies/rivet",
+      "https://speedrun.a16z.com/companies/rivet",
+      "https://www.rivet.dev/pricing",
+      "https://github.com/rivet-dev/rivet"
     ]
   },
   "pricingTiers": [
@@ -77,9 +88,10 @@
       "unit": "organization",
       "minimumQuantity": null,
       "scope": "vendor cloud",
-      "notes": "USD 740 a month control plane: 5 nodes across 3 availability zones, up to 50 Actor Nodes, dedicated support. Enterprise Edition (multi-tenancy, access controls, backups) also offered for BYOC and self-hosted; terms not stated.",
+      "notes": "USD 740 a month control plane: 5 nodes across 3 availability zones, up to 50 Actor Nodes, dedicated support. The separate Enterprise Edition for BYOC and self-hosted deployments (multi-tenancy, access controls, backups, deployment guidance) has no published price or license terms.",
       "sources": [
-        "https://www.rivet.dev/pricing"
+        "https://www.rivet.dev/pricing",
+        "https://www.rivet.dev/enterprise"
       ]
     }
   ],

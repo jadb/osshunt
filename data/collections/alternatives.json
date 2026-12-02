@@ -562,7 +562,7 @@
     "from": "cloudflare-durable-objects",
     "to": "durable-actors",
     "fit": "partial",
-    "migrationNotes": "Durable Actors is explicitly built as an open alternative: an actor class with persisted fields, one request at a time, SQLite and a WebSocket server per actor. The API is its own TypeScript or Python class model, so Durable Object classes must be rewritten; no importer, no state transfer. Alarms were not confirmed. Documented self-hosting is Google Cloud only (GKE Sandbox, PostgreSQL, GCS, Redis for several replicas); the project is young (v0.x).",
+    "migrationNotes": "Durable Actors is explicitly built as an open alternative: an actor class with persisted fields, one request at a time, SQLite and a WebSocket server per actor. The API is its own TypeScript or Python class model, so Durable Object classes must be rewritten; no importer, no state transfer. Each actor has one durable alarm that wakes it and runs onAlarm. Documented self-hosting is Google Cloud only (GKE Sandbox, PostgreSQL, GCS, Redis for several replicas); the project is young (v0.x).",
     "sources": [
       "https://github.com/TerseAI/durable-actors",
       "https://github.com/TerseAI/durable-actors/blob/main/docs/self-hosting.md"

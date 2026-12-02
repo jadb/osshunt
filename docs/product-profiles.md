@@ -15,7 +15,7 @@ Sourced organization history, ownership, funding, investors and pricing; product
 | [Aircall](products/aircall.md) | Aircall | unknown | funded | 2014 | company-founded |
 | [Airtable](products/airtable.md) | Airtable | public-subsidiary | funded | 2012 | company-founded |
 | [Akaunting](products/akaunting.md) | Akaunting | private | funded | 2017 | product-launched |
-| [Akka](products/akka.md) | Akka (Lightbend, Inc. dba Akka) | private | unknown | unknown | unknown |
+| [Akka](products/akka.md) | Akka (Lightbend, Inc. dba Akka) | private | funded | 2011 | company-founded |
 | [Algolia](products/algolia.md) | Algolia, Inc. | private | funded | 2012 | company-founded |
 | [Ansarada](products/ansarada.md) | Ansarada Pty Ltd | private | unknown | 2005 | product-launched |
 | [Apache Superset](products/apache-superset.md) | Apache Software Foundation / Superset PMC | nonprofit | not-applicable | 1999 | company-founded |
@@ -48,7 +48,7 @@ Sourced organization history, ownership, funding, investors and pricing; product
 | [Cal.diy](products/cal-diy.md) | Cal.diy community; originated by Cal.com, Inc. | community | not-applicable | 2026 | product-launched |
 | [Calendly](products/calendly.md) | Calendly LLC | private | funded | 2013 | company-founded |
 | [Cap](products/cap.md) | Cap Software, Inc. | unknown | unknown | unknown | unknown |
-| [celld](products/celld.md) | Deno Land Inc. | private | unknown | 2025 | project-started |
+| [celld](products/celld.md) | Deno Land Inc. | public-subsidiary | funded | 2021 | company-founded |
 | [Chatwoot](products/chatwoot.md) | Chatwoot Inc. | private | funded | 2020 | company-founded |
 | [Cloudflare Access](products/cloudflare-access.md) | Cloudflare, Inc. | public | funded | 2009 | company-founded |
 | [Cloudflare Durable Objects](products/cloudflare-durable-objects.md) | Cloudflare, Inc. | public | funded | 2009 | company-founded |
@@ -77,7 +77,7 @@ Sourced organization history, ownership, funding, investors and pricing; product
 | [Dropbox](products/dropbox.md) | Dropbox, Inc. | public | funded | 2007 | company-founded |
 | [Drupal](products/drupal.md) | Drupal project; Drupal Association supporting nonprofit | community | not-applicable | 2001 | project-started |
 | [Dub](products/dub.md) | Dub Technologies, Inc. | private | funded | 2022 | project-started |
-| [Durable Actors](products/durable-actors.md) | Terse | private | unknown | 2026 | project-started |
+| [Durable Actors](products/durable-actors.md) | Terse Inc. (dba Terse) | private | unknown | 2026 | project-started |
 | [Easy!Appointments](products/easyappointments.md) | Alex Tselegidis / AT Software Development Agency | individual | unknown | 2013 | project-started |
 | [Elastic Cloud](products/elastic-cloud.md) | Elastic N.V. | public | funded | 2012 | company-founded |
 | [Element Server Suite Community](products/element.md) | Element | unknown | funded | 2017 | company-founded |
@@ -216,11 +216,11 @@ Sourced organization history, ownership, funding, investors and pricing; product
 | [QuickBooks Online](products/quickbooks-online.md) | Intuit Inc. | public | funded | 1983 | company-founded |
 | [Rebrandly](products/rebrandly.md) | Rebrandly (Radiate) | private | funded | unknown | unknown |
 | [ResourceSpace](products/resourcespace.md) | Montala Limited / ResourceSpace project | private | unknown | 2006 | project-started |
-| [Restate](products/restate.md) | Restate Software, Inc. / Restate GmbH | private | unknown | 2023 | project-started |
+| [Restate](products/restate.md) | Restate GmbH / Restate Software, Inc. | private | funded | 2023 | project-started |
 | [restic](products/restic.md) | restic project | community | unknown | unknown | unknown |
 | [Retool](products/retool.md) | Retool, Inc. | private | funded | 2017 | company-founded |
 | [RingCentral RingEX](products/ringcentral.md) | RingCentral, Inc. | public | funded | 1999 | company-founded |
-| [Rivet](products/rivet.md) | Rivet (rivet-dev) | private | unknown | 2023 | project-started |
+| [Rivet](products/rivet.md) | Rivet Gaming, Inc. (Rivet; rivet-dev) | private | funded | 2023 | company-founded |
 | [Rocket.Chat Community](products/rocket-chat.md) | Rocket.Chat | unknown | funded | 2015 | company-founded |
 | [Roundcube](products/roundcube.md) | Roundcube project, steward Nextcloud GmbH | community | mixed | 2005 | project-started |
 | [Salesforce](products/salesforce.md) | Salesforce, Inc. | public | funded | 1999 | company-founded |

@@ -4,13 +4,13 @@
 
 ## Organization
 
-Restate Software, Inc. / Restate GmbH (business); ownership: **private**; funding: **unknown**.
+Restate GmbH / Restate Software, Inc. (business); ownership: **private**; funding: **funded**.
 
 Started 2023 (project-started); years active: 3; years in business: not established/applicable. Ages are approximate calendar-year differences as of 2026-12-02.
 
-Repository created 2023-01-04; license header reads (c) 2023-2026 Restate Software, Inc., Restate GmbH. Funding not established in this run. [1](https://github.com/restatedev/restate/blob/main/LICENSE) [2](https://www.restate.dev/pricing)
+Privacy statement names Restate GmbH, Berlin, as controller; the license header names Restate Software, Inc. and Restate GmbH. About page lists four co-founders: Stephan Ewen, Till Rohrmann, Igal Shilman and Ahmed Farghal; TechCrunch (2024-06-12) says Ewen, Rohrmann and Shilman came from Data Artisans, renamed Ververica after its 2019 acquisition by Alibaba. 7 million USD seed announced 2024-06-10 led by Redpoint Ventures, with Essence VC and firstminute capital; 20 million USD Series A announced 2026-09-30 led by Singular with Redpoint Ventures and Capital One Ventures. Founding year conflicts: a news report says 2022, the Series A post says 'over three years ago', repository created 2023-01-04; 2023 kept as project start. Investor names are historical, not a cap table. [1](https://github.com/restatedev/restate/blob/main/LICENSE) [2](https://www.restate.dev/pricing) [3](https://restate.dev/blog/announcing-restate-1.0-restate-cloud-and-our-seed-funding-round) [4](https://restate.dev/blog/announcing-series-a) [5](https://www.restate.dev/about) [6](https://restate.dev/privacy) [7](https://techcrunch.com/2024/06/12/restate-raises-7m-for-its-lightweight-workflows-as-code-platform)
 
-Known equity investors: none listed in the reviewed evidence; this alone does not establish bootstrapping.
+Known investors: [Redpoint Ventures](https://restate.dev/blog/announcing-restate-1.0-restate-cloud-and-our-seed-funding-round), [Essence VC](https://restate.dev/blog/announcing-restate-1.0-restate-cloud-and-our-seed-funding-round), [firstminute capital](https://restate.dev/blog/announcing-restate-1.0-restate-cloud-and-our-seed-funding-round), [Singular](https://restate.dev/blog/announcing-series-a), [Capital One Ventures](https://restate.dev/blog/announcing-series-a).
 
 ## Starting prices
 

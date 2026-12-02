@@ -4,13 +4,17 @@
 
 ## Organization
 
-Deno Land Inc. (business); ownership: **private**; funding: **unknown**.
+Deno Land Inc. (business); ownership: **public-subsidiary**; funding: **funded**.
 
-Started 2025 (project-started); years active: 1; years in business: not established/applicable. Ages are approximate calendar-year differences as of 2026-12-02.
+Started 2021 (company-founded); years active: 5; years in business: 5. Ages are approximate calendar-year differences as of 2026-12-02.
 
-Repository created 2025-04-25 under denoland. Cloudflare's 2026-10-09 post says the Deno team is joining Cloudflare and celld is merging into workerd; the post does not say the deal closed, so no parent is recorded. Company founding year and funding not established in this run (the company predates the project). [1](https://blog.cloudflare.com/deno-joins-cloudflare/) [2](https://github.com/denoland/celld)
+Parent: Cloudflare, Inc. (NYSE: NET); acquired 2026-10-08.
 
-Known equity investors: none listed in the reviewed evidence; this alone does not establish bootstrapping.
+Listed symbols: NYSE: NET.
+
+Deno Land Inc. announced itself as 'The Deno Company' on 2021-03-29 with a 4.9 million USD seed (post bylined by Ryan Dahl and Bert Belder; incorporation date not stated, so 2021 is the announcement year). A 21 million USD Series A led by Sequoia Capital followed on 2022-06-21. Cloudflare's Form 10-Q for the quarter ended 2026-09-30 (Note 16, subsequent events) states that on 2026-10-08 Cloudflare acquired Deno Land Inc. for approximately 26.5 million USD in cash, so the acquisition is closed and Cloudflare is recorded as parent. Cloudflare's 2026-10-09 post says celld is merging into workerd; the merge has not been reported as shipped. Investor names are historical, not a cap table; the company is now wholly owned. [1](https://deno.com/blog/the-deno-company) [2](https://deno.com/blog/series-a) [3](https://www.sec.gov/Archives/edgar/data/0001477333/000147733326000061/cloud-20260930.htm) [4](https://blog.cloudflare.com/deno-joins-cloudflare/) [5](https://github.com/denoland/celld)
+
+Known investors: [Sequoia Capital](https://deno.com/blog/series-a), [Nat Friedman](https://deno.com/blog/series-a), [Four Rivers Ventures](https://deno.com/blog/series-a), [Insight Partners](https://deno.com/blog/series-a), [Long Journey Ventures](https://deno.com/blog/series-a), [Dylan Field](https://deno.com/blog/series-a), [Automattic](https://deno.com/blog/series-a), [Netlify](https://deno.com/blog/series-a), [Shasta Ventures](https://deno.com/blog/series-a), [Mozilla Corporation](https://deno.com/blog/the-deno-company), [Guillermo Rauch (Rauch Capital)](https://deno.com/blog/the-deno-company).
 
 ## Starting prices
 

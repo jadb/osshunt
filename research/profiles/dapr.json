@@ -11,9 +11,12 @@
     "stockSymbols": [],
     "funding": "not-applicable",
     "investors": [],
-    "notes": "Repository created 2019-06-19. CNCF maturity level not verified in this run.",
+    "notes": "Repository created 2019-06-19; first released in 2019 at Microsoft. CNCF project page: maturity level Graduated (graduated 2024-10-30; accepted at the Incubating level 2021-11-09). Maintainers listed in the community repository come mainly from Diagrid (a company founded by Dapr's creators), with Microsoft, Intel, Adobe, Automattic, Ahold Delhaize, Innovian and independents. The project is CNCF-governed; no company owns it.",
     "sources": [
-      "https://github.com/dapr/dapr"
+      "https://github.com/dapr/dapr",
+      "https://www.cncf.io/projects/dapr/",
+      "https://www.cncf.io/announcements/2024/11/12/cloud-native-computing-foundation-announces-dapr-graduation/",
+      "https://github.com/dapr/community/blob/master/MAINTAINERS.md"
     ]
   },
   "pricingTiers": [
@@ -116,11 +119,26 @@
   ],
   "alternativeDetails": {
     "sponsorship": {
-      "status": "none-found",
-      "organizations": [],
-      "notes": "No corporate sponsor identified from the repository pages read; the project is community-governed.",
+      "status": "identified",
+      "organizations": [
+        {
+          "name": "Diagrid",
+          "url": "https://www.diagrid.io",
+          "relationship": "corporate-sponsor",
+          "source": "https://github.com/dapr/community/blob/master/MAINTAINERS.md"
+        },
+        {
+          "name": "Microsoft",
+          "url": "https://www.microsoft.com",
+          "relationship": "corporate-sponsor",
+          "source": "https://github.com/dapr/community/blob/master/MAINTAINERS.md"
+        }
+      ],
+      "notes": "Maintainers from Diagrid and Microsoft work on Dapr as listed in the community MAINTAINERS file (staff time); Microsoft originated the project. Diagrid also sells a managed offering separate from the open project. Roster affiliation is not proof of a funding agreement.",
       "sources": [
-        "https://github.com/dapr/dapr"
+        "https://github.com/dapr/community/blob/master/MAINTAINERS.md",
+        "https://www.cncf.io/announcements/2024/11/12/cloud-native-computing-foundation-announces-dapr-graduation/",
+        "https://www.cncf.io/projects/dapr/"
       ]
     },
     "selfHosting": {

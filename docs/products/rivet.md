@@ -4,13 +4,13 @@
 
 ## Organization
 
-Rivet (rivet-dev) (business); ownership: **private**; funding: **unknown**.
+Rivet Gaming, Inc. (Rivet; rivet-dev) (business); ownership: **private**; funding: **funded**.
 
-Started 2023 (project-started); years active: 3; years in business: not established/applicable. Ages are approximate calendar-year differences as of 2026-12-02.
+Started 2023 (company-founded); years active: 3; years in business: 3. Ages are approximate calendar-year differences as of 2026-12-02.
 
-Repository created 2023-06-16 (renamed from rivet-gg; rivet.gg redirects to rivet.dev). Company founding and funding not established from a primary source in this run. [1](https://github.com/rivet-dev/rivet) [2](https://www.rivet.dev/pricing)
+Site footer and structured data give the legal name Rivet Gaming, Inc.; the Y Combinator listing shows batch Winter 2023, founded 2023, founders Nicholas Kissel (CEO) and Nathaniel Flurry (CTO); the a16z Speedrun listing places Rivet in its Residency002 cohort. The pricing page footer reads 'Backed by Y Combinator, a16z Speedrun'; no round amounts, other investors or valuation published (search-aggregator totals conflict and were not used). Repository created 2023-06-16 (renamed from rivet-gg; rivet.gg redirects to rivet.dev). Investor names are historical, not a cap table. [1](https://www.ycombinator.com/companies/rivet) [2](https://speedrun.a16z.com/companies/rivet) [3](https://www.rivet.dev/pricing) [4](https://github.com/rivet-dev/rivet)
 
-Known equity investors: none listed in the reviewed evidence; this alone does not establish bootstrapping.
+Known investors: [Y Combinator](https://www.rivet.dev/pricing), [a16z Speedrun](https://www.rivet.dev/pricing).
 
 ## Starting prices
 
@@ -21,7 +21,7 @@ Monthly is the monthly-billed amount; annual is the full annual amount. Annual t
 | entry | Free | free | USD 0/organization | — | — | — | unspecified | vendor cloud. Free Rivet Cloud: 1 control plane node in 1 availability zone, up to 1 Actor Node (R-5 or R-10), community support. [1](https://www.rivet.dev/pricing) |
 | popular | unknown | not-offered | — | — | — | — | unspecified | n/a. The pricing page marks no plan as most popular. [1](https://www.rivet.dev/pricing) |
 | business | Team | published | USD 156/organization | — | — | — | unspecified | vendor cloud. USD 156 a month control plane: 3 nodes across 3 availability zones, up to 10 Actor Nodes, Slack and email support. Actor Nodes are billed per node per month: R-5 USD 18, R-10 USD 29, R-20 USD 52, R-40 USD 148, R-160 USD 327. Hobby (USD 18, up to 3 Actor Nodes) sits below it. [1](https://www.rivet.dev/pricing) |
-| enterprise | Enterprise | published | USD 740/organization | — | — | — | unspecified | vendor cloud. USD 740 a month control plane: 5 nodes across 3 availability zones, up to 50 Actor Nodes, dedicated support. Enterprise Edition (multi-tenancy, access controls, backups) also offered for BYOC and self-hosted; terms not stated. [1](https://www.rivet.dev/pricing) |
+| enterprise | Enterprise | published | USD 740/organization | — | — | — | unspecified | vendor cloud. USD 740 a month control plane: 5 nodes across 3 availability zones, up to 50 Actor Nodes, dedicated support. The separate Enterprise Edition for BYOC and self-hosted deployments (multi-tenancy, access controls, backups, deployment guidance) has no published price or license terms. [1](https://www.rivet.dev/pricing) [2](https://www.rivet.dev/enterprise) |
 
 ## Defensibility assessments
 

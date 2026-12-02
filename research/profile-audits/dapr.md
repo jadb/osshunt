@@ -9,5 +9,7 @@ Checked 2026-12-02. Public primary sources only; facts separated from assessment
 3. Hosted offer set false: managed Dapr is sold by a separate company, not evaluated.
 4. CNCF maturity level not verified.
 5. Persisted the profile and claim ledger; checked four distinct pricing roles, exactly three product reasons and numeric price rules.
+6. Read cncf.io/projects/dapr: maturity Graduated, accepted 2021-11-09 at Incubating, graduated 2024-10-30. Read the CNCF graduation press release (2024-11-12): Microsoft originated Dapr in 2019; Diagrid cofounders are maintainers and steering members.
+7. Read the community repository MAINTAINERS.md: maintainers by employer (Diagrid, Microsoft, Intel, Adobe, Automattic, Ahold Delhaize, Innovian, independent). Sponsorship recorded as identified (staff time), not as a funding agreement.
 
-Public sources read: https://docs.dapr.io/, https://docs.dapr.io/developing-applications/building-blocks/actors/actors-overview/, https://github.com/dapr/dapr
+Public sources read: https://docs.dapr.io/, https://docs.dapr.io/developing-applications/building-blocks/actors/actors-overview/, https://github.com/dapr/dapr, https://www.cncf.io/projects/dapr/, https://www.cncf.io/announcements/2024/11/12/cloud-native-computing-foundation-announces-dapr-graduation/, https://github.com/dapr/community/blob/master/MAINTAINERS.md

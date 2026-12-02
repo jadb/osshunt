@@ -2197,7 +2197,7 @@
       "period": "quote",
       "unit": "organization",
       "billing": "quote",
-      "note": "akka.io/pricing now shows no plan prices, only an AI-spend comparison and a calculator; the guide on idle agent cost says Akka bills on platform tier and service cores, with platform cores disclosed separately for in-VPC tiers. Search snippets mention a USD 10 a month Hobby plan, hourly Akka Hour tiers and annual per-region Automated Operations; these are not on the current page and are not recorded as prices.",
+      "note": "akka.io/pricing now shows no plan prices, only an AI-spend comparison and a calculator; the guide on idle agent cost says Akka bills on platform tier and service cores, with platform cores disclosed separately for in-VPC tiers. Search snippets mention a USD 10 a month Hobby plan, hourly Akka Hour tiers and annual per-region Automated Operations; these are not on the current page and are not recorded as prices. The only dollar figures on the page are an illustrative scenario for 5 trillion tokens at 80 percent accuracy: 836 thousand USD with Akka against 5.17 million USD integrating yourself on AWS.",
       "source": "https://akka.io/guides/what-idle-agents-cost"
     },
     "profile": {
@@ -2206,19 +2206,63 @@
       "organization": {
         "name": "Akka (Lightbend, Inc. dba Akka)",
         "kind": "business",
-        "foundedYear": null,
-        "ageBasis": "unknown",
+        "foundedYear": 2011,
+        "ageBasis": "company-founded",
         "ownership": "private",
         "parent": null,
         "stockSymbols": [],
-        "funding": "unknown",
-        "investors": [],
-        "notes": "Lightbend, Inc. renamed itself Akka on 2024-11-14 with the launch of Akka 3 (blog post by Tyler Jewell; earlier Typesafe renamed Lightbend in 2016 per mailing-list thread). The post says Jonas Bonér created Akka about 15 years earlier but gives no company founding year; funding and investors not verified from a primary source. Akka libraries moved to the Business Source License 1.1 (change date 2029-11-12 in akka-core).",
-        "sources": [
-          "https://akka.io/blog/lightbend-is-now-akka"
+        "funding": "funded",
+        "investors": [
+          {
+            "name": "Greylock Partners",
+            "source": "https://www.infoq.com/news/2011/05/typesafe"
+          },
+          {
+            "name": "Intel Capital",
+            "source": "https://sdtimes.com/lightbend-closes-20-million-series-c-funding-led-intel-capital/"
+          },
+          {
+            "name": "Blue Cloud Ventures",
+            "source": "https://sdtimes.com/lightbend-closes-20-million-series-c-funding-led-intel-capital/"
+          },
+          {
+            "name": "Bain Capital Ventures",
+            "source": "https://sdtimes.com/lightbend-closes-20-million-series-c-funding-led-intel-capital/"
+          },
+          {
+            "name": "Polytech Ecosystem Ventures",
+            "source": "https://sdtimes.com/lightbend-closes-20-million-series-c-funding-led-intel-capital/"
+          },
+          {
+            "name": "Shasta Ventures",
+            "source": "https://sdtimes.com/lightbend-closes-20-million-series-c-funding-led-intel-capital/"
+          },
+          {
+            "name": "Dell Technologies Capital",
+            "source": "https://globalventuring.com/blog/2020/03/11/lightbend-twists-25m-out-of-investors/"
+          },
+          {
+            "name": "Juniper Networks",
+            "source": "https://globalventuring.com/blog/2020/03/11/lightbend-twists-25m-out-of-investors/"
+          },
+          {
+            "name": "Intel",
+            "source": "https://globalventuring.com/blog/2020/03/11/lightbend-twists-25m-out-of-investors/"
+          },
+          {
+            "name": "IBM",
+            "source": "https://globalventuring.com/blog/2020/03/11/lightbend-twists-25m-out-of-investors/"
+          }
         ],
-        "yearsActive": null,
-        "yearsInBusiness": null
+        "notes": "Typesafe launched on 2011-05-12 with a 3 million USD Series A led by Greylock Partners, founded by Martin Odersky (Scala) and Jonas Bonér (Akka) (InfoQ). Renamed Lightbend in 2016 and Lightbend, Inc. now does business as Akka (renamed 2024-11-14). 20 million USD Series C led by Intel Capital on 2016-05-26 (SD Times); 25 million USD round led by Dell Technologies Capital on 2020-03-11, raising total funding to 77 million USD per Global Venturing (other sources give different totals, so no total is asserted). Private; no acquisition or change of control found. Investor names are historical, not a cap table. Akka libraries moved to the Business Source License 1.1 (change date 2029-11-12 in akka-core).",
+        "sources": [
+          "https://akka.io/blog/lightbend-is-now-akka",
+          "https://www.infoq.com/news/2011/05/typesafe",
+          "https://sdtimes.com/lightbend-closes-20-million-series-c-funding-led-intel-capital/",
+          "https://globalventuring.com/blog/2020/03/11/lightbend-twists-25m-out-of-investors/"
+        ],
+        "yearsActive": 15,
+        "yearsInBusiness": 15
       },
       "pricingTiers": [
         {
@@ -2232,7 +2276,7 @@
           "unit": "service core",
           "minimumQuantity": null,
           "scope": "vendor commercial cloud",
-          "notes": "No plan prices on the current pricing page; earlier Hobby plan seen only in a search snippet.",
+          "notes": "No plan prices on the current pricing page (a USD 10 a month Hobby plan appears only in search snippets). The only dollar figures are an illustrative AI-spend comparison, 836 thousand USD with Akka against 5.17 million USD integrating yourself on AWS, for 5 trillion tokens at 80 percent accuracy; it is a scenario, not a price list.",
           "sources": [
             "https://akka.io/pricing"
           ]
@@ -5197,7 +5241,7 @@
       "period": "month",
       "unit": "usage",
       "billing": "monthly",
-      "note": "No Durable Functions fee of its own: cost is Azure Functions compute plus a state backend. Durable Task Scheduler, US prices read with a browser (JS-rendered page): Dedicated USD 500 a month per capacity unit (page shows '$500.001', digit 1 read as a footnote marker; unverified), 2,000 actions a second and 50 GB per CU, 90-day retention, high availability needs 3 CUs; Consumption USD 0.003 per action (read as shown; unit looks high against Dedicated, unverified), 500 actions a second, 30-day retention. Functions Consumption: USD 0.20 per million executions and USD 0.000016 per GB-s, with 1 million executions and 400,000 GB-s free each month. Entity operations count as actions. Other backends (Azure Storage, MSSQL) are priced as those services.",
+      "note": "No Durable Functions fee of its own: cost is Azure Functions compute plus a state backend. Durable Task Scheduler, US prices read with a browser (JS-rendered page): Dedicated about USD 500 a month per capacity unit in US East (page shows '$500.001'; the trailing digit is a third decimal of the regional rate, not a footnote), 2,000 actions a second and 50 GB per CU, 90-day retention, high availability needs 3 CUs; Consumption USD 0.003 per action in US East (verified against the page's regional price data), 500 actions a second, 30-day retention. Functions Consumption: USD 0.20 per million executions and USD 0.000016 per GB-s, with 1 million executions and 400,000 GB-s free each month. Entity operations count as actions. Other backends (Azure Storage, MSSQL) are priced as those services.",
       "source": "https://learn.microsoft.com/en-us/azure/durable-task/scheduler/durable-task-scheduler-billing"
     },
     "profile": {
@@ -5241,7 +5285,7 @@
           "unit": "action",
           "minimumQuantity": null,
           "scope": "vendor commercial cloud",
-          "notes": "USD 0.003 per action, no minimum, up to 500 actions a second, 30-day retention. Compute billed separately (Functions Consumption: USD 0.20 per million executions, 1 million free a month). Price read from a JS-rendered page; unit looks high, flagged.",
+          "notes": "USD 0.003 per action in US East, no minimum, up to 500 actions a second, 30-day retention; regional prices differ (the page carries a per-region table). Compute billed separately (Functions Consumption: USD 0.20 per million executions, 1 million free a month).",
           "sources": [
             "https://azure.microsoft.com/en-us/pricing/details/functions/",
             "https://learn.microsoft.com/en-us/azure/durable-task/scheduler/durable-task-scheduler-billing"
@@ -5276,7 +5320,7 @@
           "unit": "capacity unit",
           "minimumQuantity": 1,
           "scope": "vendor commercial cloud",
-          "notes": "USD 500 a month per capacity unit (page text '$500.001'); one CU required, three for high availability; 2,000 actions a second and 50 GB per CU; 90-day retention. Compute billed separately by the Functions hosting plan.",
+          "notes": "About USD 500 a month per capacity unit in US East (page shows '$500.001' to three decimals; the stored hourly rate 0.684932 times 730 hours is 500.0004, so the final digit is rounding, not a footnote); one CU required, three for high availability; 2,000 actions a second and 50 GB per CU; 90-day retention. Regional prices differ. Compute billed separately by the Functions hosting plan.",
           "sources": [
             "https://azure.microsoft.com/en-us/pricing/details/functions/",
             "https://learn.microsoft.com/en-us/azure/durable-task/scheduler/durable-task-scheduler-billing"
@@ -9886,20 +9930,70 @@
       "organization": {
         "name": "Deno Land Inc.",
         "kind": "business",
-        "foundedYear": 2025,
-        "ageBasis": "project-started",
-        "ownership": "private",
-        "parent": null,
-        "stockSymbols": [],
-        "funding": "unknown",
-        "investors": [],
-        "notes": "Repository created 2025-04-25 under denoland. Cloudflare's 2026-10-09 post says the Deno team is joining Cloudflare and celld is merging into workerd; the post does not say the deal closed, so no parent is recorded. Company founding year and funding not established in this run (the company predates the project).",
+        "foundedYear": 2021,
+        "ageBasis": "company-founded",
+        "ownership": "public-subsidiary",
+        "parent": "Cloudflare, Inc. (NYSE: NET); acquired 2026-10-08",
+        "stockSymbols": [
+          "NYSE: NET"
+        ],
+        "funding": "funded",
+        "investors": [
+          {
+            "name": "Sequoia Capital",
+            "source": "https://deno.com/blog/series-a"
+          },
+          {
+            "name": "Nat Friedman",
+            "source": "https://deno.com/blog/series-a"
+          },
+          {
+            "name": "Four Rivers Ventures",
+            "source": "https://deno.com/blog/series-a"
+          },
+          {
+            "name": "Insight Partners",
+            "source": "https://deno.com/blog/series-a"
+          },
+          {
+            "name": "Long Journey Ventures",
+            "source": "https://deno.com/blog/series-a"
+          },
+          {
+            "name": "Dylan Field",
+            "source": "https://deno.com/blog/series-a"
+          },
+          {
+            "name": "Automattic",
+            "source": "https://deno.com/blog/series-a"
+          },
+          {
+            "name": "Netlify",
+            "source": "https://deno.com/blog/series-a"
+          },
+          {
+            "name": "Shasta Ventures",
+            "source": "https://deno.com/blog/series-a"
+          },
+          {
+            "name": "Mozilla Corporation",
+            "source": "https://deno.com/blog/the-deno-company"
+          },
+          {
+            "name": "Guillermo Rauch (Rauch Capital)",
+            "source": "https://deno.com/blog/the-deno-company"
+          }
+        ],
+        "notes": "Deno Land Inc. announced itself as 'The Deno Company' on 2021-03-29 with a 4.9 million USD seed (post bylined by Ryan Dahl and Bert Belder; incorporation date not stated, so 2021 is the announcement year). A 21 million USD Series A led by Sequoia Capital followed on 2022-06-21. Cloudflare's Form 10-Q for the quarter ended 2026-09-30 (Note 16, subsequent events) states that on 2026-10-08 Cloudflare acquired Deno Land Inc. for approximately 26.5 million USD in cash, so the acquisition is closed and Cloudflare is recorded as parent. Cloudflare's 2026-10-09 post says celld is merging into workerd; the merge has not been reported as shipped. Investor names are historical, not a cap table; the company is now wholly owned.",
         "sources": [
+          "https://deno.com/blog/the-deno-company",
+          "https://deno.com/blog/series-a",
+          "https://www.sec.gov/Archives/edgar/data/0001477333/000147733326000061/cloud-20260930.htm",
           "https://blog.cloudflare.com/deno-joins-cloudflare/",
           "https://github.com/denoland/celld"
         ],
-        "yearsActive": 1,
-        "yearsInBusiness": null
+        "yearsActive": 5,
+        "yearsInBusiness": 5
       },
       "pricingTiers": [
         {
@@ -10627,11 +10721,13 @@
             "source": "https://blog.cloudflare.com/why-we-raised-110m-from-fidelity-google-microsoft-baidu-and-qualcomm/"
           }
         ],
-        "notes": "Cloudflare, Inc. was incorporated in Delaware in July 2009 (Form 10-K for 2024, Corporate Information); public on NYSE as NET since 2019-09-13 (company overview page). Durable Objects is a feature of the Workers developer platform with its own pricing page; the original beta had a 10 GB account cap and no SLA, SQLite-backed objects reached general availability in 2025 and SQLite storage billing began 2026-01-07. Investor names are historical 2015 financing participants, not a current cap table.",
+        "notes": "Cloudflare, Inc. was incorporated in Delaware in July 2009 (Form 10-K for 2024, Corporate Information); public on NYSE as NET since 2019-09-13 (company overview page). Durable Objects is a feature of the Workers developer platform with its own pricing page; the original beta had a 10 GB account cap and no SLA, SQLite-backed objects reached general availability on 2025-04-07 (the 2025-10-25 release note is an unrelated WebSocket message size increase) and SQLite storage billing began 2026-01-07. Investor names are historical 2015 financing participants, not a current cap table.",
         "sources": [
           "https://www.sec.gov/Archives/edgar/data/1477333/000147733325000043/cloud-20241231.htm",
           "https://www.cloudflare.com/about-overview/",
-          "https://blog.cloudflare.com/why-we-raised-110m-from-fidelity-google-microsoft-baidu-and-qualcomm/"
+          "https://blog.cloudflare.com/why-we-raised-110m-from-fidelity-google-microsoft-baidu-and-qualcomm/",
+          "https://developers.cloudflare.com/changelog/post/2025-04-07-sqlite-in-durable-objects-ga/",
+          "https://developers.cloudflare.com/durable-objects/release-notes/"
         ],
         "yearsActive": 17,
         "yearsInBusiness": 17
@@ -12522,9 +12618,12 @@
         "stockSymbols": [],
         "funding": "not-applicable",
         "investors": [],
-        "notes": "Repository created 2019-06-19. CNCF maturity level not verified in this run.",
+        "notes": "Repository created 2019-06-19; first released in 2019 at Microsoft. CNCF project page: maturity level Graduated (graduated 2024-10-30; accepted at the Incubating level 2021-11-09). Maintainers listed in the community repository come mainly from Diagrid (a company founded by Dapr's creators), with Microsoft, Intel, Adobe, Automattic, Ahold Delhaize, Innovian and independents. The project is CNCF-governed; no company owns it.",
         "sources": [
-          "https://github.com/dapr/dapr"
+          "https://github.com/dapr/dapr",
+          "https://www.cncf.io/projects/dapr/",
+          "https://www.cncf.io/announcements/2024/11/12/cloud-native-computing-foundation-announces-dapr-graduation/",
+          "https://github.com/dapr/community/blob/master/MAINTAINERS.md"
         ],
         "yearsActive": 7,
         "yearsInBusiness": null
@@ -12629,11 +12728,26 @@
       ],
       "alternativeDetails": {
         "sponsorship": {
-          "status": "none-found",
-          "organizations": [],
-          "notes": "No corporate sponsor identified from the repository pages read; the project is community-governed.",
+          "status": "identified",
+          "organizations": [
+            {
+              "name": "Diagrid",
+              "url": "https://www.diagrid.io",
+              "relationship": "corporate-sponsor",
+              "source": "https://github.com/dapr/community/blob/master/MAINTAINERS.md"
+            },
+            {
+              "name": "Microsoft",
+              "url": "https://www.microsoft.com",
+              "relationship": "corporate-sponsor",
+              "source": "https://github.com/dapr/community/blob/master/MAINTAINERS.md"
+            }
+          ],
+          "notes": "Maintainers from Diagrid and Microsoft work on Dapr as listed in the community MAINTAINERS file (staff time); Microsoft originated the project. Diagrid also sells a managed offering separate from the open project. Roster affiliation is not proof of a funding agreement.",
           "sources": [
-            "https://github.com/dapr/dapr"
+            "https://github.com/dapr/community/blob/master/MAINTAINERS.md",
+            "https://www.cncf.io/announcements/2024/11/12/cloud-native-computing-foundation-announces-dapr-graduation/",
+            "https://www.cncf.io/projects/dapr/"
           ]
         },
         "selfHosting": {
@@ -16419,7 +16533,7 @@
       "Terse Cloud is the vendor-operated hosted version"
     ],
     "hostedOffer": true,
-    "classificationReason": "MIT license in the root and in every package directory checked (sdk, sdk-python, observer-ui, pi-durable), pinned at the observed commit; no ee, enterprise or coss directory. Each actor is a class with persisted fields and serialised execution, pairing a SQLite store with a WebSocket server and going dormant to object storage when idle (launch coverage says about 10 seconds); TypeScript and Python SDKs generate typed clients. A hosted version exists at Terse Cloud (price not published). The project is young: the repository was created 2026-08-30 and releases are v0.x. Alarms and scheduled wakeups were not confirmed in the pages read.",
+    "classificationReason": "MIT license in the root and in every package directory checked (sdk, sdk-python, observer-ui, pi-durable), pinned at the observed commit; no ee, enterprise or coss directory. Each actor is a class with persisted fields and serialised execution, pairing a SQLite store with a WebSocket server and going dormant to object storage when idle (launch coverage says about 10 seconds); TypeScript and Python SDKs generate typed clients. A hosted version exists at Terse Cloud (price not published). The project is young: the repository was created 2026-08-30 and releases are v0.x. Alarms are supported: each actor has one alarm, set with alarm.set(timestamp), and the runtime wakes the actor and runs onAlarm (TypeScript guide, Scheduling an alarm; sdk/src/actor/alarm.ts and migrations/V18__actor_alarms.sql in the tree). Documented self-hosting is Google Cloud only (GKE Sandbox, PostgreSQL, Standard GCS).",
     "sources": {
       "license": "https://github.com/TerseAI/durable-actors/blob/3d1ffef1d853a83f3d7f4eb96fe0768bf7ddf355/LICENSE.md",
       "features": "https://github.com/TerseAI/durable-actors#readme",
@@ -16442,7 +16556,7 @@
       "id": "durable-actors",
       "checkedAt": "2026-12-02",
       "organization": {
-        "name": "Terse",
+        "name": "Terse Inc. (dba Terse)",
         "kind": "business",
         "foundedYear": 2026,
         "ageBasis": "project-started",
@@ -16451,10 +16565,12 @@
         "stockSymbols": [],
         "funding": "unknown",
         "investors": [],
-        "notes": "Fondo's launch write-up describes Terse as a YC Fall 2026 startup (co-founders Thomas Elias Karatzas and Olivier Simard-Morissette) and names no funding amount; repository created 2026-08-30. Participation in an accelerator is not recorded as an investor.",
+        "notes": "Terms of Service (last updated 2026-05-14) name the operator Terse Inc. (doing business as Terse). Fondo's launch write-up describes Terse as a YC Fall 2026 startup (co-founders Thomas Elias Karatzas, CEO, and Olivier Simard-Morissette) and names no funding; a second Fondo interview lists the YC F26 batch and no funding either. The GitHub organization TerseAI was created 2025-09-03 and the durable-actors repository 2026-08-30; no incorporation date found, so the year stays the project start. Accelerator participation is not recorded as an investor.",
         "sources": [
           "https://fondo.com/blog/terse-gives-ai-agents-persistent-state-without-a-shared-database-scramble",
-          "https://github.com/TerseAI/durable-actors"
+          "https://github.com/TerseAI/durable-actors",
+          "https://www.useterse.ai/terms",
+          "https://fondo.com/blog/start-thomas-karatzas"
         ],
         "yearsActive": 0,
         "yearsInBusiness": null
@@ -49809,19 +49925,45 @@
       "id": "restate",
       "checkedAt": "2026-12-02",
       "organization": {
-        "name": "Restate Software, Inc. / Restate GmbH",
+        "name": "Restate GmbH / Restate Software, Inc.",
         "kind": "business",
         "foundedYear": 2023,
         "ageBasis": "project-started",
         "ownership": "private",
         "parent": null,
         "stockSymbols": [],
-        "funding": "unknown",
-        "investors": [],
-        "notes": "Repository created 2023-01-04; license header reads (c) 2023-2026 Restate Software, Inc., Restate GmbH. Funding not established in this run.",
+        "funding": "funded",
+        "investors": [
+          {
+            "name": "Redpoint Ventures",
+            "source": "https://restate.dev/blog/announcing-restate-1.0-restate-cloud-and-our-seed-funding-round"
+          },
+          {
+            "name": "Essence VC",
+            "source": "https://restate.dev/blog/announcing-restate-1.0-restate-cloud-and-our-seed-funding-round"
+          },
+          {
+            "name": "firstminute capital",
+            "source": "https://restate.dev/blog/announcing-restate-1.0-restate-cloud-and-our-seed-funding-round"
+          },
+          {
+            "name": "Singular",
+            "source": "https://restate.dev/blog/announcing-series-a"
+          },
+          {
+            "name": "Capital One Ventures",
+            "source": "https://restate.dev/blog/announcing-series-a"
+          }
+        ],
+        "notes": "Privacy statement names Restate GmbH, Berlin, as controller; the license header names Restate Software, Inc. and Restate GmbH. About page lists four co-founders: Stephan Ewen, Till Rohrmann, Igal Shilman and Ahmed Farghal; TechCrunch (2024-06-12) says Ewen, Rohrmann and Shilman came from Data Artisans, renamed Ververica after its 2019 acquisition by Alibaba. 7 million USD seed announced 2024-06-10 led by Redpoint Ventures, with Essence VC and firstminute capital; 20 million USD Series A announced 2026-09-30 led by Singular with Redpoint Ventures and Capital One Ventures. Founding year conflicts: a news report says 2022, the Series A post says 'over three years ago', repository created 2023-01-04; 2023 kept as project start. Investor names are historical, not a cap table.",
         "sources": [
           "https://github.com/restatedev/restate/blob/main/LICENSE",
-          "https://www.restate.dev/pricing"
+          "https://www.restate.dev/pricing",
+          "https://restate.dev/blog/announcing-restate-1.0-restate-cloud-and-our-seed-funding-round",
+          "https://restate.dev/blog/announcing-series-a",
+          "https://www.restate.dev/about",
+          "https://restate.dev/privacy",
+          "https://techcrunch.com/2024/06/12/restate-raises-7m-for-its-lightweight-workflows-as-code-platform"
         ],
         "yearsActive": 3,
         "yearsInBusiness": null
@@ -50592,11 +50734,11 @@
     "selfHostable": true,
     "tier": "B",
     "locked": [
-      "Enterprise Edition adds multi-tenancy, access controls, backups and deployment guidance for BYOC or self-hosted deployments, per the pricing page; the Enterprise Edition license terms are not stated there"
+      "Enterprise Edition (enterprise page and pricing page) adds a FoundationDB persistence layer, multi-tenant SQLite backup, point-in-time recovery, forking, access control lists, ClickHouse analytics, OpenTelemetry integration, alert rules, Kubernetes manifests, air-gapped and sovereign-cloud deployments, hardening guidance, priority support and an SLA; none of this is in the Apache-2.0 repository and no license terms or price are published"
     ],
     "serviceLimitations": [],
     "hostedOffer": true,
-    "classificationReason": "Apache-2.0 root LICENSE pinned at the observed commit; the tree has no ee, enterprise or coss directory (vendor/ holds third-party licenses only). Rivet Actors are long-lived processes with in-memory state, an embedded SQLite database, WebSockets and scheduling, one per agent, user, session or tenant, hibernating when idle; the README claims 4.99 ms p99 cold starts and 72 KB per Actor (vendor figures, not verified here). Self-hosting runs 3 or more control plane instances from the rivetdev/engine image with local disk each and one object store (S3, S3-compatible, GCS or Azure Blob); the docs state no database and no message bus. Rivet Cloud is a first-party managed service (Free, Hobby USD 18, Team USD 156, Enterprise USD 740 a month control plane plus per-node pricing). The pricing page advertises an Enterprise Edition for self-hosted and BYOC (multi-tenancy, access controls, backups) with no separate license terms, so tier B pending confirmation of whether any of it is withheld from the open code. The repository now describes itself as an orchestrator for agentic workloads; actors remain the core primitive. TypeScript, Rust, Python and Swift client packages in the tree.",
+    "classificationReason": "Apache-2.0 root LICENSE pinned at the observed commit; the tree has no ee, enterprise or coss directory (vendor/ holds third-party licenses only). Rivet Actors are long-lived processes with in-memory state, an embedded SQLite database, WebSockets and scheduling, one per agent, user, session or tenant, hibernating when idle; the README claims 4.99 ms p99 cold starts and 72 KB per Actor (vendor figures, not verified here). Self-hosting runs 3 or more control plane instances from the rivetdev/engine image with local disk each and one object store (S3, S3-compatible, GCS or Azure Blob); the docs state no database and no message bus. Rivet Cloud is a first-party managed service (Free, Hobby USD 18, Team USD 156, Enterprise USD 740 a month control plane plus per-node pricing). The pricing page advertises an Enterprise Edition for self-hosted and BYOC (multi-tenancy, access controls, backups) with no separate license terms, so tier B: the repository tree (4,279 paths) holds no FoundationDB, ClickHouse, access-control list, point-in-time recovery or multi-tenant backup code, the enterprise page lists those as Enterprise Edition features, while the open code runs actors without usage limits per the pricing FAQ. The withheld parts are administration, access control, backup and compliance extras, which is tier B, not C. The repository now describes itself as an orchestrator for agentic workloads; actors remain the core primitive. TypeScript, Rust, Python and Swift client packages in the tree.",
     "sources": {
       "license": "https://github.com/rivet-dev/rivet/blob/a3970853120b1f7ef6df5fe03b64b3ec5b9032cb/LICENSE",
       "features": "https://www.rivet.dev/docs",
@@ -50619,22 +50761,33 @@
       "id": "rivet",
       "checkedAt": "2026-12-02",
       "organization": {
-        "name": "Rivet (rivet-dev)",
+        "name": "Rivet Gaming, Inc. (Rivet; rivet-dev)",
         "kind": "business",
         "foundedYear": 2023,
-        "ageBasis": "project-started",
+        "ageBasis": "company-founded",
         "ownership": "private",
         "parent": null,
         "stockSymbols": [],
-        "funding": "unknown",
-        "investors": [],
-        "notes": "Repository created 2023-06-16 (renamed from rivet-gg; rivet.gg redirects to rivet.dev). Company founding and funding not established from a primary source in this run.",
+        "funding": "funded",
+        "investors": [
+          {
+            "name": "Y Combinator",
+            "source": "https://www.rivet.dev/pricing"
+          },
+          {
+            "name": "a16z Speedrun",
+            "source": "https://www.rivet.dev/pricing"
+          }
+        ],
+        "notes": "Site footer and structured data give the legal name Rivet Gaming, Inc.; the Y Combinator listing shows batch Winter 2023, founded 2023, founders Nicholas Kissel (CEO) and Nathaniel Flurry (CTO); the a16z Speedrun listing places Rivet in its Residency002 cohort. The pricing page footer reads 'Backed by Y Combinator, a16z Speedrun'; no round amounts, other investors or valuation published (search-aggregator totals conflict and were not used). Repository created 2023-06-16 (renamed from rivet-gg; rivet.gg redirects to rivet.dev). Investor names are historical, not a cap table.",
         "sources": [
-          "https://github.com/rivet-dev/rivet",
-          "https://www.rivet.dev/pricing"
+          "https://www.ycombinator.com/companies/rivet",
+          "https://speedrun.a16z.com/companies/rivet",
+          "https://www.rivet.dev/pricing",
+          "https://github.com/rivet-dev/rivet"
         ],
         "yearsActive": 3,
-        "yearsInBusiness": null
+        "yearsInBusiness": 3
       },
       "pricingTiers": [
         {
@@ -50696,9 +50849,10 @@
           "unit": "organization",
           "minimumQuantity": null,
           "scope": "vendor cloud",
-          "notes": "USD 740 a month control plane: 5 nodes across 3 availability zones, up to 50 Actor Nodes, dedicated support. Enterprise Edition (multi-tenancy, access controls, backups) also offered for BYOC and self-hosted; terms not stated.",
+          "notes": "USD 740 a month control plane: 5 nodes across 3 availability zones, up to 50 Actor Nodes, dedicated support. The separate Enterprise Edition for BYOC and self-hosted deployments (multi-tenancy, access controls, backups, deployment guidance) has no published price or license terms.",
           "sources": [
-            "https://www.rivet.dev/pricing"
+            "https://www.rivet.dev/pricing",
+            "https://www.rivet.dev/enterprise"
           ]
         }
       ],

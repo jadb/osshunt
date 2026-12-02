@@ -4,11 +4,11 @@
 
 ## Organization
 
-Terse (business); ownership: **private**; funding: **unknown**.
+Terse Inc. (dba Terse) (business); ownership: **private**; funding: **unknown**.
 
 Started 2026 (project-started); years active: 0; years in business: not established/applicable. Ages are approximate calendar-year differences as of 2026-12-02.
 
-Fondo's launch write-up describes Terse as a YC Fall 2026 startup (co-founders Thomas Elias Karatzas and Olivier Simard-Morissette) and names no funding amount; repository created 2026-08-30. Participation in an accelerator is not recorded as an investor. [1](https://fondo.com/blog/terse-gives-ai-agents-persistent-state-without-a-shared-database-scramble) [2](https://github.com/TerseAI/durable-actors)
+Terms of Service (last updated 2026-05-14) name the operator Terse Inc. (doing business as Terse). Fondo's launch write-up describes Terse as a YC Fall 2026 startup (co-founders Thomas Elias Karatzas, CEO, and Olivier Simard-Morissette) and names no funding; a second Fondo interview lists the YC F26 batch and no funding either. The GitHub organization TerseAI was created 2025-09-03 and the durable-actors repository 2026-08-30; no incorporation date found, so the year stays the project start. Accelerator participation is not recorded as an investor. [1](https://fondo.com/blog/terse-gives-ai-agents-persistent-state-without-a-shared-database-scramble) [2](https://github.com/TerseAI/durable-actors) [3](https://www.useterse.ai/terms) [4](https://fondo.com/blog/start-thomas-karatzas)
 
 Known equity investors: none listed in the reviewed evidence; this alone does not establish bootstrapping.
 

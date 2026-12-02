@@ -8,7 +8,7 @@ Dapr project (CNCF) (foundation); ownership: **community**; funding: **not-appli
 
 Started 2019 (project-started); years active: 7; years in business: not established/applicable. Ages are approximate calendar-year differences as of 2026-12-02.
 
-Repository created 2019-06-19. CNCF maturity level not verified in this run. [1](https://github.com/dapr/dapr)
+Repository created 2019-06-19; first released in 2019 at Microsoft. CNCF project page: maturity level Graduated (graduated 2024-10-30; accepted at the Incubating level 2021-11-09). Maintainers listed in the community repository come mainly from Diagrid (a company founded by Dapr's creators), with Microsoft, Intel, Adobe, Automattic, Ahold Delhaize, Innovian and independents. The project is CNCF-governed; no company owns it. [1](https://github.com/dapr/dapr) [2](https://www.cncf.io/projects/dapr/) [3](https://www.cncf.io/announcements/2024/11/12/cloud-native-computing-foundation-announces-dapr-graduation/) [4](https://github.com/dapr/community/blob/master/MAINTAINERS.md)
 
 Known equity investors: none listed in the reviewed evidence; this alone does not establish bootstrapping.
 
@@ -35,8 +35,10 @@ Monthly is the monthly-billed amount; annual is the full annual amount. Annual t
 
 ## Corporate sponsorship
 
-Status: **none-found**. No corporate sponsor identified from the repository pages read; the project is community-governed. [1](https://github.com/dapr/dapr)
+Status: **identified**. Maintainers from Diagrid and Microsoft work on Dapr as listed in the community MAINTAINERS file (staff time); Microsoft originated the project. Diagrid also sells a managed offering separate from the open project. Roster affiliation is not proof of a funding agreement. [1](https://github.com/dapr/community/blob/master/MAINTAINERS.md) [2](https://www.cncf.io/announcements/2024/11/12/cloud-native-computing-foundation-announces-dapr-graduation/) [3](https://www.cncf.io/projects/dapr/)
 
+- [Diagrid](https://www.diagrid.io): corporate-sponsor. [Evidence](https://github.com/dapr/community/blob/master/MAINTAINERS.md).
+- [Microsoft](https://www.microsoft.com): corporate-sponsor. [Evidence](https://github.com/dapr/community/blob/master/MAINTAINERS.md).
 
 ## Self-operation requirements
 

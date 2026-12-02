@@ -4,15 +4,65 @@
   "organization": {
     "name": "Deno Land Inc.",
     "kind": "business",
-    "foundedYear": 2025,
-    "ageBasis": "project-started",
-    "ownership": "private",
-    "parent": null,
-    "stockSymbols": [],
-    "funding": "unknown",
-    "investors": [],
-    "notes": "Repository created 2025-04-25 under denoland. Cloudflare's 2026-10-09 post says the Deno team is joining Cloudflare and celld is merging into workerd; the post does not say the deal closed, so no parent is recorded. Company founding year and funding not established in this run (the company predates the project).",
+    "foundedYear": 2021,
+    "ageBasis": "company-founded",
+    "ownership": "public-subsidiary",
+    "parent": "Cloudflare, Inc. (NYSE: NET); acquired 2026-10-08",
+    "stockSymbols": [
+      "NYSE: NET"
+    ],
+    "funding": "funded",
+    "investors": [
+      {
+        "name": "Sequoia Capital",
+        "source": "https://deno.com/blog/series-a"
+      },
+      {
+        "name": "Nat Friedman",
+        "source": "https://deno.com/blog/series-a"
+      },
+      {
+        "name": "Four Rivers Ventures",
+        "source": "https://deno.com/blog/series-a"
+      },
+      {
+        "name": "Insight Partners",
+        "source": "https://deno.com/blog/series-a"
+      },
+      {
+        "name": "Long Journey Ventures",
+        "source": "https://deno.com/blog/series-a"
+      },
+      {
+        "name": "Dylan Field",
+        "source": "https://deno.com/blog/series-a"
+      },
+      {
+        "name": "Automattic",
+        "source": "https://deno.com/blog/series-a"
+      },
+      {
+        "name": "Netlify",
+        "source": "https://deno.com/blog/series-a"
+      },
+      {
+        "name": "Shasta Ventures",
+        "source": "https://deno.com/blog/series-a"
+      },
+      {
+        "name": "Mozilla Corporation",
+        "source": "https://deno.com/blog/the-deno-company"
+      },
+      {
+        "name": "Guillermo Rauch (Rauch Capital)",
+        "source": "https://deno.com/blog/the-deno-company"
+      }
+    ],
+    "notes": "Deno Land Inc. announced itself as 'The Deno Company' on 2021-03-29 with a 4.9 million USD seed (post bylined by Ryan Dahl and Bert Belder; incorporation date not stated, so 2021 is the announcement year). A 21 million USD Series A led by Sequoia Capital followed on 2022-06-21. Cloudflare's Form 10-Q for the quarter ended 2026-09-30 (Note 16, subsequent events) states that on 2026-10-08 Cloudflare acquired Deno Land Inc. for approximately 26.5 million USD in cash, so the acquisition is closed and Cloudflare is recorded as parent. Cloudflare's 2026-10-09 post says celld is merging into workerd; the merge has not been reported as shipped. Investor names are historical, not a cap table; the company is now wholly owned.",
     "sources": [
+      "https://deno.com/blog/the-deno-company",
+      "https://deno.com/blog/series-a",
+      "https://www.sec.gov/Archives/edgar/data/0001477333/000147733326000061/cloud-20260930.htm",
       "https://blog.cloudflare.com/deno-joins-cloudflare/",
       "https://github.com/denoland/celld"
     ]

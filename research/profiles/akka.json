@@ -4,16 +4,60 @@
   "organization": {
     "name": "Akka (Lightbend, Inc. dba Akka)",
     "kind": "business",
-    "foundedYear": null,
-    "ageBasis": "unknown",
+    "foundedYear": 2011,
+    "ageBasis": "company-founded",
     "ownership": "private",
     "parent": null,
     "stockSymbols": [],
-    "funding": "unknown",
-    "investors": [],
-    "notes": "Lightbend, Inc. renamed itself Akka on 2024-11-14 with the launch of Akka 3 (blog post by Tyler Jewell; earlier Typesafe renamed Lightbend in 2016 per mailing-list thread). The post says Jonas Bonér created Akka about 15 years earlier but gives no company founding year; funding and investors not verified from a primary source. Akka libraries moved to the Business Source License 1.1 (change date 2029-11-12 in akka-core).",
+    "funding": "funded",
+    "investors": [
+      {
+        "name": "Greylock Partners",
+        "source": "https://www.infoq.com/news/2011/05/typesafe"
+      },
+      {
+        "name": "Intel Capital",
+        "source": "https://sdtimes.com/lightbend-closes-20-million-series-c-funding-led-intel-capital/"
+      },
+      {
+        "name": "Blue Cloud Ventures",
+        "source": "https://sdtimes.com/lightbend-closes-20-million-series-c-funding-led-intel-capital/"
+      },
+      {
+        "name": "Bain Capital Ventures",
+        "source": "https://sdtimes.com/lightbend-closes-20-million-series-c-funding-led-intel-capital/"
+      },
+      {
+        "name": "Polytech Ecosystem Ventures",
+        "source": "https://sdtimes.com/lightbend-closes-20-million-series-c-funding-led-intel-capital/"
+      },
+      {
+        "name": "Shasta Ventures",
+        "source": "https://sdtimes.com/lightbend-closes-20-million-series-c-funding-led-intel-capital/"
+      },
+      {
+        "name": "Dell Technologies Capital",
+        "source": "https://globalventuring.com/blog/2020/03/11/lightbend-twists-25m-out-of-investors/"
+      },
+      {
+        "name": "Juniper Networks",
+        "source": "https://globalventuring.com/blog/2020/03/11/lightbend-twists-25m-out-of-investors/"
+      },
+      {
+        "name": "Intel",
+        "source": "https://globalventuring.com/blog/2020/03/11/lightbend-twists-25m-out-of-investors/"
+      },
+      {
+        "name": "IBM",
+        "source": "https://globalventuring.com/blog/2020/03/11/lightbend-twists-25m-out-of-investors/"
+      }
+    ],
+    "notes": "Typesafe launched on 2011-05-12 with a 3 million USD Series A led by Greylock Partners, founded by Martin Odersky (Scala) and Jonas Bonér (Akka) (InfoQ). Renamed Lightbend in 2016 and Lightbend, Inc. now does business as Akka (renamed 2024-11-14). 20 million USD Series C led by Intel Capital on 2016-05-26 (SD Times); 25 million USD round led by Dell Technologies Capital on 2020-03-11, raising total funding to 77 million USD per Global Venturing (other sources give different totals, so no total is asserted). Private; no acquisition or change of control found. Investor names are historical, not a cap table. Akka libraries moved to the Business Source License 1.1 (change date 2029-11-12 in akka-core).",
     "sources": [
-      "https://akka.io/blog/lightbend-is-now-akka"
+      "https://akka.io/blog/lightbend-is-now-akka",
+      "https://www.infoq.com/news/2011/05/typesafe",
+      "https://sdtimes.com/lightbend-closes-20-million-series-c-funding-led-intel-capital/",
+      "https://globalventuring.com/blog/2020/03/11/lightbend-twists-25m-out-of-investors/"
     ]
   },
   "pricingTiers": [
@@ -28,7 +72,7 @@
       "unit": "service core",
       "minimumQuantity": null,
       "scope": "vendor commercial cloud",
-      "notes": "No plan prices on the current pricing page; earlier Hobby plan seen only in a search snippet.",
+      "notes": "No plan prices on the current pricing page (a USD 10 a month Hobby plan appears only in search snippets). The only dollar figures are an illustrative AI-spend comparison, 836 thousand USD with Akka against 5.17 million USD integrating yourself on AWS, for 5 trillion tokens at 80 percent accuracy; it is a scenario, not a price list.",
       "sources": [
         "https://akka.io/pricing"
       ]
