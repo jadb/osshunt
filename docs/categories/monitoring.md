@@ -28,7 +28,7 @@ Repository: pushed unknown; latest commit 2026-10-21T06:21:41.000+00:00; latest 
 
 ### Uptime Kuma — A
 
-MIT project; upstream README publishes self-hosted monitoring, notifications, and status pages without commercial edition or feature tiers. No first-party paid hosting identified.
+Status pages are a documented core feature: multiple status pages, mapping status pages to domains, and 90+ notification services, all MIT with no commercial edition. monitoring scope: MIT project; upstream README publishes self-hosted monitoring, notifications, and status pages without commercial edition or feature tiers. No first-party paid hosting identified.
 
 License: MIT; identified core OSI: yes; self-hostable: yes; first-party hosted offer: no. [License](https://github.com/louislam/uptime-kuma/blob/2adb5bc32cb53a93722a7c348364a8290acd74d4/LICENSE), [edition evidence](https://github.com/louislam/uptime-kuma#-features), [hosting](https://github.com/louislam/uptime-kuma#-how-to-install), [repository](https://github.com/louislam/uptime-kuma).
 

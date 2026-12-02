@@ -1,0 +1,119 @@
+{
+  "id": "instatus",
+  "checkedAt": "2026-12-02",
+  "organization": {
+    "name": "Instatus",
+    "kind": "business",
+    "foundedYear": null,
+    "ageBasis": "unknown",
+    "ownership": "private",
+    "parent": null,
+    "stockSymbols": [],
+    "funding": "unknown",
+    "investors": [],
+    "notes": "Third-party sources disagree on the founding year (2019 or 2020) and no first-party company history page was found (the about URL returns 404). The CEO is named as Ali Salah in third-party listings. A seed round dated 2021 appears only in an aggregator and is not recorded.",
+    "sources": [
+      "https://instatus.com/pricing",
+      "https://www.cbinsights.com/company/instatus"
+    ]
+  },
+  "pricingTiers": [
+    {
+      "role": "entry",
+      "name": "Starter",
+      "status": "free",
+      "monthlyPrice": 0,
+      "annualPrice": null,
+      "oneTimePrice": null,
+      "currency": "USD",
+      "unit": "account",
+      "minimumQuantity": null,
+      "scope": "vendor commercial cloud",
+      "notes": "Free: 15 monitors with 2-minute checks, 5 team members, 1 public status page, 200 subscribers.",
+      "sources": [
+        "https://instatus.com/pricing"
+      ]
+    },
+    {
+      "role": "popular",
+      "name": "Pro",
+      "status": "published",
+      "monthlyPrice": 20,
+      "annualPrice": 180,
+      "oneTimePrice": null,
+      "currency": "USD",
+      "unit": "account",
+      "minimumQuantity": null,
+      "scope": "vendor commercial cloud",
+      "notes": "USD 20 a month, or USD 15 a month billed yearly (USD 180): 50 monitors, 30-second checks, custom domain, 5,000 subscribers, 50 team members.",
+      "sources": [
+        "https://instatus.com/pricing"
+      ]
+    },
+    {
+      "role": "business",
+      "name": "Business",
+      "status": "published",
+      "monthlyPrice": 300,
+      "annualPrice": 2700,
+      "oneTimePrice": null,
+      "currency": "USD",
+      "unit": "account",
+      "minimumQuantity": null,
+      "scope": "vendor commercial cloud",
+      "notes": "USD 300 a month, or USD 225 a month billed yearly (USD 2,700): 1,000 monitors, 25,000 subscribers, SAML SSO, 3+ status pages, private pages included.",
+      "sources": [
+        "https://instatus.com/pricing"
+      ]
+    },
+    {
+      "role": "enterprise",
+      "name": "Enterprise",
+      "status": "quote",
+      "monthlyPrice": null,
+      "annualPrice": null,
+      "oneTimePrice": null,
+      "currency": "USD",
+      "unit": "organization",
+      "minimumQuantity": null,
+      "scope": "vendor commercial cloud",
+      "notes": "Custom limits for large teams; no price published.",
+      "sources": [
+        "https://instatus.com/pricing"
+      ]
+    }
+  ],
+  "moats": [
+    {
+      "claim": "Low entry price and polished page design with built-in monitoring, but status pages, subscribers and a custom domain are widely reproducible.",
+      "basis": "assessment",
+      "sources": [
+        "https://instatus.com/pricing"
+      ]
+    }
+  ],
+  "productReasons": [
+    {
+      "claim": "Status pages bundled with monitoring, on-call and error tracking in one account.",
+      "basis": "assessment",
+      "sources": [
+        "https://instatus.com/pricing"
+      ]
+    },
+    {
+      "claim": "Free tier with a public status page and 200 subscribers, with a custom domain from Pro.",
+      "basis": "assessment",
+      "sources": [
+        "https://instatus.com/pricing"
+      ]
+    },
+    {
+      "claim": "Private pages as a Pro add-on (USD 22.50) and included on Business, with SAML SSO from Business.",
+      "basis": "assessment",
+      "sources": [
+        "https://instatus.com/pricing"
+      ]
+    }
+  ],
+  "alternativeDetails": null
+}

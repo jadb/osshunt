@@ -1,0 +1,186 @@
+{
+  "id": "upptime",
+  "checkedAt": "2026-12-02",
+  "organization": {
+    "name": "Anand Chowdhary (Upptime)",
+    "kind": "individual",
+    "foundedYear": 2020,
+    "ageBasis": "project-started",
+    "ownership": "individual",
+    "parent": null,
+    "stockSymbols": [],
+    "funding": "not-applicable",
+    "investors": [],
+    "notes": "README credits Anand Chowdhary as creator; repository created 2020-08-08 under the upptime organization. No company, sponsor or funding found; the README mentions his startup Pabio as the origin.",
+    "sources": [
+      "https://github.com/upptime/upptime/blob/2a0d97bd0a944ce6750d788aec75225b0ca189d3/LICENSE",
+      "https://github.com/upptime/upptime"
+    ]
+  },
+  "pricingTiers": [
+    {
+      "role": "entry",
+      "name": "Self-hosted on GitHub (MIT)",
+      "status": "free",
+      "monthlyPrice": 0,
+      "annualPrice": null,
+      "oneTimePrice": null,
+      "currency": "USD",
+      "unit": "site",
+      "minimumQuantity": null,
+      "scope": "free self-hosted",
+      "notes": "Zero license cost; runs on GitHub Actions and Pages, which have their own free-tier limits.",
+      "sources": [
+        "https://github.com/upptime/upptime/blob/2a0d97bd0a944ce6750d788aec75225b0ca189d3/LICENSE"
+      ]
+    },
+    {
+      "role": "popular",
+      "name": null,
+      "status": "not-offered",
+      "monthlyPrice": null,
+      "annualPrice": null,
+      "oneTimePrice": null,
+      "currency": "USD",
+      "unit": "organization",
+      "minimumQuantity": null,
+      "scope": "none identified",
+      "notes": "No paid edition identified.",
+      "sources": [
+        "https://upptime.js.org/"
+      ]
+    },
+    {
+      "role": "business",
+      "name": null,
+      "status": "not-offered",
+      "monthlyPrice": null,
+      "annualPrice": null,
+      "oneTimePrice": null,
+      "currency": "USD",
+      "unit": "organization",
+      "minimumQuantity": null,
+      "scope": "none identified",
+      "notes": "No paid edition identified.",
+      "sources": [
+        "https://upptime.js.org/"
+      ]
+    },
+    {
+      "role": "enterprise",
+      "name": null,
+      "status": "not-offered",
+      "monthlyPrice": null,
+      "annualPrice": null,
+      "oneTimePrice": null,
+      "currency": "USD",
+      "unit": "organization",
+      "minimumQuantity": null,
+      "scope": "none identified",
+      "notes": "No paid support or enterprise edition identified.",
+      "sources": [
+        "https://upptime.js.org/"
+      ]
+    }
+  ],
+  "moats": [
+    {
+      "claim": "Zero-infrastructure design: checks, incidents and the page all live in one GitHub repository.",
+      "basis": "assessment",
+      "sources": [
+        "https://github.com/upptime/upptime"
+      ]
+    }
+  ],
+  "productReasons": [
+    {
+      "claim": "Checks every 5 minutes on GitHub Actions with response-time history committed to git.",
+      "basis": "assessment",
+      "sources": [
+        "https://upptime.js.org/docs"
+      ]
+    },
+    {
+      "claim": "Incidents are GitHub Issues, with notification to Slack and other channels.",
+      "basis": "assessment",
+      "sources": [
+        "https://upptime.js.org/docs/notifications"
+      ]
+    },
+    {
+      "claim": "Status site generated for GitHub Pages with custom domain support through Pages.",
+      "basis": "assessment",
+      "sources": [
+        "https://upptime.js.org/docs/get-started"
+      ]
+    }
+  ],
+  "alternativeDetails": {
+    "sponsorship": {
+      "status": "none-found",
+      "organizations": [],
+      "notes": "Creator is individual; no corporate sponsor identified.",
+      "sources": [
+        "https://github.com/upptime/upptime/blob/2a0d97bd0a944ce6750d788aec75225b0ca189d3/README.md"
+      ]
+    },
+    "selfHosting": {
+      "mode": "hybrid",
+      "requirements": [
+        {
+          "component": "GitHub repository with Actions and Pages",
+          "necessity": "required",
+          "group": null,
+          "condition": "Runtime",
+          "notes": "All scheduling and hosting is GitHub.",
+          "sources": [
+            "https://upptime.js.org/docs/get-started"
+          ]
+        },
+        {
+          "component": "GitHub personal access token",
+          "necessity": "required",
+          "group": null,
+          "condition": "Workflows",
+          "notes": "Needed for issue and commit automation.",
+          "sources": [
+            "https://upptime.js.org/docs/get-started"
+          ]
+        }
+      ],
+      "resources": {
+        "cpu": null,
+        "memory": null,
+        "storage": null,
+        "os": null,
+        "notes": "No servers to size; GitHub-hosted runners.",
+        "sources": [
+          "https://upptime.js.org/docs/get-started"
+        ]
+      },
+      "notes": "Runs entirely on GitHub infrastructure; private repositories consume paid Actions minutes. Not executed.",
+      "sources": [
+        "https://upptime.js.org/docs/get-started"
+      ]
+    },
+    "oneClickInstall": {
+      "status": "offered",
+      "options": [
+        {
+          "name": "Use this template on GitHub",
+          "url": "https://upptime.js.org/docs/get-started",
+          "kind": "one-click",
+          "officialStatus": "first-party",
+          "notes": "Template repository creates a configured copy.",
+          "sources": [
+            "https://upptime.js.org/docs/get-started"
+          ]
+        }
+      ],
+      "notes": "Template route documented as the setup path.",
+      "sources": [
+        "https://upptime.js.org/docs/get-started"
+      ]
+    }
+  }
+}

@@ -1,0 +1,131 @@
+{
+  "id": "incident-io",
+  "checkedAt": "2026-12-02",
+  "organization": {
+    "name": "incident.io",
+    "kind": "business",
+    "foundedYear": 2021,
+    "ageBasis": "company-founded",
+    "ownership": "private",
+    "parent": null,
+    "stockSymbols": [],
+    "funding": "funded",
+    "investors": [
+      {
+        "name": "Insight Partners",
+        "source": "https://www.insightpartners.com/ideas/incident-io-raises-62m/"
+      },
+      {
+        "name": "Index Ventures",
+        "source": "https://www.insightpartners.com/ideas/incident-io-raises-62m/"
+      },
+      {
+        "name": "Point Nine Capital",
+        "source": "https://www.insightpartners.com/ideas/incident-io-raises-62m/"
+      }
+    ],
+    "notes": "Insight Partners states the company was founded in 2021 by ex-Monzo engineers and raised a USD 62 million Series B in April 2025 led by Insight Partners with Index Ventures and Point Nine Capital, bringing total funding past USD 96 million. Names are historical investors, not a current cap table.",
+    "sources": [
+      "https://www.insightpartners.com/ideas/incident-io-raises-62m/"
+    ]
+  },
+  "pricingTiers": [
+    {
+      "role": "entry",
+      "name": "Basic",
+      "status": "free",
+      "monthlyPrice": 0,
+      "annualPrice": null,
+      "oneTimePrice": null,
+      "currency": "USD",
+      "unit": "seat",
+      "minimumQuantity": null,
+      "scope": "vendor commercial cloud",
+      "notes": "Free forever; includes a status page, single-team on-call and Slack or Teams incident response.",
+      "sources": [
+        "https://incident.io/pricing"
+      ]
+    },
+    {
+      "role": "popular",
+      "name": "Team",
+      "status": "published",
+      "monthlyPrice": 19,
+      "annualPrice": 180,
+      "oneTimePrice": null,
+      "currency": "USD",
+      "unit": "seat",
+      "minimumQuantity": null,
+      "scope": "vendor commercial cloud",
+      "notes": "USD 19 per user a month, or USD 15 on annual billing (USD 180 a year); on-call adds USD 10 per user.",
+      "sources": [
+        "https://incident.io/pricing"
+      ]
+    },
+    {
+      "role": "business",
+      "name": "Pro",
+      "status": "published",
+      "monthlyPrice": 25,
+      "annualPrice": null,
+      "oneTimePrice": null,
+      "currency": "USD",
+      "unit": "seat",
+      "minimumQuantity": null,
+      "scope": "vendor commercial cloud",
+      "notes": "USD 25 per user a month shown; on-call adds USD 20 per user. Annual figure not read.",
+      "sources": [
+        "https://incident.io/pricing"
+      ]
+    },
+    {
+      "role": "enterprise",
+      "name": "Enterprise",
+      "status": "quote",
+      "monthlyPrice": null,
+      "annualPrice": null,
+      "oneTimePrice": null,
+      "currency": "USD",
+      "unit": "organization",
+      "minimumQuantity": null,
+      "scope": "vendor commercial cloud",
+      "notes": "Custom proposal; unlimited public pages and customer pages.",
+      "sources": [
+        "https://incident.io/pricing"
+      ]
+    }
+  ],
+  "moats": [
+    {
+      "claim": "Slack and Teams native incident workflow that publishes to status pages from the same record, so teams buying incident response get the page included.",
+      "basis": "assessment",
+      "sources": [
+        "https://incident.io/pricing"
+      ]
+    }
+  ],
+  "productReasons": [
+    {
+      "claim": "Status page driven from incident response: updates flow from the incident in Slack.",
+      "basis": "assessment",
+      "sources": [
+        "https://incident.io/pricing"
+      ]
+    },
+    {
+      "claim": "Unlimited page subscribers on every plan, with internal and customer pages on higher plans.",
+      "basis": "assessment",
+      "sources": [
+        "https://incident.io/pricing"
+      ]
+    },
+    {
+      "claim": "Free plan includes a public status page.",
+      "basis": "assessment",
+      "sources": [
+        "https://incident.io/pricing"
+      ]
+    }
+  ],
+  "alternativeDetails": null
+}

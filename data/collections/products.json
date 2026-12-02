@@ -5826,6 +5826,160 @@
     }
   },
   {
+    "id": "better-stack",
+    "name": "Better Stack",
+    "url": "https://betterstack.com",
+    "categories": [
+      "status-pages"
+    ],
+    "profile": {
+      "id": "better-stack",
+      "checkedAt": "2026-12-02",
+      "organization": {
+        "name": "Better Stack, Inc.",
+        "kind": "business",
+        "foundedYear": 2021,
+        "ageBasis": "company-founded",
+        "yearsActive": 5,
+        "yearsInBusiness": 5,
+        "ownership": "private",
+        "parent": null,
+        "stockSymbols": [],
+        "funding": "funded",
+        "investors": [
+          {
+            "name": "Creandum",
+            "source": "https://blog.creandum.com/the-secret-weapon-to-higher-quality-software-creandum-better-stack-f5814c043e45"
+          }
+        ],
+        "notes": "Most sources date the company to 2021. A Series A of about USD 18.6 million (reported figures vary) led by Creandum was announced in July 2022 and a further USD 10 million in January 2024, when the company said it had become profitable. Only the lead investor named in its own announcement is recorded; other participants are not listed.",
+        "sources": [
+          "https://techcrunch.com/2022/07/21/observability-startup-better-stack-lands-18-86m-in-new-cash",
+          "https://techcrunch.com/2024/01/25/observability-platform-better-stack-secures-10m-cash-infusion/",
+          "https://blog.creandum.com/the-secret-weapon-to-higher-quality-software-creandum-better-stack-f5814c043e45"
+        ]
+      },
+      "pricingTiers": [
+        {
+          "role": "entry",
+          "name": "Free tier",
+          "status": "free",
+          "monthlyPrice": 0,
+          "annualPrice": null,
+          "oneTimePrice": null,
+          "usagePrice": null,
+          "usageUnit": null,
+          "currency": "USD",
+          "unit": "account",
+          "minimumQuantity": null,
+          "scope": "vendor commercial cloud",
+          "notes": "Free for personal use: 10 monitors and heartbeats and 1 status page included.",
+          "sources": [
+            "https://betterstack.com/pricing"
+          ]
+        },
+        {
+          "role": "popular",
+          "name": "Additional status page",
+          "status": "published",
+          "monthlyPrice": 15,
+          "annualPrice": 144,
+          "oneTimePrice": null,
+          "usagePrice": null,
+          "usageUnit": null,
+          "currency": "USD",
+          "unit": "account",
+          "minimumQuantity": null,
+          "scope": "vendor commercial cloud",
+          "notes": "USD 15 a month, or USD 12 a month billed annually (USD 144), per additional public status page; 1,000 subscribers included, extra 1,000 USD 40 a month. Custom CSS, white label, password, IP allowlist, SSO and email domain are per-page add-ons.",
+          "sources": [
+            "https://betterstack.com/pricing"
+          ]
+        },
+        {
+          "role": "business",
+          "name": "Responder licence",
+          "status": "published",
+          "monthlyPrice": 34,
+          "annualPrice": 348,
+          "oneTimePrice": null,
+          "usagePrice": null,
+          "usageUnit": null,
+          "currency": "USD",
+          "unit": "seat",
+          "minimumQuantity": null,
+          "scope": "vendor commercial cloud",
+          "notes": "USD 34 per licence a month, or USD 29 billed annually (USD 348): incident management, on-call, monitoring and status pages with unlimited phone and SMS alerts.",
+          "sources": [
+            "https://betterstack.com/pricing"
+          ]
+        },
+        {
+          "role": "enterprise",
+          "name": "Enterprise",
+          "status": "quote",
+          "monthlyPrice": null,
+          "annualPrice": null,
+          "oneTimePrice": null,
+          "usagePrice": null,
+          "usageUnit": null,
+          "currency": "USD",
+          "unit": "organization",
+          "minimumQuantity": null,
+          "scope": "vendor commercial cloud",
+          "notes": "Enterprise section lists premium support, reporting and security options; no single price published.",
+          "sources": [
+            "https://betterstack.com/pricing"
+          ]
+        }
+      ],
+      "moats": [
+        {
+          "claim": "Status pages sit inside a broader observability and on-call platform with phone alerting, so teams that consolidate buy the platform, not the page.",
+          "basis": "assessment",
+          "sources": [
+            "https://betterstack.com/pricing"
+          ]
+        }
+      ],
+      "productReasons": [
+        {
+          "claim": "Status page integrated with monitoring and incident management: incidents can post automatically.",
+          "basis": "assessment",
+          "sources": [
+            "https://betterstack.com/pricing"
+          ]
+        },
+        {
+          "claim": "Subscribers, custom sub-domain, Terraform provider and embeddable charts and badges on the page.",
+          "basis": "assessment",
+          "sources": [
+            "https://betterstack.com/pricing"
+          ]
+        },
+        {
+          "claim": "Per-page add-ons keep entry cost low: white label, password, IP allowlist and SSO each billed per page.",
+          "basis": "assessment",
+          "sources": [
+            "https://betterstack.com/pricing"
+          ]
+        }
+      ],
+      "alternativeDetails": null
+    },
+    "kind": "paid",
+    "pricing": {
+      "model": "mixed",
+      "entryAmount": 12,
+      "currency": "USD",
+      "period": "month",
+      "unit": "account",
+      "billing": "annual",
+      "note": "Status pages are part of the Better Stack platform: the free tier includes 1 status page with 1,000 subscribers. Each additional public status page USD 12 a month on annual billing or USD 15 monthly; extra 1,000 subscribers USD 40 a month; custom CSS, white label, password, IP allowlist, SSO and custom email domain are per-page add-ons. Responder licences (incident management and on-call, includes status pages) USD 29 annual or USD 34 monthly per licence.",
+      "source": "https://betterstack.com/pricing"
+    }
+  },
+  {
     "id": "bigbluebutton",
     "name": "BigBlueButton",
     "url": "https://bigbluebutton.org/",
@@ -8492,6 +8646,255 @@
       "billing": "quote",
       "note": "Official pricing requires a personalized quote; no numerical entry price published.",
       "source": "https://www.bynder.com/en/pricing/"
+    }
+  },
+  {
+    "id": "cachet",
+    "name": "Cachet",
+    "url": "https://cachethq.io",
+    "categories": [
+      "status-pages"
+    ],
+    "profile": {
+      "id": "cachet",
+      "checkedAt": "2026-12-02",
+      "organization": {
+        "name": "Cachet project (Alt Three Services Limited)",
+        "kind": "business",
+        "foundedYear": 2014,
+        "ageBasis": "project-started",
+        "yearsActive": 12,
+        "yearsInBusiness": null,
+        "ownership": "private",
+        "parent": null,
+        "stockSymbols": [],
+        "funding": "unknown",
+        "investors": [],
+        "notes": "LICENSE.md names Alt Three Services Limited as copyright owner and licensor; repository created 2014-11-16 under the cachethq organization. README lists sponsors (Jump24, Xyphen-IT, CodeRabbit, de:doc). No investors or funding found.",
+        "sources": [
+          "https://github.com/cachethq/cachet/blob/49a66ee9c405cfa6d4478623a620386f8d3a3dbe/LICENSE.md",
+          "https://github.com/cachethq/cachet"
+        ]
+      },
+      "pricingTiers": [
+        {
+          "role": "entry",
+          "name": "Self-hosted (Cachet License)",
+          "status": "free",
+          "monthlyPrice": 0,
+          "annualPrice": null,
+          "oneTimePrice": null,
+          "usagePrice": null,
+          "usageUnit": null,
+          "currency": "USD",
+          "unit": "site",
+          "minimumQuantity": null,
+          "scope": "free self-hosted",
+          "notes": "Software cost is zero under the Cachet License but standalone distribution is prohibited; operator pays for hosting. Professional installation is offered on the website.",
+          "sources": [
+            "https://github.com/cachethq/cachet/blob/49a66ee9c405cfa6d4478623a620386f8d3a3dbe/LICENSE.md"
+          ]
+        },
+        {
+          "role": "popular",
+          "name": null,
+          "status": "not-offered",
+          "monthlyPrice": null,
+          "annualPrice": null,
+          "oneTimePrice": null,
+          "usagePrice": null,
+          "usageUnit": null,
+          "currency": "USD",
+          "unit": "organization",
+          "minimumQuantity": null,
+          "scope": "none identified",
+          "notes": "No paid edition identified.",
+          "sources": [
+            "https://cachethq.io/"
+          ]
+        },
+        {
+          "role": "business",
+          "name": null,
+          "status": "not-offered",
+          "monthlyPrice": null,
+          "annualPrice": null,
+          "oneTimePrice": null,
+          "usagePrice": null,
+          "usageUnit": null,
+          "currency": "USD",
+          "unit": "organization",
+          "minimumQuantity": null,
+          "scope": "none identified",
+          "notes": "No paid edition identified.",
+          "sources": [
+            "https://cachethq.io/"
+          ]
+        },
+        {
+          "role": "enterprise",
+          "name": null,
+          "status": "not-offered",
+          "monthlyPrice": null,
+          "annualPrice": null,
+          "oneTimePrice": null,
+          "usagePrice": null,
+          "usageUnit": null,
+          "currency": "USD",
+          "unit": "organization",
+          "minimumQuantity": null,
+          "scope": "none identified",
+          "notes": "No paid support or enterprise edition identified.",
+          "sources": [
+            "https://cachethq.io/"
+          ]
+        }
+      ],
+      "moats": [
+        {
+          "claim": "Longest-running open status page project (2014) with a large installed base and a rebuilt Laravel 3.x line that adds subscribers, metrics and webhooks.",
+          "basis": "assessment",
+          "sources": [
+            "https://github.com/cachethq/cachet",
+            "https://cachethq.io/"
+          ]
+        }
+      ],
+      "productReasons": [
+        {
+          "claim": "Incidents, components, schedules, metrics, subscribers, webhooks and status badges documented for v3.",
+          "basis": "assessment",
+          "sources": [
+            "https://cachethq.io/docs/v3.x/installation"
+          ]
+        },
+        {
+          "claim": "JSON API for creating incidents from monitoring tools.",
+          "basis": "assessment",
+          "sources": [
+            "https://cachethq.io/"
+          ]
+        },
+        {
+          "claim": "Ten-plus languages, theme hooks and two-factor authentication.",
+          "basis": "assessment",
+          "sources": [
+            "https://cachethq.io/"
+          ]
+        }
+      ],
+      "alternativeDetails": {
+        "sponsorship": {
+          "status": "identified",
+          "organizations": [
+            {
+              "name": "Jump24",
+              "url": "https://jump24.co.uk",
+              "relationship": "corporate-sponsor",
+              "source": "https://github.com/cachethq/cachet/blob/49a66ee9c405cfa6d4478623a620386f8d3a3dbe/README.md"
+            },
+            {
+              "name": "Xyphen-IT",
+              "url": "https://xyphen-it.nl",
+              "relationship": "corporate-sponsor",
+              "source": "https://github.com/cachethq/cachet/blob/49a66ee9c405cfa6d4478623a620386f8d3a3dbe/README.md"
+            },
+            {
+              "name": "CodeRabbit",
+              "url": "https://coderabbit.ai/",
+              "relationship": "corporate-sponsor",
+              "source": "https://github.com/cachethq/cachet/blob/49a66ee9c405cfa6d4478623a620386f8d3a3dbe/README.md"
+            },
+            {
+              "name": "de:doc (Scramble)",
+              "url": "https://scramble.dedoc.co/",
+              "relationship": "corporate-sponsor",
+              "source": "https://github.com/cachethq/cachet/blob/49a66ee9c405cfa6d4478623a620386f8d3a3dbe/README.md"
+            }
+          ],
+          "notes": "README Sponsors section shows four organizations.",
+          "sources": [
+            "https://github.com/cachethq/cachet/blob/49a66ee9c405cfa6d4478623a620386f8d3a3dbe/README.md",
+            "https://cachethq.io/"
+          ]
+        },
+        "selfHosting": {
+          "mode": "server",
+          "requirements": [
+            {
+              "component": "PHP 8.3, 8.4 or 8.5 with Composer",
+              "necessity": "required",
+              "group": null,
+              "condition": "Runtime",
+              "notes": "Laravel 12.41.1 or 13.x.",
+              "sources": [
+                "https://cachethq.io/docs/v3.x/installation"
+              ]
+            },
+            {
+              "component": "SQLite, MySQL, MariaDB 10.7+, PostgreSQL or SQL Server",
+              "necessity": "one-of",
+              "group": "database",
+              "condition": "Database",
+              "notes": "Configured in .env.",
+              "sources": [
+                "https://cachethq.io/docs/v3.x/installation"
+              ]
+            }
+          ],
+          "resources": {
+            "cpu": null,
+            "memory": null,
+            "storage": null,
+            "os": null,
+            "notes": "No hardware minimum found.",
+            "sources": [
+              "https://cachethq.io/docs/v3.x/installation"
+            ]
+          },
+          "notes": "Cachet v3.x installation page says v3 is in development and not yet released; instructions are for development use. Not executed.",
+          "sources": [
+            "https://cachethq.io/docs/v3.x/installation"
+          ]
+        },
+        "oneClickInstall": {
+          "status": "none-found",
+          "hasVerifiedOneClick": false,
+          "options": [],
+          "notes": "Manual clone, composer and artisan steps; no one-click option found. v3 is unreleased.",
+          "sources": [
+            "https://cachethq.io/docs/v3.x/installation"
+          ]
+        }
+      }
+    },
+    "kind": "oss",
+    "repo": "https://github.com/cachethq/cachet",
+    "license": "Cachet License (Alt Three Services Limited)",
+    "osi": false,
+    "selfHostable": true,
+    "tier": "S",
+    "locked": [],
+    "serviceLimitations": [],
+    "hostedOffer": false,
+    "classificationReason": "LICENSE.md pinned at the observed commit is a custom Cachet License: use and modification permitted, but it forbids distributing the software as a standalone product (only as part of another application) and forbids relicensing; Alt Three Services Limited reserves all other rights and offers separate terms by contact. That is source-available, not an OSI license, so tier S regardless of feature gates. Cachet v3.x (Laravel, Filament) is under development and its installation guide says it is not yet released; the latest published release is v2.4.1 (2023-11-07, older 2.x line). Documented v3 features: incidents, components, schedules, metrics, subscribers, webhooks, API keys, status badges. No hosted offer found; professional installation is sold.",
+    "sources": {
+      "license": "https://github.com/cachethq/cachet/blob/49a66ee9c405cfa6d4478623a620386f8d3a3dbe/LICENSE.md",
+      "features": "https://cachethq.io/docs/v3.x/installation",
+      "hosting": "https://cachethq.io/docs/v3.x/installation"
+    },
+    "health": {
+      "archived": false,
+      "disabled": false,
+      "pushedAt": "2026-11-30T11:27:56Z",
+      "lastCommitAt": "2026-11-30T11:25:50Z",
+      "lastRelease": "v2.4.1",
+      "lastReleaseAt": "2023-11-07T21:31:56Z",
+      "releaseSource": "https://github.com/cachethq/cachet/releases/tag/v2.4.1",
+      "commit": "49a66ee9c405cfa6d4478623a620386f8d3a3dbe",
+      "checkedAt": "2026-12-02",
+      "source": "https://api.github.com/repos/cachethq/cachet",
+      "rsx": "Quick analysis: 5.5/10; balanced policy passed. Automated repository signals; not a version-specific security audit."
     }
   },
   {
@@ -11377,6 +11780,238 @@
       "checkedAt": "2026-10-21",
       "source": "https://api.github.com/repos/9001/copyparty",
       "rsx": "Quick analysis: 6.5/10; balanced policy passed. Automated repository signals; not a version-specific security audit."
+    }
+  },
+  {
+    "id": "cstate",
+    "name": "cState",
+    "url": "https://cstate.uncascade.com",
+    "categories": [
+      "status-pages"
+    ],
+    "profile": {
+      "id": "cstate",
+      "checkedAt": "2026-12-02",
+      "organization": {
+        "name": "Mantas Vilčinskas (cState)",
+        "kind": "individual",
+        "foundedYear": 2017,
+        "ageBasis": "project-started",
+        "yearsActive": 9,
+        "yearsInBusiness": null,
+        "ownership": "individual",
+        "parent": null,
+        "stockSymbols": [],
+        "funding": "not-applicable",
+        "investors": [],
+        "notes": "License copyright Mantas Vilčinskas; repository created 2017-04-13 under the cstate organization; README directs support to the developer's GitHub sponsors.",
+        "sources": [
+          "https://github.com/cstate/cstate/blob/1f53d60257d32f9ec981846eb55e55de3051de71/LICENSE",
+          "https://github.com/cstate/cstate"
+        ]
+      },
+      "pricingTiers": [
+        {
+          "role": "entry",
+          "name": "Self-hosted static site (MIT)",
+          "status": "free",
+          "monthlyPrice": 0,
+          "annualPrice": null,
+          "oneTimePrice": null,
+          "usagePrice": null,
+          "usageUnit": null,
+          "currency": "USD",
+          "unit": "site",
+          "minimumQuantity": null,
+          "scope": "free self-hosted",
+          "notes": "Zero license cost; free on Netlify or any static host.",
+          "sources": [
+            "https://github.com/cstate/cstate/blob/1f53d60257d32f9ec981846eb55e55de3051de71/LICENSE"
+          ]
+        },
+        {
+          "role": "popular",
+          "name": null,
+          "status": "not-offered",
+          "monthlyPrice": null,
+          "annualPrice": null,
+          "oneTimePrice": null,
+          "usagePrice": null,
+          "usageUnit": null,
+          "currency": "USD",
+          "unit": "organization",
+          "minimumQuantity": null,
+          "scope": "none identified",
+          "notes": "No paid edition identified.",
+          "sources": [
+            "https://cstate.uncascade.com/"
+          ]
+        },
+        {
+          "role": "business",
+          "name": null,
+          "status": "not-offered",
+          "monthlyPrice": null,
+          "annualPrice": null,
+          "oneTimePrice": null,
+          "usagePrice": null,
+          "usageUnit": null,
+          "currency": "USD",
+          "unit": "organization",
+          "minimumQuantity": null,
+          "scope": "none identified",
+          "notes": "No paid edition identified.",
+          "sources": [
+            "https://cstate.uncascade.com/"
+          ]
+        },
+        {
+          "role": "enterprise",
+          "name": null,
+          "status": "not-offered",
+          "monthlyPrice": null,
+          "annualPrice": null,
+          "oneTimePrice": null,
+          "usagePrice": null,
+          "usageUnit": null,
+          "currency": "USD",
+          "unit": "organization",
+          "minimumQuantity": null,
+          "scope": "none identified",
+          "notes": "No paid support or enterprise edition identified.",
+          "sources": [
+            "https://cstate.uncascade.com/"
+          ]
+        }
+      ],
+      "moats": [
+        {
+          "claim": "Static output is fast, cheap and independent of the infrastructure it reports on; legacy browser support to IE8.",
+          "basis": "assessment",
+          "sources": [
+            "https://github.com/cstate/cstate"
+          ]
+        }
+      ],
+      "productReasons": [
+        {
+          "claim": "Incidents as Markdown files created by command line or a CMS, with downtime statistics.",
+          "basis": "assessment",
+          "sources": [
+            "https://github.com/cstate/cstate/blob/1f53d60257d32f9ec981846eb55e55de3051de71/README.md"
+          ]
+        },
+        {
+          "claim": "RSS, read-only API and badges.",
+          "basis": "assessment",
+          "sources": [
+            "https://github.com/cstate/cstate/blob/1f53d60257d32f9ec981846eb55e55de3051de71/README.md"
+          ]
+        },
+        {
+          "claim": "Ten built-in languages.",
+          "basis": "assessment",
+          "sources": [
+            "https://github.com/cstate/cstate/blob/1f53d60257d32f9ec981846eb55e55de3051de71/README.md"
+          ]
+        }
+      ],
+      "alternativeDetails": {
+        "sponsorship": {
+          "status": "none-found",
+          "organizations": [],
+          "notes": "Developer solicits GitHub sponsors; no corporate sponsor identified.",
+          "sources": [
+            "https://github.com/cstate/cstate/blob/1f53d60257d32f9ec981846eb55e55de3051de71/README.md"
+          ]
+        },
+        "selfHosting": {
+          "mode": "library",
+          "requirements": [
+            {
+              "component": "Hugo static site generator",
+              "necessity": "required",
+              "group": null,
+              "condition": "Build",
+              "notes": "cState acts as a Hugo theme.",
+              "sources": [
+                "https://github.com/cstate/cstate/blob/1f53d60257d32f9ec981846eb55e55de3051de71/README.md"
+              ]
+            },
+            {
+              "component": "Static host such as Netlify",
+              "necessity": "required",
+              "group": null,
+              "condition": "Hosting",
+              "notes": "Any static host works; Netlify named as free option.",
+              "sources": [
+                "https://github.com/cstate/cstate/blob/1f53d60257d32f9ec981846eb55e55de3051de71/README.md"
+              ]
+            },
+            {
+              "component": "External monitoring and notification tooling",
+              "necessity": "optional",
+              "group": null,
+              "condition": "Automation",
+              "notes": "cState cannot monitor or notify by itself.",
+              "sources": [
+                "https://github.com/cstate/cstate/blob/1f53d60257d32f9ec981846eb55e55de3051de71/README.md"
+              ]
+            }
+          ],
+          "resources": {
+            "cpu": null,
+            "memory": null,
+            "storage": null,
+            "os": null,
+            "notes": "Static site; no server to size.",
+            "sources": [
+              "https://github.com/cstate/cstate/blob/1f53d60257d32f9ec981846eb55e55de3051de71/README.md"
+            ]
+          },
+          "notes": "Getting-started section creates a Hugo site with cState as theme. Not executed.",
+          "sources": [
+            "https://github.com/cstate/cstate/blob/1f53d60257d32f9ec981846eb55e55de3051de71/README.md"
+          ]
+        },
+        "oneClickInstall": {
+          "status": "none-found",
+          "hasVerifiedOneClick": false,
+          "options": [],
+          "notes": "No verified one-click option reviewed.",
+          "sources": [
+            "https://github.com/cstate/cstate/blob/1f53d60257d32f9ec981846eb55e55de3051de71/README.md"
+          ]
+        }
+      }
+    },
+    "kind": "oss",
+    "repo": "https://github.com/cstate/cstate",
+    "license": "MIT",
+    "osi": true,
+    "selfHostable": true,
+    "tier": "A",
+    "locked": [],
+    "serviceLimitations": [],
+    "hostedOffer": false,
+    "classificationReason": "MIT license pinned at the observed commit; free, no paid edition or hosted offer found. cState is a Hugo theme that builds a static status page; incidents are Markdown files created by command line or a CMS. The README states it cannot do automatic monitoring or notifications out of the box (RSS and a read-only API are provided), so it replaces only the publishing part of a status page product.",
+    "sources": {
+      "license": "https://github.com/cstate/cstate/blob/1f53d60257d32f9ec981846eb55e55de3051de71/LICENSE.md",
+      "features": "https://github.com/cstate/cstate/blob/1f53d60257d32f9ec981846eb55e55de3051de71/README.md",
+      "hosting": "https://github.com/cstate/cstate/blob/1f53d60257d32f9ec981846eb55e55de3051de71/README.md"
+    },
+    "health": {
+      "archived": false,
+      "disabled": false,
+      "pushedAt": "2026-10-17T10:52:34Z",
+      "lastCommitAt": "2026-10-15T12:21:10Z",
+      "lastRelease": "6.0.2",
+      "lastReleaseAt": "2026-10-15T16:43:38Z",
+      "releaseSource": "https://github.com/cstate/cstate/releases/tag/6.0.2",
+      "commit": "1f53d60257d32f9ec981846eb55e55de3051de71",
+      "checkedAt": "2026-12-02",
+      "source": "https://api.github.com/repos/cstate/cstate",
+      "rsx": "Quick analysis: 6/10; balanced policy passed. Automated repository signals; not a version-specific security audit."
     }
   },
   {
@@ -19600,6 +20235,239 @@
     }
   },
   {
+    "id": "gatus",
+    "name": "Gatus",
+    "url": "https://gatus.io",
+    "categories": [
+      "status-pages"
+    ],
+    "profile": {
+      "id": "gatus",
+      "checkedAt": "2026-12-02",
+      "organization": {
+        "name": "TwiN (Gatus)",
+        "kind": "individual",
+        "foundedYear": 2019,
+        "ageBasis": "project-started",
+        "yearsActive": 7,
+        "yearsInBusiness": null,
+        "ownership": "individual",
+        "parent": null,
+        "stockSymbols": [],
+        "funding": "not-applicable",
+        "investors": [],
+        "notes": "Created 2019-09-04 under the TwiN GitHub user; README asks for GitHub sponsorship of the maintainer and points to a managed gatus.io. Operator of gatus.io not established.",
+        "sources": [
+          "https://github.com/TwiN/gatus/blob/b701b88ba6736584d78221e7e851daf1a1db78b0/LICENSE",
+          "https://github.com/TwiN/gatus"
+        ]
+      },
+      "pricingTiers": [
+        {
+          "role": "entry",
+          "name": "Self-hosted (Apache-2.0)",
+          "status": "free",
+          "monthlyPrice": 0,
+          "annualPrice": null,
+          "oneTimePrice": null,
+          "usagePrice": null,
+          "usageUnit": null,
+          "currency": "USD",
+          "unit": "site",
+          "minimumQuantity": null,
+          "scope": "free self-hosted",
+          "notes": "Zero license cost; operator pays for hosting.",
+          "sources": [
+            "https://github.com/TwiN/gatus/blob/b701b88ba6736584d78221e7e851daf1a1db78b0/LICENSE"
+          ]
+        },
+        {
+          "role": "popular",
+          "name": "Managed gatus.io",
+          "status": "unknown",
+          "monthlyPrice": null,
+          "annualPrice": null,
+          "oneTimePrice": null,
+          "usagePrice": null,
+          "usageUnit": null,
+          "currency": "USD",
+          "unit": "organization",
+          "minimumQuantity": null,
+          "scope": "vendor commercial cloud",
+          "notes": "README points to a managed solution at gatus.io; its pricing page is JavaScript-rendered and was not read (a 7-day trial is mentioned in the page markup).",
+          "sources": [
+            "https://gatus.io/pricing"
+          ]
+        },
+        {
+          "role": "business",
+          "name": null,
+          "status": "not-offered",
+          "monthlyPrice": null,
+          "annualPrice": null,
+          "oneTimePrice": null,
+          "usagePrice": null,
+          "usageUnit": null,
+          "currency": "USD",
+          "unit": "organization",
+          "minimumQuantity": null,
+          "scope": "none identified",
+          "notes": "No paid edition identified.",
+          "sources": [
+            "https://gatus.io"
+          ]
+        },
+        {
+          "role": "enterprise",
+          "name": null,
+          "status": "not-offered",
+          "monthlyPrice": null,
+          "annualPrice": null,
+          "oneTimePrice": null,
+          "usagePrice": null,
+          "usageUnit": null,
+          "currency": "USD",
+          "unit": "organization",
+          "minimumQuantity": null,
+          "scope": "none identified",
+          "notes": "No enterprise edition identified.",
+          "sources": [
+            "https://gatus.io"
+          ]
+        }
+      ],
+      "moats": [
+        {
+          "claim": "Large user base (13,000 stars) and Kubernetes-friendly configuration-as-code with many alert providers.",
+          "basis": "assessment",
+          "sources": [
+            "https://github.com/TwiN/gatus"
+          ]
+        }
+      ],
+      "productReasons": [
+        {
+          "claim": "Condition-based health checks (status, latency, certificate expiry, body) over HTTP, TCP, ICMP and DNS.",
+          "basis": "assessment",
+          "sources": [
+            "https://github.com/TwiN/gatus/blob/b701b88ba6736584d78221e7e851daf1a1db78b0/README.md"
+          ]
+        },
+        {
+          "claim": "Alert providers for dozens of services including incident.io, PagerDuty and Slack.",
+          "basis": "assessment",
+          "sources": [
+            "https://github.com/TwiN/gatus/blob/b701b88ba6736584d78221e7e851daf1a1db78b0/README.md"
+          ]
+        },
+        {
+          "claim": "Announcements section for system-wide incident messages on the status page.",
+          "basis": "assessment",
+          "sources": [
+            "https://github.com/TwiN/gatus/blob/b701b88ba6736584d78221e7e851daf1a1db78b0/README.md"
+          ]
+        }
+      ],
+      "alternativeDetails": {
+        "sponsorship": {
+          "status": "none-found",
+          "organizations": [],
+          "notes": "Maintainer solicits GitHub sponsors; no corporate sponsor identified.",
+          "sources": [
+            "https://github.com/TwiN/gatus/blob/b701b88ba6736584d78221e7e851daf1a1db78b0/README.md"
+          ]
+        },
+        "selfHosting": {
+          "mode": "server",
+          "requirements": [
+            {
+              "component": "Docker image ghcr.io/twin/gatus or Go binary",
+              "necessity": "one-of",
+              "group": "runtime",
+              "condition": "Runtime",
+              "notes": "Single static binary or container.",
+              "sources": [
+                "https://github.com/TwiN/gatus/blob/b701b88ba6736584d78221e7e851daf1a1db78b0/README.md"
+              ]
+            },
+            {
+              "component": "Storage backend (memory, SQLite or PostgreSQL)",
+              "necessity": "optional",
+              "group": null,
+              "condition": "Persistence",
+              "notes": "Memory storage loses history on restart; SQLite and PostgreSQL available.",
+              "sources": [
+                "https://github.com/TwiN/gatus/blob/b701b88ba6736584d78221e7e851daf1a1db78b0/README.md"
+              ]
+            }
+          ],
+          "resources": {
+            "cpu": null,
+            "memory": null,
+            "storage": null,
+            "os": null,
+            "notes": "No hardware minimum found.",
+            "sources": [
+              "https://github.com/TwiN/gatus/blob/b701b88ba6736584d78221e7e851daf1a1db78b0/README.md"
+            ]
+          },
+          "notes": "Configuration is YAML. Not executed.",
+          "sources": [
+            "https://github.com/TwiN/gatus/blob/b701b88ba6736584d78221e7e851daf1a1db78b0/README.md"
+          ]
+        },
+        "oneClickInstall": {
+          "status": "offered",
+          "hasVerifiedOneClick": false,
+          "options": [
+            {
+              "name": "docker run ghcr.io/twin/gatus:stable",
+              "url": "https://github.com/TwiN/gatus#usage",
+              "kind": "one-command",
+              "officialStatus": "first-party",
+              "notes": "Quick-start command in the README.",
+              "sources": [
+                "https://github.com/TwiN/gatus#usage"
+              ]
+            }
+          ],
+          "notes": "No browser one-click found.",
+          "sources": [
+            "https://github.com/TwiN/gatus/blob/b701b88ba6736584d78221e7e851daf1a1db78b0/README.md"
+          ]
+        }
+      }
+    },
+    "kind": "oss",
+    "repo": "https://github.com/TwiN/gatus",
+    "license": "Apache-2.0",
+    "osi": true,
+    "selfHostable": true,
+    "tier": "A",
+    "locked": [],
+    "serviceLimitations": [],
+    "hostedOffer": true,
+    "classificationReason": "Apache-2.0 license pinned at the observed commit; no enterprise directory or edition comparison found. Gatus is a developer-oriented health dashboard and status page configured in YAML: endpoint checks (HTTP, TCP, ICMP, DNS and more) with conditions, many alert providers and system-wide announcements, which the README says are what other products call incident communications. No subscriber email lists for visitors, no per-component incident timeline. The README points to a managed solution at gatus.io (pricing page is JavaScript-rendered and was not captured).",
+    "sources": {
+      "license": "https://github.com/TwiN/gatus/blob/b701b88ba6736584d78221e7e851daf1a1db78b0/LICENSE",
+      "features": "https://github.com/TwiN/gatus/blob/b701b88ba6736584d78221e7e851daf1a1db78b0/README.md",
+      "hosting": "https://gatus.io"
+    },
+    "health": {
+      "archived": false,
+      "disabled": false,
+      "pushedAt": "2026-12-02T02:44:11Z",
+      "lastCommitAt": "2026-12-02T02:44:10Z",
+      "lastRelease": "v5.38.0",
+      "lastReleaseAt": "2026-10-28T20:44:28Z",
+      "releaseSource": "https://github.com/TwiN/gatus/releases/tag/v5.38.0",
+      "commit": "b701b88ba6736584d78221e7e851daf1a1db78b0",
+      "checkedAt": "2026-12-02",
+      "source": "https://api.github.com/repos/TwiN/gatus",
+      "rsx": "Quick analysis: 6.7/10; balanced policy passed. Automated repository signals; not a version-specific security audit."
+    }
+  },
+  {
     "id": "ghost",
     "name": "Ghost",
     "url": "https://ghost.org/",
@@ -24062,6 +24930,315 @@
     }
   },
   {
+    "id": "hyperping",
+    "name": "Hyperping",
+    "url": "https://hyperping.com",
+    "categories": [
+      "status-pages"
+    ],
+    "profile": {
+      "id": "hyperping",
+      "checkedAt": "2026-12-02",
+      "organization": {
+        "name": "Hyperping SAS",
+        "kind": "business",
+        "foundedYear": 2018,
+        "ageBasis": "product-launched",
+        "yearsActive": 8,
+        "yearsInBusiness": null,
+        "ownership": "private",
+        "parent": null,
+        "stockSymbols": [],
+        "funding": "bootstrapped",
+        "investors": [],
+        "notes": "Hyperping describes itself as a French bootstrapped and profitable company, registered as Hyperping SAS in Paris. Its first Product Hunt launch is dated January 2018, used as the launch year.",
+        "sources": [
+          "https://hyperping.com/why",
+          "https://www.producthunt.com/products/hyperping/launches"
+        ]
+      },
+      "pricingTiers": [
+        {
+          "role": "entry",
+          "name": "Essentials",
+          "status": "published",
+          "monthlyPrice": null,
+          "annualPrice": 290,
+          "oneTimePrice": null,
+          "usagePrice": null,
+          "usageUnit": null,
+          "currency": "USD",
+          "unit": "account",
+          "minimumQuantity": null,
+          "scope": "vendor commercial cloud",
+          "notes": "USD 24 a month shown on the yearly view (USD 290 billed yearly): 3 seats, 1 status page with custom domain, 100 subscribers, 50 monitors. Monthly-billing price not read. 20 monitors free.",
+          "sources": [
+            "https://hyperping.com/pricing"
+          ]
+        },
+        {
+          "role": "popular",
+          "name": "Pro",
+          "status": "published",
+          "monthlyPrice": null,
+          "annualPrice": 890,
+          "oneTimePrice": null,
+          "usagePrice": null,
+          "usageUnit": null,
+          "currency": "USD",
+          "unit": "account",
+          "minimumQuantity": null,
+          "scope": "vendor commercial cloud",
+          "notes": "USD 74 a month on the yearly view (USD 890 yearly): 10 seats, 3 public or private status pages, 1,000 subscribers, SMS subscribers, SAML SSO.",
+          "sources": [
+            "https://hyperping.com/pricing"
+          ]
+        },
+        {
+          "role": "business",
+          "name": "Business",
+          "status": "published",
+          "monthlyPrice": null,
+          "annualPrice": 2990,
+          "oneTimePrice": null,
+          "usagePrice": null,
+          "usageUnit": null,
+          "currency": "USD",
+          "unit": "account",
+          "minimumQuantity": null,
+          "scope": "vendor commercial cloud",
+          "notes": "USD 249 a month on the yearly view (USD 2,990 yearly): 20 seats, 10 status pages, unlimited subscribers, white labeling.",
+          "sources": [
+            "https://hyperping.com/pricing"
+          ]
+        },
+        {
+          "role": "enterprise",
+          "name": "Enterprise",
+          "status": "quote",
+          "monthlyPrice": null,
+          "annualPrice": null,
+          "oneTimePrice": null,
+          "usagePrice": null,
+          "usageUnit": null,
+          "currency": "USD",
+          "unit": "organization",
+          "minimumQuantity": null,
+          "scope": "vendor commercial cloud",
+          "notes": "Contact sales for SSO and dedicated support.",
+          "sources": [
+            "https://hyperping.com/pricing"
+          ]
+        }
+      ],
+      "moats": [
+        {
+          "claim": "Monitoring, status pages and on-call in a bootstrapped product with EU data hosting; the page is one feature among several.",
+          "basis": "assessment",
+          "sources": [
+            "https://hyperping.com/why",
+            "https://hyperping.com/pricing"
+          ]
+        }
+      ],
+      "productReasons": [
+        {
+          "claim": "Public or private status pages with subscribers, multilingual pages and email access codes.",
+          "basis": "assessment",
+          "sources": [
+            "https://hyperping.com/pricing"
+          ]
+        },
+        {
+          "claim": "Monitoring in 17 or more regions with server, cron, SSL and browser checks tied to incidents.",
+          "basis": "assessment",
+          "sources": [
+            "https://hyperping.com/pricing"
+          ]
+        },
+        {
+          "claim": "EU hosting and GDPR positioning.",
+          "basis": "assessment",
+          "sources": [
+            "https://hyperping.com/why"
+          ]
+        }
+      ],
+      "alternativeDetails": null
+    },
+    "kind": "paid",
+    "pricing": {
+      "model": "flat",
+      "entryAmount": 24,
+      "currency": "USD",
+      "period": "month",
+      "unit": "account",
+      "billing": "annual",
+      "note": "Yearly view: Essentials USD 24 a month (USD 290 billed yearly, 3 seats, 1 status page with custom domain, 100 subscribers, 50 monitors); Pro USD 74 (USD 890 yearly, 3 public or private status pages, 1,000 subscribers, SAML SSO); Business USD 249 (USD 2,990 yearly, 10 status pages, unlimited subscribers, white labeling). Monthly-billing prices not read. 20 monitors free.",
+      "source": "https://hyperping.com/pricing"
+    }
+  },
+  {
+    "id": "incident-io",
+    "name": "incident.io",
+    "url": "https://incident.io",
+    "categories": [
+      "status-pages"
+    ],
+    "profile": {
+      "id": "incident-io",
+      "checkedAt": "2026-12-02",
+      "organization": {
+        "name": "incident.io",
+        "kind": "business",
+        "foundedYear": 2021,
+        "ageBasis": "company-founded",
+        "yearsActive": 5,
+        "yearsInBusiness": 5,
+        "ownership": "private",
+        "parent": null,
+        "stockSymbols": [],
+        "funding": "funded",
+        "investors": [
+          {
+            "name": "Insight Partners",
+            "source": "https://www.insightpartners.com/ideas/incident-io-raises-62m/"
+          },
+          {
+            "name": "Index Ventures",
+            "source": "https://www.insightpartners.com/ideas/incident-io-raises-62m/"
+          },
+          {
+            "name": "Point Nine Capital",
+            "source": "https://www.insightpartners.com/ideas/incident-io-raises-62m/"
+          }
+        ],
+        "notes": "Insight Partners states the company was founded in 2021 by ex-Monzo engineers and raised a USD 62 million Series B in April 2025 led by Insight Partners with Index Ventures and Point Nine Capital, bringing total funding past USD 96 million. Names are historical investors, not a current cap table.",
+        "sources": [
+          "https://www.insightpartners.com/ideas/incident-io-raises-62m/"
+        ]
+      },
+      "pricingTiers": [
+        {
+          "role": "entry",
+          "name": "Basic",
+          "status": "free",
+          "monthlyPrice": 0,
+          "annualPrice": null,
+          "oneTimePrice": null,
+          "usagePrice": null,
+          "usageUnit": null,
+          "currency": "USD",
+          "unit": "seat",
+          "minimumQuantity": null,
+          "scope": "vendor commercial cloud",
+          "notes": "Free forever; includes a status page, single-team on-call and Slack or Teams incident response.",
+          "sources": [
+            "https://incident.io/pricing"
+          ]
+        },
+        {
+          "role": "popular",
+          "name": "Team",
+          "status": "published",
+          "monthlyPrice": 19,
+          "annualPrice": 180,
+          "oneTimePrice": null,
+          "usagePrice": null,
+          "usageUnit": null,
+          "currency": "USD",
+          "unit": "seat",
+          "minimumQuantity": null,
+          "scope": "vendor commercial cloud",
+          "notes": "USD 19 per user a month, or USD 15 on annual billing (USD 180 a year); on-call adds USD 10 per user.",
+          "sources": [
+            "https://incident.io/pricing"
+          ]
+        },
+        {
+          "role": "business",
+          "name": "Pro",
+          "status": "published",
+          "monthlyPrice": 25,
+          "annualPrice": null,
+          "oneTimePrice": null,
+          "usagePrice": null,
+          "usageUnit": null,
+          "currency": "USD",
+          "unit": "seat",
+          "minimumQuantity": null,
+          "scope": "vendor commercial cloud",
+          "notes": "USD 25 per user a month shown; on-call adds USD 20 per user. Annual figure not read.",
+          "sources": [
+            "https://incident.io/pricing"
+          ]
+        },
+        {
+          "role": "enterprise",
+          "name": "Enterprise",
+          "status": "quote",
+          "monthlyPrice": null,
+          "annualPrice": null,
+          "oneTimePrice": null,
+          "usagePrice": null,
+          "usageUnit": null,
+          "currency": "USD",
+          "unit": "organization",
+          "minimumQuantity": null,
+          "scope": "vendor commercial cloud",
+          "notes": "Custom proposal; unlimited public pages and customer pages.",
+          "sources": [
+            "https://incident.io/pricing"
+          ]
+        }
+      ],
+      "moats": [
+        {
+          "claim": "Slack and Teams native incident workflow that publishes to status pages from the same record, so teams buying incident response get the page included.",
+          "basis": "assessment",
+          "sources": [
+            "https://incident.io/pricing"
+          ]
+        }
+      ],
+      "productReasons": [
+        {
+          "claim": "Status page driven from incident response: updates flow from the incident in Slack.",
+          "basis": "assessment",
+          "sources": [
+            "https://incident.io/pricing"
+          ]
+        },
+        {
+          "claim": "Unlimited page subscribers on every plan, with internal and customer pages on higher plans.",
+          "basis": "assessment",
+          "sources": [
+            "https://incident.io/pricing"
+          ]
+        },
+        {
+          "claim": "Free plan includes a public status page.",
+          "basis": "assessment",
+          "sources": [
+            "https://incident.io/pricing"
+          ]
+        }
+      ],
+      "alternativeDetails": null
+    },
+    "kind": "paid",
+    "pricing": {
+      "model": "per-seat",
+      "entryAmount": 15,
+      "currency": "USD",
+      "period": "month",
+      "unit": "seat",
+      "billing": "annual",
+      "note": "Status pages ship inside the incident.io platform. Basic is free forever and includes a status page; Team USD 15 per user a month on annual billing or USD 19 monthly adds multi-team on-call (on-call USD 10 per user more); Pro USD 25 per user a month (on-call USD 20 more); Enterprise quote. Page subscribers are unlimited on every plan; internal pages start on Team and unlimited public pages on Enterprise.",
+      "source": "https://incident.io/pricing"
+    }
+  },
+  {
     "id": "insomnia",
     "name": "Insomnia paid plans",
     "url": "https://insomnia.rest/",
@@ -24253,6 +25430,154 @@
       "billing": "quote",
       "note": "Pricing page displays Pro $12/user/month and annual/monthly selector, but extracted state does not establish billing basis. Confirm at checkout. Free Essentials available; mock request overages extra.",
       "source": "https://insomnia.rest/pricing"
+    }
+  },
+  {
+    "id": "instatus",
+    "name": "Instatus",
+    "url": "https://instatus.com",
+    "categories": [
+      "status-pages"
+    ],
+    "profile": {
+      "id": "instatus",
+      "checkedAt": "2026-12-02",
+      "organization": {
+        "name": "Instatus",
+        "kind": "business",
+        "foundedYear": null,
+        "ageBasis": "unknown",
+        "yearsActive": null,
+        "yearsInBusiness": null,
+        "ownership": "private",
+        "parent": null,
+        "stockSymbols": [],
+        "funding": "unknown",
+        "investors": [],
+        "notes": "Third-party sources disagree on the founding year (2019 or 2020) and no first-party company history page was found (the about URL returns 404). The CEO is named as Ali Salah in third-party listings. A seed round dated 2021 appears only in an aggregator and is not recorded.",
+        "sources": [
+          "https://instatus.com/pricing",
+          "https://www.cbinsights.com/company/instatus"
+        ]
+      },
+      "pricingTiers": [
+        {
+          "role": "entry",
+          "name": "Starter",
+          "status": "free",
+          "monthlyPrice": 0,
+          "annualPrice": null,
+          "oneTimePrice": null,
+          "usagePrice": null,
+          "usageUnit": null,
+          "currency": "USD",
+          "unit": "account",
+          "minimumQuantity": null,
+          "scope": "vendor commercial cloud",
+          "notes": "Free: 15 monitors with 2-minute checks, 5 team members, 1 public status page, 200 subscribers.",
+          "sources": [
+            "https://instatus.com/pricing"
+          ]
+        },
+        {
+          "role": "popular",
+          "name": "Pro",
+          "status": "published",
+          "monthlyPrice": 20,
+          "annualPrice": 180,
+          "oneTimePrice": null,
+          "usagePrice": null,
+          "usageUnit": null,
+          "currency": "USD",
+          "unit": "account",
+          "minimumQuantity": null,
+          "scope": "vendor commercial cloud",
+          "notes": "USD 20 a month, or USD 15 a month billed yearly (USD 180): 50 monitors, 30-second checks, custom domain, 5,000 subscribers, 50 team members.",
+          "sources": [
+            "https://instatus.com/pricing"
+          ]
+        },
+        {
+          "role": "business",
+          "name": "Business",
+          "status": "published",
+          "monthlyPrice": 300,
+          "annualPrice": 2700,
+          "oneTimePrice": null,
+          "usagePrice": null,
+          "usageUnit": null,
+          "currency": "USD",
+          "unit": "account",
+          "minimumQuantity": null,
+          "scope": "vendor commercial cloud",
+          "notes": "USD 300 a month, or USD 225 a month billed yearly (USD 2,700): 1,000 monitors, 25,000 subscribers, SAML SSO, 3+ status pages, private pages included.",
+          "sources": [
+            "https://instatus.com/pricing"
+          ]
+        },
+        {
+          "role": "enterprise",
+          "name": "Enterprise",
+          "status": "quote",
+          "monthlyPrice": null,
+          "annualPrice": null,
+          "oneTimePrice": null,
+          "usagePrice": null,
+          "usageUnit": null,
+          "currency": "USD",
+          "unit": "organization",
+          "minimumQuantity": null,
+          "scope": "vendor commercial cloud",
+          "notes": "Custom limits for large teams; no price published.",
+          "sources": [
+            "https://instatus.com/pricing"
+          ]
+        }
+      ],
+      "moats": [
+        {
+          "claim": "Low entry price and polished page design with built-in monitoring, but status pages, subscribers and a custom domain are widely reproducible.",
+          "basis": "assessment",
+          "sources": [
+            "https://instatus.com/pricing"
+          ]
+        }
+      ],
+      "productReasons": [
+        {
+          "claim": "Status pages bundled with monitoring, on-call and error tracking in one account.",
+          "basis": "assessment",
+          "sources": [
+            "https://instatus.com/pricing"
+          ]
+        },
+        {
+          "claim": "Free tier with a public status page and 200 subscribers, with a custom domain from Pro.",
+          "basis": "assessment",
+          "sources": [
+            "https://instatus.com/pricing"
+          ]
+        },
+        {
+          "claim": "Private pages as a Pro add-on (USD 22.50) and included on Business, with SAML SSO from Business.",
+          "basis": "assessment",
+          "sources": [
+            "https://instatus.com/pricing"
+          ]
+        }
+      ],
+      "alternativeDetails": null
+    },
+    "kind": "paid",
+    "pricing": {
+      "model": "flat",
+      "entryAmount": 15,
+      "currency": "USD",
+      "period": "month",
+      "unit": "account",
+      "billing": "annual",
+      "note": "Pro USD 15 a month on yearly billing (25 percent off) or USD 20 monthly: 50 monitors, 30-second checks, custom domain, 5,000 subscribers. Business USD 225 yearly or USD 300 monthly: 1,000 monitors, 25,000 subscribers, SAML SSO, private pages. Starter is free (1 public status page, 200 subscribers, 15 monitors). Enterprise custom.",
+      "source": "https://instatus.com/pricing"
     }
   },
   {
@@ -25973,6 +27298,259 @@
       "checkedAt": "2026-10-21",
       "source": "https://api.github.com/repos/pentacent/keila",
       "rsx": "Quick analysis: 6/10; balanced policy passed. Automated repository signals; not a version-specific security audit."
+    }
+  },
+  {
+    "id": "kener",
+    "name": "Kener",
+    "url": "https://kener.ing",
+    "categories": [
+      "status-pages"
+    ],
+    "profile": {
+      "id": "kener",
+      "checkedAt": "2026-12-02",
+      "organization": {
+        "name": "Raj Nandan Sharma (Kener)",
+        "kind": "individual",
+        "foundedYear": 2023,
+        "ageBasis": "project-started",
+        "yearsActive": 3,
+        "yearsInBusiness": null,
+        "ownership": "individual",
+        "parent": null,
+        "stockSymbols": [],
+        "funding": "not-applicable",
+        "investors": [],
+        "notes": "Docs state Kener is built and maintained by Rajnandan1; repository created 2023-12-01; license copyright 2026 Raj Nandan Sharma. No company or funding found.",
+        "sources": [
+          "https://github.com/rajnandan1/kener/blob/fee20513d9cda011c91b3d20521fdda646465adf/LICENSE",
+          "https://kener.ing/docs/v4/getting-started/introduction"
+        ]
+      },
+      "pricingTiers": [
+        {
+          "role": "entry",
+          "name": "Self-hosted (MIT)",
+          "status": "free",
+          "monthlyPrice": 0,
+          "annualPrice": null,
+          "oneTimePrice": null,
+          "usagePrice": null,
+          "usageUnit": null,
+          "currency": "USD",
+          "unit": "site",
+          "minimumQuantity": null,
+          "scope": "free self-hosted",
+          "notes": "Zero license cost; operator pays for hosting and Redis.",
+          "sources": [
+            "https://github.com/rajnandan1/kener/blob/fee20513d9cda011c91b3d20521fdda646465adf/LICENSE"
+          ]
+        },
+        {
+          "role": "popular",
+          "name": null,
+          "status": "not-offered",
+          "monthlyPrice": null,
+          "annualPrice": null,
+          "oneTimePrice": null,
+          "usagePrice": null,
+          "usageUnit": null,
+          "currency": "USD",
+          "unit": "organization",
+          "minimumQuantity": null,
+          "scope": "none identified",
+          "notes": "No paid edition identified.",
+          "sources": [
+            "https://kener.ing/docs/v4/getting-started/introduction"
+          ]
+        },
+        {
+          "role": "business",
+          "name": null,
+          "status": "not-offered",
+          "monthlyPrice": null,
+          "annualPrice": null,
+          "oneTimePrice": null,
+          "usagePrice": null,
+          "usageUnit": null,
+          "currency": "USD",
+          "unit": "organization",
+          "minimumQuantity": null,
+          "scope": "none identified",
+          "notes": "No paid edition identified.",
+          "sources": [
+            "https://kener.ing/docs/v4/getting-started/introduction"
+          ]
+        },
+        {
+          "role": "enterprise",
+          "name": null,
+          "status": "not-offered",
+          "monthlyPrice": null,
+          "annualPrice": null,
+          "oneTimePrice": null,
+          "usagePrice": null,
+          "usageUnit": null,
+          "currency": "USD",
+          "unit": "organization",
+          "minimumQuantity": null,
+          "scope": "none identified",
+          "notes": "No paid support or enterprise edition identified.",
+          "sources": [
+            "https://kener.ing/docs/v4/getting-started/introduction"
+          ]
+        }
+      ],
+      "moats": [
+        {
+          "claim": "Modern SvelteKit UI with built-in subscriptions, OpenID Connect and multi-language support from a single maintainer, with fast release cadence (v4 line).",
+          "basis": "assessment",
+          "sources": [
+            "https://github.com/rajnandan1/kener"
+          ]
+        }
+      ],
+      "productReasons": [
+        {
+          "claim": "Monitors, incidents, maintenances, user subscriptions and RSS feed in core concepts.",
+          "basis": "assessment",
+          "sources": [
+            "https://kener.ing/docs/v4/getting-started/introduction"
+          ]
+        },
+        {
+          "claim": "OpenID Connect user management and internationalization.",
+          "basis": "assessment",
+          "sources": [
+            "https://kener.ing/docs/v4/getting-started/introduction"
+          ]
+        },
+        {
+          "claim": "Deploy buttons for several platforms in the README.",
+          "basis": "assessment",
+          "sources": [
+            "https://github.com/rajnandan1/kener/blob/fee20513d9cda011c91b3d20521fdda646465adf/README.md"
+          ]
+        }
+      ],
+      "alternativeDetails": {
+        "sponsorship": {
+          "status": "none-found",
+          "organizations": [],
+          "notes": "Single maintainer; docs ask for stars or sponsorship; no corporate sponsor identified.",
+          "sources": [
+            "https://kener.ing/docs/v4/getting-started/introduction"
+          ]
+        },
+        "selfHosting": {
+          "mode": "server",
+          "requirements": [
+            {
+              "component": "Docker or Node.js",
+              "necessity": "one-of",
+              "group": "runtime",
+              "condition": "Runtime",
+              "notes": "Docker Compose recommended.",
+              "sources": [
+                "https://kener.ing/docs/v4/getting-started/quick-start"
+              ]
+            },
+            {
+              "component": "Redis",
+              "necessity": "required",
+              "group": null,
+              "condition": "Caching",
+              "notes": "Docs state Kener uses Redis for caching; the Compose file includes it.",
+              "sources": [
+                "https://kener.ing/docs/v4/getting-started/quick-start"
+              ]
+            },
+            {
+              "component": "Relational database (see Database Setup)",
+              "necessity": "required",
+              "group": null,
+              "condition": "Persistence",
+              "notes": "Setup documented separately.",
+              "sources": [
+                "https://kener.ing/docs/v4/getting-started/introduction"
+              ]
+            }
+          ],
+          "resources": {
+            "cpu": null,
+            "memory": null,
+            "storage": null,
+            "os": null,
+            "notes": "No hardware minimum found.",
+            "sources": [
+              "https://kener.ing/docs/v4/getting-started/quick-start"
+            ]
+          },
+          "notes": "Strong KENER_SECRET_KEY and ORIGIN must be set before first start. Not executed.",
+          "sources": [
+            "https://kener.ing/docs/v4/getting-started/quick-start"
+          ]
+        },
+        "oneClickInstall": {
+          "status": "offered",
+          "hasVerifiedOneClick": true,
+          "options": [
+            {
+              "name": "Deploy to Render",
+              "url": "https://render.com/deploy?repo=https%3A%2F%2Fgithub.com%2Frajnandan1%2Fkener",
+              "kind": "one-click",
+              "officialStatus": "officially-linked-third-party",
+              "notes": "Linked from the README; also Railway, Zeabur, Elestio buttons.",
+              "sources": [
+                "https://render.com/deploy?repo=https%3A%2F%2Fgithub.com%2Frajnandan1%2Fkener"
+              ]
+            },
+            {
+              "name": "docker compose up -d",
+              "url": "https://kener.ing/docs/v4/getting-started/quick-start",
+              "kind": "one-command",
+              "officialStatus": "first-party",
+              "notes": "Compose file with Redis.",
+              "sources": [
+                "https://kener.ing/docs/v4/getting-started/quick-start"
+              ]
+            }
+          ],
+          "notes": "Several README deploy buttons.",
+          "sources": [
+            "https://github.com/rajnandan1/kener/blob/fee20513d9cda011c91b3d20521fdda646465adf/README.md"
+          ]
+        }
+      }
+    },
+    "kind": "oss",
+    "repo": "https://github.com/rajnandan1/kener",
+    "license": "MIT",
+    "osi": true,
+    "selfHostable": true,
+    "tier": "A",
+    "locked": [],
+    "serviceLimitations": [],
+    "hostedOffer": false,
+    "classificationReason": "MIT license pinned at the observed commit; no enterprise directory or edition comparison; the README describes it as free and open source. SvelteKit and Node.js status page with monitors, alerting, incidents, maintenances, user subscriptions, RSS, OpenID Connect and internationalization documented. Uses Redis for caching. Maintained by one developer; no hosted offer found.",
+    "sources": {
+      "license": "https://github.com/rajnandan1/kener/blob/fee20513d9cda011c91b3d20521fdda646465adf/LICENSE",
+      "features": "https://kener.ing/docs/v4/getting-started/introduction",
+      "hosting": "https://kener.ing/docs/v4/getting-started/quick-start"
+    },
+    "health": {
+      "archived": false,
+      "disabled": false,
+      "pushedAt": "2026-11-22T06:27:20Z",
+      "lastCommitAt": "2026-11-22T06:27:20Z",
+      "lastRelease": "v4.2.2",
+      "lastReleaseAt": "2026-11-19T08:13:13Z",
+      "releaseSource": "https://github.com/rajnandan1/kener/releases/tag/v4.2.2",
+      "commit": "fee20513d9cda011c91b3d20521fdda646465adf",
+      "checkedAt": "2026-12-02",
+      "source": "https://api.github.com/repos/rajnandan1/kener",
+      "rsx": "Quick analysis: 6.4/10; balanced policy passed. Automated repository signals; not a version-specific security audit."
     }
   },
   {
@@ -38214,6 +39792,301 @@
     }
   },
   {
+    "id": "openstatus",
+    "name": "OpenStatus",
+    "url": "https://www.openstatus.dev",
+    "categories": [
+      "status-pages"
+    ],
+    "profile": {
+      "id": "openstatus",
+      "checkedAt": "2026-12-02",
+      "organization": {
+        "name": "OpenStatus (Thibault Le Ouay Ducasse and Maximilian Kaske)",
+        "kind": "business",
+        "foundedYear": 2023,
+        "ageBasis": "project-started",
+        "yearsActive": 3,
+        "yearsInBusiness": null,
+        "ownership": "private",
+        "parent": null,
+        "stockSymbols": [],
+        "funding": "bootstrapped",
+        "investors": [],
+        "notes": "About page: two-person team that met on Twitter in 2023, profitable and self-funded with no venture capital. Repository created 2023-06-19.",
+        "sources": [
+          "https://www.openstatus.dev/about",
+          "https://github.com/openstatusHQ/openstatus"
+        ]
+      },
+      "pricingTiers": [
+        {
+          "role": "entry",
+          "name": "Self-hosted (AGPL-3.0)",
+          "status": "free",
+          "monthlyPrice": 0,
+          "annualPrice": null,
+          "oneTimePrice": null,
+          "usagePrice": null,
+          "usageUnit": null,
+          "currency": "USD",
+          "unit": "site",
+          "minimumQuantity": null,
+          "scope": "free self-hosted",
+          "notes": "Zero license cost; operator runs probes, LibSQL, Tinybird and email.",
+          "sources": [
+            "https://github.com/openstatusHQ/openstatus/blob/bfe7313bc51577a34473d1a05203303f69f5efdd/LICENSE"
+          ]
+        },
+        {
+          "role": "popular",
+          "name": "Starter",
+          "status": "published",
+          "monthlyPrice": 30,
+          "annualPrice": 300,
+          "oneTimePrice": null,
+          "usagePrice": null,
+          "usageUnit": null,
+          "currency": "USD",
+          "unit": "account",
+          "minimumQuantity": null,
+          "scope": "vendor commercial cloud",
+          "notes": "USD 30 a month or USD 25 a month billed yearly (USD 300): 20 monitors, 1 status page, custom domain, subscribers. Free Hobby plan: 1 monitor, 1 status page with 3 components. EUR also supported.",
+          "sources": [
+            "https://www.openstatus.dev/pricing"
+          ]
+        },
+        {
+          "role": "business",
+          "name": "Pro",
+          "status": "published",
+          "monthlyPrice": 100,
+          "annualPrice": 1000,
+          "oneTimePrice": null,
+          "usagePrice": null,
+          "usageUnit": null,
+          "currency": "USD",
+          "unit": "account",
+          "minimumQuantity": null,
+          "scope": "vendor commercial cloud",
+          "notes": "USD 100 a month or USD 1,000 a year: 50 monitors, 5 status pages, 30-second checks, 12 months retention.",
+          "sources": [
+            "https://www.openstatus.dev/pricing"
+          ]
+        },
+        {
+          "role": "enterprise",
+          "name": "Scale",
+          "status": "published",
+          "monthlyPrice": 500,
+          "annualPrice": 5000,
+          "oneTimePrice": null,
+          "usagePrice": null,
+          "usageUnit": null,
+          "currency": "USD",
+          "unit": "account",
+          "minimumQuantity": null,
+          "scope": "vendor commercial cloud",
+          "notes": "USD 500 a month or USD 5,000 a year: 10 status pages, 500 components, audit log, white label included. Custom Enterprise plan on request.",
+          "sources": [
+            "https://www.openstatus.dev/pricing"
+          ]
+        }
+      ],
+      "moats": [
+        {
+          "claim": "Combines open-source status pages, monitoring and incident response with infrastructure-as-code and an MCP server, in one AGPL codebase.",
+          "basis": "assessment",
+          "sources": [
+            "https://github.com/openstatusHQ/openstatus"
+          ]
+        }
+      ],
+      "productReasons": [
+        {
+          "claim": "Status pages with custom domains, password protection, maintenance windows and subscribers by email and RSS.",
+          "basis": "assessment",
+          "sources": [
+            "https://www.openstatus.dev/docs/reference/status-page"
+          ]
+        },
+        {
+          "claim": "Monitoring from 28 hosted regions or private-location probes in self-hosted setups.",
+          "basis": "assessment",
+          "sources": [
+            "https://www.openstatus.dev/docs/guides/self-hosting-openstatus"
+          ]
+        },
+        {
+          "claim": "Terraform provider, CLI and MCP server over the same API.",
+          "basis": "assessment",
+          "sources": [
+            "https://github.com/openstatusHQ/openstatus#tooling"
+          ]
+        }
+      ],
+      "alternativeDetails": {
+        "sponsorship": {
+          "status": "business-fallback",
+          "organizations": [
+            {
+              "name": "OpenStatus",
+              "url": "https://www.openstatus.dev",
+              "relationship": "business-steward",
+              "source": "https://www.openstatus.dev/about"
+            }
+          ],
+          "notes": "Maintained by the company that sells the hosted service; README shows the Vercel Open Source Program badge, which is not recorded as a cash sponsorship.",
+          "sources": [
+            "https://www.openstatus.dev/about",
+            "https://github.com/openstatusHQ/openstatus/blob/bfe7313bc51577a34473d1a05203303f69f5efdd/README.md"
+          ]
+        },
+        "selfHosting": {
+          "mode": "server",
+          "requirements": [
+            {
+              "component": "Docker and Docker Compose",
+              "necessity": "required",
+              "group": null,
+              "condition": "Runtime",
+              "notes": "Compose runs dashboard, server, workflows, status-page and LibSQL.",
+              "sources": [
+                "https://www.openstatus.dev/docs/guides/self-hosting-openstatus"
+              ]
+            },
+            {
+              "component": "LibSQL (Turso)",
+              "necessity": "required",
+              "group": null,
+              "condition": "Database",
+              "notes": "Bundled container or external.",
+              "sources": [
+                "https://www.openstatus.dev/docs/guides/self-hosting-openstatus"
+              ]
+            },
+            {
+              "component": "Tinybird (local container or cloud)",
+              "necessity": "required",
+              "group": null,
+              "condition": "Check results and charts",
+              "notes": "Analytics store.",
+              "sources": [
+                "https://www.openstatus.dev/docs/guides/self-hosting-openstatus"
+              ]
+            },
+            {
+              "component": "Resend account",
+              "necessity": "required",
+              "group": null,
+              "condition": "Magic-link and email alerts",
+              "notes": "Sender address is compiled into templates.",
+              "sources": [
+                "https://www.openstatus.dev/docs/guides/self-hosting-openstatus"
+              ]
+            },
+            {
+              "component": "Private-location probe",
+              "necessity": "required",
+              "group": null,
+              "condition": "Any monitoring check",
+              "notes": "Self-hosted instance ships no public probes.",
+              "sources": [
+                "https://www.openstatus.dev/docs/guides/self-hosting-openstatus"
+              ]
+            },
+            {
+              "component": "Cron scheduler",
+              "necessity": "required",
+              "group": null,
+              "condition": "Private-location health job",
+              "notes": "System cron or Helm CronJob.",
+              "sources": [
+                "https://www.openstatus.dev/docs/guides/self-hosting-openstatus"
+              ]
+            },
+            {
+              "component": "Upstash Redis, Unkey, Stripe, Slack app",
+              "necessity": "optional",
+              "group": null,
+              "condition": "Optional integrations",
+              "notes": "Not bundled.",
+              "sources": [
+                "https://www.openstatus.dev/docs/guides/self-hosting-openstatus"
+              ]
+            }
+          ],
+          "resources": {
+            "cpu": null,
+            "memory": null,
+            "storage": null,
+            "os": null,
+            "notes": "No hardware minimum found.",
+            "sources": [
+              "https://www.openstatus.dev/docs/guides/self-hosting-openstatus",
+              "https://www.openstatus.dev/docs/guides/self-host-status-page-only"
+            ]
+          },
+          "notes": "Docker Compose route; Helm chart for Kubernetes; a lighter status-page-only setup runs four services. Not executed.",
+          "sources": [
+            "https://www.openstatus.dev/docs/guides/self-hosting-openstatus",
+            "https://www.openstatus.dev/docs/guides/self-host-status-page-only"
+          ]
+        },
+        "oneClickInstall": {
+          "status": "offered",
+          "hasVerifiedOneClick": false,
+          "options": [
+            {
+              "name": "docker compose up -d (README quick start)",
+              "url": "https://github.com/openstatusHQ/openstatus#getting-started",
+              "kind": "one-command",
+              "officialStatus": "first-party",
+              "notes": "Copy .env.docker.example then run compose; pre-built images on ghcr.io.",
+              "sources": [
+                "https://github.com/openstatusHQ/openstatus#getting-started"
+              ]
+            }
+          ],
+          "notes": "No browser one-click found.",
+          "sources": [
+            "https://www.openstatus.dev/docs/guides/self-hosting-openstatus"
+          ]
+        }
+      }
+    },
+    "kind": "oss",
+    "repo": "https://github.com/openstatusHQ/openstatus",
+    "license": "AGPL-3.0-only",
+    "osi": true,
+    "selfHostable": true,
+    "tier": "A",
+    "locked": [],
+    "serviceLimitations": [
+      "Self-hosted stack ships no public probes: every check runs from a private-location probe you deploy. Needs LibSQL and Tinybird (bundled in Compose), a Resend account for email, and a cron scheduler; Slack agent needs your own Slack app; custom domains are set manually (no Vercel registration)."
+    ],
+    "hostedOffer": true,
+    "classificationReason": "Single AGPLv3 LICENSE pinned at the observed commit; the repository tree has no ee, enterprise or commercial directory and the self-hosting guide says plan limits are set in the database and Stripe is optional. Status pages, incident response, subscribers by email and RSS, maintenance, custom domains, API, CLI, Terraform provider and MCP server are in the open code. Hosted plans sell quotas and add-ons (white label, SSO, password and IP protection) on the vendor cloud; those are service costs here because the self-hosted code carries no such gate. The repository publishes container images, not tagged releases.",
+    "sources": {
+      "license": "https://github.com/openstatusHQ/openstatus/blob/bfe7313bc51577a34473d1a05203303f69f5efdd/LICENSE",
+      "features": "https://www.openstatus.dev/docs/reference/status-page",
+      "hosting": "https://www.openstatus.dev/docs/guides/self-hosting-openstatus"
+    },
+    "health": {
+      "archived": false,
+      "disabled": false,
+      "pushedAt": "2026-12-01T09:30:23Z",
+      "lastCommitAt": "2026-12-01T07:47:00Z",
+      "lastRelease": null,
+      "lastReleaseAt": null,
+      "releaseSource": null,
+      "commit": "bfe7313bc51577a34473d1a05203303f69f5efdd",
+      "checkedAt": "2026-12-02",
+      "source": "https://api.github.com/repos/openstatusHQ/openstatus",
+      "rsx": "Quick analysis: 6.1/10; balanced policy passed. Automated repository signals; not a version-specific security audit."
+    }
+  },
+  {
     "id": "orangehrm-starter",
     "name": "OrangeHRM Starter",
     "url": "https://orangehrm.com/orangehrm-starter-open-source-software",
@@ -49187,6 +51060,155 @@
     }
   },
   {
+    "id": "sorry",
+    "name": "Sorry",
+    "url": "https://www.sorryapp.com",
+    "categories": [
+      "status-pages"
+    ],
+    "profile": {
+      "id": "sorry",
+      "checkedAt": "2026-12-02",
+      "organization": {
+        "name": "SorryApp LTD (Sorry)",
+        "kind": "business",
+        "foundedYear": 2014,
+        "ageBasis": "company-founded",
+        "yearsActive": 12,
+        "yearsInBusiness": 12,
+        "ownership": "private",
+        "parent": null,
+        "stockSymbols": [],
+        "funding": "unknown",
+        "investors": [],
+        "notes": "LinkedIn lists the company as founded in 2014 in London, 2 to 10 employees; the site footer names SorryApp LTD. No funding or investors found.",
+        "sources": [
+          "https://linkedin.com/company/sorryapp",
+          "https://www.sorryapp.com/pricing/"
+        ]
+      },
+      "pricingTiers": [
+        {
+          "role": "entry",
+          "name": "Status Page",
+          "status": "published",
+          "monthlyPrice": 99,
+          "annualPrice": null,
+          "oneTimePrice": null,
+          "usagePrice": null,
+          "usageUnit": null,
+          "currency": "USD",
+          "unit": "account",
+          "minimumQuantity": null,
+          "scope": "vendor commercial cloud",
+          "notes": "USD 99 a month billed monthly (yearly payment offered, amount not shown): 1,000 subscribers, 5 team members, component subscriptions, custom domain, REST and Status API, SAML SSO. 7-day trial without card.",
+          "sources": [
+            "https://www.sorryapp.com/pricing/"
+          ]
+        },
+        {
+          "role": "popular",
+          "name": null,
+          "status": "not-offered",
+          "monthlyPrice": null,
+          "annualPrice": null,
+          "oneTimePrice": null,
+          "usagePrice": null,
+          "usageUnit": null,
+          "currency": "USD",
+          "unit": "account",
+          "minimumQuantity": null,
+          "scope": "add-ons",
+          "notes": "Single plan; multiple pages, private pages and extra team members (from USD 5 a month each) are add-ons with no published price.",
+          "sources": [
+            "https://www.sorryapp.com/pricing/"
+          ]
+        },
+        {
+          "role": "business",
+          "name": null,
+          "status": "not-offered",
+          "monthlyPrice": null,
+          "annualPrice": null,
+          "oneTimePrice": null,
+          "usagePrice": null,
+          "usageUnit": null,
+          "currency": "USD",
+          "unit": "organization",
+          "minimumQuantity": null,
+          "scope": "none listed",
+          "notes": "No further tier listed.",
+          "sources": [
+            "https://www.sorryapp.com/pricing/"
+          ]
+        },
+        {
+          "role": "enterprise",
+          "name": "Enterprise",
+          "status": "quote",
+          "monthlyPrice": null,
+          "annualPrice": null,
+          "oneTimePrice": null,
+          "usagePrice": null,
+          "usageUnit": null,
+          "currency": "USD",
+          "unit": "organization",
+          "minimumQuantity": null,
+          "scope": "vendor commercial cloud",
+          "notes": "Dedicated account management, flexible billing and custom EULAs on request.",
+          "sources": [
+            "https://www.sorryapp.com/pricing/"
+          ]
+        }
+      ],
+      "moats": [
+        {
+          "claim": "UK-run, support-led vendor with SSO and role-based access in the base plan, but page, subscriber and incident features are comparable across the category.",
+          "basis": "assessment",
+          "sources": [
+            "https://www.sorryapp.com/pricing/"
+          ]
+        }
+      ],
+      "productReasons": [
+        {
+          "claim": "One plan includes SAML SSO and role-based access control.",
+          "basis": "assessment",
+          "sources": [
+            "https://www.sorryapp.com/pricing/"
+          ]
+        },
+        {
+          "claim": "Notices beyond incidents: maintenance, change log and general announcements on the same page.",
+          "basis": "assessment",
+          "sources": [
+            "https://www.sorryapp.com/pricing/"
+          ]
+        },
+        {
+          "claim": "Status page collections and private status pages for internal audiences.",
+          "basis": "assessment",
+          "sources": [
+            "https://www.sorryapp.com/pricing/",
+            "https://www.sorryapp.com/about"
+          ]
+        }
+      ],
+      "alternativeDetails": null
+    },
+    "kind": "paid",
+    "pricing": {
+      "model": "flat",
+      "entryAmount": 99,
+      "currency": "USD",
+      "period": "month",
+      "unit": "account",
+      "billing": "monthly",
+      "note": "Single Status Page plan from USD 99 a month billed monthly (yearly payment also offered, price not shown): 1,000 subscribers, 5 team members, custom domain, component subscriptions, SAML SSO, REST and Status API. Team members from USD 5 a month each; private status pages and multiple status pages are add-ons. 7-day free trial; enterprise on request. Operated by SorryApp LTD.",
+      "source": "https://www.sorryapp.com/pricing/"
+    }
+  },
+  {
     "id": "spendesk",
     "name": "Spendesk",
     "url": "https://www.spendesk.com/",
@@ -49850,6 +51872,305 @@
       "checkedAt": "2026-10-21",
       "source": "https://api.github.com/repos/stalwartlabs/stalwart",
       "rsx": "Quick analysis: 6/10; balanced policy passed. Automated repository signals; not a version-specific security audit."
+    }
+  },
+  {
+    "id": "status-io",
+    "name": "Status.io",
+    "url": "https://status.io",
+    "categories": [
+      "status-pages"
+    ],
+    "profile": {
+      "id": "status-io",
+      "checkedAt": "2026-12-02",
+      "organization": {
+        "name": "T3CH.com LLC (Status.io)",
+        "kind": "business",
+        "foundedYear": 2013,
+        "ageBasis": "product-launched",
+        "yearsActive": 13,
+        "yearsInBusiness": null,
+        "ownership": "private",
+        "parent": null,
+        "stockSymbols": [],
+        "funding": "unknown",
+        "investors": [],
+        "notes": "Status.io states it launched in 2013 by Joe Nicosia, is a product of T3CH.com LLC and is operated by a small team in Monmouth County, New Jersey. No funding or investors found.",
+        "sources": [
+          "https://status.io/about/"
+        ]
+      },
+      "pricingTiers": [
+        {
+          "role": "entry",
+          "name": "Basic",
+          "status": "published",
+          "monthlyPrice": 79,
+          "annualPrice": null,
+          "oneTimePrice": null,
+          "usagePrice": null,
+          "usageUnit": null,
+          "currency": "USD",
+          "unit": "account",
+          "minimumQuantity": null,
+          "scope": "vendor commercial cloud",
+          "notes": "USD 79 a month: 500 subscribers, 5 team members, 5 metrics, incident management and email and webhook notifications. Annual subscription gives a 5 percent discount; amount not shown.",
+          "sources": [
+            "https://status.io/pricing/"
+          ]
+        },
+        {
+          "role": "popular",
+          "name": "Standard",
+          "status": "published",
+          "monthlyPrice": 149,
+          "annualPrice": null,
+          "oneTimePrice": null,
+          "usagePrice": null,
+          "usageUnit": null,
+          "currency": "USD",
+          "unit": "account",
+          "minimumQuantity": null,
+          "scope": "vendor commercial cloud",
+          "notes": "USD 149 a month: 2,000 subscribers, 20 team members, 20 metrics.",
+          "sources": [
+            "https://status.io/pricing/"
+          ]
+        },
+        {
+          "role": "business",
+          "name": "Plus",
+          "status": "published",
+          "monthlyPrice": 349,
+          "annualPrice": null,
+          "oneTimePrice": null,
+          "usagePrice": null,
+          "usageUnit": null,
+          "currency": "USD",
+          "unit": "account",
+          "minimumQuantity": null,
+          "scope": "vendor commercial cloud",
+          "notes": "USD 349 a month: 5,000 subscribers, 50 team members, 50 metrics, SAML team SSO, audit trail, private mode.",
+          "sources": [
+            "https://status.io/pricing/"
+          ]
+        },
+        {
+          "role": "enterprise",
+          "name": null,
+          "status": "not-offered",
+          "monthlyPrice": null,
+          "annualPrice": null,
+          "oneTimePrice": null,
+          "usagePrice": null,
+          "usageUnit": null,
+          "currency": "USD",
+          "unit": "organization",
+          "minimumQuantity": null,
+          "scope": "none listed",
+          "notes": "No enterprise tier on the pricing page; PO invoicing is available on annual plans only.",
+          "sources": [
+            "https://status.io/pricing/"
+          ]
+        }
+      ],
+      "moats": [
+        {
+          "claim": "Specialised status vendor since 2013 with automation and metrics integrations (New Relic, Pingdom), but all plans are priced steeply per subscriber band.",
+          "basis": "assessment",
+          "sources": [
+            "https://status.io/pricing/",
+            "https://status.io/about/"
+          ]
+        }
+      ],
+      "productReasons": [
+        {
+          "claim": "Containers, components and status automation linked to monitoring tools.",
+          "basis": "assessment",
+          "sources": [
+            "https://status.io/pricing/"
+          ]
+        },
+        {
+          "claim": "SMS via Twilio or Vonage, ChatOps broadcast and component subscriptions on higher plans.",
+          "basis": "assessment",
+          "sources": [
+            "https://status.io/pricing/"
+          ]
+        },
+        {
+          "claim": "Compliance tooling: audit trail, subscriber disclaimers and custom TLS certificates on Plus.",
+          "basis": "assessment",
+          "sources": [
+            "https://status.io/pricing/"
+          ]
+        }
+      ],
+      "alternativeDetails": null
+    },
+    "kind": "paid",
+    "pricing": {
+      "model": "flat",
+      "entryAmount": 79,
+      "currency": "USD",
+      "period": "month",
+      "unit": "account",
+      "billing": "monthly",
+      "note": "Basic USD 79 a month (500 subscribers, 5 team members); Standard USD 149 (2,000 subscribers, 20 team members); Plus USD 349 (5,000 subscribers, 50 team members). Annual subscription gives a 5 percent discount; PO invoicing on annual plans only. Operated by T3CH.com LLC.",
+      "source": "https://status.io/pricing/"
+    }
+  },
+  {
+    "id": "statuspage",
+    "name": "Atlassian Statuspage",
+    "url": "https://www.atlassian.com/software/statuspage",
+    "categories": [
+      "status-pages"
+    ],
+    "profile": {
+      "id": "statuspage",
+      "checkedAt": "2026-12-02",
+      "organization": {
+        "name": "Atlassian (Statuspage)",
+        "kind": "business",
+        "foundedYear": 2013,
+        "ageBasis": "company-founded",
+        "yearsActive": 13,
+        "yearsInBusiness": 13,
+        "ownership": "public-subsidiary",
+        "parent": "Atlassian Corporation",
+        "stockSymbols": [
+          "TEAM"
+        ],
+        "funding": "unknown",
+        "investors": [],
+        "notes": "Atlassian announced the acquisition of Statuspage on 2016-07-14, describing it as founded in 2013; terms were not disclosed. Statuspage continues as a product of Atlassian. Pre-acquisition investors are not named in the reviewed announcement, so none are recorded.",
+        "sources": [
+          "https://www.atlassian.com/company/news/press-releases/atlassian-acquires-status-and-incident-communication-platform-statuspage",
+          "https://techcrunch.com/2016/07/14/atlassian-acquires-statuspage"
+        ]
+      },
+      "pricingTiers": [
+        {
+          "role": "entry",
+          "name": "Hobby",
+          "status": "published",
+          "monthlyPrice": 29,
+          "annualPrice": null,
+          "oneTimePrice": null,
+          "usagePrice": null,
+          "usageUnit": null,
+          "currency": "USD",
+          "unit": "account",
+          "minimumQuantity": null,
+          "scope": "vendor commercial cloud",
+          "notes": "USD 29 a month: 250 subscribers, 5 team members, 5 metrics, email, Slack and Teams notifications, custom domain, REST API. A free plan (100 subscribers, 25 components, 2 team members) also exists. Yearly card billing is manual via order form, so no annual amount is recorded.",
+          "sources": [
+            "https://www.atlassian.com/software/statuspage/pricing"
+          ]
+        },
+        {
+          "role": "popular",
+          "name": "Startup",
+          "status": "published",
+          "monthlyPrice": 99,
+          "annualPrice": null,
+          "oneTimePrice": null,
+          "usagePrice": null,
+          "usageUnit": null,
+          "currency": "USD",
+          "unit": "account",
+          "minimumQuantity": null,
+          "scope": "vendor commercial cloud",
+          "notes": "USD 99 a month: 1,000 subscribers, 10 team members, SMS and webhook notifications, custom CSS, Atlassian Guard SSO.",
+          "sources": [
+            "https://www.atlassian.com/software/statuspage/pricing"
+          ]
+        },
+        {
+          "role": "business",
+          "name": "Business",
+          "status": "published",
+          "monthlyPrice": 399,
+          "annualPrice": null,
+          "oneTimePrice": null,
+          "usagePrice": null,
+          "usageUnit": null,
+          "currency": "USD",
+          "unit": "account",
+          "minimumQuantity": null,
+          "scope": "vendor commercial cloud",
+          "notes": "USD 399 a month: 5,000 subscribers, 25 team members, component subscriptions, custom CSS/HTML/JS, role-based access control.",
+          "sources": [
+            "https://www.atlassian.com/software/statuspage/pricing"
+          ]
+        },
+        {
+          "role": "enterprise",
+          "name": "Enterprise",
+          "status": "published",
+          "monthlyPrice": 1499,
+          "annualPrice": null,
+          "oneTimePrice": null,
+          "usagePrice": null,
+          "usageUnit": null,
+          "currency": "USD",
+          "unit": "account",
+          "minimumQuantity": null,
+          "scope": "vendor commercial cloud",
+          "notes": "USD 1,499 a month: 25,000 subscribers, 50 team members, yearly purchase orders and invoicing. Private and audience-specific pages have separate pricing.",
+          "sources": [
+            "https://www.atlassian.com/software/statuspage/pricing"
+          ]
+        }
+      ],
+      "moats": [
+        {
+          "claim": "Integration with the Atlassian toolchain (Jira, Opsgenie-style alerting, Atlassian Guard SSO) and long incumbency make Statuspage the default name for status pages, but the core of components, incidents, subscribers and a custom domain is reproducible elsewhere.",
+          "basis": "assessment",
+          "sources": [
+            "https://www.atlassian.com/software/statuspage/pricing",
+            "https://techcrunch.com/2016/07/14/atlassian-acquires-statuspage"
+          ]
+        }
+      ],
+      "productReasons": [
+        {
+          "claim": "Public, private and audience-specific page types in one product, with component subscriptions on higher plans.",
+          "basis": "assessment",
+          "sources": [
+            "https://www.atlassian.com/software/statuspage/pricing"
+          ]
+        },
+        {
+          "claim": "Unlimited notifications on every plan with subscriber caps as the pricing lever, and email, SMS, webhook, Slack and Teams channels.",
+          "basis": "assessment",
+          "sources": [
+            "https://www.atlassian.com/software/statuspage/pricing"
+          ]
+        },
+        {
+          "claim": "REST API, incident templates and automation integrations in the core feature set of all plans.",
+          "basis": "assessment",
+          "sources": [
+            "https://www.atlassian.com/software/statuspage/pricing"
+          ]
+        }
+      ],
+      "alternativeDetails": null
+    },
+    "kind": "paid",
+    "pricing": {
+      "model": "flat",
+      "entryAmount": 29,
+      "currency": "USD",
+      "period": "month",
+      "unit": "account",
+      "billing": "monthly",
+      "note": "Hobby USD 29 a month (250 subscribers, 5 team members, custom domain, API); Startup USD 99 (1,000 subscribers, SMS and webhook); Business USD 399 (5,000 subscribers, component subscriptions, RBAC); Enterprise USD 1,499 (25,000 subscribers). Free plan: 100 subscribers, 25 components, 2 team members. Private and audience-specific pages are priced separately. Yearly credit card billing is manual through a signed order form.",
+      "source": "https://www.atlassian.com/software/statuspage/pricing"
     }
   },
   {
@@ -54379,11 +56700,247 @@
     }
   },
   {
+    "id": "upptime",
+    "name": "Upptime",
+    "url": "https://upptime.js.org",
+    "categories": [
+      "status-pages"
+    ],
+    "profile": {
+      "id": "upptime",
+      "checkedAt": "2026-12-02",
+      "organization": {
+        "name": "Anand Chowdhary (Upptime)",
+        "kind": "individual",
+        "foundedYear": 2020,
+        "ageBasis": "project-started",
+        "yearsActive": 6,
+        "yearsInBusiness": null,
+        "ownership": "individual",
+        "parent": null,
+        "stockSymbols": [],
+        "funding": "not-applicable",
+        "investors": [],
+        "notes": "README credits Anand Chowdhary as creator; repository created 2020-08-08 under the upptime organization. No company, sponsor or funding found; the README mentions his startup Pabio as the origin.",
+        "sources": [
+          "https://github.com/upptime/upptime/blob/2a0d97bd0a944ce6750d788aec75225b0ca189d3/LICENSE",
+          "https://github.com/upptime/upptime"
+        ]
+      },
+      "pricingTiers": [
+        {
+          "role": "entry",
+          "name": "Self-hosted on GitHub (MIT)",
+          "status": "free",
+          "monthlyPrice": 0,
+          "annualPrice": null,
+          "oneTimePrice": null,
+          "usagePrice": null,
+          "usageUnit": null,
+          "currency": "USD",
+          "unit": "site",
+          "minimumQuantity": null,
+          "scope": "free self-hosted",
+          "notes": "Zero license cost; runs on GitHub Actions and Pages, which have their own free-tier limits.",
+          "sources": [
+            "https://github.com/upptime/upptime/blob/2a0d97bd0a944ce6750d788aec75225b0ca189d3/LICENSE"
+          ]
+        },
+        {
+          "role": "popular",
+          "name": null,
+          "status": "not-offered",
+          "monthlyPrice": null,
+          "annualPrice": null,
+          "oneTimePrice": null,
+          "usagePrice": null,
+          "usageUnit": null,
+          "currency": "USD",
+          "unit": "organization",
+          "minimumQuantity": null,
+          "scope": "none identified",
+          "notes": "No paid edition identified.",
+          "sources": [
+            "https://upptime.js.org/"
+          ]
+        },
+        {
+          "role": "business",
+          "name": null,
+          "status": "not-offered",
+          "monthlyPrice": null,
+          "annualPrice": null,
+          "oneTimePrice": null,
+          "usagePrice": null,
+          "usageUnit": null,
+          "currency": "USD",
+          "unit": "organization",
+          "minimumQuantity": null,
+          "scope": "none identified",
+          "notes": "No paid edition identified.",
+          "sources": [
+            "https://upptime.js.org/"
+          ]
+        },
+        {
+          "role": "enterprise",
+          "name": null,
+          "status": "not-offered",
+          "monthlyPrice": null,
+          "annualPrice": null,
+          "oneTimePrice": null,
+          "usagePrice": null,
+          "usageUnit": null,
+          "currency": "USD",
+          "unit": "organization",
+          "minimumQuantity": null,
+          "scope": "none identified",
+          "notes": "No paid support or enterprise edition identified.",
+          "sources": [
+            "https://upptime.js.org/"
+          ]
+        }
+      ],
+      "moats": [
+        {
+          "claim": "Zero-infrastructure design: checks, incidents and the page all live in one GitHub repository.",
+          "basis": "assessment",
+          "sources": [
+            "https://github.com/upptime/upptime"
+          ]
+        }
+      ],
+      "productReasons": [
+        {
+          "claim": "Checks every 5 minutes on GitHub Actions with response-time history committed to git.",
+          "basis": "assessment",
+          "sources": [
+            "https://upptime.js.org/docs"
+          ]
+        },
+        {
+          "claim": "Incidents are GitHub Issues, with notification to Slack and other channels.",
+          "basis": "assessment",
+          "sources": [
+            "https://upptime.js.org/docs/notifications"
+          ]
+        },
+        {
+          "claim": "Status site generated for GitHub Pages with custom domain support through Pages.",
+          "basis": "assessment",
+          "sources": [
+            "https://upptime.js.org/docs/get-started"
+          ]
+        }
+      ],
+      "alternativeDetails": {
+        "sponsorship": {
+          "status": "none-found",
+          "organizations": [],
+          "notes": "Creator is individual; no corporate sponsor identified.",
+          "sources": [
+            "https://github.com/upptime/upptime/blob/2a0d97bd0a944ce6750d788aec75225b0ca189d3/README.md"
+          ]
+        },
+        "selfHosting": {
+          "mode": "hybrid",
+          "requirements": [
+            {
+              "component": "GitHub repository with Actions and Pages",
+              "necessity": "required",
+              "group": null,
+              "condition": "Runtime",
+              "notes": "All scheduling and hosting is GitHub.",
+              "sources": [
+                "https://upptime.js.org/docs/get-started"
+              ]
+            },
+            {
+              "component": "GitHub personal access token",
+              "necessity": "required",
+              "group": null,
+              "condition": "Workflows",
+              "notes": "Needed for issue and commit automation.",
+              "sources": [
+                "https://upptime.js.org/docs/get-started"
+              ]
+            }
+          ],
+          "resources": {
+            "cpu": null,
+            "memory": null,
+            "storage": null,
+            "os": null,
+            "notes": "No servers to size; GitHub-hosted runners.",
+            "sources": [
+              "https://upptime.js.org/docs/get-started"
+            ]
+          },
+          "notes": "Runs entirely on GitHub infrastructure; private repositories consume paid Actions minutes. Not executed.",
+          "sources": [
+            "https://upptime.js.org/docs/get-started"
+          ]
+        },
+        "oneClickInstall": {
+          "status": "offered",
+          "hasVerifiedOneClick": true,
+          "options": [
+            {
+              "name": "Use this template on GitHub",
+              "url": "https://upptime.js.org/docs/get-started",
+              "kind": "one-click",
+              "officialStatus": "first-party",
+              "notes": "Template repository creates a configured copy.",
+              "sources": [
+                "https://upptime.js.org/docs/get-started"
+              ]
+            }
+          ],
+          "notes": "Template route documented as the setup path.",
+          "sources": [
+            "https://upptime.js.org/docs/get-started"
+          ]
+        }
+      }
+    },
+    "kind": "oss",
+    "repo": "https://github.com/upptime/upptime",
+    "license": "MIT",
+    "osi": true,
+    "selfHostable": true,
+    "tier": "A",
+    "locked": [],
+    "serviceLimitations": [
+      "Needs a GitHub account and repository with Actions and Pages; GitHub Actions minutes, Pages limits and schedule jitter apply and private repositories consume paid minutes."
+    ],
+    "hostedOffer": false,
+    "classificationReason": "MIT license pinned at the observed commit; no paid edition or hosted offer found. Upptime is a GitHub template: checks run as GitHub Actions workflows from upptime/uptime-monitor (MIT, v1.46.5 released 2026-10-25 by automation), incidents are GitHub Issues and the status site is generated for GitHub Pages. The template repository itself shows recent commits only by the Upptime Bot; maintenance of the engine repository is largely dependency automation. Minimum check interval is 5 minutes; there is no subscriber email feature (updates go through GitHub notifications and chat webhooks).",
+    "sources": {
+      "license": "https://github.com/upptime/upptime/blob/2a0d97bd0a944ce6750d788aec75225b0ca189d3/LICENSE",
+      "features": "https://upptime.js.org/docs",
+      "hosting": "https://upptime.js.org/docs/get-started"
+    },
+    "health": {
+      "archived": false,
+      "disabled": false,
+      "pushedAt": "2026-12-01T15:14:24Z",
+      "lastCommitAt": "2026-12-01T15:14:22Z",
+      "lastRelease": "v2.0.0",
+      "lastReleaseAt": "2020-10-13T21:00:25Z",
+      "releaseSource": "https://github.com/upptime/upptime/releases/tag/v2.0.0",
+      "commit": "2a0d97bd0a944ce6750d788aec75225b0ca189d3",
+      "checkedAt": "2026-12-02",
+      "source": "https://api.github.com/repos/upptime/upptime",
+      "rsx": "Quick analysis: 5.5/10; balanced policy passed. Automated repository signals; not a version-specific security audit."
+    }
+  },
+  {
     "id": "uptime-kuma",
     "name": "Uptime Kuma",
     "url": "https://uptime.kuma.pet/",
     "categories": [
-      "monitoring"
+      "monitoring",
+      "status-pages"
     ],
     "profile": {
       "id": "uptime-kuma",
@@ -54637,7 +57194,7 @@
     "locked": [],
     "serviceLimitations": [],
     "hostedOffer": false,
-    "classificationReason": "MIT project; upstream README publishes self-hosted monitoring, notifications, and status pages without commercial edition or feature tiers. No first-party paid hosting identified.",
+    "classificationReason": "Status pages are a documented core feature: multiple status pages, mapping status pages to domains, and 90+ notification services, all MIT with no commercial edition. monitoring scope: MIT project; upstream README publishes self-hosted monitoring, notifications, and status pages without commercial edition or feature tiers. No first-party paid hosting identified.",
     "sources": {
       "license": "https://github.com/louislam/uptime-kuma/blob/2adb5bc32cb53a93722a7c348364a8290acd74d4/LICENSE",
       "features": "https://github.com/louislam/uptime-kuma#-features",
@@ -55115,6 +57672,228 @@
       "billing": "monthly",
       "note": "Pro developer seat $20/month plus metered services; Hobby free plan separate.",
       "source": "https://vercel.com/pricing"
+    }
+  },
+  {
+    "id": "vigil",
+    "name": "Vigil",
+    "url": "https://github.com/valeriansaliou/vigil",
+    "categories": [
+      "status-pages"
+    ],
+    "profile": {
+      "id": "vigil",
+      "checkedAt": "2026-12-02",
+      "organization": {
+        "name": "Valerian Saliou (Vigil)",
+        "kind": "individual",
+        "foundedYear": 2018,
+        "ageBasis": "project-started",
+        "yearsActive": 8,
+        "yearsInBusiness": null,
+        "ownership": "individual",
+        "parent": null,
+        "stockSymbols": [],
+        "funding": "not-applicable",
+        "investors": [],
+        "notes": "Repository created 2018-01-10 under the author's account; README says crafted in Budapest, used by Crisp, and offers Crisp Status as a hosted port. Funding not applicable to the project.",
+        "sources": [
+          "https://github.com/valeriansaliou/vigil/blob/ff91dcf158da72546d74947bfeb50c77489d7f2f/LICENSE",
+          "https://github.com/valeriansaliou/vigil"
+        ]
+      },
+      "pricingTiers": [
+        {
+          "role": "entry",
+          "name": "Self-hosted (MPL-2.0)",
+          "status": "free",
+          "monthlyPrice": 0,
+          "annualPrice": null,
+          "oneTimePrice": null,
+          "usagePrice": null,
+          "usageUnit": null,
+          "currency": "USD",
+          "unit": "site",
+          "minimumQuantity": null,
+          "scope": "free self-hosted",
+          "notes": "Zero license cost; operator pays for hosting.",
+          "sources": [
+            "https://github.com/valeriansaliou/vigil/blob/ff91dcf158da72546d74947bfeb50c77489d7f2f/LICENSE"
+          ]
+        },
+        {
+          "role": "popular",
+          "name": null,
+          "status": "not-offered",
+          "monthlyPrice": null,
+          "annualPrice": null,
+          "oneTimePrice": null,
+          "usagePrice": null,
+          "usageUnit": null,
+          "currency": "USD",
+          "unit": "organization",
+          "minimumQuantity": null,
+          "scope": "none identified",
+          "notes": "No paid edition identified.",
+          "sources": [
+            "https://github.com/valeriansaliou/vigil"
+          ]
+        },
+        {
+          "role": "business",
+          "name": null,
+          "status": "not-offered",
+          "monthlyPrice": null,
+          "annualPrice": null,
+          "oneTimePrice": null,
+          "usagePrice": null,
+          "usageUnit": null,
+          "currency": "USD",
+          "unit": "organization",
+          "minimumQuantity": null,
+          "scope": "none identified",
+          "notes": "No paid edition identified.",
+          "sources": [
+            "https://github.com/valeriansaliou/vigil"
+          ]
+        },
+        {
+          "role": "enterprise",
+          "name": null,
+          "status": "not-offered",
+          "monthlyPrice": null,
+          "annualPrice": null,
+          "oneTimePrice": null,
+          "usagePrice": null,
+          "usageUnit": null,
+          "currency": "USD",
+          "unit": "organization",
+          "minimumQuantity": null,
+          "scope": "none identified",
+          "notes": "No paid support or enterprise edition identified.",
+          "sources": [
+            "https://github.com/valeriansaliou/vigil"
+          ]
+        }
+      ],
+      "moats": [
+        {
+          "claim": "Lightweight Rust binary used in production by Crisp for its own status page.",
+          "basis": "assessment",
+          "sources": [
+            "https://github.com/valeriansaliou/vigil"
+          ]
+        }
+      ],
+      "productReasons": [
+        {
+          "claim": "Probes HTTP, TCP, SSH and ICMP targets and accepts reports from application and local daemons.",
+          "basis": "assessment",
+          "sources": [
+            "https://github.com/valeriansaliou/vigil/blob/ff91dcf158da72546d74947bfeb50c77489d7f2f/README.md"
+          ]
+        },
+        {
+          "claim": "Notifies by Slack, email, SMS, Telegram, Matrix, webhook and more.",
+          "basis": "assessment",
+          "sources": [
+            "https://github.com/valeriansaliou/vigil/blob/ff91dcf158da72546d74947bfeb50c77489d7f2f/README.md"
+          ]
+        },
+        {
+          "claim": "Public status page on your own domain with announcements.",
+          "basis": "assessment",
+          "sources": [
+            "https://github.com/valeriansaliou/vigil/blob/ff91dcf158da72546d74947bfeb50c77489d7f2f/README.md"
+          ]
+        }
+      ],
+      "alternativeDetails": {
+        "sponsorship": {
+          "status": "none-found",
+          "organizations": [],
+          "notes": "Author-maintained; Crisp is a user and offers a separate hosted port, not a sponsor listing.",
+          "sources": [
+            "https://github.com/valeriansaliou/vigil/blob/ff91dcf158da72546d74947bfeb50c77489d7f2f/README.md"
+          ]
+        },
+        "selfHosting": {
+          "mode": "server",
+          "requirements": [
+            {
+              "component": "Docker image or Rust build",
+              "necessity": "one-of",
+              "group": "runtime",
+              "condition": "Runtime",
+              "notes": "Installation section covers both.",
+              "sources": [
+                "https://github.com/valeriansaliou/vigil/blob/ff91dcf158da72546d74947bfeb50c77489d7f2f/README.md"
+              ]
+            },
+            {
+              "component": "Configuration file (config.cfg)",
+              "necessity": "required",
+              "group": null,
+              "condition": "Configuration",
+              "notes": "Services and notifiers defined in file.",
+              "sources": [
+                "https://github.com/valeriansaliou/vigil/blob/ff91dcf158da72546d74947bfeb50c77489d7f2f/README.md"
+              ]
+            }
+          ],
+          "resources": {
+            "cpu": null,
+            "memory": null,
+            "storage": null,
+            "os": null,
+            "notes": "No hardware minimum found.",
+            "sources": [
+              "https://github.com/valeriansaliou/vigil/blob/ff91dcf158da72546d74947bfeb50c77489d7f2f/README.md"
+            ]
+          },
+          "notes": "Not executed.",
+          "sources": [
+            "https://github.com/valeriansaliou/vigil/blob/ff91dcf158da72546d74947bfeb50c77489d7f2f/README.md"
+          ]
+        },
+        "oneClickInstall": {
+          "status": "none-found",
+          "hasVerifiedOneClick": false,
+          "options": [],
+          "notes": "Docker installation documented; verified one-command option not recorded.",
+          "sources": [
+            "https://github.com/valeriansaliou/vigil/blob/ff91dcf158da72546d74947bfeb50c77489d7f2f/README.md"
+          ]
+        }
+      }
+    },
+    "kind": "oss",
+    "repo": "https://github.com/valeriansaliou/vigil",
+    "license": "MPL-2.0",
+    "osi": true,
+    "selfHostable": true,
+    "tier": "A",
+    "locked": [],
+    "serviceLimitations": [],
+    "hostedOffer": false,
+    "classificationReason": "MPL-2.0 license pinned at the observed commit (file-level copyleft, OSI-approved); no paid edition. Rust status page and monitor for microservices: probes HTTP, TCP, SSH and ICMP targets, notifies by Slack, email, SMS and other channels, shows a public page on your domain and publishes announcements. The README names Crisp Status as a hosted port run by the author's company; that is a separate product, not a Vigil edition.",
+    "sources": {
+      "license": "https://github.com/valeriansaliou/vigil/blob/ff91dcf158da72546d74947bfeb50c77489d7f2f/LICENSE.md",
+      "features": "https://github.com/valeriansaliou/vigil/blob/ff91dcf158da72546d74947bfeb50c77489d7f2f/README.md",
+      "hosting": "https://github.com/valeriansaliou/vigil/blob/ff91dcf158da72546d74947bfeb50c77489d7f2f/README.md"
+    },
+    "health": {
+      "archived": false,
+      "disabled": false,
+      "pushedAt": "2026-10-10T09:04:51Z",
+      "lastCommitAt": "2026-10-10T09:04:47Z",
+      "lastRelease": "v1.29.0",
+      "lastReleaseAt": "2026-03-26T22:03:52Z",
+      "releaseSource": "https://github.com/valeriansaliou/vigil/releases/tag/v1.29.0",
+      "commit": "ff91dcf158da72546d74947bfeb50c77489d7f2f",
+      "checkedAt": "2026-12-02",
+      "source": "https://api.github.com/repos/valeriansaliou/vigil",
+      "rsx": "Quick analysis: 5.4/10; balanced policy passed. Automated repository signals; not a version-specific security audit."
     }
   },
   {

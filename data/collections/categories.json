@@ -20,7 +20,7 @@
     "parent": null,
     "audience": "Software developers, API QA engineers and technical integration teams",
     "audienceReach": "specialist",
-    "audienceRank": 49,
+    "audienceRank": 50,
     "audienceRationale": "Daily utility for API development and quality assurance roles; narrower than general business collaboration tools.",
     "audienceSources": [
       "https://www.postman.com/pricing/",
@@ -328,7 +328,7 @@
     "parent": null,
     "audience": "Operations and IT teams, developers and business teams building bespoke internal software",
     "audienceReach": "functional",
-    "audienceRank": 48,
+    "audienceRank": 49,
     "audienceRationale": "Cross-industry use, but direct buyers are teams creating custom internal software rather than every employee.",
     "audienceSources": [
       "https://tooljet.com/pricing",
@@ -398,7 +398,7 @@
     "parent": null,
     "audience": "Engineering, IT operations, site reliability and website owners",
     "audienceReach": "specialist",
-    "audienceRank": 47,
+    "audienceRank": 48,
     "audienceRationale": "Relevant to organizations operating software or websites; specialized users manage it even where business impact is broad.",
     "audienceSources": [
       "https://www.datadoghq.com/pricing/",
@@ -513,7 +513,7 @@
     "parent": null,
     "audience": "Product and platform engineering teams",
     "audienceReach": "specialist",
-    "audienceRank": 50,
+    "audienceRank": 51,
     "audienceRationale": "Engineers maintaining search-backed applications; end users benefit indirectly, but most business employees do not procure or operate search infrastructure.",
     "audienceSources": [
       "https://typesense.org/",
@@ -546,6 +546,22 @@
     "audienceSources": [
       "https://airtable.com/pricing",
       "https://baserow.io/pricing"
+    ]
+  },
+  {
+    "id": "status-pages",
+    "name": "Status pages and incident communication",
+    "description": "Publish service status, incidents and scheduled maintenance to customers on a branded or custom-domain page, with component health, subscriber notifications, uptime history and an API.",
+    "parent": null,
+    "audience": "Engineering, SRE and IT operations teams, customer support and communications staff who tell customers what is broken, and SaaS and platform companies that owe customers visible availability",
+    "audienceReach": "functional",
+    "audienceRank": 47,
+    "audienceRationale": "Bought by operations, support and communications roles at any company that runs a customer-facing service; narrower than tools every department uses. Buying intent differs from monitoring (detecting failures and alerting staff) and from support helpdesks (handling individual tickets): the purchase is a public or private page that communicates incidents and maintenance to subscribers. Placed after hosting and backend, ahead of monitoring, which shares the engineering and operations buyers.",
+    "audienceSources": [
+      "https://www.atlassian.com/software/statuspage/pricing",
+      "https://instatus.com/pricing",
+      "https://status.io/pricing/",
+      "https://www.sorryapp.com/pricing/"
     ]
   },
   {

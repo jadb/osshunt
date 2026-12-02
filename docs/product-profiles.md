@@ -29,6 +29,7 @@ Sourced organization history, ownership, funding, investors and pricing; product
 | [Backblaze Business Backup](products/backblaze-business-backup.md) | Backblaze, Inc. | public | mixed | 2007 | company-founded |
 | [BambooHR](products/bamboohr.md) | BambooHR | private | funded | 2008 | company-founded |
 | [Baserow Open Source Edition](products/baserow.md) | Baserow | private | funded | 2020 | company-founded |
+| [Better Stack](products/better-stack.md) | Better Stack, Inc. | private | funded | 2021 | company-founded |
 | [BigBlueButton](products/bigbluebutton.md) | BigBlueButton project | community | unknown | 2007 | project-started |
 | [BigCommerce](products/bigcommerce.md) | BigCommerce; Commerce.com, Inc. | public | funded | 2009 | product-launched |
 | [Bitly](products/bitly.md) | Bitly, Inc. | private | funded | 2008 | company-founded |
@@ -40,6 +41,7 @@ Sourced organization history, ownership, funding, investors and pricing; product
 | [Budibase](products/budibase.md) | Budibase | private | funded | 2019 | project-started |
 | [Buffer](products/buffer.md) | Buffer, Inc. | private | mixed | 2010 | company-founded |
 | [Bynder](products/bynder.md) | Bynder | private | funded | 2013 | company-founded |
+| [Cachet](products/cachet.md) | Cachet project (Alt Three Services Limited) | private | unknown | 2014 | project-started |
 | [Cal.com](products/cal-com.md) | Cal.com, Inc. | private | funded | 2021 | company-founded |
 | [Cal.diy](products/cal-diy.md) | Cal.diy community; originated by Cal.com, Inc. | community | not-applicable | 2026 | product-launched |
 | [Calendly](products/calendly.md) | Calendly LLC | private | funded | 2013 | company-founded |
@@ -51,6 +53,7 @@ Sourced organization history, ownership, funding, investors and pricing; product
 | [Confluence](products/confluence.md) | Atlassian Corporation | public | mixed | 2002 | company-founded |
 | [Coolify](products/coolify.md) | coolLabs Solutions Kft. | private | bootstrapped | unknown | unknown |
 | [copyparty](products/copyparty.md) | 9001 and copyparty contributors | individual | unknown | unknown | unknown |
+| [cState](products/cstate.md) | Mantas Vilčinskas (cState) | individual | not-applicable | 2017 | project-started |
 | [darktable](products/darktable.md) | darktable community | community | not-applicable | 2009 | product-launched |
 | [Datadog](products/datadog.md) | Datadog, Inc. | public | funded | 2010 | company-founded |
 | [Datasite](products/datasite.md) | Datasite | private | funded | 1968 | company-founded |
@@ -86,6 +89,7 @@ Sourced organization history, ownership, funding, investors and pricing; product
 | [FreeSWITCH](products/freeswitch.md) | SignalWire, Inc. | unknown | funded | 2017 | company-founded |
 | [Freshservice IT Asset Management](products/freshservice-itam.md) | Freshworks Inc. | public | funded | 2010 | company-founded |
 | [Front](products/front.md) | Front | private | funded | 2013 | company-founded |
+| [Gatus](products/gatus.md) | TwiN (Gatus) | individual | not-applicable | 2019 | project-started |
 | [Ghost](products/ghost.md) | Ghost Foundation | nonprofit | bootstrapped | 2013 | company-founded |
 | [GIMP](products/gimp.md) | GIMP community | community | not-applicable | 1995 | project-started |
 | [GlitchTip](products/glitchtip.md) | Burke Software and Consulting | private | unknown | unknown | unknown |
@@ -104,7 +108,10 @@ Sourced organization history, ownership, funding, investors and pricing; product
 | [Hoppscotch Community Edition](products/hoppscotch.md) | Hoppscotch Limited | private | funded | unknown | unknown |
 | [HubSpot](products/hubspot.md) | HubSpot, Inc. | public | funded | 2006 | company-founded |
 | [Huly](products/huly.md) | Hardcore Engineering, Inc. | unknown | unknown | 2020 | company-founded |
+| [Hyperping](products/hyperping.md) | Hyperping SAS | private | bootstrapped | 2018 | product-launched |
+| [incident.io](products/incident-io.md) | incident.io | private | funded | 2021 | company-founded |
 | [Insomnia paid plans](products/insomnia.md) | Kong Inc. | private | funded | 2017 | company-founded |
+| [Instatus](products/instatus.md) | Instatus | private | unknown | unknown | unknown |
 | [Intercom](products/intercom.md) | Fin (formerly Intercom) | public-subsidiary | funded | 2011 | company-founded |
 | [Invoice Ninja](products/invoice-ninja.md) | Invoice Ninja LLC | private | bootstrapped | 2014 | company-founded |
 | [Jira](products/jira.md) | Atlassian Corporation | public | mixed | 2002 | company-founded |
@@ -112,6 +119,7 @@ Sourced organization history, ownership, funding, investors and pricing; product
 | [Kanboard](products/kanboard.md) | Frédéric Guillot / Kanboard contributors | individual | not-applicable | 2014 | product-launched |
 | [Kdenlive](products/kdenlive.md) | Kdenlive / KDE community | community | not-applicable | 2003 | product-launched |
 | [Keila](products/keila.md) | Pentacent / Keila | private | bootstrapped | unknown | unknown |
+| [Kener](products/kener.md) | Raj Nandan Sharma (Kener) | individual | not-applicable | 2023 | project-started |
 | [Keycloak](products/keycloak.md) | Keycloak project (CNCF) | community | not-applicable | 2013 | project-started |
 | [Kimai](products/kimai.md) | Kevin Papst / Kimai business | individual | bootstrapped | 2018 | company-founded |
 | [Kopia](products/kopia.md) | Kopia project | community | unknown | unknown | unknown |
@@ -160,6 +168,7 @@ Sourced organization history, ownership, funding, investors and pricing; product
 | [OpenProject](products/openproject.md) | OpenProject GmbH | private | bootstrapped | 2011 | project-started |
 | [OpenSearch](products/opensearch.md) | Open Search Software Foundation | nonprofit | not-applicable | 2021 | product-launched |
 | [OpenSign](products/opensign.md) | Qik Innovations Private Limited (OpenSign) | private | unknown | 2023 | product-launched |
+| [OpenStatus](products/openstatus.md) | OpenStatus (Thibault Le Ouay Ducasse and Maximilian Kaske) | private | bootstrapped | 2023 | project-started |
 | [OrangeHRM Starter](products/orangehrm-starter.md) | OrangeHRM Inc. | private | funded | 2005 | company-founded |
 | [Otter.ai](products/otter.md) | Otter.ai, Inc. | unknown | funded | 2016 | company-founded |
 | [Outline (source-available)](products/outline.md) | General Outline, Inc. | private | bootstrapped | 2020 | company-founded |
@@ -204,9 +213,12 @@ Sourced organization history, ownership, funding, investors and pricing; product
 | [Smallpdf](products/smallpdf.md) | Smallpdf AG | unknown | unknown | 2013 | company-founded |
 | [Snipe-IT](products/snipe-it.md) | Grokability, Inc. | private | unknown | 2013 | project-started |
 | [solidtime](products/solidtime.md) | solidtime GesbR | private | unknown | unknown | company-founded |
+| [Sorry](products/sorry.md) | SorryApp LTD (Sorry) | private | unknown | 2014 | company-founded |
 | [Spendesk](products/spendesk.md) | Spendesk | private | funded | 2016 | company-founded |
 | [Squarespace](products/squarespace.md) | Squarespace, Inc. | private | funded | 2003 | company-founded |
 | [Stalwart Community](products/stalwart.md) | Stalwart Labs | private | unknown | 2019 | company-founded |
+| [Status.io](products/status-io.md) | T3CH.com LLC (Status.io) | private | unknown | 2013 | product-launched |
+| [Atlassian Statuspage](products/statuspage.md) | Atlassian (Statuspage) | public-subsidiary | unknown | 2013 | company-founded |
 | [Stirling PDF](products/stirling-pdf.md) | Stirling PDF, Inc. | private | funded | unknown | unknown |
 | [SuiteCRM](products/suitecrm.md) | SuiteCRM Ltd | private | unknown | 2024 | company-founded |
 | [Supabase self-hosted stack](products/supabase.md) | Supabase Inc | private | funded | 2020 | company-founded |
@@ -225,9 +237,11 @@ Sourced organization history, ownership, funding, investors and pricing; product
 | [Typeform](products/typeform.md) | Typeform | private | funded | 2012 | company-founded |
 | [Typesense](products/typesense.md) | Typesense, Inc. | private | bootstrapped | 2018 | product-launched |
 | [Umami](products/umami.md) | Umami Software, Inc. | private | funded | unknown | unknown |
+| [Upptime](products/upptime.md) | Anand Chowdhary (Upptime) | individual | not-applicable | 2020 | project-started |
 | [Uptime Kuma](products/uptime-kuma.md) | Louis Lam / Uptime Kuma contributors | individual | not-applicable | unknown | unknown |
 | [Vaultwarden](products/vaultwarden.md) | Vaultwarden maintainers | community | unknown | unknown | unknown |
 | [Vercel](products/vercel.md) | Vercel Inc. | private | funded | 2015 | company-founded |
+| [Vigil](products/vigil.md) | Valerian Saliou (Vigil) | individual | not-applicable | 2018 | project-started |
 | [Vosk](products/vosk.md) | Alpha Cephei Inc. | unknown | unknown | unknown | unknown |
 | [Webflow](products/webflow.md) | Webflow, Inc. | private | funded | 2013 | company-founded |
 | [WeKan](products/wekan.md) | WeKan (Lauri Ojansivu sole proprietorship) | individual | unknown | unknown | unknown |

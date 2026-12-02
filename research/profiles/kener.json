@@ -1,0 +1,206 @@
+{
+  "id": "kener",
+  "checkedAt": "2026-12-02",
+  "organization": {
+    "name": "Raj Nandan Sharma (Kener)",
+    "kind": "individual",
+    "foundedYear": 2023,
+    "ageBasis": "project-started",
+    "ownership": "individual",
+    "parent": null,
+    "stockSymbols": [],
+    "funding": "not-applicable",
+    "investors": [],
+    "notes": "Docs state Kener is built and maintained by Rajnandan1; repository created 2023-12-01; license copyright 2026 Raj Nandan Sharma. No company or funding found.",
+    "sources": [
+      "https://github.com/rajnandan1/kener/blob/fee20513d9cda011c91b3d20521fdda646465adf/LICENSE",
+      "https://kener.ing/docs/v4/getting-started/introduction"
+    ]
+  },
+  "pricingTiers": [
+    {
+      "role": "entry",
+      "name": "Self-hosted (MIT)",
+      "status": "free",
+      "monthlyPrice": 0,
+      "annualPrice": null,
+      "oneTimePrice": null,
+      "currency": "USD",
+      "unit": "site",
+      "minimumQuantity": null,
+      "scope": "free self-hosted",
+      "notes": "Zero license cost; operator pays for hosting and Redis.",
+      "sources": [
+        "https://github.com/rajnandan1/kener/blob/fee20513d9cda011c91b3d20521fdda646465adf/LICENSE"
+      ]
+    },
+    {
+      "role": "popular",
+      "name": null,
+      "status": "not-offered",
+      "monthlyPrice": null,
+      "annualPrice": null,
+      "oneTimePrice": null,
+      "currency": "USD",
+      "unit": "organization",
+      "minimumQuantity": null,
+      "scope": "none identified",
+      "notes": "No paid edition identified.",
+      "sources": [
+        "https://kener.ing/docs/v4/getting-started/introduction"
+      ]
+    },
+    {
+      "role": "business",
+      "name": null,
+      "status": "not-offered",
+      "monthlyPrice": null,
+      "annualPrice": null,
+      "oneTimePrice": null,
+      "currency": "USD",
+      "unit": "organization",
+      "minimumQuantity": null,
+      "scope": "none identified",
+      "notes": "No paid edition identified.",
+      "sources": [
+        "https://kener.ing/docs/v4/getting-started/introduction"
+      ]
+    },
+    {
+      "role": "enterprise",
+      "name": null,
+      "status": "not-offered",
+      "monthlyPrice": null,
+      "annualPrice": null,
+      "oneTimePrice": null,
+      "currency": "USD",
+      "unit": "organization",
+      "minimumQuantity": null,
+      "scope": "none identified",
+      "notes": "No paid support or enterprise edition identified.",
+      "sources": [
+        "https://kener.ing/docs/v4/getting-started/introduction"
+      ]
+    }
+  ],
+  "moats": [
+    {
+      "claim": "Modern SvelteKit UI with built-in subscriptions, OpenID Connect and multi-language support from a single maintainer, with fast release cadence (v4 line).",
+      "basis": "assessment",
+      "sources": [
+        "https://github.com/rajnandan1/kener"
+      ]
+    }
+  ],
+  "productReasons": [
+    {
+      "claim": "Monitors, incidents, maintenances, user subscriptions and RSS feed in core concepts.",
+      "basis": "assessment",
+      "sources": [
+        "https://kener.ing/docs/v4/getting-started/introduction"
+      ]
+    },
+    {
+      "claim": "OpenID Connect user management and internationalization.",
+      "basis": "assessment",
+      "sources": [
+        "https://kener.ing/docs/v4/getting-started/introduction"
+      ]
+    },
+    {
+      "claim": "Deploy buttons for several platforms in the README.",
+      "basis": "assessment",
+      "sources": [
+        "https://github.com/rajnandan1/kener/blob/fee20513d9cda011c91b3d20521fdda646465adf/README.md"
+      ]
+    }
+  ],
+  "alternativeDetails": {
+    "sponsorship": {
+      "status": "none-found",
+      "organizations": [],
+      "notes": "Single maintainer; docs ask for stars or sponsorship; no corporate sponsor identified.",
+      "sources": [
+        "https://kener.ing/docs/v4/getting-started/introduction"
+      ]
+    },
+    "selfHosting": {
+      "mode": "server",
+      "requirements": [
+        {
+          "component": "Docker or Node.js",
+          "necessity": "one-of",
+          "group": "runtime",
+          "condition": "Runtime",
+          "notes": "Docker Compose recommended.",
+          "sources": [
+            "https://kener.ing/docs/v4/getting-started/quick-start"
+          ]
+        },
+        {
+          "component": "Redis",
+          "necessity": "required",
+          "group": null,
+          "condition": "Caching",
+          "notes": "Docs state Kener uses Redis for caching; the Compose file includes it.",
+          "sources": [
+            "https://kener.ing/docs/v4/getting-started/quick-start"
+          ]
+        },
+        {
+          "component": "Relational database (see Database Setup)",
+          "necessity": "required",
+          "group": null,
+          "condition": "Persistence",
+          "notes": "Setup documented separately.",
+          "sources": [
+            "https://kener.ing/docs/v4/getting-started/introduction"
+          ]
+        }
+      ],
+      "resources": {
+        "cpu": null,
+        "memory": null,
+        "storage": null,
+        "os": null,
+        "notes": "No hardware minimum found.",
+        "sources": [
+          "https://kener.ing/docs/v4/getting-started/quick-start"
+        ]
+      },
+      "notes": "Strong KENER_SECRET_KEY and ORIGIN must be set before first start. Not executed.",
+      "sources": [
+        "https://kener.ing/docs/v4/getting-started/quick-start"
+      ]
+    },
+    "oneClickInstall": {
+      "status": "offered",
+      "options": [
+        {
+          "name": "Deploy to Render",
+          "url": "https://render.com/deploy?repo=https%3A%2F%2Fgithub.com%2Frajnandan1%2Fkener",
+          "kind": "one-click",
+          "officialStatus": "officially-linked-third-party",
+          "notes": "Linked from the README; also Railway, Zeabur, Elestio buttons.",
+          "sources": [
+            "https://render.com/deploy?repo=https%3A%2F%2Fgithub.com%2Frajnandan1%2Fkener"
+          ]
+        },
+        {
+          "name": "docker compose up -d",
+          "url": "https://kener.ing/docs/v4/getting-started/quick-start",
+          "kind": "one-command",
+          "officialStatus": "first-party",
+          "notes": "Compose file with Redis.",
+          "sources": [
+            "https://kener.ing/docs/v4/getting-started/quick-start"
+          ]
+        }
+      ],
+      "notes": "Several README deploy buttons.",
+      "sources": [
+        "https://github.com/rajnandan1/kener/blob/fee20513d9cda011c91b3d20521fdda646465adf/README.md"
+      ]
+    }
+  }
+}

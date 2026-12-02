@@ -1,0 +1,122 @@
+{
+  "id": "statuspage",
+  "checkedAt": "2026-12-02",
+  "organization": {
+    "name": "Atlassian (Statuspage)",
+    "kind": "business",
+    "foundedYear": 2013,
+    "ageBasis": "company-founded",
+    "ownership": "public-subsidiary",
+    "parent": "Atlassian Corporation",
+    "stockSymbols": [
+      "TEAM"
+    ],
+    "funding": "unknown",
+    "investors": [],
+    "notes": "Atlassian announced the acquisition of Statuspage on 2016-07-14, describing it as founded in 2013; terms were not disclosed. Statuspage continues as a product of Atlassian. Pre-acquisition investors are not named in the reviewed announcement, so none are recorded.",
+    "sources": [
+      "https://www.atlassian.com/company/news/press-releases/atlassian-acquires-status-and-incident-communication-platform-statuspage",
+      "https://techcrunch.com/2016/07/14/atlassian-acquires-statuspage"
+    ]
+  },
+  "pricingTiers": [
+    {
+      "role": "entry",
+      "name": "Hobby",
+      "status": "published",
+      "monthlyPrice": 29,
+      "annualPrice": null,
+      "oneTimePrice": null,
+      "currency": "USD",
+      "unit": "account",
+      "minimumQuantity": null,
+      "scope": "vendor commercial cloud",
+      "notes": "USD 29 a month: 250 subscribers, 5 team members, 5 metrics, email, Slack and Teams notifications, custom domain, REST API. A free plan (100 subscribers, 25 components, 2 team members) also exists. Yearly card billing is manual via order form, so no annual amount is recorded.",
+      "sources": [
+        "https://www.atlassian.com/software/statuspage/pricing"
+      ]
+    },
+    {
+      "role": "popular",
+      "name": "Startup",
+      "status": "published",
+      "monthlyPrice": 99,
+      "annualPrice": null,
+      "oneTimePrice": null,
+      "currency": "USD",
+      "unit": "account",
+      "minimumQuantity": null,
+      "scope": "vendor commercial cloud",
+      "notes": "USD 99 a month: 1,000 subscribers, 10 team members, SMS and webhook notifications, custom CSS, Atlassian Guard SSO.",
+      "sources": [
+        "https://www.atlassian.com/software/statuspage/pricing"
+      ]
+    },
+    {
+      "role": "business",
+      "name": "Business",
+      "status": "published",
+      "monthlyPrice": 399,
+      "annualPrice": null,
+      "oneTimePrice": null,
+      "currency": "USD",
+      "unit": "account",
+      "minimumQuantity": null,
+      "scope": "vendor commercial cloud",
+      "notes": "USD 399 a month: 5,000 subscribers, 25 team members, component subscriptions, custom CSS/HTML/JS, role-based access control.",
+      "sources": [
+        "https://www.atlassian.com/software/statuspage/pricing"
+      ]
+    },
+    {
+      "role": "enterprise",
+      "name": "Enterprise",
+      "status": "published",
+      "monthlyPrice": 1499,
+      "annualPrice": null,
+      "oneTimePrice": null,
+      "currency": "USD",
+      "unit": "account",
+      "minimumQuantity": null,
+      "scope": "vendor commercial cloud",
+      "notes": "USD 1,499 a month: 25,000 subscribers, 50 team members, yearly purchase orders and invoicing. Private and audience-specific pages have separate pricing.",
+      "sources": [
+        "https://www.atlassian.com/software/statuspage/pricing"
+      ]
+    }
+  ],
+  "moats": [
+    {
+      "claim": "Integration with the Atlassian toolchain (Jira, Opsgenie-style alerting, Atlassian Guard SSO) and long incumbency make Statuspage the default name for status pages, but the core of components, incidents, subscribers and a custom domain is reproducible elsewhere.",
+      "basis": "assessment",
+      "sources": [
+        "https://www.atlassian.com/software/statuspage/pricing",
+        "https://techcrunch.com/2016/07/14/atlassian-acquires-statuspage"
+      ]
+    }
+  ],
+  "productReasons": [
+    {
+      "claim": "Public, private and audience-specific page types in one product, with component subscriptions on higher plans.",
+      "basis": "assessment",
+      "sources": [
+        "https://www.atlassian.com/software/statuspage/pricing"
+      ]
+    },
+    {
+      "claim": "Unlimited notifications on every plan with subscriber caps as the pricing lever, and email, SMS, webhook, Slack and Teams channels.",
+      "basis": "assessment",
+      "sources": [
+        "https://www.atlassian.com/software/statuspage/pricing"
+      ]
+    },
+    {
+      "claim": "REST API, incident templates and automation integrations in the core feature set of all plans.",
+      "basis": "assessment",
+      "sources": [
+        "https://www.atlassian.com/software/statuspage/pricing"
+      ]
+    }
+  ],
+  "alternativeDetails": null
+}

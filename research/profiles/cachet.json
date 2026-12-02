@@ -1,0 +1,202 @@
+{
+  "id": "cachet",
+  "checkedAt": "2026-12-02",
+  "organization": {
+    "name": "Cachet project (Alt Three Services Limited)",
+    "kind": "business",
+    "foundedYear": 2014,
+    "ageBasis": "project-started",
+    "ownership": "private",
+    "parent": null,
+    "stockSymbols": [],
+    "funding": "unknown",
+    "investors": [],
+    "notes": "LICENSE.md names Alt Three Services Limited as copyright owner and licensor; repository created 2014-11-16 under the cachethq organization. README lists sponsors (Jump24, Xyphen-IT, CodeRabbit, de:doc). No investors or funding found.",
+    "sources": [
+      "https://github.com/cachethq/cachet/blob/49a66ee9c405cfa6d4478623a620386f8d3a3dbe/LICENSE.md",
+      "https://github.com/cachethq/cachet"
+    ]
+  },
+  "pricingTiers": [
+    {
+      "role": "entry",
+      "name": "Self-hosted (Cachet License)",
+      "status": "free",
+      "monthlyPrice": 0,
+      "annualPrice": null,
+      "oneTimePrice": null,
+      "currency": "USD",
+      "unit": "site",
+      "minimumQuantity": null,
+      "scope": "free self-hosted",
+      "notes": "Software cost is zero under the Cachet License but standalone distribution is prohibited; operator pays for hosting. Professional installation is offered on the website.",
+      "sources": [
+        "https://github.com/cachethq/cachet/blob/49a66ee9c405cfa6d4478623a620386f8d3a3dbe/LICENSE.md"
+      ]
+    },
+    {
+      "role": "popular",
+      "name": null,
+      "status": "not-offered",
+      "monthlyPrice": null,
+      "annualPrice": null,
+      "oneTimePrice": null,
+      "currency": "USD",
+      "unit": "organization",
+      "minimumQuantity": null,
+      "scope": "none identified",
+      "notes": "No paid edition identified.",
+      "sources": [
+        "https://cachethq.io/"
+      ]
+    },
+    {
+      "role": "business",
+      "name": null,
+      "status": "not-offered",
+      "monthlyPrice": null,
+      "annualPrice": null,
+      "oneTimePrice": null,
+      "currency": "USD",
+      "unit": "organization",
+      "minimumQuantity": null,
+      "scope": "none identified",
+      "notes": "No paid edition identified.",
+      "sources": [
+        "https://cachethq.io/"
+      ]
+    },
+    {
+      "role": "enterprise",
+      "name": null,
+      "status": "not-offered",
+      "monthlyPrice": null,
+      "annualPrice": null,
+      "oneTimePrice": null,
+      "currency": "USD",
+      "unit": "organization",
+      "minimumQuantity": null,
+      "scope": "none identified",
+      "notes": "No paid support or enterprise edition identified.",
+      "sources": [
+        "https://cachethq.io/"
+      ]
+    }
+  ],
+  "moats": [
+    {
+      "claim": "Longest-running open status page project (2014) with a large installed base and a rebuilt Laravel 3.x line that adds subscribers, metrics and webhooks.",
+      "basis": "assessment",
+      "sources": [
+        "https://github.com/cachethq/cachet",
+        "https://cachethq.io/"
+      ]
+    }
+  ],
+  "productReasons": [
+    {
+      "claim": "Incidents, components, schedules, metrics, subscribers, webhooks and status badges documented for v3.",
+      "basis": "assessment",
+      "sources": [
+        "https://cachethq.io/docs/v3.x/installation"
+      ]
+    },
+    {
+      "claim": "JSON API for creating incidents from monitoring tools.",
+      "basis": "assessment",
+      "sources": [
+        "https://cachethq.io/"
+      ]
+    },
+    {
+      "claim": "Ten-plus languages, theme hooks and two-factor authentication.",
+      "basis": "assessment",
+      "sources": [
+        "https://cachethq.io/"
+      ]
+    }
+  ],
+  "alternativeDetails": {
+    "sponsorship": {
+      "status": "identified",
+      "organizations": [
+        {
+          "name": "Jump24",
+          "url": "https://jump24.co.uk",
+          "relationship": "corporate-sponsor",
+          "source": "https://github.com/cachethq/cachet/blob/49a66ee9c405cfa6d4478623a620386f8d3a3dbe/README.md"
+        },
+        {
+          "name": "Xyphen-IT",
+          "url": "https://xyphen-it.nl",
+          "relationship": "corporate-sponsor",
+          "source": "https://github.com/cachethq/cachet/blob/49a66ee9c405cfa6d4478623a620386f8d3a3dbe/README.md"
+        },
+        {
+          "name": "CodeRabbit",
+          "url": "https://coderabbit.ai/",
+          "relationship": "corporate-sponsor",
+          "source": "https://github.com/cachethq/cachet/blob/49a66ee9c405cfa6d4478623a620386f8d3a3dbe/README.md"
+        },
+        {
+          "name": "de:doc (Scramble)",
+          "url": "https://scramble.dedoc.co/",
+          "relationship": "corporate-sponsor",
+          "source": "https://github.com/cachethq/cachet/blob/49a66ee9c405cfa6d4478623a620386f8d3a3dbe/README.md"
+        }
+      ],
+      "notes": "README Sponsors section shows four organizations.",
+      "sources": [
+        "https://github.com/cachethq/cachet/blob/49a66ee9c405cfa6d4478623a620386f8d3a3dbe/README.md",
+        "https://cachethq.io/"
+      ]
+    },
+    "selfHosting": {
+      "mode": "server",
+      "requirements": [
+        {
+          "component": "PHP 8.3, 8.4 or 8.5 with Composer",
+          "necessity": "required",
+          "group": null,
+          "condition": "Runtime",
+          "notes": "Laravel 12.41.1 or 13.x.",
+          "sources": [
+            "https://cachethq.io/docs/v3.x/installation"
+          ]
+        },
+        {
+          "component": "SQLite, MySQL, MariaDB 10.7+, PostgreSQL or SQL Server",
+          "necessity": "one-of",
+          "group": "database",
+          "condition": "Database",
+          "notes": "Configured in .env.",
+          "sources": [
+            "https://cachethq.io/docs/v3.x/installation"
+          ]
+        }
+      ],
+      "resources": {
+        "cpu": null,
+        "memory": null,
+        "storage": null,
+        "os": null,
+        "notes": "No hardware minimum found.",
+        "sources": [
+          "https://cachethq.io/docs/v3.x/installation"
+        ]
+      },
+      "notes": "Cachet v3.x installation page says v3 is in development and not yet released; instructions are for development use. Not executed.",
+      "sources": [
+        "https://cachethq.io/docs/v3.x/installation"
+      ]
+    },
+    "oneClickInstall": {
+      "status": "none-found",
+      "options": [],
+      "notes": "Manual clone, composer and artisan steps; no one-click option found. v3 is unreleased.",
+      "sources": [
+        "https://cachethq.io/docs/v3.x/installation"
+      ]
+    }
+  }
+}

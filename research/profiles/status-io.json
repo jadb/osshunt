@@ -1,0 +1,119 @@
+{
+  "id": "status-io",
+  "checkedAt": "2026-12-02",
+  "organization": {
+    "name": "T3CH.com LLC (Status.io)",
+    "kind": "business",
+    "foundedYear": 2013,
+    "ageBasis": "product-launched",
+    "ownership": "private",
+    "parent": null,
+    "stockSymbols": [],
+    "funding": "unknown",
+    "investors": [],
+    "notes": "Status.io states it launched in 2013 by Joe Nicosia, is a product of T3CH.com LLC and is operated by a small team in Monmouth County, New Jersey. No funding or investors found.",
+    "sources": [
+      "https://status.io/about/"
+    ]
+  },
+  "pricingTiers": [
+    {
+      "role": "entry",
+      "name": "Basic",
+      "status": "published",
+      "monthlyPrice": 79,
+      "annualPrice": null,
+      "oneTimePrice": null,
+      "currency": "USD",
+      "unit": "account",
+      "minimumQuantity": null,
+      "scope": "vendor commercial cloud",
+      "notes": "USD 79 a month: 500 subscribers, 5 team members, 5 metrics, incident management and email and webhook notifications. Annual subscription gives a 5 percent discount; amount not shown.",
+      "sources": [
+        "https://status.io/pricing/"
+      ]
+    },
+    {
+      "role": "popular",
+      "name": "Standard",
+      "status": "published",
+      "monthlyPrice": 149,
+      "annualPrice": null,
+      "oneTimePrice": null,
+      "currency": "USD",
+      "unit": "account",
+      "minimumQuantity": null,
+      "scope": "vendor commercial cloud",
+      "notes": "USD 149 a month: 2,000 subscribers, 20 team members, 20 metrics.",
+      "sources": [
+        "https://status.io/pricing/"
+      ]
+    },
+    {
+      "role": "business",
+      "name": "Plus",
+      "status": "published",
+      "monthlyPrice": 349,
+      "annualPrice": null,
+      "oneTimePrice": null,
+      "currency": "USD",
+      "unit": "account",
+      "minimumQuantity": null,
+      "scope": "vendor commercial cloud",
+      "notes": "USD 349 a month: 5,000 subscribers, 50 team members, 50 metrics, SAML team SSO, audit trail, private mode.",
+      "sources": [
+        "https://status.io/pricing/"
+      ]
+    },
+    {
+      "role": "enterprise",
+      "name": null,
+      "status": "not-offered",
+      "monthlyPrice": null,
+      "annualPrice": null,
+      "oneTimePrice": null,
+      "currency": "USD",
+      "unit": "organization",
+      "minimumQuantity": null,
+      "scope": "none listed",
+      "notes": "No enterprise tier on the pricing page; PO invoicing is available on annual plans only.",
+      "sources": [
+        "https://status.io/pricing/"
+      ]
+    }
+  ],
+  "moats": [
+    {
+      "claim": "Specialised status vendor since 2013 with automation and metrics integrations (New Relic, Pingdom), but all plans are priced steeply per subscriber band.",
+      "basis": "assessment",
+      "sources": [
+        "https://status.io/pricing/",
+        "https://status.io/about/"
+      ]
+    }
+  ],
+  "productReasons": [
+    {
+      "claim": "Containers, components and status automation linked to monitoring tools.",
+      "basis": "assessment",
+      "sources": [
+        "https://status.io/pricing/"
+      ]
+    },
+    {
+      "claim": "SMS via Twilio or Vonage, ChatOps broadcast and component subscriptions on higher plans.",
+      "basis": "assessment",
+      "sources": [
+        "https://status.io/pricing/"
+      ]
+    },
+    {
+      "claim": "Compliance tooling: audit trail, subscriber disclaimers and custom TLS certificates on Plus.",
+      "basis": "assessment",
+      "sources": [
+        "https://status.io/pricing/"
+      ]
+    }
+  ],
+  "alternativeDetails": null
+}

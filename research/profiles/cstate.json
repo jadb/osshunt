@@ -1,0 +1,185 @@
+{
+  "id": "cstate",
+  "checkedAt": "2026-12-02",
+  "organization": {
+    "name": "Mantas Vilčinskas (cState)",
+    "kind": "individual",
+    "foundedYear": 2017,
+    "ageBasis": "project-started",
+    "ownership": "individual",
+    "parent": null,
+    "stockSymbols": [],
+    "funding": "not-applicable",
+    "investors": [],
+    "notes": "License copyright Mantas Vilčinskas; repository created 2017-04-13 under the cstate organization; README directs support to the developer's GitHub sponsors.",
+    "sources": [
+      "https://github.com/cstate/cstate/blob/1f53d60257d32f9ec981846eb55e55de3051de71/LICENSE",
+      "https://github.com/cstate/cstate"
+    ]
+  },
+  "pricingTiers": [
+    {
+      "role": "entry",
+      "name": "Self-hosted static site (MIT)",
+      "status": "free",
+      "monthlyPrice": 0,
+      "annualPrice": null,
+      "oneTimePrice": null,
+      "currency": "USD",
+      "unit": "site",
+      "minimumQuantity": null,
+      "scope": "free self-hosted",
+      "notes": "Zero license cost; free on Netlify or any static host.",
+      "sources": [
+        "https://github.com/cstate/cstate/blob/1f53d60257d32f9ec981846eb55e55de3051de71/LICENSE"
+      ]
+    },
+    {
+      "role": "popular",
+      "name": null,
+      "status": "not-offered",
+      "monthlyPrice": null,
+      "annualPrice": null,
+      "oneTimePrice": null,
+      "currency": "USD",
+      "unit": "organization",
+      "minimumQuantity": null,
+      "scope": "none identified",
+      "notes": "No paid edition identified.",
+      "sources": [
+        "https://cstate.uncascade.com/"
+      ]
+    },
+    {
+      "role": "business",
+      "name": null,
+      "status": "not-offered",
+      "monthlyPrice": null,
+      "annualPrice": null,
+      "oneTimePrice": null,
+      "currency": "USD",
+      "unit": "organization",
+      "minimumQuantity": null,
+      "scope": "none identified",
+      "notes": "No paid edition identified.",
+      "sources": [
+        "https://cstate.uncascade.com/"
+      ]
+    },
+    {
+      "role": "enterprise",
+      "name": null,
+      "status": "not-offered",
+      "monthlyPrice": null,
+      "annualPrice": null,
+      "oneTimePrice": null,
+      "currency": "USD",
+      "unit": "organization",
+      "minimumQuantity": null,
+      "scope": "none identified",
+      "notes": "No paid support or enterprise edition identified.",
+      "sources": [
+        "https://cstate.uncascade.com/"
+      ]
+    }
+  ],
+  "moats": [
+    {
+      "claim": "Static output is fast, cheap and independent of the infrastructure it reports on; legacy browser support to IE8.",
+      "basis": "assessment",
+      "sources": [
+        "https://github.com/cstate/cstate"
+      ]
+    }
+  ],
+  "productReasons": [
+    {
+      "claim": "Incidents as Markdown files created by command line or a CMS, with downtime statistics.",
+      "basis": "assessment",
+      "sources": [
+        "https://github.com/cstate/cstate/blob/1f53d60257d32f9ec981846eb55e55de3051de71/README.md"
+      ]
+    },
+    {
+      "claim": "RSS, read-only API and badges.",
+      "basis": "assessment",
+      "sources": [
+        "https://github.com/cstate/cstate/blob/1f53d60257d32f9ec981846eb55e55de3051de71/README.md"
+      ]
+    },
+    {
+      "claim": "Ten built-in languages.",
+      "basis": "assessment",
+      "sources": [
+        "https://github.com/cstate/cstate/blob/1f53d60257d32f9ec981846eb55e55de3051de71/README.md"
+      ]
+    }
+  ],
+  "alternativeDetails": {
+    "sponsorship": {
+      "status": "none-found",
+      "organizations": [],
+      "notes": "Developer solicits GitHub sponsors; no corporate sponsor identified.",
+      "sources": [
+        "https://github.com/cstate/cstate/blob/1f53d60257d32f9ec981846eb55e55de3051de71/README.md"
+      ]
+    },
+    "selfHosting": {
+      "mode": "library",
+      "requirements": [
+        {
+          "component": "Hugo static site generator",
+          "necessity": "required",
+          "group": null,
+          "condition": "Build",
+          "notes": "cState acts as a Hugo theme.",
+          "sources": [
+            "https://github.com/cstate/cstate/blob/1f53d60257d32f9ec981846eb55e55de3051de71/README.md"
+          ]
+        },
+        {
+          "component": "Static host such as Netlify",
+          "necessity": "required",
+          "group": null,
+          "condition": "Hosting",
+          "notes": "Any static host works; Netlify named as free option.",
+          "sources": [
+            "https://github.com/cstate/cstate/blob/1f53d60257d32f9ec981846eb55e55de3051de71/README.md"
+          ]
+        },
+        {
+          "component": "External monitoring and notification tooling",
+          "necessity": "optional",
+          "group": null,
+          "condition": "Automation",
+          "notes": "cState cannot monitor or notify by itself.",
+          "sources": [
+            "https://github.com/cstate/cstate/blob/1f53d60257d32f9ec981846eb55e55de3051de71/README.md"
+          ]
+        }
+      ],
+      "resources": {
+        "cpu": null,
+        "memory": null,
+        "storage": null,
+        "os": null,
+        "notes": "Static site; no server to size.",
+        "sources": [
+          "https://github.com/cstate/cstate/blob/1f53d60257d32f9ec981846eb55e55de3051de71/README.md"
+        ]
+      },
+      "notes": "Getting-started section creates a Hugo site with cState as theme. Not executed.",
+      "sources": [
+        "https://github.com/cstate/cstate/blob/1f53d60257d32f9ec981846eb55e55de3051de71/README.md"
+      ]
+    },
+    "oneClickInstall": {
+      "status": "none-found",
+      "options": [],
+      "notes": "No verified one-click option reviewed.",
+      "sources": [
+        "https://github.com/cstate/cstate/blob/1f53d60257d32f9ec981846eb55e55de3051de71/README.md"
+      ]
+    }
+  }
+}

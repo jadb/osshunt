@@ -297,6 +297,51 @@
     ]
   },
   {
+    "id": "better-stack--gatus",
+    "from": "better-stack",
+    "to": "gatus",
+    "fit": "partial",
+    "migrationNotes": "Replaces endpoint health checks with condition evaluation, alerting to many providers and a status dashboard with announcements. No subscribers, on-call schedules or incident timeline; configuration is YAML, so Better Stack monitors need manual translation.",
+    "sources": [
+      "https://github.com/TwiN/gatus/blob/b701b88ba6736584d78221e7e851daf1a1db78b0/README.md",
+      "https://betterstack.com/pricing"
+    ]
+  },
+  {
+    "id": "better-stack--openstatus",
+    "from": "better-stack",
+    "to": "openstatus",
+    "fit": "partial",
+    "migrationNotes": "Matches the combination of uptime monitors, incident management and status pages with subscribers, custom domain and Terraform; Slack-based incident declaration is documented. Better Stack on-call scheduling with phone alerts, log management and error tracking are not replaced. No importer; recreate monitors and pages.",
+    "sources": [
+      "https://www.openstatus.dev/docs/reference/status-page",
+      "https://www.openstatus.dev/docs/guides/self-hosting-openstatus",
+      "https://betterstack.com/pricing"
+    ]
+  },
+  {
+    "id": "better-stack--uptime-kuma",
+    "from": "better-stack",
+    "to": "uptime-kuma",
+    "fit": "partial",
+    "migrationNotes": "Replaces uptime monitoring and a basic public status page. Better Stack incident management, on-call phone and SMS alerting, subscribers and the rest of the platform are not covered, and checks run from your own servers rather than a managed multi-region network.",
+    "sources": [
+      "https://github.com/louislam/uptime-kuma#-features",
+      "https://betterstack.com/pricing"
+    ]
+  },
+  {
+    "id": "better-stack--vigil",
+    "from": "better-stack",
+    "to": "vigil",
+    "fit": "partial",
+    "migrationNotes": "Replaces HTTP, TCP, SSH and ICMP probing with a public status page and announcements and multi-channel alerts. No subscriber list, no on-call, no incident management; probes run from where you host it, with an optional local daemon for other networks.",
+    "sources": [
+      "https://github.com/valeriansaliou/vigil/blob/ff91dcf158da72546d74947bfeb50c77489d7f2f/README.md",
+      "https://betterstack.com/pricing"
+    ]
+  },
+  {
     "id": "bigcommerce--woocommerce",
     "to": "woocommerce",
     "fit": "partial",
@@ -1120,6 +1165,63 @@
     ]
   },
   {
+    "id": "hyperping--gatus",
+    "from": "hyperping",
+    "to": "gatus",
+    "fit": "partial",
+    "migrationNotes": "Condition-based endpoint checks, alerting and a status page with announcements. No subscribers, on-call or browser checks; YAML-only configuration.",
+    "sources": [
+      "https://github.com/TwiN/gatus/blob/b701b88ba6736584d78221e7e851daf1a1db78b0/README.md",
+      "https://hyperping.com/pricing"
+    ]
+  },
+  {
+    "id": "hyperping--openstatus",
+    "from": "hyperping",
+    "to": "openstatus",
+    "fit": "partial",
+    "migrationNotes": "Same bundle of uptime monitoring, status pages with subscribers and incident management with multi-region checks only via your own probes when self-hosted; Hyperping server monitoring agents, logs and browser checks are not replaced. No importer.",
+    "sources": [
+      "https://www.openstatus.dev/docs/reference/status-page",
+      "https://www.openstatus.dev/docs/guides/self-hosting-openstatus",
+      "https://hyperping.com/pricing"
+    ]
+  },
+  {
+    "id": "hyperping--upptime",
+    "from": "hyperping",
+    "to": "upptime",
+    "fit": "partial",
+    "migrationNotes": "Uptime checks every 5 minutes on GitHub Actions with incidents as GitHub issues and a Pages status site. Slower checks, no visitor subscriptions or on-call; depends on a GitHub repository and Actions minutes.",
+    "sources": [
+      "https://upptime.js.org/docs",
+      "https://hyperping.com/pricing"
+    ]
+  },
+  {
+    "id": "hyperping--uptime-kuma",
+    "from": "hyperping",
+    "to": "uptime-kuma",
+    "fit": "partial",
+    "migrationNotes": "Replaces HTTP, TCP, DNS and push checks with status pages and notifications. No SMS subscribers or email access codes, no multi-region checks and no on-call policies; no importer.",
+    "sources": [
+      "https://github.com/louislam/uptime-kuma#-features",
+      "https://hyperping.com/pricing"
+    ]
+  },
+  {
+    "id": "incident-io--openstatus",
+    "from": "incident-io",
+    "to": "openstatus",
+    "fit": "partial",
+    "migrationNotes": "Overlaps the incident response and status page parts: severity, commander and timeline in the dashboard or Slack, linked status reports and unlimited subscribers. incident.io on-call, workflows, post-mortem tooling and AI investigation are not replaced, and the Slack agent needs your own Slack app when self-hosted.",
+    "sources": [
+      "https://www.openstatus.dev/docs/reference/status-page",
+      "https://www.openstatus.dev/docs/guides/self-hosting-openstatus",
+      "https://incident.io/pricing"
+    ]
+  },
+  {
     "id": "insomnia--bruno",
     "from": "insomnia",
     "to": "bruno",
@@ -1139,6 +1241,40 @@
     "sources": [
       "https://docs.hoppscotch.io/documentation/features/importer",
       "https://docs.hoppscotch.io/documentation/self-host/getting-started"
+    ]
+  },
+  {
+    "id": "instatus--kener",
+    "from": "instatus",
+    "to": "kener",
+    "fit": "partial",
+    "migrationNotes": "Status page with monitors, incidents, maintenances, subscribers and RSS; the modern UI and custom domain through your own hosting resemble Instatus. No import path, no on-call or SMS escalation, and checks run from your server only.",
+    "sources": [
+      "https://kener.ing/docs/v4/getting-started/introduction",
+      "https://instatus.com/pricing"
+    ]
+  },
+  {
+    "id": "instatus--openstatus",
+    "from": "instatus",
+    "to": "openstatus",
+    "fit": "partial",
+    "migrationNotes": "Closest overlap in the group: status pages with custom domain, subscribers, maintenance, private (password) pages and built-in uptime monitoring from multiple regions. No Instatus importer found. Instatus per-region checks need your own probes when self-hosted; SAML SSO and white label are paid add-ons only on the hosted service.",
+    "sources": [
+      "https://www.openstatus.dev/docs/reference/status-page",
+      "https://www.openstatus.dev/docs/guides/self-hosting-openstatus",
+      "https://instatus.com/pricing"
+    ]
+  },
+  {
+    "id": "instatus--uptime-kuma",
+    "from": "instatus",
+    "to": "uptime-kuma",
+    "fit": "partial",
+    "migrationNotes": "Monitoring plus status pages in one self-hosted tool, with checks from your own location only and no visitor subscriptions. Instatus subscriber notifications, private pages and on-call features are not replaced; there is no importer.",
+    "sources": [
+      "https://github.com/louislam/uptime-kuma#-features",
+      "https://instatus.com/pricing"
     ]
   },
   {
@@ -2117,6 +2253,28 @@
     ]
   },
   {
+    "id": "sorry--kener",
+    "from": "sorry",
+    "to": "kener",
+    "fit": "partial",
+    "migrationNotes": "Status page with incidents, maintenances, subscriptions and RSS. No changelog or notices feature, multiple-page collections or SAML team SSO is documented; no importer.",
+    "sources": [
+      "https://kener.ing/docs/v4/getting-started/introduction",
+      "https://www.sorryapp.com/pricing/"
+    ]
+  },
+  {
+    "id": "sorry--openstatus",
+    "from": "sorry",
+    "to": "openstatus",
+    "fit": "partial",
+    "migrationNotes": "Public and private-style status pages with components, incidents, maintenance, subscribers and API. Sorry change log and general notices, status page collections and component subscriptions with automatic login are not documented in the open code; no import, subscribers re-subscribe.",
+    "sources": [
+      "https://www.openstatus.dev/docs/reference/status-page",
+      "https://www.sorryapp.com/pricing/"
+    ]
+  },
+  {
     "id": "spendesk--frappe-hr",
     "from": "spendesk",
     "to": "frappe-hr",
@@ -2148,6 +2306,86 @@
     "sources": [
       "https://support.squarespace.com/hc/en-us/articles/206566687-Export-your-site-content",
       "https://developer.wordpress.org/advanced-administration/wordpress/import/"
+    ]
+  },
+  {
+    "id": "status-io--kener",
+    "from": "status-io",
+    "to": "kener",
+    "fit": "partial",
+    "migrationNotes": "Covers component status, incidents, maintenance, subscriptions and RSS. No SMS, ChatOps broadcast to Slack or Teams for subscribers, audit trail or SAML status-page SSO documented; no importer.",
+    "sources": [
+      "https://kener.ing/docs/v4/getting-started/introduction",
+      "https://status.io/pricing/"
+    ]
+  },
+  {
+    "id": "status-io--openstatus",
+    "from": "status-io",
+    "to": "openstatus",
+    "fit": "partial",
+    "migrationNotes": "Covers incident and maintenance communication, component status, subscribers, custom domain and API. Status.io metrics, containers, location map and SMS via Twilio or Vonage have no documented equivalent and there is no importer; subscribers must opt in again.",
+    "sources": [
+      "https://www.openstatus.dev/docs/reference/status-page",
+      "https://status.io/pricing/"
+    ]
+  },
+  {
+    "id": "statuspage--cachet",
+    "from": "statuspage",
+    "to": "cachet",
+    "fit": "partial",
+    "migrationNotes": "Cachet v3 documents incidents, components, schedules (maintenance), metrics, subscribers, webhooks and a JSON API, which cover the core Statuspage workflow. Cachet v3.x is not yet released, its v2 migration path is incomplete, the license is source-available (tier S), and no Statuspage import was found: export components and subscribers by API and recreate them. Custom domain and branding are your own hosting and theme work; SMS notifications and Atlassian Guard SSO have no equivalent.",
+    "sources": [
+      "https://cachethq.io/docs/v3.x/installation",
+      "https://cachethq.io/",
+      "https://www.atlassian.com/software/statuspage/pricing"
+    ]
+  },
+  {
+    "id": "statuspage--cstate",
+    "from": "statuspage",
+    "to": "cstate",
+    "fit": "partial",
+    "migrationNotes": "Static, fast incident and maintenance pages with component categories, RSS, a read-only API and badges; hosting and custom domain are your static host. No monitoring, no subscriber emails and no admin UI beyond a CMS you add; migration is manual authoring of past incidents as Markdown.",
+    "sources": [
+      "https://github.com/cstate/cstate/blob/1f53d60257d32f9ec981846eb55e55de3051de71/README.md",
+      "https://www.atlassian.com/software/statuspage/pricing"
+    ]
+  },
+  {
+    "id": "statuspage--kener",
+    "from": "statuspage",
+    "to": "kener",
+    "fit": "partial",
+    "migrationNotes": "Covers a public status page with monitors, incidents, maintenances, email subscriptions, RSS and OpenID Connect login for the team. No Statuspage import; recreate components and subscribers. Single maintainer, requires Redis; SMS and webhook subscribers, audience-specific and private page types and role-based access control are not documented.",
+    "sources": [
+      "https://kener.ing/docs/v4/getting-started/introduction",
+      "https://kener.ing/docs/v4/getting-started/quick-start",
+      "https://www.atlassian.com/software/statuspage/pricing"
+    ]
+  },
+  {
+    "id": "statuspage--openstatus",
+    "from": "statuspage",
+    "to": "openstatus",
+    "fit": "partial",
+    "migrationNotes": "Public status pages with components, status reports, maintenance windows, email and RSS subscribers, custom domain, password protection and API cover the Statuspage public-page workflow; subscribers are unlimited without per-subscriber fees in the open code. No Statuspage importer found: recreate components and re-collect subscribers. Self-hosting needs a private-location probe, Resend for email, and manual domain setup; SMS subscribers and component-level subscription parity are not documented.",
+    "sources": [
+      "https://www.openstatus.dev/docs/reference/status-page",
+      "https://www.openstatus.dev/docs/guides/self-hosting-openstatus",
+      "https://www.atlassian.com/software/statuspage/pricing"
+    ]
+  },
+  {
+    "id": "statuspage--uptime-kuma",
+    "from": "statuspage",
+    "to": "uptime-kuma",
+    "fit": "partial",
+    "migrationNotes": "Provides multiple status pages mapped to your own domains with incident posts and maintenance, plus 90+ notification channels for staff. Visitors cannot subscribe by email or SMS, which is the core Statuspage subscriber feature, and nothing imports Statuspage components. Useful where the status page is mostly a public display of monitors.",
+    "sources": [
+      "https://github.com/louislam/uptime-kuma#-features",
+      "https://www.atlassian.com/software/statuspage/pricing"
     ]
   },
   {

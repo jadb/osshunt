@@ -12,7 +12,7 @@ ORDER = ['office-files', 'email-clients', 'passwords', 'pdf-tools', 'team-chat',
  'support-helpdesk', 'email-marketing', 'spreadsheet-database', 'ecommerce', 'image-editing',
  'diagramming', 'video-editing', 'social-publishing', 'url-shortening', 'automation', 'web-analytics', 'screen-recording',
  'hr', 'telephony', 'digital-assets', 'business-intelligence', 'recruiting', 'email-hosting',
- 'login-sso', 'vpn-access', 'it-assets', 'hosting-backend', 'monitoring', 'internal-tools',
+ 'login-sso', 'vpn-access', 'it-assets', 'hosting-backend', 'status-pages', 'monitoring', 'internal-tools',
  'api-testing', 'search-infrastructure']
 
 

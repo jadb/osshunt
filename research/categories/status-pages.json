@@ -1,0 +1,663 @@
+{
+  "category": {
+    "id": "status-pages",
+    "name": "Status pages and incident communication",
+    "description": "Publish service status, incidents and scheduled maintenance to customers on a branded or custom-domain page, with component health, subscriber notifications, uptime history and an API.",
+    "audience": "Engineering, SRE and IT operations teams, customer support and communications staff who tell customers what is broken, and SaaS and platform companies that owe customers visible availability",
+    "audienceReach": "functional",
+    "audienceRationale": "Bought by operations, support and communications roles at any company that runs a customer-facing service; narrower than tools every department uses. Buying intent differs from monitoring (detecting failures and alerting staff) and from support helpdesks (handling individual tickets): the purchase is a public or private page that communicates incidents and maintenance to subscribers. Placed after hosting and backend, ahead of monitoring, which shares the engineering and operations buyers.",
+    "audienceSources": [
+      "https://www.atlassian.com/software/statuspage/pricing",
+      "https://instatus.com/pricing",
+      "https://status.io/pricing/",
+      "https://www.sorryapp.com/pricing/"
+    ]
+  },
+  "paid": [
+    {
+      "id": "statuspage",
+      "name": "Atlassian Statuspage",
+      "url": "https://www.atlassian.com/software/statuspage",
+      "categories": [
+        "status-pages"
+      ],
+      "kind": "paid",
+      "pricing": {
+        "model": "flat",
+        "entryAmount": 29,
+        "currency": "USD",
+        "period": "month",
+        "unit": "account",
+        "billing": "monthly",
+        "note": "Hobby USD 29 a month (250 subscribers, 5 team members, custom domain, API); Startup USD 99 (1,000 subscribers, SMS and webhook); Business USD 399 (5,000 subscribers, component subscriptions, RBAC); Enterprise USD 1,499 (25,000 subscribers). Free plan: 100 subscribers, 25 components, 2 team members. Private and audience-specific pages are priced separately. Yearly credit card billing is manual through a signed order form.",
+        "source": "https://www.atlassian.com/software/statuspage/pricing"
+      }
+    },
+    {
+      "id": "instatus",
+      "name": "Instatus",
+      "url": "https://instatus.com",
+      "categories": [
+        "status-pages"
+      ],
+      "kind": "paid",
+      "pricing": {
+        "model": "flat",
+        "entryAmount": 15,
+        "currency": "USD",
+        "period": "month",
+        "unit": "account",
+        "billing": "annual",
+        "note": "Pro USD 15 a month on yearly billing (25 percent off) or USD 20 monthly: 50 monitors, 30-second checks, custom domain, 5,000 subscribers. Business USD 225 yearly or USD 300 monthly: 1,000 monitors, 25,000 subscribers, SAML SSO, private pages. Starter is free (1 public status page, 200 subscribers, 15 monitors). Enterprise custom.",
+        "source": "https://instatus.com/pricing"
+      }
+    },
+    {
+      "id": "better-stack",
+      "name": "Better Stack",
+      "url": "https://betterstack.com",
+      "categories": [
+        "status-pages"
+      ],
+      "kind": "paid",
+      "pricing": {
+        "model": "mixed",
+        "entryAmount": 12,
+        "currency": "USD",
+        "period": "month",
+        "unit": "account",
+        "billing": "annual",
+        "note": "Status pages are part of the Better Stack platform: the free tier includes 1 status page with 1,000 subscribers. Each additional public status page USD 12 a month on annual billing or USD 15 monthly; extra 1,000 subscribers USD 40 a month; custom CSS, white label, password, IP allowlist, SSO and custom email domain are per-page add-ons. Responder licences (incident management and on-call, includes status pages) USD 29 annual or USD 34 monthly per licence.",
+        "source": "https://betterstack.com/pricing"
+      }
+    },
+    {
+      "id": "status-io",
+      "name": "Status.io",
+      "url": "https://status.io",
+      "categories": [
+        "status-pages"
+      ],
+      "kind": "paid",
+      "pricing": {
+        "model": "flat",
+        "entryAmount": 79,
+        "currency": "USD",
+        "period": "month",
+        "unit": "account",
+        "billing": "monthly",
+        "note": "Basic USD 79 a month (500 subscribers, 5 team members); Standard USD 149 (2,000 subscribers, 20 team members); Plus USD 349 (5,000 subscribers, 50 team members). Annual subscription gives a 5 percent discount; PO invoicing on annual plans only. Operated by T3CH.com LLC.",
+        "source": "https://status.io/pricing/"
+      }
+    },
+    {
+      "id": "incident-io",
+      "name": "incident.io",
+      "url": "https://incident.io",
+      "categories": [
+        "status-pages"
+      ],
+      "kind": "paid",
+      "pricing": {
+        "model": "per-seat",
+        "entryAmount": 15,
+        "currency": "USD",
+        "period": "month",
+        "unit": "seat",
+        "billing": "annual",
+        "note": "Status pages ship inside the incident.io platform. Basic is free forever and includes a status page; Team USD 15 per user a month on annual billing or USD 19 monthly adds multi-team on-call (on-call USD 10 per user more); Pro USD 25 per user a month (on-call USD 20 more); Enterprise quote. Page subscribers are unlimited on every plan; internal pages start on Team and unlimited public pages on Enterprise.",
+        "source": "https://incident.io/pricing"
+      }
+    },
+    {
+      "id": "sorry",
+      "name": "Sorry",
+      "url": "https://www.sorryapp.com",
+      "categories": [
+        "status-pages"
+      ],
+      "kind": "paid",
+      "pricing": {
+        "model": "flat",
+        "entryAmount": 99,
+        "currency": "USD",
+        "period": "month",
+        "unit": "account",
+        "billing": "monthly",
+        "note": "Single Status Page plan from USD 99 a month billed monthly (yearly payment also offered, price not shown): 1,000 subscribers, 5 team members, custom domain, component subscriptions, SAML SSO, REST and Status API. Team members from USD 5 a month each; private status pages and multiple status pages are add-ons. 7-day free trial; enterprise on request. Operated by SorryApp LTD.",
+        "source": "https://www.sorryapp.com/pricing/"
+      }
+    },
+    {
+      "id": "hyperping",
+      "name": "Hyperping",
+      "url": "https://hyperping.com",
+      "categories": [
+        "status-pages"
+      ],
+      "kind": "paid",
+      "pricing": {
+        "model": "flat",
+        "entryAmount": 24,
+        "currency": "USD",
+        "period": "month",
+        "unit": "account",
+        "billing": "annual",
+        "note": "Yearly view: Essentials USD 24 a month (USD 290 billed yearly, 3 seats, 1 status page with custom domain, 100 subscribers, 50 monitors); Pro USD 74 (USD 890 yearly, 3 public or private status pages, 1,000 subscribers, SAML SSO); Business USD 249 (USD 2,990 yearly, 10 status pages, unlimited subscribers, white labeling). Monthly-billing prices not read. 20 monitors free.",
+        "source": "https://hyperping.com/pricing"
+      }
+    }
+  ],
+  "oss": [
+    {
+      "id": "cachet",
+      "name": "Cachet",
+      "url": "https://cachethq.io",
+      "categories": [
+        "status-pages"
+      ],
+      "kind": "oss",
+      "repo": "https://github.com/cachethq/cachet",
+      "license": "Cachet License (Alt Three Services Limited)",
+      "osi": false,
+      "selfHostable": true,
+      "tier": "S",
+      "locked": [],
+      "hostedOffer": false,
+      "classificationReason": "LICENSE.md pinned at the observed commit is a custom Cachet License: use and modification permitted, but it forbids distributing the software as a standalone product (only as part of another application) and forbids relicensing; Alt Three Services Limited reserves all other rights and offers separate terms by contact. That is source-available, not an OSI license, so tier S regardless of feature gates. Cachet v3.x (Laravel, Filament) is under development and its installation guide says it is not yet released; the latest published release is v2.4.1 (2023-11-07, older 2.x line). Documented v3 features: incidents, components, schedules, metrics, subscribers, webhooks, API keys, status badges. No hosted offer found; professional installation is sold.",
+      "sources": {
+        "license": "https://github.com/cachethq/cachet/blob/49a66ee9c405cfa6d4478623a620386f8d3a3dbe/LICENSE.md",
+        "features": "https://cachethq.io/docs/v3.x/installation",
+        "hosting": "https://cachethq.io/docs/v3.x/installation"
+      },
+      "health": {
+        "archived": false,
+        "disabled": false,
+        "pushedAt": "2026-11-30T11:27:56Z",
+        "lastRelease": "v2.4.1",
+        "lastReleaseAt": "2023-11-07T21:31:56Z",
+        "commit": "49a66ee9c405cfa6d4478623a620386f8d3a3dbe",
+        "checkedAt": "2026-12-02",
+        "source": "https://api.github.com/repos/cachethq/cachet",
+        "rsx": "Central rsx quick analysis succeeded; overall 5.5/10; informational health signal only."
+      }
+    },
+    {
+      "id": "upptime",
+      "name": "Upptime",
+      "url": "https://upptime.js.org",
+      "categories": [
+        "status-pages"
+      ],
+      "kind": "oss",
+      "repo": "https://github.com/upptime/upptime",
+      "license": "MIT",
+      "osi": true,
+      "selfHostable": true,
+      "tier": "A",
+      "locked": [],
+      "hostedOffer": false,
+      "classificationReason": "MIT license pinned at the observed commit; no paid edition or hosted offer found. Upptime is a GitHub template: checks run as GitHub Actions workflows from upptime/uptime-monitor (MIT, v1.46.5 released 2026-10-25 by automation), incidents are GitHub Issues and the status site is generated for GitHub Pages. The template repository itself shows recent commits only by the Upptime Bot; maintenance of the engine repository is largely dependency automation. Minimum check interval is 5 minutes; there is no subscriber email feature (updates go through GitHub notifications and chat webhooks).",
+      "serviceLimitations": [
+        "Needs a GitHub account and repository with Actions and Pages; GitHub Actions minutes, Pages limits and schedule jitter apply and private repositories consume paid minutes."
+      ],
+      "sources": {
+        "license": "https://github.com/upptime/upptime/blob/2a0d97bd0a944ce6750d788aec75225b0ca189d3/LICENSE",
+        "features": "https://upptime.js.org/docs",
+        "hosting": "https://upptime.js.org/docs/get-started"
+      },
+      "health": {
+        "archived": false,
+        "disabled": false,
+        "pushedAt": "2026-12-01T15:14:24Z",
+        "lastRelease": "v2.0.0",
+        "lastReleaseAt": "2020-10-13T21:00:25Z",
+        "commit": "2a0d97bd0a944ce6750d788aec75225b0ca189d3",
+        "checkedAt": "2026-12-02",
+        "source": "https://api.github.com/repos/upptime/upptime",
+        "rsx": "Central rsx quick analysis succeeded; overall 5.5/10; informational health signal only."
+      }
+    },
+    {
+      "id": "gatus",
+      "name": "Gatus",
+      "url": "https://gatus.io",
+      "categories": [
+        "status-pages"
+      ],
+      "kind": "oss",
+      "repo": "https://github.com/TwiN/gatus",
+      "license": "Apache-2.0",
+      "osi": true,
+      "selfHostable": true,
+      "tier": "A",
+      "locked": [],
+      "hostedOffer": true,
+      "classificationReason": "Apache-2.0 license pinned at the observed commit; no enterprise directory or edition comparison found. Gatus is a developer-oriented health dashboard and status page configured in YAML: endpoint checks (HTTP, TCP, ICMP, DNS and more) with conditions, many alert providers and system-wide announcements, which the README says are what other products call incident communications. No subscriber email lists for visitors, no per-component incident timeline. The README points to a managed solution at gatus.io (pricing page is JavaScript-rendered and was not captured).",
+      "sources": {
+        "license": "https://github.com/TwiN/gatus/blob/b701b88ba6736584d78221e7e851daf1a1db78b0/LICENSE",
+        "features": "https://github.com/TwiN/gatus/blob/b701b88ba6736584d78221e7e851daf1a1db78b0/README.md",
+        "hosting": "https://gatus.io"
+      },
+      "health": {
+        "archived": false,
+        "disabled": false,
+        "pushedAt": "2026-12-02T02:44:11Z",
+        "lastRelease": "v5.38.0",
+        "lastReleaseAt": "2026-10-28T20:44:28Z",
+        "commit": "b701b88ba6736584d78221e7e851daf1a1db78b0",
+        "checkedAt": "2026-12-02",
+        "source": "https://api.github.com/repos/TwiN/gatus",
+        "rsx": "Central rsx quick analysis succeeded; overall 6.7/10; informational health signal only."
+      }
+    },
+    {
+      "id": "openstatus",
+      "name": "OpenStatus",
+      "url": "https://www.openstatus.dev",
+      "categories": [
+        "status-pages"
+      ],
+      "kind": "oss",
+      "repo": "https://github.com/openstatusHQ/openstatus",
+      "license": "AGPL-3.0-only",
+      "osi": true,
+      "selfHostable": true,
+      "tier": "A",
+      "locked": [],
+      "hostedOffer": true,
+      "classificationReason": "Single AGPLv3 LICENSE pinned at the observed commit; the repository tree has no ee, enterprise or commercial directory and the self-hosting guide says plan limits are set in the database and Stripe is optional. Status pages, incident response, subscribers by email and RSS, maintenance, custom domains, API, CLI, Terraform provider and MCP server are in the open code. Hosted plans sell quotas and add-ons (white label, SSO, password and IP protection) on the vendor cloud; those are service costs here because the self-hosted code carries no such gate. The repository publishes container images, not tagged releases.",
+      "serviceLimitations": [
+        "Self-hosted stack ships no public probes: every check runs from a private-location probe you deploy. Needs LibSQL and Tinybird (bundled in Compose), a Resend account for email, and a cron scheduler; Slack agent needs your own Slack app; custom domains are set manually (no Vercel registration)."
+      ],
+      "sources": {
+        "license": "https://github.com/openstatusHQ/openstatus/blob/bfe7313bc51577a34473d1a05203303f69f5efdd/LICENSE",
+        "features": "https://www.openstatus.dev/docs/reference/status-page",
+        "hosting": "https://www.openstatus.dev/docs/guides/self-hosting-openstatus"
+      },
+      "health": {
+        "archived": false,
+        "disabled": false,
+        "pushedAt": "2026-12-01T09:30:23Z",
+        "lastRelease": null,
+        "lastReleaseAt": null,
+        "commit": "bfe7313bc51577a34473d1a05203303f69f5efdd",
+        "checkedAt": "2026-12-02",
+        "source": "https://api.github.com/repos/openstatusHQ/openstatus",
+        "rsx": "Central rsx quick analysis succeeded; overall 6.1/10; informational health signal only."
+      }
+    },
+    {
+      "id": "kener",
+      "name": "Kener",
+      "url": "https://kener.ing",
+      "categories": [
+        "status-pages"
+      ],
+      "kind": "oss",
+      "repo": "https://github.com/rajnandan1/kener",
+      "license": "MIT",
+      "osi": true,
+      "selfHostable": true,
+      "tier": "A",
+      "locked": [],
+      "hostedOffer": false,
+      "classificationReason": "MIT license pinned at the observed commit; no enterprise directory or edition comparison; the README describes it as free and open source. SvelteKit and Node.js status page with monitors, alerting, incidents, maintenances, user subscriptions, RSS, OpenID Connect and internationalization documented. Uses Redis for caching. Maintained by one developer; no hosted offer found.",
+      "sources": {
+        "license": "https://github.com/rajnandan1/kener/blob/fee20513d9cda011c91b3d20521fdda646465adf/LICENSE",
+        "features": "https://kener.ing/docs/v4/getting-started/introduction",
+        "hosting": "https://kener.ing/docs/v4/getting-started/quick-start"
+      },
+      "health": {
+        "archived": false,
+        "disabled": false,
+        "pushedAt": "2026-11-22T06:27:20Z",
+        "lastRelease": "v4.2.2",
+        "lastReleaseAt": "2026-11-19T08:13:13Z",
+        "commit": "fee20513d9cda011c91b3d20521fdda646465adf",
+        "checkedAt": "2026-12-02",
+        "source": "https://api.github.com/repos/rajnandan1/kener",
+        "rsx": "Central rsx quick analysis succeeded; overall 6.4/10; informational health signal only."
+      }
+    },
+    {
+      "id": "cstate",
+      "name": "cState",
+      "url": "https://cstate.uncascade.com",
+      "categories": [
+        "status-pages"
+      ],
+      "kind": "oss",
+      "repo": "https://github.com/cstate/cstate",
+      "license": "MIT",
+      "osi": true,
+      "selfHostable": true,
+      "tier": "A",
+      "locked": [],
+      "hostedOffer": false,
+      "classificationReason": "MIT license pinned at the observed commit; free, no paid edition or hosted offer found. cState is a Hugo theme that builds a static status page; incidents are Markdown files created by command line or a CMS. The README states it cannot do automatic monitoring or notifications out of the box (RSS and a read-only API are provided), so it replaces only the publishing part of a status page product.",
+      "sources": {
+        "license": "https://github.com/cstate/cstate/blob/1f53d60257d32f9ec981846eb55e55de3051de71/LICENSE",
+        "features": "https://github.com/cstate/cstate/blob/1f53d60257d32f9ec981846eb55e55de3051de71/README.md",
+        "hosting": "https://github.com/cstate/cstate/blob/1f53d60257d32f9ec981846eb55e55de3051de71/README.md"
+      },
+      "health": {
+        "archived": false,
+        "disabled": false,
+        "pushedAt": "2026-10-17T10:52:34Z",
+        "lastRelease": "6.0.2",
+        "lastReleaseAt": "2026-10-15T16:43:38Z",
+        "commit": "1f53d60257d32f9ec981846eb55e55de3051de71",
+        "checkedAt": "2026-12-02",
+        "source": "https://api.github.com/repos/cstate/cstate",
+        "rsx": "Central rsx quick analysis succeeded; overall 6/10; informational health signal only."
+      }
+    },
+    {
+      "id": "vigil",
+      "name": "Vigil",
+      "url": "https://github.com/valeriansaliou/vigil",
+      "categories": [
+        "status-pages"
+      ],
+      "kind": "oss",
+      "repo": "https://github.com/valeriansaliou/vigil",
+      "license": "MPL-2.0",
+      "osi": true,
+      "selfHostable": true,
+      "tier": "A",
+      "locked": [],
+      "hostedOffer": false,
+      "classificationReason": "MPL-2.0 license pinned at the observed commit (file-level copyleft, OSI-approved); no paid edition. Rust status page and monitor for microservices: probes HTTP, TCP, SSH and ICMP targets, notifies by Slack, email, SMS and other channels, shows a public page on your domain and publishes announcements. The README names Crisp Status as a hosted port run by the author's company; that is a separate product, not a Vigil edition.",
+      "sources": {
+        "license": "https://github.com/valeriansaliou/vigil/blob/ff91dcf158da72546d74947bfeb50c77489d7f2f/LICENSE",
+        "features": "https://github.com/valeriansaliou/vigil/blob/ff91dcf158da72546d74947bfeb50c77489d7f2f/README.md",
+        "hosting": "https://github.com/valeriansaliou/vigil/blob/ff91dcf158da72546d74947bfeb50c77489d7f2f/README.md"
+      },
+      "health": {
+        "archived": false,
+        "disabled": false,
+        "pushedAt": "2026-10-10T09:04:51Z",
+        "lastRelease": "v1.29.0",
+        "lastReleaseAt": "2026-03-26T22:03:52Z",
+        "commit": "ff91dcf158da72546d74947bfeb50c77489d7f2f",
+        "checkedAt": "2026-12-02",
+        "source": "https://api.github.com/repos/valeriansaliou/vigil",
+        "rsx": "Central rsx quick analysis succeeded; overall 5.4/10; informational health signal only."
+      }
+    },
+    {
+      "id": "uptime-kuma",
+      "name": "Uptime Kuma",
+      "url": "https://uptime.kuma.pet/",
+      "categories": [
+        "status-pages"
+      ],
+      "kind": "oss",
+      "repo": "https://github.com/louislam/uptime-kuma",
+      "license": "MIT",
+      "osi": true,
+      "selfHostable": true,
+      "tier": "A",
+      "locked": [],
+      "hostedOffer": false,
+      "classificationReason": "Status pages are a documented core feature: multiple status pages, mapping status pages to domains, and 90+ notification services, all MIT with no commercial edition.",
+      "sources": {
+        "license": "https://github.com/louislam/uptime-kuma/blob/2adb5bc32cb53a93722a7c348364a8290acd74d4/LICENSE",
+        "features": "https://github.com/louislam/uptime-kuma#-features",
+        "hosting": "https://github.com/louislam/uptime-kuma#-how-to-install"
+      },
+      "health": {
+        "archived": false,
+        "disabled": false,
+        "pushedAt": "2026-10-21T00:06:24Z",
+        "lastRelease": "2.5.6",
+        "lastReleaseAt": "2026-10-09T15:46:26Z",
+        "commit": "2adb5bc32cb53a93722a7c348364a8290acd74d4",
+        "checkedAt": "2026-10-21",
+        "source": "https://api.github.com/repos/louislam/uptime-kuma",
+        "rsx": "Shared rsx analyze report available; no score used as license or feature evidence."
+      }
+    }
+  ],
+  "alternatives": [
+    {
+      "id": "statuspage--cachet",
+      "from": "statuspage",
+      "to": "cachet",
+      "fit": "partial",
+      "migrationNotes": "Cachet v3 documents incidents, components, schedules (maintenance), metrics, subscribers, webhooks and a JSON API, which cover the core Statuspage workflow. Cachet v3.x is not yet released, its v2 migration path is incomplete, the license is source-available (tier S), and no Statuspage import was found: export components and subscribers by API and recreate them. Custom domain and branding are your own hosting and theme work; SMS notifications and Atlassian Guard SSO have no equivalent.",
+      "sources": [
+        "https://cachethq.io/docs/v3.x/installation",
+        "https://cachethq.io/",
+        "https://www.atlassian.com/software/statuspage/pricing"
+      ]
+    },
+    {
+      "id": "statuspage--openstatus",
+      "from": "statuspage",
+      "to": "openstatus",
+      "fit": "partial",
+      "migrationNotes": "Public status pages with components, status reports, maintenance windows, email and RSS subscribers, custom domain, password protection and API cover the Statuspage public-page workflow; subscribers are unlimited without per-subscriber fees in the open code. No Statuspage importer found: recreate components and re-collect subscribers. Self-hosting needs a private-location probe, Resend for email, and manual domain setup; SMS subscribers and component-level subscription parity are not documented.",
+      "sources": [
+        "https://www.openstatus.dev/docs/reference/status-page",
+        "https://www.openstatus.dev/docs/guides/self-hosting-openstatus",
+        "https://www.atlassian.com/software/statuspage/pricing"
+      ]
+    },
+    {
+      "id": "statuspage--kener",
+      "from": "statuspage",
+      "to": "kener",
+      "fit": "partial",
+      "migrationNotes": "Covers a public status page with monitors, incidents, maintenances, email subscriptions, RSS and OpenID Connect login for the team. No Statuspage import; recreate components and subscribers. Single maintainer, requires Redis; SMS and webhook subscribers, audience-specific and private page types and role-based access control are not documented.",
+      "sources": [
+        "https://kener.ing/docs/v4/getting-started/introduction",
+        "https://kener.ing/docs/v4/getting-started/quick-start",
+        "https://www.atlassian.com/software/statuspage/pricing"
+      ]
+    },
+    {
+      "id": "statuspage--uptime-kuma",
+      "from": "statuspage",
+      "to": "uptime-kuma",
+      "fit": "partial",
+      "migrationNotes": "Provides multiple status pages mapped to your own domains with incident posts and maintenance, plus 90+ notification channels for staff. Visitors cannot subscribe by email or SMS, which is the core Statuspage subscriber feature, and nothing imports Statuspage components. Useful where the status page is mostly a public display of monitors.",
+      "sources": [
+        "https://github.com/louislam/uptime-kuma#-features",
+        "https://www.atlassian.com/software/statuspage/pricing"
+      ]
+    },
+    {
+      "id": "statuspage--cstate",
+      "from": "statuspage",
+      "to": "cstate",
+      "fit": "partial",
+      "migrationNotes": "Static, fast incident and maintenance pages with component categories, RSS, a read-only API and badges; hosting and custom domain are your static host. No monitoring, no subscriber emails and no admin UI beyond a CMS you add; migration is manual authoring of past incidents as Markdown.",
+      "sources": [
+        "https://github.com/cstate/cstate/blob/1f53d60257d32f9ec981846eb55e55de3051de71/README.md",
+        "https://www.atlassian.com/software/statuspage/pricing"
+      ]
+    },
+    {
+      "id": "instatus--openstatus",
+      "from": "instatus",
+      "to": "openstatus",
+      "fit": "partial",
+      "migrationNotes": "Closest overlap in the group: status pages with custom domain, subscribers, maintenance, private (password) pages and built-in uptime monitoring from multiple regions. No Instatus importer found. Instatus per-region checks need your own probes when self-hosted; SAML SSO and white label are paid add-ons only on the hosted service.",
+      "sources": [
+        "https://www.openstatus.dev/docs/reference/status-page",
+        "https://www.openstatus.dev/docs/guides/self-hosting-openstatus",
+        "https://instatus.com/pricing"
+      ]
+    },
+    {
+      "id": "instatus--kener",
+      "from": "instatus",
+      "to": "kener",
+      "fit": "partial",
+      "migrationNotes": "Status page with monitors, incidents, maintenances, subscribers and RSS; the modern UI and custom domain through your own hosting resemble Instatus. No import path, no on-call or SMS escalation, and checks run from your server only.",
+      "sources": [
+        "https://kener.ing/docs/v4/getting-started/introduction",
+        "https://instatus.com/pricing"
+      ]
+    },
+    {
+      "id": "instatus--uptime-kuma",
+      "from": "instatus",
+      "to": "uptime-kuma",
+      "fit": "partial",
+      "migrationNotes": "Monitoring plus status pages in one self-hosted tool, with checks from your own location only and no visitor subscriptions. Instatus subscriber notifications, private pages and on-call features are not replaced; there is no importer.",
+      "sources": [
+        "https://github.com/louislam/uptime-kuma#-features",
+        "https://instatus.com/pricing"
+      ]
+    },
+    {
+      "id": "better-stack--openstatus",
+      "from": "better-stack",
+      "to": "openstatus",
+      "fit": "partial",
+      "migrationNotes": "Matches the combination of uptime monitors, incident management and status pages with subscribers, custom domain and Terraform; Slack-based incident declaration is documented. Better Stack on-call scheduling with phone alerts, log management and error tracking are not replaced. No importer; recreate monitors and pages.",
+      "sources": [
+        "https://www.openstatus.dev/docs/reference/status-page",
+        "https://www.openstatus.dev/docs/guides/self-hosting-openstatus",
+        "https://betterstack.com/pricing"
+      ]
+    },
+    {
+      "id": "better-stack--uptime-kuma",
+      "from": "better-stack",
+      "to": "uptime-kuma",
+      "fit": "partial",
+      "migrationNotes": "Replaces uptime monitoring and a basic public status page. Better Stack incident management, on-call phone and SMS alerting, subscribers and the rest of the platform are not covered, and checks run from your own servers rather than a managed multi-region network.",
+      "sources": [
+        "https://github.com/louislam/uptime-kuma#-features",
+        "https://betterstack.com/pricing"
+      ]
+    },
+    {
+      "id": "better-stack--gatus",
+      "from": "better-stack",
+      "to": "gatus",
+      "fit": "partial",
+      "migrationNotes": "Replaces endpoint health checks with condition evaluation, alerting to many providers and a status dashboard with announcements. No subscribers, on-call schedules or incident timeline; configuration is YAML, so Better Stack monitors need manual translation.",
+      "sources": [
+        "https://github.com/TwiN/gatus/blob/b701b88ba6736584d78221e7e851daf1a1db78b0/README.md",
+        "https://betterstack.com/pricing"
+      ]
+    },
+    {
+      "id": "better-stack--vigil",
+      "from": "better-stack",
+      "to": "vigil",
+      "fit": "partial",
+      "migrationNotes": "Replaces HTTP, TCP, SSH and ICMP probing with a public status page and announcements and multi-channel alerts. No subscriber list, no on-call, no incident management; probes run from where you host it, with an optional local daemon for other networks.",
+      "sources": [
+        "https://github.com/valeriansaliou/vigil/blob/ff91dcf158da72546d74947bfeb50c77489d7f2f/README.md",
+        "https://betterstack.com/pricing"
+      ]
+    },
+    {
+      "id": "status-io--openstatus",
+      "from": "status-io",
+      "to": "openstatus",
+      "fit": "partial",
+      "migrationNotes": "Covers incident and maintenance communication, component status, subscribers, custom domain and API. Status.io metrics, containers, location map and SMS via Twilio or Vonage have no documented equivalent and there is no importer; subscribers must opt in again.",
+      "sources": [
+        "https://www.openstatus.dev/docs/reference/status-page",
+        "https://status.io/pricing/"
+      ]
+    },
+    {
+      "id": "status-io--kener",
+      "from": "status-io",
+      "to": "kener",
+      "fit": "partial",
+      "migrationNotes": "Covers component status, incidents, maintenance, subscriptions and RSS. No SMS, ChatOps broadcast to Slack or Teams for subscribers, audit trail or SAML status-page SSO documented; no importer.",
+      "sources": [
+        "https://kener.ing/docs/v4/getting-started/introduction",
+        "https://status.io/pricing/"
+      ]
+    },
+    {
+      "id": "incident-io--openstatus",
+      "from": "incident-io",
+      "to": "openstatus",
+      "fit": "partial",
+      "migrationNotes": "Overlaps the incident response and status page parts: severity, commander and timeline in the dashboard or Slack, linked status reports and unlimited subscribers. incident.io on-call, workflows, post-mortem tooling and AI investigation are not replaced, and the Slack agent needs your own Slack app when self-hosted.",
+      "sources": [
+        "https://www.openstatus.dev/docs/reference/status-page",
+        "https://www.openstatus.dev/docs/guides/self-hosting-openstatus",
+        "https://incident.io/pricing"
+      ]
+    },
+    {
+      "id": "sorry--openstatus",
+      "from": "sorry",
+      "to": "openstatus",
+      "fit": "partial",
+      "migrationNotes": "Public and private-style status pages with components, incidents, maintenance, subscribers and API. Sorry change log and general notices, status page collections and component subscriptions with automatic login are not documented in the open code; no import, subscribers re-subscribe.",
+      "sources": [
+        "https://www.openstatus.dev/docs/reference/status-page",
+        "https://www.sorryapp.com/pricing/"
+      ]
+    },
+    {
+      "id": "sorry--kener",
+      "from": "sorry",
+      "to": "kener",
+      "fit": "partial",
+      "migrationNotes": "Status page with incidents, maintenances, subscriptions and RSS. No changelog or notices feature, multiple-page collections or SAML team SSO is documented; no importer.",
+      "sources": [
+        "https://kener.ing/docs/v4/getting-started/introduction",
+        "https://www.sorryapp.com/pricing/"
+      ]
+    },
+    {
+      "id": "hyperping--openstatus",
+      "from": "hyperping",
+      "to": "openstatus",
+      "fit": "partial",
+      "migrationNotes": "Same bundle of uptime monitoring, status pages with subscribers and incident management with multi-region checks only via your own probes when self-hosted; Hyperping server monitoring agents, logs and browser checks are not replaced. No importer.",
+      "sources": [
+        "https://www.openstatus.dev/docs/reference/status-page",
+        "https://www.openstatus.dev/docs/guides/self-hosting-openstatus",
+        "https://hyperping.com/pricing"
+      ]
+    },
+    {
+      "id": "hyperping--uptime-kuma",
+      "from": "hyperping",
+      "to": "uptime-kuma",
+      "fit": "partial",
+      "migrationNotes": "Replaces HTTP, TCP, DNS and push checks with status pages and notifications. No SMS subscribers or email access codes, no multi-region checks and no on-call policies; no importer.",
+      "sources": [
+        "https://github.com/louislam/uptime-kuma#-features",
+        "https://hyperping.com/pricing"
+      ]
+    },
+    {
+      "id": "hyperping--gatus",
+      "from": "hyperping",
+      "to": "gatus",
+      "fit": "partial",
+      "migrationNotes": "Condition-based endpoint checks, alerting and a status page with announcements. No subscribers, on-call or browser checks; YAML-only configuration.",
+      "sources": [
+        "https://github.com/TwiN/gatus/blob/b701b88ba6736584d78221e7e851daf1a1db78b0/README.md",
+        "https://hyperping.com/pricing"
+      ]
+    },
+    {
+      "id": "hyperping--upptime",
+      "from": "hyperping",
+      "to": "upptime",
+      "fit": "partial",
+      "migrationNotes": "Uptime checks every 5 minutes on GitHub Actions with incidents as GitHub issues and a Pages status site. Slower checks, no visitor subscriptions or on-call; depends on a GitHub repository and Actions minutes.",
+      "sources": [
+        "https://upptime.js.org/docs",
+        "https://hyperping.com/pricing"
+      ]
+    }
+  ]
+}

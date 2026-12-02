@@ -1,0 +1,125 @@
+{
+  "id": "better-stack",
+  "checkedAt": "2026-12-02",
+  "organization": {
+    "name": "Better Stack, Inc.",
+    "kind": "business",
+    "foundedYear": 2021,
+    "ageBasis": "company-founded",
+    "ownership": "private",
+    "parent": null,
+    "stockSymbols": [],
+    "funding": "funded",
+    "investors": [
+      {
+        "name": "Creandum",
+        "source": "https://blog.creandum.com/the-secret-weapon-to-higher-quality-software-creandum-better-stack-f5814c043e45"
+      }
+    ],
+    "notes": "Most sources date the company to 2021. A Series A of about USD 18.6 million (reported figures vary) led by Creandum was announced in July 2022 and a further USD 10 million in January 2024, when the company said it had become profitable. Only the lead investor named in its own announcement is recorded; other participants are not listed.",
+    "sources": [
+      "https://techcrunch.com/2022/07/21/observability-startup-better-stack-lands-18-86m-in-new-cash",
+      "https://techcrunch.com/2024/01/25/observability-platform-better-stack-secures-10m-cash-infusion/",
+      "https://blog.creandum.com/the-secret-weapon-to-higher-quality-software-creandum-better-stack-f5814c043e45"
+    ]
+  },
+  "pricingTiers": [
+    {
+      "role": "entry",
+      "name": "Free tier",
+      "status": "free",
+      "monthlyPrice": 0,
+      "annualPrice": null,
+      "oneTimePrice": null,
+      "currency": "USD",
+      "unit": "account",
+      "minimumQuantity": null,
+      "scope": "vendor commercial cloud",
+      "notes": "Free for personal use: 10 monitors and heartbeats and 1 status page included.",
+      "sources": [
+        "https://betterstack.com/pricing"
+      ]
+    },
+    {
+      "role": "popular",
+      "name": "Additional status page",
+      "status": "published",
+      "monthlyPrice": 15,
+      "annualPrice": 144,
+      "oneTimePrice": null,
+      "currency": "USD",
+      "unit": "account",
+      "minimumQuantity": null,
+      "scope": "vendor commercial cloud",
+      "notes": "USD 15 a month, or USD 12 a month billed annually (USD 144), per additional public status page; 1,000 subscribers included, extra 1,000 USD 40 a month. Custom CSS, white label, password, IP allowlist, SSO and email domain are per-page add-ons.",
+      "sources": [
+        "https://betterstack.com/pricing"
+      ]
+    },
+    {
+      "role": "business",
+      "name": "Responder licence",
+      "status": "published",
+      "monthlyPrice": 34,
+      "annualPrice": 348,
+      "oneTimePrice": null,
+      "currency": "USD",
+      "unit": "seat",
+      "minimumQuantity": null,
+      "scope": "vendor commercial cloud",
+      "notes": "USD 34 per licence a month, or USD 29 billed annually (USD 348): incident management, on-call, monitoring and status pages with unlimited phone and SMS alerts.",
+      "sources": [
+        "https://betterstack.com/pricing"
+      ]
+    },
+    {
+      "role": "enterprise",
+      "name": "Enterprise",
+      "status": "quote",
+      "monthlyPrice": null,
+      "annualPrice": null,
+      "oneTimePrice": null,
+      "currency": "USD",
+      "unit": "organization",
+      "minimumQuantity": null,
+      "scope": "vendor commercial cloud",
+      "notes": "Enterprise section lists premium support, reporting and security options; no single price published.",
+      "sources": [
+        "https://betterstack.com/pricing"
+      ]
+    }
+  ],
+  "moats": [
+    {
+      "claim": "Status pages sit inside a broader observability and on-call platform with phone alerting, so teams that consolidate buy the platform, not the page.",
+      "basis": "assessment",
+      "sources": [
+        "https://betterstack.com/pricing"
+      ]
+    }
+  ],
+  "productReasons": [
+    {
+      "claim": "Status page integrated with monitoring and incident management: incidents can post automatically.",
+      "basis": "assessment",
+      "sources": [
+        "https://betterstack.com/pricing"
+      ]
+    },
+    {
+      "claim": "Subscribers, custom sub-domain, Terraform provider and embeddable charts and badges on the page.",
+      "basis": "assessment",
+      "sources": [
+        "https://betterstack.com/pricing"
+      ]
+    },
+    {
+      "claim": "Per-page add-ons keep entry cost low: white label, password, IP allowlist and SSO each billed per page.",
+      "basis": "assessment",
+      "sources": [
+        "https://betterstack.com/pricing"
+      ]
+    }
+  ],
+  "alternativeDetails": null
+}

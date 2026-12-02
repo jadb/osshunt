@@ -1,0 +1,246 @@
+{
+  "id": "openstatus",
+  "checkedAt": "2026-12-02",
+  "organization": {
+    "name": "OpenStatus (Thibault Le Ouay Ducasse and Maximilian Kaske)",
+    "kind": "business",
+    "foundedYear": 2023,
+    "ageBasis": "project-started",
+    "ownership": "private",
+    "parent": null,
+    "stockSymbols": [],
+    "funding": "bootstrapped",
+    "investors": [],
+    "notes": "About page: two-person team that met on Twitter in 2023, profitable and self-funded with no venture capital. Repository created 2023-06-19.",
+    "sources": [
+      "https://www.openstatus.dev/about",
+      "https://github.com/openstatusHQ/openstatus"
+    ]
+  },
+  "pricingTiers": [
+    {
+      "role": "entry",
+      "name": "Self-hosted (AGPL-3.0)",
+      "status": "free",
+      "monthlyPrice": 0,
+      "annualPrice": null,
+      "oneTimePrice": null,
+      "currency": "USD",
+      "unit": "site",
+      "minimumQuantity": null,
+      "scope": "free self-hosted",
+      "notes": "Zero license cost; operator runs probes, LibSQL, Tinybird and email.",
+      "sources": [
+        "https://github.com/openstatusHQ/openstatus/blob/bfe7313bc51577a34473d1a05203303f69f5efdd/LICENSE"
+      ]
+    },
+    {
+      "role": "popular",
+      "name": "Starter",
+      "status": "published",
+      "monthlyPrice": 30,
+      "annualPrice": 300,
+      "oneTimePrice": null,
+      "currency": "USD",
+      "unit": "account",
+      "minimumQuantity": null,
+      "scope": "vendor commercial cloud",
+      "notes": "USD 30 a month or USD 25 a month billed yearly (USD 300): 20 monitors, 1 status page, custom domain, subscribers. Free Hobby plan: 1 monitor, 1 status page with 3 components. EUR also supported.",
+      "sources": [
+        "https://www.openstatus.dev/pricing"
+      ]
+    },
+    {
+      "role": "business",
+      "name": "Pro",
+      "status": "published",
+      "monthlyPrice": 100,
+      "annualPrice": 1000,
+      "oneTimePrice": null,
+      "currency": "USD",
+      "unit": "account",
+      "minimumQuantity": null,
+      "scope": "vendor commercial cloud",
+      "notes": "USD 100 a month or USD 1,000 a year: 50 monitors, 5 status pages, 30-second checks, 12 months retention.",
+      "sources": [
+        "https://www.openstatus.dev/pricing"
+      ]
+    },
+    {
+      "role": "enterprise",
+      "name": "Scale",
+      "status": "published",
+      "monthlyPrice": 500,
+      "annualPrice": 5000,
+      "oneTimePrice": null,
+      "currency": "USD",
+      "unit": "account",
+      "minimumQuantity": null,
+      "scope": "vendor commercial cloud",
+      "notes": "USD 500 a month or USD 5,000 a year: 10 status pages, 500 components, audit log, white label included. Custom Enterprise plan on request.",
+      "sources": [
+        "https://www.openstatus.dev/pricing"
+      ]
+    }
+  ],
+  "moats": [
+    {
+      "claim": "Combines open-source status pages, monitoring and incident response with infrastructure-as-code and an MCP server, in one AGPL codebase.",
+      "basis": "assessment",
+      "sources": [
+        "https://github.com/openstatusHQ/openstatus"
+      ]
+    }
+  ],
+  "productReasons": [
+    {
+      "claim": "Status pages with custom domains, password protection, maintenance windows and subscribers by email and RSS.",
+      "basis": "assessment",
+      "sources": [
+        "https://www.openstatus.dev/docs/reference/status-page"
+      ]
+    },
+    {
+      "claim": "Monitoring from 28 hosted regions or private-location probes in self-hosted setups.",
+      "basis": "assessment",
+      "sources": [
+        "https://www.openstatus.dev/docs/guides/self-hosting-openstatus"
+      ]
+    },
+    {
+      "claim": "Terraform provider, CLI and MCP server over the same API.",
+      "basis": "assessment",
+      "sources": [
+        "https://github.com/openstatusHQ/openstatus#tooling"
+      ]
+    }
+  ],
+  "alternativeDetails": {
+    "sponsorship": {
+      "status": "business-fallback",
+      "organizations": [
+        {
+          "name": "OpenStatus",
+          "url": "https://www.openstatus.dev",
+          "relationship": "business-steward",
+          "source": "https://www.openstatus.dev/about"
+        }
+      ],
+      "notes": "Maintained by the company that sells the hosted service; README shows the Vercel Open Source Program badge, which is not recorded as a cash sponsorship.",
+      "sources": [
+        "https://www.openstatus.dev/about",
+        "https://github.com/openstatusHQ/openstatus/blob/bfe7313bc51577a34473d1a05203303f69f5efdd/README.md"
+      ]
+    },
+    "selfHosting": {
+      "mode": "server",
+      "requirements": [
+        {
+          "component": "Docker and Docker Compose",
+          "necessity": "required",
+          "group": null,
+          "condition": "Runtime",
+          "notes": "Compose runs dashboard, server, workflows, status-page and LibSQL.",
+          "sources": [
+            "https://www.openstatus.dev/docs/guides/self-hosting-openstatus"
+          ]
+        },
+        {
+          "component": "LibSQL (Turso)",
+          "necessity": "required",
+          "group": null,
+          "condition": "Database",
+          "notes": "Bundled container or external.",
+          "sources": [
+            "https://www.openstatus.dev/docs/guides/self-hosting-openstatus"
+          ]
+        },
+        {
+          "component": "Tinybird (local container or cloud)",
+          "necessity": "required",
+          "group": null,
+          "condition": "Check results and charts",
+          "notes": "Analytics store.",
+          "sources": [
+            "https://www.openstatus.dev/docs/guides/self-hosting-openstatus"
+          ]
+        },
+        {
+          "component": "Resend account",
+          "necessity": "required",
+          "group": null,
+          "condition": "Magic-link and email alerts",
+          "notes": "Sender address is compiled into templates.",
+          "sources": [
+            "https://www.openstatus.dev/docs/guides/self-hosting-openstatus"
+          ]
+        },
+        {
+          "component": "Private-location probe",
+          "necessity": "required",
+          "group": null,
+          "condition": "Any monitoring check",
+          "notes": "Self-hosted instance ships no public probes.",
+          "sources": [
+            "https://www.openstatus.dev/docs/guides/self-hosting-openstatus"
+          ]
+        },
+        {
+          "component": "Cron scheduler",
+          "necessity": "required",
+          "group": null,
+          "condition": "Private-location health job",
+          "notes": "System cron or Helm CronJob.",
+          "sources": [
+            "https://www.openstatus.dev/docs/guides/self-hosting-openstatus"
+          ]
+        },
+        {
+          "component": "Upstash Redis, Unkey, Stripe, Slack app",
+          "necessity": "optional",
+          "group": null,
+          "condition": "Optional integrations",
+          "notes": "Not bundled.",
+          "sources": [
+            "https://www.openstatus.dev/docs/guides/self-hosting-openstatus"
+          ]
+        }
+      ],
+      "resources": {
+        "cpu": null,
+        "memory": null,
+        "storage": null,
+        "os": null,
+        "notes": "No hardware minimum found.",
+        "sources": [
+          "https://www.openstatus.dev/docs/guides/self-hosting-openstatus",
+          "https://www.openstatus.dev/docs/guides/self-host-status-page-only"
+        ]
+      },
+      "notes": "Docker Compose route; Helm chart for Kubernetes; a lighter status-page-only setup runs four services. Not executed.",
+      "sources": [
+        "https://www.openstatus.dev/docs/guides/self-hosting-openstatus",
+        "https://www.openstatus.dev/docs/guides/self-host-status-page-only"
+      ]
+    },
+    "oneClickInstall": {
+      "status": "offered",
+      "options": [
+        {
+          "name": "docker compose up -d (README quick start)",
+          "url": "https://github.com/openstatusHQ/openstatus#getting-started",
+          "kind": "one-command",
+          "officialStatus": "first-party",
+          "notes": "Copy .env.docker.example then run compose; pre-built images on ghcr.io.",
+          "sources": [
+            "https://github.com/openstatusHQ/openstatus#getting-started"
+          ]
+        }
+      ],
+      "notes": "No browser one-click found.",
+      "sources": [
+        "https://www.openstatus.dev/docs/guides/self-hosting-openstatus"
+      ]
+    }
+  }
+}

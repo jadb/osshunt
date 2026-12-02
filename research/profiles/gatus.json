@@ -1,0 +1,186 @@
+{
+  "id": "gatus",
+  "checkedAt": "2026-12-02",
+  "organization": {
+    "name": "TwiN (Gatus)",
+    "kind": "individual",
+    "foundedYear": 2019,
+    "ageBasis": "project-started",
+    "ownership": "individual",
+    "parent": null,
+    "stockSymbols": [],
+    "funding": "not-applicable",
+    "investors": [],
+    "notes": "Created 2019-09-04 under the TwiN GitHub user; README asks for GitHub sponsorship of the maintainer and points to a managed gatus.io. Operator of gatus.io not established.",
+    "sources": [
+      "https://github.com/TwiN/gatus/blob/b701b88ba6736584d78221e7e851daf1a1db78b0/LICENSE",
+      "https://github.com/TwiN/gatus"
+    ]
+  },
+  "pricingTiers": [
+    {
+      "role": "entry",
+      "name": "Self-hosted (Apache-2.0)",
+      "status": "free",
+      "monthlyPrice": 0,
+      "annualPrice": null,
+      "oneTimePrice": null,
+      "currency": "USD",
+      "unit": "site",
+      "minimumQuantity": null,
+      "scope": "free self-hosted",
+      "notes": "Zero license cost; operator pays for hosting.",
+      "sources": [
+        "https://github.com/TwiN/gatus/blob/b701b88ba6736584d78221e7e851daf1a1db78b0/LICENSE"
+      ]
+    },
+    {
+      "role": "popular",
+      "name": "Managed gatus.io",
+      "status": "unknown",
+      "monthlyPrice": null,
+      "annualPrice": null,
+      "oneTimePrice": null,
+      "currency": "USD",
+      "unit": "organization",
+      "minimumQuantity": null,
+      "scope": "vendor commercial cloud",
+      "notes": "README points to a managed solution at gatus.io; its pricing page is JavaScript-rendered and was not read (a 7-day trial is mentioned in the page markup).",
+      "sources": [
+        "https://gatus.io/pricing"
+      ]
+    },
+    {
+      "role": "business",
+      "name": null,
+      "status": "not-offered",
+      "monthlyPrice": null,
+      "annualPrice": null,
+      "oneTimePrice": null,
+      "currency": "USD",
+      "unit": "organization",
+      "minimumQuantity": null,
+      "scope": "none identified",
+      "notes": "No paid edition identified.",
+      "sources": [
+        "https://gatus.io"
+      ]
+    },
+    {
+      "role": "enterprise",
+      "name": null,
+      "status": "not-offered",
+      "monthlyPrice": null,
+      "annualPrice": null,
+      "oneTimePrice": null,
+      "currency": "USD",
+      "unit": "organization",
+      "minimumQuantity": null,
+      "scope": "none identified",
+      "notes": "No enterprise edition identified.",
+      "sources": [
+        "https://gatus.io"
+      ]
+    }
+  ],
+  "moats": [
+    {
+      "claim": "Large user base (13,000 stars) and Kubernetes-friendly configuration-as-code with many alert providers.",
+      "basis": "assessment",
+      "sources": [
+        "https://github.com/TwiN/gatus"
+      ]
+    }
+  ],
+  "productReasons": [
+    {
+      "claim": "Condition-based health checks (status, latency, certificate expiry, body) over HTTP, TCP, ICMP and DNS.",
+      "basis": "assessment",
+      "sources": [
+        "https://github.com/TwiN/gatus/blob/b701b88ba6736584d78221e7e851daf1a1db78b0/README.md"
+      ]
+    },
+    {
+      "claim": "Alert providers for dozens of services including incident.io, PagerDuty and Slack.",
+      "basis": "assessment",
+      "sources": [
+        "https://github.com/TwiN/gatus/blob/b701b88ba6736584d78221e7e851daf1a1db78b0/README.md"
+      ]
+    },
+    {
+      "claim": "Announcements section for system-wide incident messages on the status page.",
+      "basis": "assessment",
+      "sources": [
+        "https://github.com/TwiN/gatus/blob/b701b88ba6736584d78221e7e851daf1a1db78b0/README.md"
+      ]
+    }
+  ],
+  "alternativeDetails": {
+    "sponsorship": {
+      "status": "none-found",
+      "organizations": [],
+      "notes": "Maintainer solicits GitHub sponsors; no corporate sponsor identified.",
+      "sources": [
+        "https://github.com/TwiN/gatus/blob/b701b88ba6736584d78221e7e851daf1a1db78b0/README.md"
+      ]
+    },
+    "selfHosting": {
+      "mode": "server",
+      "requirements": [
+        {
+          "component": "Docker image ghcr.io/twin/gatus or Go binary",
+          "necessity": "one-of",
+          "group": "runtime",
+          "condition": "Runtime",
+          "notes": "Single static binary or container.",
+          "sources": [
+            "https://github.com/TwiN/gatus/blob/b701b88ba6736584d78221e7e851daf1a1db78b0/README.md"
+          ]
+        },
+        {
+          "component": "Storage backend (memory, SQLite or PostgreSQL)",
+          "necessity": "optional",
+          "group": null,
+          "condition": "Persistence",
+          "notes": "Memory storage loses history on restart; SQLite and PostgreSQL available.",
+          "sources": [
+            "https://github.com/TwiN/gatus/blob/b701b88ba6736584d78221e7e851daf1a1db78b0/README.md"
+          ]
+        }
+      ],
+      "resources": {
+        "cpu": null,
+        "memory": null,
+        "storage": null,
+        "os": null,
+        "notes": "No hardware minimum found.",
+        "sources": [
+          "https://github.com/TwiN/gatus/blob/b701b88ba6736584d78221e7e851daf1a1db78b0/README.md"
+        ]
+      },
+      "notes": "Configuration is YAML. Not executed.",
+      "sources": [
+        "https://github.com/TwiN/gatus/blob/b701b88ba6736584d78221e7e851daf1a1db78b0/README.md"
+      ]
+    },
+    "oneClickInstall": {
+      "status": "offered",
+      "options": [
+        {
+          "name": "docker run ghcr.io/twin/gatus:stable",
+          "url": "https://github.com/TwiN/gatus#usage",
+          "kind": "one-command",
+          "officialStatus": "first-party",
+          "notes": "Quick-start command in the README.",
+          "sources": [
+            "https://github.com/TwiN/gatus#usage"
+          ]
+        }
+      ],
+      "notes": "No browser one-click found.",
+      "sources": [
+        "https://github.com/TwiN/gatus/blob/b701b88ba6736584d78221e7e851daf1a1db78b0/README.md"
+      ]
+    }
+  }
+}

@@ -1,0 +1,175 @@
+{
+  "id": "vigil",
+  "checkedAt": "2026-12-02",
+  "organization": {
+    "name": "Valerian Saliou (Vigil)",
+    "kind": "individual",
+    "foundedYear": 2018,
+    "ageBasis": "project-started",
+    "ownership": "individual",
+    "parent": null,
+    "stockSymbols": [],
+    "funding": "not-applicable",
+    "investors": [],
+    "notes": "Repository created 2018-01-10 under the author's account; README says crafted in Budapest, used by Crisp, and offers Crisp Status as a hosted port. Funding not applicable to the project.",
+    "sources": [
+      "https://github.com/valeriansaliou/vigil/blob/ff91dcf158da72546d74947bfeb50c77489d7f2f/LICENSE",
+      "https://github.com/valeriansaliou/vigil"
+    ]
+  },
+  "pricingTiers": [
+    {
+      "role": "entry",
+      "name": "Self-hosted (MPL-2.0)",
+      "status": "free",
+      "monthlyPrice": 0,
+      "annualPrice": null,
+      "oneTimePrice": null,
+      "currency": "USD",
+      "unit": "site",
+      "minimumQuantity": null,
+      "scope": "free self-hosted",
+      "notes": "Zero license cost; operator pays for hosting.",
+      "sources": [
+        "https://github.com/valeriansaliou/vigil/blob/ff91dcf158da72546d74947bfeb50c77489d7f2f/LICENSE"
+      ]
+    },
+    {
+      "role": "popular",
+      "name": null,
+      "status": "not-offered",
+      "monthlyPrice": null,
+      "annualPrice": null,
+      "oneTimePrice": null,
+      "currency": "USD",
+      "unit": "organization",
+      "minimumQuantity": null,
+      "scope": "none identified",
+      "notes": "No paid edition identified.",
+      "sources": [
+        "https://github.com/valeriansaliou/vigil"
+      ]
+    },
+    {
+      "role": "business",
+      "name": null,
+      "status": "not-offered",
+      "monthlyPrice": null,
+      "annualPrice": null,
+      "oneTimePrice": null,
+      "currency": "USD",
+      "unit": "organization",
+      "minimumQuantity": null,
+      "scope": "none identified",
+      "notes": "No paid edition identified.",
+      "sources": [
+        "https://github.com/valeriansaliou/vigil"
+      ]
+    },
+    {
+      "role": "enterprise",
+      "name": null,
+      "status": "not-offered",
+      "monthlyPrice": null,
+      "annualPrice": null,
+      "oneTimePrice": null,
+      "currency": "USD",
+      "unit": "organization",
+      "minimumQuantity": null,
+      "scope": "none identified",
+      "notes": "No paid support or enterprise edition identified.",
+      "sources": [
+        "https://github.com/valeriansaliou/vigil"
+      ]
+    }
+  ],
+  "moats": [
+    {
+      "claim": "Lightweight Rust binary used in production by Crisp for its own status page.",
+      "basis": "assessment",
+      "sources": [
+        "https://github.com/valeriansaliou/vigil"
+      ]
+    }
+  ],
+  "productReasons": [
+    {
+      "claim": "Probes HTTP, TCP, SSH and ICMP targets and accepts reports from application and local daemons.",
+      "basis": "assessment",
+      "sources": [
+        "https://github.com/valeriansaliou/vigil/blob/ff91dcf158da72546d74947bfeb50c77489d7f2f/README.md"
+      ]
+    },
+    {
+      "claim": "Notifies by Slack, email, SMS, Telegram, Matrix, webhook and more.",
+      "basis": "assessment",
+      "sources": [
+        "https://github.com/valeriansaliou/vigil/blob/ff91dcf158da72546d74947bfeb50c77489d7f2f/README.md"
+      ]
+    },
+    {
+      "claim": "Public status page on your own domain with announcements.",
+      "basis": "assessment",
+      "sources": [
+        "https://github.com/valeriansaliou/vigil/blob/ff91dcf158da72546d74947bfeb50c77489d7f2f/README.md"
+      ]
+    }
+  ],
+  "alternativeDetails": {
+    "sponsorship": {
+      "status": "none-found",
+      "organizations": [],
+      "notes": "Author-maintained; Crisp is a user and offers a separate hosted port, not a sponsor listing.",
+      "sources": [
+        "https://github.com/valeriansaliou/vigil/blob/ff91dcf158da72546d74947bfeb50c77489d7f2f/README.md"
+      ]
+    },
+    "selfHosting": {
+      "mode": "server",
+      "requirements": [
+        {
+          "component": "Docker image or Rust build",
+          "necessity": "one-of",
+          "group": "runtime",
+          "condition": "Runtime",
+          "notes": "Installation section covers both.",
+          "sources": [
+            "https://github.com/valeriansaliou/vigil/blob/ff91dcf158da72546d74947bfeb50c77489d7f2f/README.md"
+          ]
+        },
+        {
+          "component": "Configuration file (config.cfg)",
+          "necessity": "required",
+          "group": null,
+          "condition": "Configuration",
+          "notes": "Services and notifiers defined in file.",
+          "sources": [
+            "https://github.com/valeriansaliou/vigil/blob/ff91dcf158da72546d74947bfeb50c77489d7f2f/README.md"
+          ]
+        }
+      ],
+      "resources": {
+        "cpu": null,
+        "memory": null,
+        "storage": null,
+        "os": null,
+        "notes": "No hardware minimum found.",
+        "sources": [
+          "https://github.com/valeriansaliou/vigil/blob/ff91dcf158da72546d74947bfeb50c77489d7f2f/README.md"
+        ]
+      },
+      "notes": "Not executed.",
+      "sources": [
+        "https://github.com/valeriansaliou/vigil/blob/ff91dcf158da72546d74947bfeb50c77489d7f2f/README.md"
+      ]
+    },
+    "oneClickInstall": {
+      "status": "none-found",
+      "options": [],
+      "notes": "Docker installation documented; verified one-command option not recorded.",
+      "sources": [
+        "https://github.com/valeriansaliou/vigil/blob/ff91dcf158da72546d74947bfeb50c77489d7f2f/README.md"
+      ]
+    }
+  }
+}

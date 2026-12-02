@@ -26,5 +26,5 @@ Completed additions from the original next-24 research list. Global reach positi
 | 42 | [Business email hosting](categories/email-hosting.md) | Fastmail Business, Google Workspace, Microsoft 365, Zoho Mail | mailcow: dockerized **A** · Stalwart Community **C** |
 | 44 | [VPN and private network access](categories/vpn-access.md) | Cloudflare Access, Tailscale | Headscale **A** · NetBird Community Edition **B** |
 | 45 | [IT asset management](categories/it-assets.md) | Freshservice IT Asset Management, Lansweeper | Snipe-IT **A** · GLPI **C** |
-| 49 | [API clients and testing](categories/api-testing.md) | Insomnia paid plans, Postman | Hoppscotch Community Edition **B** · Bruno **C** |
-| 50 | [Search infrastructure](categories/search-infrastructure.md) | Algolia, Elastic Cloud | OpenSearch **A** · Typesense **C** |
+| 50 | [API clients and testing](categories/api-testing.md) | Insomnia paid plans, Postman | Hoppscotch Community Edition **B** · Bruno **C** |
+| 51 | [Search infrastructure](categories/search-infrastructure.md) | Algolia, Elastic Cloud | OpenSearch **A** · Typesense **C** |
