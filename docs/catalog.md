@@ -51,7 +51,8 @@ Checked 2026-10-21. Audience order is an editorial estimate of potential busines
 | 45 | [IT asset management](categories/it-assets.md) | Freshservice IT Asset Management, Lansweeper | Snipe-IT **A** · GLPI **C** |
 | 46 | [Application hosting and backends](categories/hosting-backend.md) | Firebase, Heroku, Vercel | Coolify **A** · PocketBase **A** · Supabase self-hosted stack **A** · Appwrite **B** · Dokku **C** |
 | 47 | [Status pages and incident communication](categories/status-pages.md) | Better Stack, Hyperping, incident.io, Instatus, Sorry, Status.io, Atlassian Statuspage | cState **A** · Gatus **A** · Kener **A** · OpenStatus **A** · Upptime **A** · Uptime Kuma **A** · Vigil **A** · Cachet **S** |
-| 48 | [Monitoring and observability](categories/monitoring.md) | Datadog, Pingdom, Sentry | GlitchTip **A** · Uptime Kuma **A** · Grafana OSS **C** |
-| 49 | [Internal tools and low-code apps](categories/internal-tools.md) | Retool | Appsmith **C** · Budibase **C** · ToolJet **C** |
-| 50 | [API clients and testing](categories/api-testing.md) | Insomnia paid plans, Postman | Hoppscotch Community Edition **B** · Bruno **C** |
-| 51 | [Search infrastructure](categories/search-infrastructure.md) | Algolia, Elastic Cloud | OpenSearch **A** · Typesense **C** |
+| 48 | [Feature flags and experimentation](categories/feature-management.md) | ConfigCat, DevCycle, Eppo (Datadog Experiments), Harness Feature Management & Experimentation (formerly Split), LaunchDarkly, Optimizely Feature Experimentation, Statsig | Featurevisor **A** · flagd **A** · Flagr **A** · GO Feature Flag **A** · Flagsmith **B** · GrowthBook **C** · PostHog core **C** · Unleash **C** · FeatureHub **S** · Flipt **S** |
+| 49 | [Monitoring and observability](categories/monitoring.md) | Datadog, Pingdom, Sentry | GlitchTip **A** · Uptime Kuma **A** · Grafana OSS **C** |
+| 50 | [Internal tools and low-code apps](categories/internal-tools.md) | Retool | Appsmith **C** · Budibase **C** · ToolJet **C** |
+| 51 | [API clients and testing](categories/api-testing.md) | Insomnia paid plans, Postman | Hoppscotch Community Edition **B** · Bruno **C** |
+| 52 | [Search infrastructure](categories/search-infrastructure.md) | Algolia, Elastic Cloud | OpenSearch **A** · Typesense **C** |

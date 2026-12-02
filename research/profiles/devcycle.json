@@ -1,0 +1,123 @@
+{
+  "id": "devcycle",
+  "checkedAt": "2026-12-02",
+  "organization": {
+    "name": "Taplytics Inc. (dba DevCycle), now Dynatrace",
+    "kind": "business",
+    "foundedYear": null,
+    "ageBasis": "unknown",
+    "ownership": "public-subsidiary",
+    "parent": "Dynatrace, Inc.",
+    "stockSymbols": [
+      "DT"
+    ],
+    "funding": "unknown",
+    "investors": [],
+    "notes": "DevCycle announced on 2026-01-13 that it is now part of Dynatrace following an asset purchase; since 2026-01-13 references to Taplytics Inc. (dba DevCycle) point to the Dynatrace subsidiary providing the services. The posts do not state a founding year; the current DevCycle remains available and its functionality is planned to move into Dynatrace over time. Funding history was not verified.",
+    "sources": [
+      "https://blog.devcycle.com/devcycle-is-now-part-of-dynatrace/",
+      "https://www.dynatrace.com/news/blog/dynatrace-acquires-devcycle-to-strengthen-feature-delivery/",
+      "https://devcycle.com/pricing"
+    ]
+  },
+  "pricingTiers": [
+    {
+      "role": "entry",
+      "name": "Free",
+      "status": "free",
+      "monthlyPrice": 0,
+      "annualPrice": null,
+      "oneTimePrice": null,
+      "currency": "USD",
+      "unit": "organization",
+      "minimumQuantity": null,
+      "scope": "vendor commercial cloud",
+      "notes": "Unlimited seats, 1,000 client-side MAU, 10,000 cloud config requests, 100,000 server config requests, 5,000 events a month.",
+      "sources": [
+        "https://devcycle.com/pricing"
+      ]
+    },
+    {
+      "role": "popular",
+      "name": "Business",
+      "status": "published",
+      "monthlyPrice": 625,
+      "annualPrice": 6000,
+      "oneTimePrice": null,
+      "currency": "USD",
+      "unit": "organization",
+      "minimumQuantity": null,
+      "scope": "vendor commercial cloud",
+      "notes": "USD 500 a month billed annually (USD 6,000 a year) or USD 625 monthly: 100,000 MAU, 1M cloud config requests, 10M server config requests, 500,000 events; audit log, roles and permissions.",
+      "sources": [
+        "https://devcycle.com/pricing"
+      ]
+    },
+    {
+      "role": "business",
+      "name": null,
+      "status": "not-offered",
+      "monthlyPrice": null,
+      "annualPrice": null,
+      "oneTimePrice": null,
+      "currency": "USD",
+      "unit": "organization",
+      "minimumQuantity": null,
+      "scope": "n/a",
+      "notes": "No tier between Business and Enterprise.",
+      "sources": [
+        "https://devcycle.com/pricing"
+      ]
+    },
+    {
+      "role": "enterprise",
+      "name": "Enterprise",
+      "status": "quote",
+      "monthlyPrice": null,
+      "annualPrice": null,
+      "oneTimePrice": null,
+      "currency": "USD",
+      "unit": "organization",
+      "minimumQuantity": null,
+      "scope": "vendor commercial cloud",
+      "notes": "Custom, annual billing: approval workflows, full RBAC, SSO/SAML, SCIM, SLA.",
+      "sources": [
+        "https://devcycle.com/pricing"
+      ]
+    }
+  ],
+  "moats": [
+    {
+      "claim": "OpenFeature-native flags with local bucketing SDKs and a feature importer for LaunchDarkly; moving into the Dynatrace observability platform.",
+      "basis": "assessment",
+      "sources": [
+        "https://devcycle.com/pricing",
+        "https://docs.devcycle.com/integrations/feature-importer"
+      ]
+    }
+  ],
+  "productReasons": [
+    {
+      "claim": "Usage billed by client MAU, config requests and events with published overage rates.",
+      "basis": "assessment",
+      "sources": [
+        "https://devcycle.com/pricing"
+      ]
+    },
+    {
+      "claim": "Local-bucketing server SDKs fetch config from a CDN instead of calling an API per evaluation.",
+      "basis": "assessment",
+      "sources": [
+        "https://devcycle.com/pricing"
+      ]
+    },
+    {
+      "claim": "Importer copies LaunchDarkly environments, features and variables into a DevCycle project.",
+      "basis": "assessment",
+      "sources": [
+        "https://docs.devcycle.com/integrations/feature-importer"
+      ]
+    }
+  ],
+  "alternativeDetails": null
+}

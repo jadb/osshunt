@@ -1,0 +1,189 @@
+{
+  "id": "go-feature-flag",
+  "checkedAt": "2026-12-02",
+  "organization": {
+    "name": "Thomas Poignant (GO Feature Flag)",
+    "kind": "individual",
+    "foundedYear": 2020,
+    "ageBasis": "project-started",
+    "ownership": "individual",
+    "parent": null,
+    "stockSymbols": [],
+    "funding": "not-applicable",
+    "investors": [],
+    "notes": "Repository created 2020-12-11 under the thomaspoignant user account; copyright Thomas Poignant. The README lists GitHub sponsors including Swisscom and Cybozu; no funding or company.",
+    "sources": [
+      "https://github.com/thomaspoignant/go-feature-flag",
+      "https://gofeatureflag.org/"
+    ]
+  },
+  "pricingTiers": [
+    {
+      "role": "entry",
+      "name": "Self-hosted (MIT)",
+      "status": "free",
+      "monthlyPrice": 0,
+      "annualPrice": null,
+      "oneTimePrice": null,
+      "currency": "USD",
+      "unit": "organization",
+      "minimumQuantity": null,
+      "scope": "free self-hosted",
+      "notes": "Zero license cost; operator pays for own infrastructure.",
+      "sources": [
+        "https://github.com/thomaspoignant/go-feature-flag/blob/a5573ce4468075a362505fd21df0c56ec41042ee/LICENSE"
+      ]
+    },
+    {
+      "role": "popular",
+      "name": null,
+      "status": "not-offered",
+      "monthlyPrice": null,
+      "annualPrice": null,
+      "oneTimePrice": null,
+      "currency": "USD",
+      "unit": "organization",
+      "minimumQuantity": null,
+      "scope": "n/a",
+      "notes": "No paid or hosted plan found.",
+      "sources": [
+        "https://github.com/thomaspoignant/go-feature-flag"
+      ]
+    },
+    {
+      "role": "business",
+      "name": null,
+      "status": "not-offered",
+      "monthlyPrice": null,
+      "annualPrice": null,
+      "oneTimePrice": null,
+      "currency": "USD",
+      "unit": "organization",
+      "minimumQuantity": null,
+      "scope": "n/a",
+      "notes": "No paid or hosted plan found.",
+      "sources": [
+        "https://github.com/thomaspoignant/go-feature-flag"
+      ]
+    },
+    {
+      "role": "enterprise",
+      "name": null,
+      "status": "not-offered",
+      "monthlyPrice": null,
+      "annualPrice": null,
+      "oneTimePrice": null,
+      "currency": "USD",
+      "unit": "organization",
+      "minimumQuantity": null,
+      "scope": "n/a",
+      "notes": "No enterprise edition or paid support tier in the README.",
+      "sources": [
+        "https://github.com/thomaspoignant/go-feature-flag"
+      ]
+    }
+  ],
+  "moats": [
+    {
+      "claim": "OpenFeature-native design with no database: flag files in familiar stores plus one relay proxy.",
+      "basis": "assessment",
+      "sources": [
+        "https://gofeatureflag.org/"
+      ]
+    }
+  ],
+  "productReasons": [
+    {
+      "claim": "Flags in a file retrieved from S3, Google Cloud, GitHub or Kubernetes.",
+      "basis": "assessment",
+      "sources": [
+        "https://gofeatureflag.org/"
+      ]
+    },
+    {
+      "claim": "Relay proxy exposes an HTTP evaluation API and OpenFeature providers cover many languages.",
+      "basis": "assessment",
+      "sources": [
+        "https://github.com/thomaspoignant/go-feature-flag"
+      ]
+    },
+    {
+      "claim": "A web editor builds the flag file.",
+      "basis": "assessment",
+      "sources": [
+        "https://github.com/thomaspoignant/go-feature-flag"
+      ]
+    }
+  ],
+  "alternativeDetails": {
+    "sponsorship": {
+      "status": "identified",
+      "organizations": [
+        {
+          "name": "Swisscom",
+          "url": "https://www.swisscom.com",
+          "relationship": "corporate-sponsor",
+          "source": "https://github.com/thomaspoignant/go-feature-flag"
+        },
+        {
+          "name": "Cybozu",
+          "url": "https://www.cybozu.com",
+          "relationship": "corporate-sponsor",
+          "source": "https://github.com/thomaspoignant/go-feature-flag"
+        }
+      ],
+      "notes": "README sponsor list names Swisscom and Cybozu; the logos of production users on the site are not recorded as sponsorship.",
+      "sources": [
+        "https://github.com/thomaspoignant/go-feature-flag",
+        "https://gofeatureflag.org/"
+      ]
+    },
+    "selfHosting": {
+      "mode": "server",
+      "requirements": [
+        {
+          "component": "GO Feature Flag relay proxy",
+          "necessity": "required",
+          "group": null,
+          "condition": "Central evaluation API",
+          "notes": "Self-hosted service; libraries can also evaluate in process.",
+          "sources": [
+            "https://github.com/thomaspoignant/go-feature-flag"
+          ]
+        },
+        {
+          "component": "Flag file source (S3, GCS, GitHub, Kubernetes, HTTP or file)",
+          "necessity": "required",
+          "group": null,
+          "condition": "Flag definitions",
+          "notes": "The site says no database is operated.",
+          "sources": [
+            "https://gofeatureflag.org/"
+          ]
+        }
+      ],
+      "resources": {
+        "cpu": null,
+        "memory": null,
+        "storage": null,
+        "os": null,
+        "notes": "No hardware minimum found.",
+        "sources": [
+          "https://gofeatureflag.org/"
+        ]
+      },
+      "notes": "Relay proxy plus a flag file source; not executed.",
+      "sources": [
+        "https://github.com/thomaspoignant/go-feature-flag"
+      ]
+    },
+    "oneClickInstall": {
+      "status": "none-found",
+      "options": [],
+      "notes": "No one-click or marketplace install verified.",
+      "sources": [
+        "https://github.com/thomaspoignant/go-feature-flag"
+      ]
+    }
+  }
+}

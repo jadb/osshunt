@@ -1,0 +1,193 @@
+{
+  "id": "flipt",
+  "checkedAt": "2026-12-02",
+  "organization": {
+    "name": "Flipt Software, Inc.",
+    "kind": "business",
+    "foundedYear": 2016,
+    "ageBasis": "project-started",
+    "ownership": "private",
+    "parent": null,
+    "stockSymbols": [],
+    "funding": "unknown",
+    "investors": [],
+    "notes": "The LICENSE notice reads Copyright 2025 Flipt Software, Inc.; the repository was created 2016-11-05. Funding and investors were not found in public sources read.",
+    "sources": [
+      "https://github.com/flipt-io/flipt"
+    ]
+  },
+  "pricingTiers": [
+    {
+      "role": "entry",
+      "name": "Open Source (FCL)",
+      "status": "free",
+      "monthlyPrice": 0,
+      "annualPrice": null,
+      "oneTimePrice": null,
+      "currency": "USD",
+      "unit": "organization",
+      "minimumQuantity": null,
+      "scope": "free self-hosted",
+      "notes": "Forever free for internal use; competing use is excluded by the license.",
+      "sources": [
+        "https://www.flipt.io/pricing"
+      ]
+    },
+    {
+      "role": "popular",
+      "name": "Pro",
+      "status": "published",
+      "monthlyPrice": 200,
+      "annualPrice": null,
+      "oneTimePrice": null,
+      "currency": "USD",
+      "unit": "organization",
+      "minimumQuantity": null,
+      "scope": "vendor commercial license",
+      "notes": "USD 200 a month, up to 10 instances, no per-seat fees, 14-day trial, annual toggle saves 20 percent (price not shown), email support within 24 hours.",
+      "sources": [
+        "https://www.flipt.io/pricing"
+      ]
+    },
+    {
+      "role": "business",
+      "name": null,
+      "status": "not-offered",
+      "monthlyPrice": null,
+      "annualPrice": null,
+      "oneTimePrice": null,
+      "currency": "USD",
+      "unit": "organization",
+      "minimumQuantity": null,
+      "scope": "n/a",
+      "notes": "No tier between Pro and Enterprise.",
+      "sources": [
+        "https://www.flipt.io/pricing"
+      ]
+    },
+    {
+      "role": "enterprise",
+      "name": "Enterprise",
+      "status": "quote",
+      "monthlyPrice": null,
+      "annualPrice": null,
+      "oneTimePrice": null,
+      "currency": "USD",
+      "unit": "organization",
+      "minimumQuantity": null,
+      "scope": "vendor commercial license",
+      "notes": "Custom: unlimited instances, distribution rights for customer and air-gapped installs, annual contracts and invoicing.",
+      "sources": [
+        "https://www.flipt.io/pricing"
+      ]
+    }
+  ],
+  "moats": [
+    {
+      "claim": "Git-native flag storage with the flags living in a repository you control, and a source-available license that protects the vendor from resale.",
+      "basis": "assessment",
+      "sources": [
+        "https://github.com/flipt-io/flipt",
+        "https://www.flipt.io/pricing"
+      ]
+    }
+  ],
+  "productReasons": [
+    {
+      "claim": "Boolean and variant flags with segments, ordered rules and rollouts.",
+      "basis": "assessment",
+      "sources": [
+        "https://docs.flipt.io/v2/concepts"
+      ]
+    },
+    {
+      "claim": "Environments and namespaces configured through files.",
+      "basis": "assessment",
+      "sources": [
+        "https://docs.flipt.io/v2/concepts"
+      ]
+    },
+    {
+      "claim": "Flat monthly Pro price with no per-seat fee.",
+      "basis": "assessment",
+      "sources": [
+        "https://www.flipt.io/pricing"
+      ]
+    }
+  ],
+  "alternativeDetails": {
+    "sponsorship": {
+      "status": "business-fallback",
+      "organizations": [
+        {
+          "name": "Flipt",
+          "url": "https://www.flipt.io",
+          "relationship": "business-steward",
+          "source": "https://github.com/flipt-io/flipt"
+        }
+      ],
+      "notes": "Maintained by the company that sells Flipt Pro and Enterprise; the README sponsor section is empty.",
+      "sources": [
+        "https://github.com/flipt-io/flipt"
+      ]
+    },
+    "selfHosting": {
+      "mode": "server",
+      "requirements": [
+        {
+          "component": "Flipt server (binary or Docker image)",
+          "necessity": "required",
+          "group": null,
+          "condition": "Runtime",
+          "notes": "Single server; v2 keeps state in Git or the filesystem.",
+          "sources": [
+            "https://github.com/flipt-io/flipt"
+          ]
+        },
+        {
+          "component": "Git repository or local filesystem",
+          "necessity": "required",
+          "group": null,
+          "condition": "Flag storage",
+          "notes": "Flag configuration is files in a Git-backed store.",
+          "sources": [
+            "https://docs.flipt.io/v2/concepts"
+          ]
+        }
+      ],
+      "resources": {
+        "cpu": null,
+        "memory": null,
+        "storage": null,
+        "os": null,
+        "notes": "No hardware minimum found.",
+        "sources": [
+          "https://github.com/flipt-io/flipt"
+        ]
+      },
+      "notes": "Single binary or container; not executed.",
+      "sources": [
+        "https://github.com/flipt-io/flipt"
+      ]
+    },
+    "oneClickInstall": {
+      "status": "offered",
+      "options": [
+        {
+          "name": "curl -fsSL https://get.flipt.io/v2 | sh",
+          "url": "https://github.com/flipt-io/flipt",
+          "kind": "one-command",
+          "officialStatus": "first-party",
+          "notes": "Install script; a docker run command is also given.",
+          "sources": [
+            "https://github.com/flipt-io/flipt"
+          ]
+        }
+      ],
+      "notes": "No browser one-click found.",
+      "sources": [
+        "https://github.com/flipt-io/flipt"
+      ]
+    }
+  }
+}

@@ -1,0 +1,185 @@
+{
+  "id": "flagr",
+  "checkedAt": "2026-12-02",
+  "organization": {
+    "name": "openflagr community (continuing checkr/flagr)",
+    "kind": "community",
+    "foundedYear": 2017,
+    "ageBasis": "project-started",
+    "ownership": "community",
+    "parent": null,
+    "stockSymbols": [],
+    "funding": "not-applicable",
+    "investors": [],
+    "notes": "Repository created 2017-10-03; the README says openflagr/flagr continues development from the original checkr/flagr. No company or sponsor named.",
+    "sources": [
+      "https://github.com/openflagr/flagr"
+    ]
+  },
+  "pricingTiers": [
+    {
+      "role": "entry",
+      "name": "Self-hosted (Apache-2.0)",
+      "status": "free",
+      "monthlyPrice": 0,
+      "annualPrice": null,
+      "oneTimePrice": null,
+      "currency": "USD",
+      "unit": "organization",
+      "minimumQuantity": null,
+      "scope": "free self-hosted",
+      "notes": "Zero license cost; operator pays for own infrastructure.",
+      "sources": [
+        "https://github.com/openflagr/flagr/blob/5d4ff8bfce5f28fdbbea72fe35f86441a0706791/LICENSE"
+      ]
+    },
+    {
+      "role": "popular",
+      "name": null,
+      "status": "not-offered",
+      "monthlyPrice": null,
+      "annualPrice": null,
+      "oneTimePrice": null,
+      "currency": "USD",
+      "unit": "organization",
+      "minimumQuantity": null,
+      "scope": "n/a",
+      "notes": "No paid or hosted plan; a demo instance only.",
+      "sources": [
+        "https://github.com/openflagr/flagr"
+      ]
+    },
+    {
+      "role": "business",
+      "name": null,
+      "status": "not-offered",
+      "monthlyPrice": null,
+      "annualPrice": null,
+      "oneTimePrice": null,
+      "currency": "USD",
+      "unit": "organization",
+      "minimumQuantity": null,
+      "scope": "n/a",
+      "notes": "No paid or hosted plan.",
+      "sources": [
+        "https://github.com/openflagr/flagr"
+      ]
+    },
+    {
+      "role": "enterprise",
+      "name": null,
+      "status": "not-offered",
+      "monthlyPrice": null,
+      "annualPrice": null,
+      "oneTimePrice": null,
+      "currency": "USD",
+      "unit": "organization",
+      "minimumQuantity": null,
+      "scope": "n/a",
+      "notes": "No enterprise edition.",
+      "sources": [
+        "https://github.com/openflagr/flagr"
+      ]
+    }
+  ],
+  "moats": [
+    {
+      "claim": "Small self-contained Go service with its own UI and evaluation API, easy to run beside existing databases.",
+      "basis": "assessment",
+      "sources": [
+        "https://github.com/openflagr/flagr"
+      ]
+    }
+  ],
+  "productReasons": [
+    {
+      "claim": "Evaluation API returns a variant and optional JSON attachment for an entity and context.",
+      "basis": "assessment",
+      "sources": [
+        "https://github.com/openflagr/flagr"
+      ]
+    },
+    {
+      "claim": "Audience targeting, sticky experiment assignment and dynamic config without redeploying.",
+      "basis": "assessment",
+      "sources": [
+        "https://github.com/openflagr/flagr"
+      ]
+    },
+    {
+      "claim": "Official Docker image and SQLite, MySQL or PostgreSQL storage.",
+      "basis": "assessment",
+      "sources": [
+        "https://github.com/openflagr/flagr"
+      ]
+    }
+  ],
+  "alternativeDetails": {
+    "sponsorship": {
+      "status": "none-found",
+      "organizations": [],
+      "notes": "Community project; no corporate sponsor identified.",
+      "sources": [
+        "https://github.com/openflagr/flagr"
+      ]
+    },
+    "selfHosting": {
+      "mode": "server",
+      "requirements": [
+        {
+          "component": "Flagr server (Docker image or binary)",
+          "necessity": "required",
+          "group": null,
+          "condition": "Runtime",
+          "notes": "Official image on ghcr.io.",
+          "sources": [
+            "https://github.com/openflagr/flagr"
+          ]
+        },
+        {
+          "component": "SQLite, MySQL or PostgreSQL",
+          "necessity": "one-of",
+          "group": "database",
+          "condition": "Storage",
+          "notes": "JSON file (GitOps) mode also documented.",
+          "sources": [
+            "https://github.com/openflagr/flagr"
+          ]
+        }
+      ],
+      "resources": {
+        "cpu": null,
+        "memory": null,
+        "storage": null,
+        "os": null,
+        "notes": "No hardware minimum found.",
+        "sources": [
+          "https://github.com/openflagr/flagr"
+        ]
+      },
+      "notes": "Single container; not executed.",
+      "sources": [
+        "https://github.com/openflagr/flagr"
+      ]
+    },
+    "oneClickInstall": {
+      "status": "offered",
+      "options": [
+        {
+          "name": "docker run ghcr.io/openflagr/flagr",
+          "url": "https://github.com/openflagr/flagr",
+          "kind": "one-command",
+          "officialStatus": "first-party",
+          "notes": "README quick start serves the UI on port 18000.",
+          "sources": [
+            "https://github.com/openflagr/flagr"
+          ]
+        }
+      ],
+      "notes": "No browser one-click found.",
+      "sources": [
+        "https://github.com/openflagr/flagr"
+      ]
+    }
+  }
+}

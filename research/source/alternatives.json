@@ -491,6 +491,74 @@
     ]
   },
   {
+    "id": "configcat--featurevisor",
+    "from": "configcat",
+    "to": "featurevisor",
+    "fit": "different-approach",
+    "migrationNotes": "ConfigCat delivers JSON config from a CDN to SDKs; Featurevisor does the same with datafiles you build from Git and host yourself, removing the dashboard, so non-engineers lose self-service editing and there is no audit log beyond Git. No importer. SDK swap: every application call site moves from the paid SDK to the new SDK or an OpenFeature provider; no data import beyond what is stated.",
+    "sources": [
+      "https://featurevisor.com/docs/",
+      "https://configcat.com/pricing/"
+    ]
+  },
+  {
+    "id": "configcat--flagr",
+    "from": "configcat",
+    "to": "flagr",
+    "fit": "partial",
+    "migrationNotes": "Evaluation API and JSON attachments cover dynamic config and targeting; Flagr has a Vue UI but no documented SSO, permission groups or audit log. No importer. SDK swap: every application call site moves from the paid SDK to the new SDK or an OpenFeature provider; no data import beyond what is stated.",
+    "sources": [
+      "https://github.com/openflagr/flagr",
+      "https://configcat.com/pricing/"
+    ]
+  },
+  {
+    "id": "configcat--flagsmith",
+    "from": "configcat",
+    "to": "flagsmith",
+    "fit": "partial",
+    "migrationNotes": "Flags with targeting, percentage rollouts and remote config; open source has no API limits. ConfigCat flat plan prices have no seat or MAU charge, while Flagsmith paid cloud plans meter requests. No ConfigCat importer. SDK swap: every application call site moves from the paid SDK to the new SDK or an OpenFeature provider; no data import beyond what is stated.",
+    "sources": [
+      "https://docs.flagsmith.com/support/faq/open-source-self-hosted",
+      "https://configcat.com/pricing/"
+    ]
+  },
+  {
+    "id": "configcat--flipt",
+    "from": "configcat",
+    "to": "flipt",
+    "fit": "partial",
+    "migrationNotes": "Flags, segments, rules and percentage rollouts with environments in Git. Source-available license (tier S); no audit log, webhooks or permission groups on the pricing page. No importer. SDK swap: every application call site moves from the paid SDK to the new SDK or an OpenFeature provider; no data import beyond what is stated.",
+    "sources": [
+      "https://docs.flipt.io/v2/concepts",
+      "https://www.flipt.io/pricing",
+      "https://configcat.com/pricing/"
+    ]
+  },
+  {
+    "id": "configcat--go-feature-flag",
+    "from": "configcat",
+    "to": "go-feature-flag",
+    "fit": "partial",
+    "migrationNotes": "File-defined flags served by a relay proxy through OpenFeature SDKs; no dashboard users, audit log or webhooks documented, whereas ConfigCat has permission groups, webhooks and a 7-day to 2-year audit log by plan. No importer. SDK swap: every application call site moves from the paid SDK to the new SDK or an OpenFeature provider; no data import beyond what is stated.",
+    "sources": [
+      "https://gofeatureflag.org/",
+      "https://github.com/thomaspoignant/go-feature-flag",
+      "https://configcat.com/pricing/"
+    ]
+  },
+  {
+    "id": "configcat--unleash",
+    "from": "configcat",
+    "to": "unleash",
+    "fit": "partial",
+    "migrationNotes": "Strategies, variants, environments and SDKs; open source limited to 1 project and 2 environments, versus ConfigCat free at 2 environments and 2 products. No importer. SDK swap: every application call site moves from the paid SDK to the new SDK or an OpenFeature provider; no data import beyond what is stated.",
+    "sources": [
+      "https://docs.getunleash.io/support/oss-comparison",
+      "https://configcat.com/pricing/"
+    ]
+  },
+  {
     "id": "confluence--affine",
     "from": "confluence",
     "to": "affine",
@@ -555,6 +623,63 @@
       "https://github.com/coneshare/coneshare/blob/77487b5f2e21a29f184ab1bad254eac159c096c6/README.md",
       "https://www.coneshare.com/pricing",
       "https://www.datasite.com/en/company/about"
+    ]
+  },
+  {
+    "id": "devcycle--flagd",
+    "from": "devcycle",
+    "to": "flagd",
+    "fit": "different-approach",
+    "migrationNotes": "Both are OpenFeature-aligned: applications written against the OpenFeature API can swap provider. flagd has no UI, management console or persistence layer, so flag authoring, audit trail and experiments must come from files and other tools. SDK swap: every application call site moves from the paid SDK to the new SDK or an OpenFeature provider; no data import beyond what is stated.",
+    "sources": [
+      "https://flagd.dev/concepts/feature-flagging/",
+      "https://flagd.dev/",
+      "https://devcycle.com/pricing"
+    ]
+  },
+  {
+    "id": "devcycle--flagsmith",
+    "from": "devcycle",
+    "to": "flagsmith",
+    "fit": "partial",
+    "migrationNotes": "Flags, remote config, multivariate and A/B tests with open source free of API limits; paid cloud meters requests. DevCycle imports from LaunchDarkly, not to Flagsmith; recreate flags and roles. SAML, RBAC and workflows need the paid images. SDK swap: every application call site moves from the paid SDK to the new SDK or an OpenFeature provider; no data import beyond what is stated.",
+    "sources": [
+      "https://docs.flagsmith.com/support/faq/open-source-self-hosted",
+      "https://docs.flagsmith.com/deployment-self-hosting/enterprise-edition",
+      "https://devcycle.com/pricing"
+    ]
+  },
+  {
+    "id": "devcycle--go-feature-flag",
+    "from": "devcycle",
+    "to": "go-feature-flag",
+    "fit": "partial",
+    "migrationNotes": "OpenFeature-native relay proxy with file-defined flags; no dashboard users, audit log or experiment events documented. No importer. SDK swap: every application call site moves from the paid SDK to the new SDK or an OpenFeature provider; no data import beyond what is stated.",
+    "sources": [
+      "https://gofeatureflag.org/",
+      "https://devcycle.com/pricing"
+    ]
+  },
+  {
+    "id": "devcycle--growthbook",
+    "from": "devcycle",
+    "to": "growthbook",
+    "fit": "partial",
+    "migrationNotes": "Flags with experiments and warehouse analysis; DevCycle bills client MAU and requests while GrowthBook self-host is seat-licensed for paid features. No importer from DevCycle. SDK swap: every application call site moves from the paid SDK to the new SDK or an OpenFeature provider; no data import beyond what is stated.",
+    "sources": [
+      "https://www.growthbook.io/pricing",
+      "https://devcycle.com/pricing"
+    ]
+  },
+  {
+    "id": "devcycle--unleash",
+    "from": "devcycle",
+    "to": "unleash",
+    "fit": "partial",
+    "migrationNotes": "Strategies, variants and 25+ SDKs; open source limited to 1 project and 2 environments with no change requests or SSO. DevCycle is OpenFeature-native; Unleash needs its own SDK or provider. No importer. SDK swap: every application call site moves from the paid SDK to the new SDK or an OpenFeature provider; no data import beyond what is stated.",
+    "sources": [
+      "https://docs.getunleash.io/support/oss-comparison",
+      "https://devcycle.com/pricing"
     ]
   },
   {
@@ -741,6 +866,29 @@
       "https://www.elastic.co/pricing/"
     ],
     "from": "elastic-cloud"
+  },
+  {
+    "id": "eppo--growthbook",
+    "from": "eppo",
+    "to": "growthbook",
+    "fit": "partial",
+    "migrationNotes": "Warehouse-native experimentation plus flags is the closest overlap with Eppo; GrowthBook open source runs it self-hosted, while holdouts, bandits and approvals need a paid license. No Eppo importer. SDK swap: every application call site moves from the paid SDK to the new SDK or an OpenFeature provider; no data import beyond what is stated.",
+    "sources": [
+      "https://www.growthbook.io/pricing",
+      "https://www.geteppo.com"
+    ]
+  },
+  {
+    "id": "eppo--posthog",
+    "from": "eppo",
+    "to": "posthog",
+    "fit": "partial",
+    "migrationNotes": "Experiments and flags with product analytics; PostHog runs on its own event store rather than your warehouse, and self-hosting is free-plan features only and unsupported. No importer. SDK swap: every application call site moves from the paid SDK to the new SDK or an OpenFeature provider; no data import beyond what is stated.",
+    "sources": [
+      "https://posthog.com/docs/self-host",
+      "https://posthog.com/pricing",
+      "https://www.geteppo.com"
+    ]
   },
   {
     "id": "expensify--frappe-hr",
@@ -1077,6 +1225,54 @@
     ]
   },
   {
+    "id": "harness-fme--flagsmith",
+    "from": "harness-fme",
+    "to": "flagsmith",
+    "fit": "partial",
+    "migrationNotes": "Flags, remote config, multivariate and A/B testing in the open-source core; RBAC, SAML/SSO, LDAP and change workflows need the paid images. Only a LaunchDarkly importer is documented, so recreate flags and segments. SDK swap: every application call site moves from the paid SDK to the new SDK or an OpenFeature provider; no data import beyond what is stated.",
+    "sources": [
+      "https://docs.flagsmith.com/support/faq/open-source-self-hosted",
+      "https://docs.flagsmith.com/deployment-self-hosting/enterprise-edition",
+      "https://www.harness.io/pricing"
+    ]
+  },
+  {
+    "id": "harness-fme--growthbook",
+    "from": "harness-fme",
+    "to": "growthbook",
+    "fit": "partial",
+    "migrationNotes": "Both pair flags with experimentation; GrowthBook runs experiment analysis against your own warehouse, FME bills units for warehouse-native experiments. GrowthBook has a LaunchDarkly importer but none for Split or Harness FME, so recreate flags and attributes. Approvals, scheduling and custom environments need a paid GrowthBook license. SDK swap: every application call site moves from the paid SDK to the new SDK or an OpenFeature provider; no data import beyond what is stated.",
+    "sources": [
+      "https://www.growthbook.io/pricing",
+      "https://www.harness.io/pricing",
+      "https://docs.growthbook.io/guide/importing"
+    ]
+  },
+  {
+    "id": "harness-fme--posthog",
+    "from": "harness-fme",
+    "to": "posthog",
+    "fit": "partial",
+    "migrationNotes": "Flags and experiments with product analytics in one open-source codebase; self-hosting limited to the free-plan features and officially unsupported. No importer; unit-based FME pricing does not map to PostHog request billing. SDK swap: every application call site moves from the paid SDK to the new SDK or an OpenFeature provider; no data import beyond what is stated.",
+    "sources": [
+      "https://posthog.com/docs/self-host",
+      "https://posthog.com/pricing",
+      "https://www.harness.io/pricing"
+    ]
+  },
+  {
+    "id": "harness-fme--unleash",
+    "from": "harness-fme",
+    "to": "unleash",
+    "fit": "partial",
+    "migrationNotes": "Unleash covers flags, strategies, variants and SDKs; open source is limited to 1 project and 2 environments and lacks change requests and SSO. No Split or Harness importer found; experimentation depth is thinner than FME. SDK swap: every application call site moves from the paid SDK to the new SDK or an OpenFeature provider; no data import beyond what is stated.",
+    "sources": [
+      "https://docs.getunleash.io/support/oss-comparison",
+      "https://www.getunleash.io/pricing",
+      "https://www.harness.io/pricing"
+    ]
+  },
+  {
     "id": "harvest--kimai",
     "from": "harvest",
     "to": "kimai",
@@ -1352,6 +1548,101 @@
       "https://snipeitapp.com/product",
       "https://snipeitapp.com/faq",
       "https://www.lansweeper.com/pricing/"
+    ]
+  },
+  {
+    "id": "launchdarkly--featurehub",
+    "from": "launchdarkly",
+    "to": "featurehub",
+    "fit": "partial",
+    "migrationNotes": "Feature flags, A/B testing, remote configuration and streaming updates with a broad SDK set. The Commons Clause bars selling or hosting it for a fee (tier S); production database requirements and approval or audit features were not verified and no LaunchDarkly importer was found. SDK swap: every application call site moves from the paid SDK to the new SDK or an OpenFeature provider; no data import beyond what is stated.",
+    "sources": [
+      "https://github.com/featurehub-io/featurehub",
+      "https://launchdarkly.com/pricing/"
+    ]
+  },
+  {
+    "id": "launchdarkly--featurevisor",
+    "from": "launchdarkly",
+    "to": "featurevisor",
+    "fit": "different-approach",
+    "migrationNotes": "Replaces the dashboard and evaluation service with YAML in Git: segments, rules, percentage rollouts, weighted variations and variables are built into static datafiles that you host on a CDN and SDKs evaluate locally. There is no dashboard or non-engineer editing UI, no importer and no experiment results analysis found; approvals are pull requests. SDK swap: every application call site moves from the paid SDK to the new SDK or an OpenFeature provider; no data import beyond what is stated.",
+    "sources": [
+      "https://featurevisor.com/docs/",
+      "https://github.com/featurevisor/featurevisor",
+      "https://launchdarkly.com/pricing/"
+    ]
+  },
+  {
+    "id": "launchdarkly--flagsmith",
+    "from": "launchdarkly",
+    "to": "flagsmith",
+    "fit": "partial",
+    "migrationNotes": "Flagsmith documents an importer that pulls LaunchDarkly environments, boolean flags (on/off state), multivariate flags and archived flags; segments, targeting rules and prerequisites are not described as imported, so rebuild them by hand, and the import overwrites existing environments and flags in the target project. Approvals, scheduling, SAML/SSO, RBAC and LDAP need the paid SaaS or enterprise image; self-hosted availability of the importer is not stated. SDK swap: every application call site moves from the paid SDK to the new SDK or an OpenFeature provider; no data import beyond what is stated.",
+    "sources": [
+      "https://docs.flagsmith.com/integrations/importers/launchdarkly",
+      "https://docs.flagsmith.com/deployment-self-hosting/enterprise-edition",
+      "https://launchdarkly.com/pricing/"
+    ]
+  },
+  {
+    "id": "launchdarkly--flipt",
+    "from": "launchdarkly",
+    "to": "flipt",
+    "fit": "partial",
+    "migrationNotes": "Flipt v2 offers boolean and variant flags, segments, ordered rules and percentage or segment rollouts with environments and namespaces stored in Git. License is source-available (FCL, competing use excluded, tier S); Pro at USD 200 a month adds Git provider integration and secrets management; no approvals, SSO or audit log appears on the pricing page and no importer was found. SDK swap: every application call site moves from the paid SDK to the new SDK or an OpenFeature provider; no data import beyond what is stated.",
+    "sources": [
+      "https://docs.flipt.io/v2/concepts",
+      "https://www.flipt.io/pricing",
+      "https://launchdarkly.com/pricing/"
+    ]
+  },
+  {
+    "id": "launchdarkly--go-feature-flag",
+    "from": "launchdarkly",
+    "to": "go-feature-flag",
+    "fit": "partial",
+    "migrationNotes": "OpenFeature-native relay proxy serving flags defined in a file from S3, GCS, GitHub or Kubernetes, with a web editor for the file; no dashboard users, approvals, SSO or audit workflow is documented and no LaunchDarkly importer was found. Targeting and rollout depth was not individually verified against the paid workflow. SDK swap: every application call site moves from the paid SDK to the new SDK or an OpenFeature provider; no data import beyond what is stated.",
+    "sources": [
+      "https://gofeatureflag.org/",
+      "https://github.com/thomaspoignant/go-feature-flag",
+      "https://launchdarkly.com/pricing/"
+    ]
+  },
+  {
+    "id": "launchdarkly--growthbook",
+    "from": "launchdarkly",
+    "to": "growthbook",
+    "fit": "partial",
+    "migrationNotes": "GrowthBook imports LaunchDarkly projects, environments and flags with fallback values, targeting rules, rollouts and prerequisites; advanced setups may import incorrectly and updates to existing flags publish immediately without review. Experiment analysis needs a connected warehouse. Custom environments, scheduling, approvals, sticky bucketing and more than one project need a paid license on self-hosted. SDK swap: every application call site moves from the paid SDK to the new SDK or an OpenFeature provider; no data import beyond what is stated.",
+    "sources": [
+      "https://docs.growthbook.io/guide/importing",
+      "https://www.growthbook.io/pricing",
+      "https://launchdarkly.com/pricing/"
+    ]
+  },
+  {
+    "id": "launchdarkly--posthog",
+    "from": "launchdarkly",
+    "to": "posthog",
+    "fit": "partial",
+    "migrationNotes": "PostHog flags and experiments share one event stream and product analytics. Self-hosting is the free-plan feature set under MIT, officially unsupported, with paid-plan features Cloud-only; Cloud gives 1M flag requests a month free then usage billing. No importer was found; approvals, scheduling and audit depth were not compared. SDK swap: every application call site moves from the paid SDK to the new SDK or an OpenFeature provider; no data import beyond what is stated.",
+    "sources": [
+      "https://posthog.com/docs/self-host",
+      "https://posthog.com/pricing",
+      "https://launchdarkly.com/pricing/"
+    ]
+  },
+  {
+    "id": "launchdarkly--unleash",
+    "from": "launchdarkly",
+    "to": "unleash",
+    "fit": "partial",
+    "migrationNotes": "Unleash covers flags, activation strategies, stickiness, variants and 25+ SDKs, and supports export and import of its own format; no LaunchDarkly importer was found in the sources read, so recreate flags. Open source is capped at 1 project and 2 environments with basic roles and no change requests, SSO or SCIM, which are paid. SDK swap: every application call site moves from the paid SDK to the new SDK or an OpenFeature provider; no data import beyond what is stated.",
+    "sources": [
+      "https://docs.getunleash.io/support/oss-comparison",
+      "https://www.getunleash.io/pricing",
+      "https://launchdarkly.com/pricing/"
     ]
   },
   {
@@ -1867,6 +2158,53 @@
     ]
   },
   {
+    "id": "optimizely-feature-experimentation--flagsmith",
+    "from": "optimizely-feature-experimentation",
+    "to": "flagsmith",
+    "fit": "partial",
+    "migrationNotes": "Flags with remote config, segments and multivariate testing; approvals, SSO and RBAC are paid features. Statistical experimentation depth is lighter. No importer for Optimizely. SDK swap: every application call site moves from the paid SDK to the new SDK or an OpenFeature provider; no data import beyond what is stated.",
+    "sources": [
+      "https://docs.flagsmith.com/support/faq/open-source-self-hosted",
+      "https://docs.flagsmith.com/deployment-self-hosting/enterprise-edition",
+      "https://www.optimizely.com/products/feature-experimentation/"
+    ]
+  },
+  {
+    "id": "optimizely-feature-experimentation--growthbook",
+    "from": "optimizely-feature-experimentation",
+    "to": "growthbook",
+    "fit": "partial",
+    "migrationNotes": "Flags, rollouts and experiments with statistics computed in your warehouse. Optimizely adds governance (permissions, approvals) and a wider digital experience suite; GrowthBook approvals, scheduling and SSO need a paid license. No Optimizely importer found. SDK swap: every application call site moves from the paid SDK to the new SDK or an OpenFeature provider; no data import beyond what is stated.",
+    "sources": [
+      "https://www.growthbook.io/pricing",
+      "https://www.optimizely.com/products/feature-experimentation/",
+      "https://docs.growthbook.io/guide/importing"
+    ]
+  },
+  {
+    "id": "optimizely-feature-experimentation--posthog",
+    "from": "optimizely-feature-experimentation",
+    "to": "posthog",
+    "fit": "partial",
+    "migrationNotes": "Flags and experiments with analytics; self-hosting is free-plan features only and unsupported. Optimizely permissions and approval workflows have no documented equivalent here. No importer. SDK swap: every application call site moves from the paid SDK to the new SDK or an OpenFeature provider; no data import beyond what is stated.",
+    "sources": [
+      "https://posthog.com/docs/self-host",
+      "https://posthog.com/pricing",
+      "https://www.optimizely.com/products/feature-experimentation/"
+    ]
+  },
+  {
+    "id": "optimizely-feature-experimentation--unleash",
+    "from": "optimizely-feature-experimentation",
+    "to": "unleash",
+    "fit": "partial",
+    "migrationNotes": "Flags, strategies and variants with progressive rollout; open source is limited to 1 project and 2 environments with no change requests, and there is no experimentation results engine in the sources read. No importer. SDK swap: every application call site moves from the paid SDK to the new SDK or an OpenFeature provider; no data import beyond what is stated.",
+    "sources": [
+      "https://docs.getunleash.io/support/oss-comparison",
+      "https://www.optimizely.com/products/feature-experimentation/"
+    ]
+  },
+  {
     "id": "otter--vosk",
     "to": "vosk",
     "fit": "different-approach",
@@ -2306,6 +2644,30 @@
     "sources": [
       "https://support.squarespace.com/hc/en-us/articles/206566687-Export-your-site-content",
       "https://developer.wordpress.org/advanced-administration/wordpress/import/"
+    ]
+  },
+  {
+    "id": "statsig--growthbook",
+    "from": "statsig",
+    "to": "growthbook",
+    "fit": "partial",
+    "migrationNotes": "Feature flags with experiment analysis, but GrowthBook queries your warehouse instead of metering events; sequential testing, bandits and dashboards sit behind paid plans on self-hosted. No Statsig importer was found in the importing guide (LaunchDarkly only). SDK swap: every application call site moves from the paid SDK to the new SDK or an OpenFeature provider; no data import beyond what is stated.",
+    "sources": [
+      "https://www.growthbook.io/pricing",
+      "https://docs.growthbook.io/guide/importing",
+      "https://statsig.com/pricing"
+    ]
+  },
+  {
+    "id": "statsig--posthog",
+    "from": "statsig",
+    "to": "posthog",
+    "fit": "partial",
+    "migrationNotes": "Flags, experiments, product analytics and session replay in one product, which is the closest functional overlap with Statsig; self-hosting is free-plan features only and unsupported. No importer. SDK swap: every application call site moves from the paid SDK to the new SDK or an OpenFeature provider; no data import beyond what is stated.",
+    "sources": [
+      "https://posthog.com/docs/self-host",
+      "https://posthog.com/pricing",
+      "https://statsig.com/pricing"
     ]
   },
   {

@@ -1,0 +1,209 @@
+{
+  "id": "growthbook",
+  "checkedAt": "2026-12-02",
+  "organization": {
+    "name": "GrowthBook, Inc.",
+    "kind": "business",
+    "foundedYear": 2020,
+    "ageBasis": "company-founded",
+    "ownership": "private",
+    "parent": null,
+    "stockSymbols": [],
+    "funding": "funded",
+    "investors": [
+      {
+        "name": "Y Combinator",
+        "source": "https://www.ycombinator.com/companies/growthbook"
+      }
+    ],
+    "notes": "About page: Graham McNicoll and Jeremy Dorn co-founded GrowthBook in 2020; Y Combinator lists it in its directory. The about page says it is backed by firms behind Airbnb, Stripe, DoorDash and Dropbox without naming them; aggregators report a USD 22.6 million Series A in mid-2025, not verified from a primary source.",
+    "sources": [
+      "https://www.growthbook.io/about",
+      "https://www.ycombinator.com/companies/growthbook"
+    ]
+  },
+  "pricingTiers": [
+    {
+      "role": "entry",
+      "name": "Self-hosted Open Source",
+      "status": "free",
+      "monthlyPrice": 0,
+      "annualPrice": null,
+      "oneTimePrice": null,
+      "currency": "USD",
+      "unit": "organization",
+      "minimumQuantity": null,
+      "scope": "free self-hosted",
+      "notes": "1 project, default environments, unlimited flags and traffic, community support.",
+      "sources": [
+        "https://www.growthbook.io/pricing"
+      ]
+    },
+    {
+      "role": "popular",
+      "name": "Pro",
+      "status": "published",
+      "monthlyPrice": 40,
+      "annualPrice": null,
+      "oneTimePrice": null,
+      "currency": "USD",
+      "unit": "seat",
+      "minimumQuantity": null,
+      "scope": "vendor commercial cloud",
+      "notes": "USD 40 per seat per month (up to 30 users, 3 projects, unlimited flags, experiments and traffic) on Cloud; no annual price shown; usage overages for CDN and managed warehouse events.",
+      "sources": [
+        "https://www.growthbook.io/pricing"
+      ]
+    },
+    {
+      "role": "business",
+      "name": null,
+      "status": "not-offered",
+      "monthlyPrice": null,
+      "annualPrice": null,
+      "oneTimePrice": null,
+      "currency": "USD",
+      "unit": "organization",
+      "minimumQuantity": null,
+      "scope": "n/a",
+      "notes": "No tier between Pro and Enterprise.",
+      "sources": [
+        "https://www.growthbook.io/pricing"
+      ]
+    },
+    {
+      "role": "enterprise",
+      "name": "Enterprise",
+      "status": "quote",
+      "monthlyPrice": null,
+      "annualPrice": null,
+      "oneTimePrice": null,
+      "currency": "USD",
+      "unit": "organization",
+      "minimumQuantity": null,
+      "scope": "vendor commercial cloud",
+      "notes": "Custom: SSO and SCIM, custom environments, approval workflows, ramp schedules, holdouts, 99.99% SLA; cloud or self-hosted.",
+      "sources": [
+        "https://www.growthbook.io/pricing"
+      ]
+    }
+  ],
+  "moats": [
+    {
+      "claim": "Warehouse-native experiment statistics on top of flags, with an open-source stats engine and a LaunchDarkly importer.",
+      "basis": "assessment",
+      "sources": [
+        "https://www.growthbook.io/pricing",
+        "https://docs.growthbook.io/guide/importing"
+      ]
+    }
+  ],
+  "productReasons": [
+    {
+      "claim": "Feature flags and A/B experiments with analysis queried from the customer data warehouse.",
+      "basis": "assessment",
+      "sources": [
+        "https://www.growthbook.io/pricing"
+      ]
+    },
+    {
+      "claim": "Pricing is per seat, not per event or MAU.",
+      "basis": "assessment",
+      "sources": [
+        "https://www.growthbook.io/pricing"
+      ]
+    },
+    {
+      "claim": "Self-hosted open source ships one project and default environments only.",
+      "basis": "assessment",
+      "sources": [
+        "https://www.growthbook.io/pricing"
+      ]
+    }
+  ],
+  "alternativeDetails": {
+    "sponsorship": {
+      "status": "business-fallback",
+      "organizations": [
+        {
+          "name": "GrowthBook",
+          "url": "https://www.growthbook.io",
+          "relationship": "business-steward",
+          "source": "https://github.com/growthbook/growthbook"
+        }
+      ],
+      "notes": "Maintained by the company that sells GrowthBook Cloud and Enterprise; no separate corporate sponsor identified.",
+      "sources": [
+        "https://github.com/growthbook/growthbook"
+      ]
+    },
+    "selfHosting": {
+      "mode": "server",
+      "requirements": [
+        {
+          "component": "GrowthBook Docker image",
+          "necessity": "required",
+          "group": null,
+          "condition": "Runtime",
+          "notes": "Bundles front end, API and Python stats engine.",
+          "sources": [
+            "https://docs.growthbook.io/self-host"
+          ]
+        },
+        {
+          "component": "MongoDB or compatible database",
+          "necessity": "required",
+          "group": null,
+          "condition": "Database",
+          "notes": "Stores credentials, experiment cache and metadata; managed Mongo recommended for production.",
+          "sources": [
+            "https://docs.growthbook.io/self-host"
+          ]
+        },
+        {
+          "component": "Data warehouse or event source",
+          "necessity": "conditional",
+          "group": null,
+          "condition": "Experiment analysis",
+          "notes": "Needed to compute experiment results, not for flag delivery.",
+          "sources": [
+            "https://www.growthbook.io/pricing"
+          ]
+        }
+      ],
+      "resources": {
+        "cpu": null,
+        "memory": null,
+        "storage": null,
+        "os": null,
+        "notes": "No hardware minimum found; production guide linked separately.",
+        "sources": [
+          "https://docs.growthbook.io/self-host"
+        ]
+      },
+      "notes": "Docker Compose quick start (dev or staging) and an official Helm chart; not executed.",
+      "sources": [
+        "https://docs.growthbook.io/self-host"
+      ]
+    },
+    "oneClickInstall": {
+      "status": "offered",
+      "options": [
+        {
+          "name": "docker compose up -d (quick start)",
+          "url": "https://docs.growthbook.io/self-host",
+          "kind": "one-command",
+          "officialStatus": "first-party",
+          "notes": "Runs GrowthBook with MongoDB on port 3000; not for production.",
+          "sources": [
+            "https://docs.growthbook.io/self-host"
+          ]
+        }
+      ],
+      "notes": "No browser one-click found.",
+      "sources": [
+        "https://docs.growthbook.io/self-host"
+      ]
+    }
+  }
+}

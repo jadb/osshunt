@@ -10633,6 +10633,146 @@
     }
   },
   {
+    "id": "configcat",
+    "name": "ConfigCat",
+    "url": "https://configcat.com",
+    "categories": [
+      "feature-management"
+    ],
+    "kind": "paid",
+    "pricing": {
+      "model": "flat",
+      "entryAmount": 110,
+      "currency": "USD",
+      "period": "month",
+      "unit": "account",
+      "billing": "monthly",
+      "note": "Forever Free (10 flags, 2 environments, 2 products); Pro USD 110 a month (100 flags, 3 environments); Smart USD 325 (unlimited flags, 10 products); Enterprise USD 900 (2-year audit log, premium SLA); Dedicated USD 4,500. Seats, service connections, MAU and flag reads are unlimited on every plan; plans differ by config JSON downloads (5M to 6B+ a month). Annual billing saves up to 10 percent but annual prices are not shown. Prices shown in USD with a selector for EUR, GBP and AUD.",
+      "source": "https://configcat.com/pricing/"
+    },
+    "profile": {
+      "id": "configcat",
+      "checkedAt": "2026-12-02",
+      "organization": {
+        "name": "ConfigCat Kft.",
+        "kind": "business",
+        "foundedYear": 2018,
+        "ageBasis": "company-founded",
+        "ownership": "private",
+        "parent": null,
+        "stockSymbols": [],
+        "funding": "unknown",
+        "investors": [],
+        "notes": "ConfigCat Kft. is registered in Budapest (terms page). CB Insights gives 2018 as founding year; other directories differ (2017) and founders are named inconsistently; funding or investors were not found in public sources.",
+        "sources": [
+          "https://configcat.com/pp",
+          "https://www.cbinsights.com/company/configcat"
+        ],
+        "yearsActive": 8,
+        "yearsInBusiness": 8
+      },
+      "pricingTiers": [
+        {
+          "role": "entry",
+          "name": "Forever Free",
+          "status": "free",
+          "monthlyPrice": 0,
+          "annualPrice": null,
+          "oneTimePrice": null,
+          "currency": "USD",
+          "unit": "organization",
+          "minimumQuantity": null,
+          "scope": "vendor commercial cloud",
+          "notes": "10 flags, 2 environments, 2 products, 5M config downloads a month, 99% SLA, 7-day audit log.",
+          "sources": [
+            "https://configcat.com/pricing/"
+          ]
+        },
+        {
+          "role": "popular",
+          "name": "Pro",
+          "status": "published",
+          "monthlyPrice": 110,
+          "annualPrice": null,
+          "oneTimePrice": null,
+          "currency": "USD",
+          "unit": "organization",
+          "minimumQuantity": null,
+          "scope": "vendor commercial cloud",
+          "notes": "USD 110 a month: 100 flags, 3 environments, 25M downloads; annual billing saves up to 10 percent, annual price not shown.",
+          "sources": [
+            "https://configcat.com/pricing/"
+          ]
+        },
+        {
+          "role": "business",
+          "name": "Smart",
+          "status": "published",
+          "monthlyPrice": 325,
+          "annualPrice": null,
+          "oneTimePrice": null,
+          "currency": "USD",
+          "unit": "organization",
+          "minimumQuantity": null,
+          "scope": "vendor commercial cloud",
+          "notes": "USD 325 a month: unlimited flags and environments, 10 products, 250M downloads, 99.95% SLA.",
+          "sources": [
+            "https://configcat.com/pricing/"
+          ]
+        },
+        {
+          "role": "enterprise",
+          "name": "Enterprise",
+          "status": "published",
+          "monthlyPrice": 900,
+          "annualPrice": null,
+          "oneTimePrice": null,
+          "currency": "USD",
+          "unit": "organization",
+          "minimumQuantity": null,
+          "scope": "vendor commercial cloud",
+          "notes": "USD 900 a month: 1B downloads, 99.99% SLA, 2-year audit log, premium support. Dedicated plan USD 4,500 a month (6B+ downloads).",
+          "sources": [
+            "https://configcat.com/pricing/"
+          ]
+        }
+      ],
+      "moats": [
+        {
+          "claim": "Pricing ignores seats, MAU and flag reads, so cost is predictable per config download tier for teams with many users.",
+          "basis": "assessment",
+          "sources": [
+            "https://configcat.com/pricing/"
+          ]
+        }
+      ],
+      "productReasons": [
+        {
+          "claim": "Feature flags with targeting rules, percentage options and segments, limited by plan.",
+          "basis": "assessment",
+          "sources": [
+            "https://configcat.com/pricing/"
+          ]
+        },
+        {
+          "claim": "Unlimited seats, service connections, MAU and flag reads on every plan.",
+          "basis": "assessment",
+          "sources": [
+            "https://configcat.com/pricing/"
+          ]
+        },
+        {
+          "claim": "Config delivered as JSON downloads from a CDN with SDKs polling or caching.",
+          "basis": "assessment",
+          "sources": [
+            "https://configcat.com/pricing/"
+          ]
+        }
+      ],
+      "alternativeDetails": null
+    }
+  },
+  {
     "id": "confluence",
     "name": "Confluence",
     "url": "https://www.atlassian.com/en/software/confluence/pricing",
@@ -12171,6 +12311,150 @@
           "sources": [
             "https://www.datasite.com/en/company/about",
             "https://www.datasite.com/en"
+          ]
+        }
+      ],
+      "alternativeDetails": null
+    }
+  },
+  {
+    "id": "devcycle",
+    "name": "DevCycle",
+    "url": "https://devcycle.com",
+    "categories": [
+      "feature-management"
+    ],
+    "kind": "paid",
+    "pricing": {
+      "model": "mixed",
+      "entryAmount": 500,
+      "currency": "USD",
+      "period": "month",
+      "unit": "account",
+      "billing": "annual",
+      "note": "Free: unlimited seats, 1,000 client-side MAU. Business USD 500 a month billed annually (USD 625 monthly): 100,000 MAU and 500,000 events a month, audit log and roles; overage USD 2.50 per 1,000 MAU, USD 2 per 10,000 cloud config requests, USD 0.50 per 10,000 events. Enterprise custom with approval workflows, SSO/SAML, SCIM and SLA. Now part of Dynatrace.",
+      "source": "https://devcycle.com/pricing"
+    },
+    "profile": {
+      "id": "devcycle",
+      "checkedAt": "2026-12-02",
+      "organization": {
+        "name": "Taplytics Inc. (dba DevCycle), now Dynatrace",
+        "kind": "business",
+        "foundedYear": null,
+        "ageBasis": "unknown",
+        "ownership": "public-subsidiary",
+        "parent": "Dynatrace, Inc.",
+        "stockSymbols": [
+          "DT"
+        ],
+        "funding": "unknown",
+        "investors": [],
+        "notes": "DevCycle announced on 2026-01-13 that it is now part of Dynatrace following an asset purchase; since 2026-01-13 references to Taplytics Inc. (dba DevCycle) point to the Dynatrace subsidiary providing the services. The posts do not state a founding year; the current DevCycle remains available and its functionality is planned to move into Dynatrace over time. Funding history was not verified.",
+        "sources": [
+          "https://blog.devcycle.com/devcycle-is-now-part-of-dynatrace/",
+          "https://www.dynatrace.com/news/blog/dynatrace-acquires-devcycle-to-strengthen-feature-delivery/",
+          "https://devcycle.com/pricing"
+        ],
+        "yearsActive": null,
+        "yearsInBusiness": null
+      },
+      "pricingTiers": [
+        {
+          "role": "entry",
+          "name": "Free",
+          "status": "free",
+          "monthlyPrice": 0,
+          "annualPrice": null,
+          "oneTimePrice": null,
+          "currency": "USD",
+          "unit": "organization",
+          "minimumQuantity": null,
+          "scope": "vendor commercial cloud",
+          "notes": "Unlimited seats, 1,000 client-side MAU, 10,000 cloud config requests, 100,000 server config requests, 5,000 events a month.",
+          "sources": [
+            "https://devcycle.com/pricing"
+          ]
+        },
+        {
+          "role": "popular",
+          "name": "Business",
+          "status": "published",
+          "monthlyPrice": 625,
+          "annualPrice": 6000,
+          "oneTimePrice": null,
+          "currency": "USD",
+          "unit": "organization",
+          "minimumQuantity": null,
+          "scope": "vendor commercial cloud",
+          "notes": "USD 500 a month billed annually (USD 6,000 a year) or USD 625 monthly: 100,000 MAU, 1M cloud config requests, 10M server config requests, 500,000 events; audit log, roles and permissions.",
+          "sources": [
+            "https://devcycle.com/pricing"
+          ]
+        },
+        {
+          "role": "business",
+          "name": null,
+          "status": "not-offered",
+          "monthlyPrice": null,
+          "annualPrice": null,
+          "oneTimePrice": null,
+          "currency": "USD",
+          "unit": "organization",
+          "minimumQuantity": null,
+          "scope": "n/a",
+          "notes": "No tier between Business and Enterprise.",
+          "sources": [
+            "https://devcycle.com/pricing"
+          ]
+        },
+        {
+          "role": "enterprise",
+          "name": "Enterprise",
+          "status": "quote",
+          "monthlyPrice": null,
+          "annualPrice": null,
+          "oneTimePrice": null,
+          "currency": "USD",
+          "unit": "organization",
+          "minimumQuantity": null,
+          "scope": "vendor commercial cloud",
+          "notes": "Custom, annual billing: approval workflows, full RBAC, SSO/SAML, SCIM, SLA.",
+          "sources": [
+            "https://devcycle.com/pricing"
+          ]
+        }
+      ],
+      "moats": [
+        {
+          "claim": "OpenFeature-native flags with local bucketing SDKs and a feature importer for LaunchDarkly; moving into the Dynatrace observability platform.",
+          "basis": "assessment",
+          "sources": [
+            "https://devcycle.com/pricing",
+            "https://docs.devcycle.com/integrations/feature-importer"
+          ]
+        }
+      ],
+      "productReasons": [
+        {
+          "claim": "Usage billed by client MAU, config requests and events with published overage rates.",
+          "basis": "assessment",
+          "sources": [
+            "https://devcycle.com/pricing"
+          ]
+        },
+        {
+          "claim": "Local-bucketing server SDKs fetch config from a CDN instead of calling an API per evaluation.",
+          "basis": "assessment",
+          "sources": [
+            "https://devcycle.com/pricing"
+          ]
+        },
+        {
+          "claim": "Importer copies LaunchDarkly environments, features and variables into a DevCycle project.",
+          "basis": "assessment",
+          "sources": [
+            "https://docs.devcycle.com/integrations/feature-importer"
           ]
         }
       ],
@@ -15983,6 +16267,168 @@
     }
   },
   {
+    "id": "eppo",
+    "name": "Eppo (Datadog Experiments)",
+    "url": "https://www.geteppo.com",
+    "categories": [
+      "feature-management"
+    ],
+    "kind": "paid",
+    "pricing": {
+      "model": "quote",
+      "entryAmount": null,
+      "currency": "USD",
+      "period": "quote",
+      "unit": "organization",
+      "billing": "quote",
+      "note": "The Eppo site now reads \"Eppo is now Datadog Experiments\" and offers a demo request only; no price, free plan or unit is published for Eppo experimentation or its feature flagging. Datadog lists a separate Feature Flags product priced per 1M monthly flag configuration requests (annual USD 55 per 1M from 1M to 10M, free below 1M); this page does not state that it applies to the Eppo product.",
+      "source": "https://www.geteppo.com"
+    },
+    "profile": {
+      "id": "eppo",
+      "checkedAt": "2026-12-02",
+      "organization": {
+        "name": "Eppo, Inc. (now Datadog)",
+        "kind": "business",
+        "foundedYear": 2021,
+        "ageBasis": "company-founded",
+        "ownership": "public-subsidiary",
+        "parent": "Datadog, Inc.",
+        "stockSymbols": [
+          "DDOG"
+        ],
+        "funding": "funded",
+        "investors": [
+          {
+            "name": "Innovation Endeavors",
+            "source": "https://techcrunch.com/2024/08/20/eppo-lands-new-cash-to-grow-its-app-website-and-ai-experimentation-business"
+          },
+          {
+            "name": "Icon VC",
+            "source": "https://techcrunch.com/2024/08/20/eppo-lands-new-cash-to-grow-its-app-website-and-ai-experimentation-business"
+          },
+          {
+            "name": "Menlo Ventures",
+            "source": "https://techcrunch.com/2024/08/20/eppo-lands-new-cash-to-grow-its-app-website-and-ai-experimentation-business"
+          },
+          {
+            "name": "Amplify Partners",
+            "source": "https://techcrunch.com/2024/08/20/eppo-lands-new-cash-to-grow-its-app-website-and-ai-experimentation-business"
+          }
+        ],
+        "notes": "Datadog announced the acquisition on 2025-05-05 (blog dated 2025-05-06); the Eppo site now says it is Datadog Experiments with Datadog copyright. Dealroom lists a 2021 founding; TechCrunch reports a USD 28 million Series B in August 2024 led by Innovation Endeavors with Icon VC, Menlo Ventures and Amplify Partners, after a USD 16 million Series A led by Menlo Ventures. Terms undisclosed. Historical investor names, not a current cap table.",
+        "sources": [
+          "https://www.datadoghq.com/blog/datadog-acquires-eppo/",
+          "https://www.geteppo.com",
+          "https://techcrunch.com/2024/08/20/eppo-lands-new-cash-to-grow-its-app-website-and-ai-experimentation-business"
+        ],
+        "yearsActive": 5,
+        "yearsInBusiness": 5
+      },
+      "pricingTiers": [
+        {
+          "role": "entry",
+          "name": null,
+          "status": "unknown",
+          "monthlyPrice": null,
+          "annualPrice": null,
+          "oneTimePrice": null,
+          "currency": "USD",
+          "unit": "organization",
+          "minimumQuantity": null,
+          "scope": "vendor commercial cloud",
+          "notes": "No free plan or price shown; the site offers a demo request only.",
+          "sources": [
+            "https://www.geteppo.com"
+          ]
+        },
+        {
+          "role": "popular",
+          "name": null,
+          "status": "unknown",
+          "monthlyPrice": null,
+          "annualPrice": null,
+          "oneTimePrice": null,
+          "currency": "USD",
+          "unit": "organization",
+          "minimumQuantity": null,
+          "scope": "vendor commercial cloud",
+          "notes": "No published tiers.",
+          "sources": [
+            "https://www.geteppo.com"
+          ]
+        },
+        {
+          "role": "business",
+          "name": null,
+          "status": "unknown",
+          "monthlyPrice": null,
+          "annualPrice": null,
+          "oneTimePrice": null,
+          "currency": "USD",
+          "unit": "organization",
+          "minimumQuantity": null,
+          "scope": "vendor commercial cloud",
+          "notes": "No published tiers.",
+          "sources": [
+            "https://www.geteppo.com"
+          ]
+        },
+        {
+          "role": "enterprise",
+          "name": "Get a demo",
+          "status": "quote",
+          "monthlyPrice": null,
+          "annualPrice": null,
+          "oneTimePrice": null,
+          "currency": "USD",
+          "unit": "organization",
+          "minimumQuantity": null,
+          "scope": "vendor commercial cloud",
+          "notes": "Sales-led; Datadog sells it as Datadog Experiments.",
+          "sources": [
+            "https://www.geteppo.com"
+          ]
+        }
+      ],
+      "moats": [
+        {
+          "claim": "Warehouse-native experimentation and flagging now bundled into Datadog product analytics and observability.",
+          "basis": "assessment",
+          "sources": [
+            "https://www.datadoghq.com/blog/datadog-acquires-eppo/",
+            "https://www.geteppo.com"
+          ]
+        }
+      ],
+      "productReasons": [
+        {
+          "claim": "Experimentation, feature flagging, personalization (contextual bandits) and AI model evaluation on one site.",
+          "basis": "assessment",
+          "sources": [
+            "https://www.geteppo.com"
+          ]
+        },
+        {
+          "claim": "Datadog says Eppo continues to serve existing and new customers and will be folded into Product Analytics, RUM and Session Replay.",
+          "basis": "assessment",
+          "sources": [
+            "https://www.datadoghq.com/blog/datadog-acquires-eppo/"
+          ]
+        },
+        {
+          "claim": "Sold as Datadog Experiments; flag billing is documented separately by Datadog.",
+          "basis": "assessment",
+          "sources": [
+            "https://www.geteppo.com",
+            "https://www.datadoghq.com/pricing/?product=feature-flags"
+          ]
+        }
+      ],
+      "alternativeDetails": null
+    }
+  },
+  {
     "id": "erpnext",
     "name": "ERPNext",
     "url": "https://frappe.io/erpnext",
@@ -17185,6 +17631,474 @@
     }
   },
   {
+    "id": "featurehub",
+    "name": "FeatureHub",
+    "url": "https://www.featurehub.io",
+    "categories": [
+      "feature-management"
+    ],
+    "kind": "oss",
+    "repo": "https://github.com/featurehub-io/featurehub",
+    "license": "Apache-2.0 with Commons Clause License Condition v1.0",
+    "osi": false,
+    "selfHostable": true,
+    "tier": "S",
+    "locked": [
+      "The Commons Clause bars selling the software, including for hosting or consulting fees where value derives substantially from it"
+    ],
+    "hostedOffer": true,
+    "classificationReason": "LICENSE.txt pinned at the observed commit prepends the Commons Clause License Condition v1.0 to Apache-2.0 (licensor Anyways Labs Limited): the right to Sell the software is removed, including offering it for a fee for hosting, consulting or support. GitHub detects no SPDX license and the README says only \"Apache 2.0\". Commons Clause is not OSI-approved, so tier S. Describes itself as a cloud-native feature flag, A/B testing and remote configuration service with real-time streaming updates; the README mentions a hosted SaaS with a 30-day trial. Latest release v1.10.1 on 2026-07-19 with repository pushes on 2026-12-01.",
+    "sources": {
+      "license": "https://github.com/featurehub-io/featurehub/blob/a3c08a36d511020a91462a6c17002f39cdf5dd71/LICENSE.txt",
+      "features": "https://github.com/featurehub-io/featurehub",
+      "hosting": "https://github.com/featurehub-io/featurehub"
+    },
+    "health": {
+      "archived": false,
+      "disabled": false,
+      "pushedAt": "2026-12-01T23:46:15Z",
+      "lastRelease": "v1.10.1",
+      "lastReleaseAt": "2026-07-19T00:53:01Z",
+      "commit": "a3c08a36d511020a91462a6c17002f39cdf5dd71",
+      "checkedAt": "2026-12-02",
+      "source": "https://api.github.com/repos/featurehub-io/featurehub",
+      "rsx": "Quick analysis: 5.8/10; balanced policy passed. Automated repository signals; not a version-specific security audit.",
+      "lastCommitAt": "2026-12-01T23:46:12Z",
+      "releaseSource": "https://github.com/featurehub-io/featurehub/releases/tag/v1.10.1"
+    },
+    "profile": {
+      "id": "featurehub",
+      "checkedAt": "2026-12-02",
+      "organization": {
+        "name": "Anyways Labs Limited (FeatureHub)",
+        "kind": "business",
+        "foundedYear": 2020,
+        "ageBasis": "project-started",
+        "ownership": "private",
+        "parent": null,
+        "stockSymbols": [],
+        "funding": "unknown",
+        "investors": [],
+        "notes": "The LICENSE names Anyways Labs Limited as licensor (copyright 2024); the repository was created 2020-04-24. Funding and investors were not found.",
+        "sources": [
+          "https://github.com/featurehub-io/featurehub"
+        ],
+        "yearsActive": 6,
+        "yearsInBusiness": null
+      },
+      "pricingTiers": [
+        {
+          "role": "entry",
+          "name": "Self-hosted (Commons Clause)",
+          "status": "free",
+          "monthlyPrice": 0,
+          "annualPrice": null,
+          "oneTimePrice": null,
+          "currency": "USD",
+          "unit": "organization",
+          "minimumQuantity": null,
+          "scope": "free self-hosted",
+          "notes": "Free to run internally; selling it as a service is excluded.",
+          "sources": [
+            "https://github.com/featurehub-io/featurehub/blob/a3c08a36d511020a91462a6c17002f39cdf5dd71/LICENSE.txt"
+          ]
+        },
+        {
+          "role": "popular",
+          "name": null,
+          "status": "unknown",
+          "monthlyPrice": null,
+          "annualPrice": null,
+          "oneTimePrice": null,
+          "currency": "USD",
+          "unit": "organization",
+          "minimumQuantity": null,
+          "scope": "vendor commercial cloud",
+          "notes": "Hosted SaaS offered with a 30-day free trial; plan prices were not read.",
+          "sources": [
+            "https://github.com/featurehub-io/featurehub"
+          ]
+        },
+        {
+          "role": "business",
+          "name": null,
+          "status": "unknown",
+          "monthlyPrice": null,
+          "annualPrice": null,
+          "oneTimePrice": null,
+          "currency": "USD",
+          "unit": "organization",
+          "minimumQuantity": null,
+          "scope": "vendor commercial cloud",
+          "notes": "No published tier found.",
+          "sources": [
+            "https://github.com/featurehub-io/featurehub"
+          ]
+        },
+        {
+          "role": "enterprise",
+          "name": null,
+          "status": "unknown",
+          "monthlyPrice": null,
+          "annualPrice": null,
+          "oneTimePrice": null,
+          "currency": "USD",
+          "unit": "organization",
+          "minimumQuantity": null,
+          "scope": "vendor commercial cloud",
+          "notes": "No enterprise tier found.",
+          "sources": [
+            "https://github.com/featurehub-io/featurehub"
+          ]
+        }
+      ],
+      "moats": [
+        {
+          "claim": "Streaming feature updates and a broad SDK set from a small vendor, under a license that blocks third-party hosting.",
+          "basis": "assessment",
+          "sources": [
+            "https://github.com/featurehub-io/featurehub"
+          ]
+        }
+      ],
+      "productReasons": [
+        {
+          "claim": "Feature flags, A/B testing and remote configuration service.",
+          "basis": "assessment",
+          "sources": [
+            "https://github.com/featurehub-io/featurehub"
+          ]
+        },
+        {
+          "claim": "Real-time streaming of feature updates to SDKs.",
+          "basis": "assessment",
+          "sources": [
+            "https://github.com/featurehub-io/featurehub"
+          ]
+        },
+        {
+          "claim": "SDKs for Java, JavaScript, React, Python, Go, .NET, Ruby, Android, Swift and Flutter.",
+          "basis": "assessment",
+          "sources": [
+            "https://github.com/featurehub-io/featurehub"
+          ]
+        }
+      ],
+      "alternativeDetails": {
+        "sponsorship": {
+          "status": "business-fallback",
+          "organizations": [
+            {
+              "name": "Anyways Labs",
+              "url": "https://www.featurehub.io",
+              "relationship": "business-steward",
+              "source": "https://github.com/featurehub-io/featurehub"
+            }
+          ],
+          "notes": "Maintained by the licensor that also offers a hosted SaaS.",
+          "sources": [
+            "https://github.com/featurehub-io/featurehub"
+          ]
+        },
+        "selfHosting": {
+          "mode": "server",
+          "requirements": [
+            {
+              "component": "FeatureHub party-server (Docker image)",
+              "necessity": "required",
+              "group": null,
+              "condition": "Runtime",
+              "notes": "Single image for evaluation; Helm chart for Kubernetes.",
+              "sources": [
+                "https://github.com/featurehub-io/featurehub"
+              ]
+            },
+            {
+              "component": "Persistent database",
+              "necessity": "conditional",
+              "group": null,
+              "condition": "Production",
+              "notes": "The quick start mounts a volume at /db; the production database was not verified.",
+              "sources": [
+                "https://github.com/featurehub-io/featurehub"
+              ]
+            }
+          ],
+          "resources": {
+            "cpu": null,
+            "memory": null,
+            "storage": null,
+            "os": null,
+            "notes": "No hardware minimum found.",
+            "sources": [
+              "https://github.com/featurehub-io/featurehub"
+            ]
+          },
+          "notes": "Docker quick start and Helm chart; not executed.",
+          "sources": [
+            "https://github.com/featurehub-io/featurehub"
+          ]
+        },
+        "oneClickInstall": {
+          "status": "offered",
+          "options": [
+            {
+              "name": "docker run featurehub/party-server",
+              "url": "https://github.com/featurehub-io/featurehub",
+              "kind": "one-command",
+              "officialStatus": "first-party",
+              "notes": "README quick start on port 8085.",
+              "sources": [
+                "https://github.com/featurehub-io/featurehub"
+              ]
+            }
+          ],
+          "notes": "No browser one-click found.",
+          "sources": [
+            "https://github.com/featurehub-io/featurehub"
+          ],
+          "hasVerifiedOneClick": false
+        }
+      }
+    }
+  },
+  {
+    "id": "featurevisor",
+    "name": "Featurevisor",
+    "url": "https://featurevisor.com",
+    "categories": [
+      "feature-management"
+    ],
+    "kind": "oss",
+    "repo": "https://github.com/featurevisor/featurevisor",
+    "license": "MIT",
+    "osi": true,
+    "selfHostable": true,
+    "tier": "A",
+    "locked": [],
+    "hostedOffer": false,
+    "classificationReason": "MIT license pinned at the observed commit; no enterprise directory (tree search for ee and enterprise paths found none) and no hosted offer: the documentation says there is no hosted service and nothing is priced per seat or per request. Flags, segments, attributes, rules, percentage rollouts, weighted variations, variables and remote configuration are YAML files in a Git repository, linted, tested and built by a Node.js CLI into static JSON datafiles that the operator publishes to their own CDN or storage; SDKs evaluate them in memory. There is no server, dashboard, user management or built-in audit trail beyond Git history and pull-request review; no experiment results analysis was found. GitHub shows no published releases (404); CLI releases are tagged v4.x and published to npm. It is a toolchain, not a drop-in service.",
+    "sources": {
+      "license": "https://github.com/featurevisor/featurevisor/blob/86930a8f2f24eb3ad45f4ad5201b6537427ac6bf/LICENSE",
+      "features": "https://featurevisor.com/docs/",
+      "hosting": "https://featurevisor.com/docs/"
+    },
+    "health": {
+      "archived": false,
+      "disabled": false,
+      "pushedAt": "2026-12-02T00:09:19Z",
+      "lastRelease": "v4.15.0",
+      "lastReleaseAt": "2026-12-02T00:09:06Z",
+      "releaseSource": "https://www.npmjs.com/package/@featurevisor/cli",
+      "commit": "86930a8f2f24eb3ad45f4ad5201b6537427ac6bf",
+      "checkedAt": "2026-12-02",
+      "source": "https://api.github.com/repos/featurevisor/featurevisor",
+      "rsx": "Quick analysis: 5.8/10; balanced policy passed. Automated repository signals; not a version-specific security audit.",
+      "lastCommitAt": "2026-12-01T23:42:38Z"
+    },
+    "profile": {
+      "id": "featurevisor",
+      "checkedAt": "2026-12-02",
+      "organization": {
+        "name": "Fahad Heylaal and Featurevisor contributors",
+        "kind": "individual",
+        "foundedYear": 2023,
+        "ageBasis": "project-started",
+        "ownership": "individual",
+        "parent": null,
+        "stockSymbols": [],
+        "funding": "not-applicable",
+        "investors": [],
+        "notes": "README: \"Built by @fahad19 and contributors\"; MIT copyright Fahad Heylaal. Repository created 2023-03-05 under the featurevisor organization; 24 contributors counted. No sponsors, funding or company found.",
+        "sources": [
+          "https://github.com/featurevisor/featurevisor",
+          "https://featurevisor.com"
+        ],
+        "yearsActive": 3,
+        "yearsInBusiness": null
+      },
+      "pricingTiers": [
+        {
+          "role": "entry",
+          "name": "Self-hosted (MIT)",
+          "status": "free",
+          "monthlyPrice": 0,
+          "annualPrice": null,
+          "oneTimePrice": null,
+          "currency": "USD",
+          "unit": "organization",
+          "minimumQuantity": null,
+          "scope": "free self-hosted",
+          "notes": "Zero license cost; operator pays for CI minutes and CDN or object storage.",
+          "sources": [
+            "https://github.com/featurevisor/featurevisor/blob/86930a8f2f24eb3ad45f4ad5201b6537427ac6bf/LICENSE"
+          ]
+        },
+        {
+          "role": "popular",
+          "name": null,
+          "status": "not-offered",
+          "monthlyPrice": null,
+          "annualPrice": null,
+          "oneTimePrice": null,
+          "currency": "USD",
+          "unit": "organization",
+          "minimumQuantity": null,
+          "scope": "n/a",
+          "notes": "No paid or hosted plan.",
+          "sources": [
+            "https://featurevisor.com/docs/"
+          ]
+        },
+        {
+          "role": "business",
+          "name": null,
+          "status": "not-offered",
+          "monthlyPrice": null,
+          "annualPrice": null,
+          "oneTimePrice": null,
+          "currency": "USD",
+          "unit": "organization",
+          "minimumQuantity": null,
+          "scope": "n/a",
+          "notes": "No paid or hosted plan.",
+          "sources": [
+            "https://featurevisor.com/docs/"
+          ]
+        },
+        {
+          "role": "enterprise",
+          "name": null,
+          "status": "not-offered",
+          "monthlyPrice": null,
+          "annualPrice": null,
+          "oneTimePrice": null,
+          "currency": "USD",
+          "unit": "organization",
+          "minimumQuantity": null,
+          "scope": "n/a",
+          "notes": "No paid or hosted plan; no vendor in the middle.",
+          "sources": [
+            "https://featurevisor.com/docs/"
+          ]
+        }
+      ],
+      "moats": [
+        {
+          "claim": "Feature definitions live in the application Git workflow, so review, history and rollback reuse existing pull-request controls and no evaluation service exists to run or secure.",
+          "basis": "assessment",
+          "sources": [
+            "https://featurevisor.com/docs/",
+            "https://github.com/featurevisor/featurevisor"
+          ]
+        }
+      ],
+      "productReasons": [
+        {
+          "claim": "Declarative YAML for attributes, segments, features, variations, variables and environments, with linting and tests in CI.",
+          "basis": "assessment",
+          "sources": [
+            "https://featurevisor.com/docs/"
+          ]
+        },
+        {
+          "claim": "Static datafiles evaluated in memory by SDKs for JavaScript, Go, Python, PHP, Ruby, Java, Kotlin, Swift, Rust, Elixir and OpenFeature.",
+          "basis": "assessment",
+          "sources": [
+            "https://featurevisor.com/docs/"
+          ]
+        },
+        {
+          "claim": "No per-seat or per-request cost; there is also no dashboard or hosted service.",
+          "basis": "assessment",
+          "sources": [
+            "https://featurevisor.com/docs/"
+          ]
+        }
+      ],
+      "alternativeDetails": {
+        "sponsorship": {
+          "status": "none-found",
+          "organizations": [],
+          "notes": "No sponsors, backers or company named on the website or README.",
+          "sources": [
+            "https://featurevisor.com",
+            "https://github.com/featurevisor/featurevisor"
+          ]
+        },
+        "selfHosting": {
+          "mode": "hybrid",
+          "requirements": [
+            {
+              "component": "Node.js and the Featurevisor CLI",
+              "necessity": "required",
+              "group": null,
+              "condition": "Build",
+              "notes": "CLI lints, tests and builds datafiles; applications need only an SDK.",
+              "sources": [
+                "https://featurevisor.com/docs/"
+              ]
+            },
+            {
+              "component": "Git repository and CI pipeline",
+              "necessity": "required",
+              "group": null,
+              "condition": "Change workflow",
+              "notes": "CI builds and uploads datafiles; GitHub Actions is the documented example.",
+              "sources": [
+                "https://github.com/featurevisor/featurevisor"
+              ]
+            },
+            {
+              "component": "CDN or storage to host datafiles",
+              "necessity": "required",
+              "group": null,
+              "condition": "Delivery",
+              "notes": "Operator-controlled; applications fetch datafiles from it.",
+              "sources": [
+                "https://featurevisor.com/docs/"
+              ]
+            }
+          ],
+          "resources": {
+            "cpu": null,
+            "memory": null,
+            "storage": null,
+            "os": null,
+            "notes": "No hardware figures; the CLI runs in CI and clients evaluate locally.",
+            "sources": [
+              "https://featurevisor.com/docs/"
+            ]
+          },
+          "notes": "No server to host: publish static JSON datafiles to a CDN or object store. Not executed.",
+          "sources": [
+            "https://featurevisor.com/docs/"
+          ]
+        },
+        "oneClickInstall": {
+          "status": "offered",
+          "options": [
+            {
+              "name": "npx @featurevisor/cli@latest init",
+              "url": "https://featurevisor.com/docs/",
+              "kind": "one-command",
+              "officialStatus": "first-party",
+              "notes": "Scaffolds a project.",
+              "sources": [
+                "https://featurevisor.com/docs/"
+              ]
+            }
+          ],
+          "notes": "No browser one-click found.",
+          "sources": [
+            "https://featurevisor.com/docs/"
+          ],
+          "hasVerifiedOneClick": false
+        }
+      }
+    }
+  },
+  {
     "id": "figjam",
     "name": "FigJam",
     "url": "https://www.figma.com/figjam/",
@@ -17975,6 +18889,938 @@
         }
       ],
       "alternativeDetails": null
+    }
+  },
+  {
+    "id": "flagd",
+    "name": "flagd",
+    "url": "https://flagd.dev",
+    "categories": [
+      "feature-management"
+    ],
+    "kind": "oss",
+    "repo": "https://github.com/open-feature/flagd",
+    "license": "Apache-2.0",
+    "osi": true,
+    "selfHostable": true,
+    "tier": "A",
+    "locked": [],
+    "hostedOffer": false,
+    "classificationReason": "Apache-2.0 license pinned at the observed commit; no enterprise directory or hosted offer. flagd is an OpenFeature-compliant flag evaluation daemon (binary, container image and libraries) configured with a POSIX-style CLI; flag definitions are read from files, HTTP endpoints, Kubernetes custom resources or gRPC sync sources. The project states it does not include a UI, management console or persistence layer, so it is a building block: authoring, audit trail, approvals and experiment analysis must come from elsewhere. Targeting uses context attributes and a fractional operator for percentage rollout. OpenFeature itself is a specification and CNCF project; only flagd is catalogued.",
+    "sources": {
+      "license": "https://github.com/open-feature/flagd/blob/8d3680093e2a0184f5f47ceeed7ee88c2392c951/LICENSE",
+      "features": "https://flagd.dev/concepts/feature-flagging/",
+      "hosting": "https://flagd.dev/"
+    },
+    "health": {
+      "archived": false,
+      "disabled": false,
+      "pushedAt": "2026-11-30T15:18:27Z",
+      "lastRelease": "flagd/v0.19.0",
+      "lastReleaseAt": "2026-11-17T17:04:53Z",
+      "commit": "8d3680093e2a0184f5f47ceeed7ee88c2392c951",
+      "checkedAt": "2026-12-02",
+      "source": "https://api.github.com/repos/open-feature/flagd",
+      "rsx": "Quick analysis: 6.4/10; balanced policy passed. Automated repository signals; not a version-specific security audit.",
+      "lastCommitAt": "2026-11-30T13:04:26Z",
+      "releaseSource": "https://github.com/open-feature/flagd/releases/tag/flagd/v0.19.0"
+    },
+    "profile": {
+      "id": "flagd",
+      "checkedAt": "2026-12-02",
+      "organization": {
+        "name": "OpenFeature project (CNCF)",
+        "kind": "foundation",
+        "foundedYear": 2022,
+        "ageBasis": "project-started",
+        "ownership": "community",
+        "parent": null,
+        "stockSymbols": [],
+        "funding": "not-applicable",
+        "investors": [],
+        "notes": "flagd is part of the OpenFeature project, accepted into the CNCF sandbox in June 2022 and moved to incubating in December 2023 (announced 2023-12-19). The flagd repository was created 2022-05-26. Backers of the OpenFeature spec include commercial flag vendors.",
+        "sources": [
+          "https://www.cncf.io/blog/2023/12/19/openfeature-becomes-a-cncf-incubating-project/",
+          "https://github.com/open-feature/flagd"
+        ],
+        "yearsActive": 4,
+        "yearsInBusiness": null
+      },
+      "pricingTiers": [
+        {
+          "role": "entry",
+          "name": "Self-hosted (Apache-2.0)",
+          "status": "free",
+          "monthlyPrice": 0,
+          "annualPrice": null,
+          "oneTimePrice": null,
+          "currency": "USD",
+          "unit": "organization",
+          "minimumQuantity": null,
+          "scope": "free self-hosted",
+          "notes": "Zero license cost; operator pays for own infrastructure.",
+          "sources": [
+            "https://github.com/open-feature/flagd/blob/8d3680093e2a0184f5f47ceeed7ee88c2392c951/LICENSE"
+          ]
+        },
+        {
+          "role": "popular",
+          "name": null,
+          "status": "not-offered",
+          "monthlyPrice": null,
+          "annualPrice": null,
+          "oneTimePrice": null,
+          "currency": "USD",
+          "unit": "organization",
+          "minimumQuantity": null,
+          "scope": "n/a",
+          "notes": "No paid or hosted plan found.",
+          "sources": [
+            "https://flagd.dev/"
+          ]
+        },
+        {
+          "role": "business",
+          "name": null,
+          "status": "not-offered",
+          "monthlyPrice": null,
+          "annualPrice": null,
+          "oneTimePrice": null,
+          "currency": "USD",
+          "unit": "organization",
+          "minimumQuantity": null,
+          "scope": "n/a",
+          "notes": "No paid or hosted plan found.",
+          "sources": [
+            "https://flagd.dev/"
+          ]
+        },
+        {
+          "role": "enterprise",
+          "name": null,
+          "status": "not-offered",
+          "monthlyPrice": null,
+          "annualPrice": null,
+          "oneTimePrice": null,
+          "currency": "USD",
+          "unit": "organization",
+          "minimumQuantity": null,
+          "scope": "n/a",
+          "notes": "No enterprise edition found.",
+          "sources": [
+            "https://flagd.dev/"
+          ]
+        }
+      ],
+      "moats": [
+        {
+          "claim": "Vendor-neutral backend for the OpenFeature API: applications written to OpenFeature can switch between flagd and commercial providers without code change.",
+          "basis": "assessment",
+          "sources": [
+            "https://flagd.dev/",
+            "https://www.cncf.io/blog/2023/12/19/openfeature-becomes-a-cncf-incubating-project/"
+          ]
+        }
+      ],
+      "productReasons": [
+        {
+          "claim": "Evaluation engine with targeting on context and a fractional rollout operator.",
+          "basis": "assessment",
+          "sources": [
+            "https://flagd.dev/concepts/feature-flagging/"
+          ]
+        },
+        {
+          "claim": "Reads flags from files, HTTP, Kubernetes custom resources or gRPC and watches for changes.",
+          "basis": "assessment",
+          "sources": [
+            "https://flagd.dev/concepts/feature-flagging/"
+          ]
+        },
+        {
+          "claim": "No UI, management console or persistence layer.",
+          "basis": "assessment",
+          "sources": [
+            "https://flagd.dev/"
+          ]
+        }
+      ],
+      "alternativeDetails": {
+        "sponsorship": {
+          "status": "none-found",
+          "organizations": [],
+          "notes": "CNCF-hosted OpenFeature project; foundation hosting is not recorded as a corporate sponsor and no flagd-specific sponsor was found.",
+          "sources": [
+            "https://www.cncf.io/blog/2023/12/19/openfeature-becomes-a-cncf-incubating-project/"
+          ]
+        },
+        "selfHosting": {
+          "mode": "hybrid",
+          "requirements": [
+            {
+              "component": "flagd binary or container",
+              "necessity": "required",
+              "group": null,
+              "condition": "Evaluation daemon",
+              "notes": "Runs as sidecar, central service or in process.",
+              "sources": [
+                "https://flagd.dev/"
+              ]
+            },
+            {
+              "component": "Flag source (file, HTTP, Kubernetes resource or gRPC)",
+              "necessity": "required",
+              "group": null,
+              "condition": "Flag definitions",
+              "notes": "Operator supplies and edits definitions.",
+              "sources": [
+                "https://flagd.dev/concepts/feature-flagging/"
+              ]
+            }
+          ],
+          "resources": {
+            "cpu": null,
+            "memory": null,
+            "storage": null,
+            "os": null,
+            "notes": "No hardware minimum found.",
+            "sources": [
+              "https://flagd.dev/"
+            ]
+          },
+          "notes": "Single binary or container; not executed.",
+          "sources": [
+            "https://flagd.dev/"
+          ]
+        },
+        "oneClickInstall": {
+          "status": "none-found",
+          "options": [],
+          "notes": "No one-click install found.",
+          "sources": [
+            "https://flagd.dev/"
+          ],
+          "hasVerifiedOneClick": false
+        }
+      }
+    }
+  },
+  {
+    "id": "flagr",
+    "name": "Flagr",
+    "url": "https://openflagr.github.io/flagr",
+    "categories": [
+      "feature-management"
+    ],
+    "kind": "oss",
+    "repo": "https://github.com/openflagr/flagr",
+    "license": "Apache-2.0",
+    "osi": true,
+    "selfHostable": true,
+    "tier": "A",
+    "locked": [],
+    "hostedOffer": false,
+    "classificationReason": "Apache-2.0 license pinned at the observed commit; no enterprise directory or hosted offer (only a demo instance). openflagr/flagr continues the original checkr/flagr project: a Go service for feature flags, A/B tests and dynamic configuration with a Vue UI, evaluation API returning a variant and JSON attachment, sticky assignment, and SQLite, MySQL or PostgreSQL storage. No built-in SSO, approvals or experiment results analysis found; latest release 1.2.6 on 2026-11-13.",
+    "sources": {
+      "license": "https://github.com/openflagr/flagr/blob/5d4ff8bfce5f28fdbbea72fe35f86441a0706791/LICENSE",
+      "features": "https://github.com/openflagr/flagr",
+      "hosting": "https://github.com/openflagr/flagr"
+    },
+    "health": {
+      "archived": false,
+      "disabled": false,
+      "pushedAt": "2026-11-14T12:24:23Z",
+      "lastRelease": "1.2.6",
+      "lastReleaseAt": "2026-11-13T20:51:56Z",
+      "commit": "5d4ff8bfce5f28fdbbea72fe35f86441a0706791",
+      "checkedAt": "2026-12-02",
+      "source": "https://api.github.com/repos/openflagr/flagr",
+      "rsx": "Quick analysis: 6.5/10; balanced policy passed. Automated repository signals; not a version-specific security audit.",
+      "lastCommitAt": "2026-11-14T12:24:21Z",
+      "releaseSource": "https://github.com/openflagr/flagr/releases/tag/1.2.6"
+    },
+    "profile": {
+      "id": "flagr",
+      "checkedAt": "2026-12-02",
+      "organization": {
+        "name": "openflagr community (continuing checkr/flagr)",
+        "kind": "community",
+        "foundedYear": 2017,
+        "ageBasis": "project-started",
+        "ownership": "community",
+        "parent": null,
+        "stockSymbols": [],
+        "funding": "not-applicable",
+        "investors": [],
+        "notes": "Repository created 2017-10-03; the README says openflagr/flagr continues development from the original checkr/flagr. No company or sponsor named.",
+        "sources": [
+          "https://github.com/openflagr/flagr"
+        ],
+        "yearsActive": 9,
+        "yearsInBusiness": null
+      },
+      "pricingTiers": [
+        {
+          "role": "entry",
+          "name": "Self-hosted (Apache-2.0)",
+          "status": "free",
+          "monthlyPrice": 0,
+          "annualPrice": null,
+          "oneTimePrice": null,
+          "currency": "USD",
+          "unit": "organization",
+          "minimumQuantity": null,
+          "scope": "free self-hosted",
+          "notes": "Zero license cost; operator pays for own infrastructure.",
+          "sources": [
+            "https://github.com/openflagr/flagr/blob/5d4ff8bfce5f28fdbbea72fe35f86441a0706791/LICENSE"
+          ]
+        },
+        {
+          "role": "popular",
+          "name": null,
+          "status": "not-offered",
+          "monthlyPrice": null,
+          "annualPrice": null,
+          "oneTimePrice": null,
+          "currency": "USD",
+          "unit": "organization",
+          "minimumQuantity": null,
+          "scope": "n/a",
+          "notes": "No paid or hosted plan; a demo instance only.",
+          "sources": [
+            "https://github.com/openflagr/flagr"
+          ]
+        },
+        {
+          "role": "business",
+          "name": null,
+          "status": "not-offered",
+          "monthlyPrice": null,
+          "annualPrice": null,
+          "oneTimePrice": null,
+          "currency": "USD",
+          "unit": "organization",
+          "minimumQuantity": null,
+          "scope": "n/a",
+          "notes": "No paid or hosted plan.",
+          "sources": [
+            "https://github.com/openflagr/flagr"
+          ]
+        },
+        {
+          "role": "enterprise",
+          "name": null,
+          "status": "not-offered",
+          "monthlyPrice": null,
+          "annualPrice": null,
+          "oneTimePrice": null,
+          "currency": "USD",
+          "unit": "organization",
+          "minimumQuantity": null,
+          "scope": "n/a",
+          "notes": "No enterprise edition.",
+          "sources": [
+            "https://github.com/openflagr/flagr"
+          ]
+        }
+      ],
+      "moats": [
+        {
+          "claim": "Small self-contained Go service with its own UI and evaluation API, easy to run beside existing databases.",
+          "basis": "assessment",
+          "sources": [
+            "https://github.com/openflagr/flagr"
+          ]
+        }
+      ],
+      "productReasons": [
+        {
+          "claim": "Evaluation API returns a variant and optional JSON attachment for an entity and context.",
+          "basis": "assessment",
+          "sources": [
+            "https://github.com/openflagr/flagr"
+          ]
+        },
+        {
+          "claim": "Audience targeting, sticky experiment assignment and dynamic config without redeploying.",
+          "basis": "assessment",
+          "sources": [
+            "https://github.com/openflagr/flagr"
+          ]
+        },
+        {
+          "claim": "Official Docker image and SQLite, MySQL or PostgreSQL storage.",
+          "basis": "assessment",
+          "sources": [
+            "https://github.com/openflagr/flagr"
+          ]
+        }
+      ],
+      "alternativeDetails": {
+        "sponsorship": {
+          "status": "none-found",
+          "organizations": [],
+          "notes": "Community project; no corporate sponsor identified.",
+          "sources": [
+            "https://github.com/openflagr/flagr"
+          ]
+        },
+        "selfHosting": {
+          "mode": "server",
+          "requirements": [
+            {
+              "component": "Flagr server (Docker image or binary)",
+              "necessity": "required",
+              "group": null,
+              "condition": "Runtime",
+              "notes": "Official image on ghcr.io.",
+              "sources": [
+                "https://github.com/openflagr/flagr"
+              ]
+            },
+            {
+              "component": "SQLite, MySQL or PostgreSQL",
+              "necessity": "one-of",
+              "group": "database",
+              "condition": "Storage",
+              "notes": "JSON file (GitOps) mode also documented.",
+              "sources": [
+                "https://github.com/openflagr/flagr"
+              ]
+            }
+          ],
+          "resources": {
+            "cpu": null,
+            "memory": null,
+            "storage": null,
+            "os": null,
+            "notes": "No hardware minimum found.",
+            "sources": [
+              "https://github.com/openflagr/flagr"
+            ]
+          },
+          "notes": "Single container; not executed.",
+          "sources": [
+            "https://github.com/openflagr/flagr"
+          ]
+        },
+        "oneClickInstall": {
+          "status": "offered",
+          "options": [
+            {
+              "name": "docker run ghcr.io/openflagr/flagr",
+              "url": "https://github.com/openflagr/flagr",
+              "kind": "one-command",
+              "officialStatus": "first-party",
+              "notes": "README quick start serves the UI on port 18000.",
+              "sources": [
+                "https://github.com/openflagr/flagr"
+              ]
+            }
+          ],
+          "notes": "No browser one-click found.",
+          "sources": [
+            "https://github.com/openflagr/flagr"
+          ],
+          "hasVerifiedOneClick": false
+        }
+      }
+    }
+  },
+  {
+    "id": "flagsmith",
+    "name": "Flagsmith",
+    "url": "https://www.flagsmith.com",
+    "categories": [
+      "feature-management"
+    ],
+    "kind": "oss",
+    "repo": "https://github.com/Flagsmith/flagsmith",
+    "license": "BSD-3-Clause",
+    "osi": true,
+    "selfHostable": true,
+    "tier": "B",
+    "locked": [
+      "SAML/SSO, role-based access control and LDAP are closed-source Enterprise Edition features that require a license",
+      "Workflows (change requests and flag scheduling) ship only in the SaaS and enterprise images",
+      "Audit logs, SCIM and on-premises hosting are listed as paid-plan features on the vendor pricing and comparison pages"
+    ],
+    "hostedOffer": true,
+    "classificationReason": "BSD-3-Clause root license pinned at the observed commit; the repository tree shows no ee or enterprise directory because paid code lives in separate private Docker images. The FAQ says self-hosted open source has no API limits and that RBAC and SAML/SSO are closed source and require a license; the enterprise-edition docs say the SaaS image adds SAML, workflows (change requests and flag scheduling) and LDAP and the Enterprise Edition image adds Oracle and MySQL support and needs a license for seat and project limits. Flags, remote config, segments, environments, multivariate and A/B testing, projects, API and integrations are in the open-source code. Tier B because the gated items are administration, identity and approval governance, not daily flag management; flag scheduling is the borderline case.",
+    "sources": {
+      "license": "https://github.com/Flagsmith/flagsmith/blob/c4121d985121cfc7d2e942cd53e0c90574240462/LICENSE.md",
+      "features": "https://docs.flagsmith.com/support/faq/open-source-self-hosted",
+      "hosting": "https://docs.flagsmith.com/deployment-self-hosting"
+    },
+    "health": {
+      "archived": false,
+      "disabled": false,
+      "pushedAt": "2026-12-02T08:18:40Z",
+      "lastRelease": "v2.296.0",
+      "lastReleaseAt": "2026-12-01T15:26:14Z",
+      "commit": "c4121d985121cfc7d2e942cd53e0c90574240462",
+      "checkedAt": "2026-12-02",
+      "source": "https://api.github.com/repos/Flagsmith/flagsmith",
+      "rsx": "Quick analysis: 7.3/10; balanced policy passed. Automated repository signals; not a version-specific security audit.",
+      "lastCommitAt": "2026-12-01T16:50:57Z",
+      "releaseSource": "https://github.com/Flagsmith/flagsmith/releases/tag/v2.296.0"
+    },
+    "profile": {
+      "id": "flagsmith",
+      "checkedAt": "2026-12-02",
+      "organization": {
+        "name": "Flagsmith (Bullet Train Ltd)",
+        "kind": "business",
+        "foundedYear": 2018,
+        "ageBasis": "project-started",
+        "ownership": "private",
+        "parent": null,
+        "stockSymbols": [],
+        "funding": "funded",
+        "investors": [
+          {
+            "name": "Polychrome Capital",
+            "source": "https://polychromecapital.substack.com/p/our-investment-in-flagsmith"
+          }
+        ],
+        "notes": "Repository created 2018-06-05 as Bullet Train from the agency Solid State Group. Polychrome Capital announced its investment on 2021-01-05, amount undisclosed. Copyright line reads Bullet Train Ltd. Historical investor name, not a current cap table.",
+        "sources": [
+          "https://polychromecapital.substack.com/p/our-investment-in-flagsmith",
+          "https://github.com/Flagsmith/flagsmith"
+        ],
+        "yearsActive": 8,
+        "yearsInBusiness": null
+      },
+      "pricingTiers": [
+        {
+          "role": "entry",
+          "name": "Self-hosted open source",
+          "status": "free",
+          "monthlyPrice": 0,
+          "annualPrice": null,
+          "oneTimePrice": null,
+          "currency": "USD",
+          "unit": "organization",
+          "minimumQuantity": null,
+          "scope": "free self-hosted",
+          "notes": "No API limits in the open-source self-hosted version; free cloud plan has 50,000 requests a month.",
+          "sources": [
+            "https://docs.flagsmith.com/support/faq/open-source-self-hosted"
+          ]
+        },
+        {
+          "role": "popular",
+          "name": "Start-Up",
+          "status": "published",
+          "monthlyPrice": 45,
+          "annualPrice": 480,
+          "oneTimePrice": null,
+          "currency": "USD",
+          "unit": "organization",
+          "minimumQuantity": null,
+          "scope": "vendor commercial cloud",
+          "notes": "USD 45 a month or USD 40 a month billed yearly (USD 480): 1M requests, 3 team members, unlimited projects, A/B and multivariate testing, scheduled flags, 14-day trial.",
+          "sources": [
+            "https://www.flagsmith.com/pricing"
+          ]
+        },
+        {
+          "role": "business",
+          "name": "Scale-Up",
+          "status": "published",
+          "monthlyPrice": 300,
+          "annualPrice": 3000,
+          "oneTimePrice": null,
+          "currency": "USD",
+          "unit": "organization",
+          "minimumQuantity": null,
+          "scope": "vendor commercial cloud",
+          "notes": "USD 300 a month or USD 250 yearly (USD 3,000): 5M requests, up to 20 team members, SAML, roles and permissions, audit logs, change requests.",
+          "sources": [
+            "https://www.flagsmith.com/pricing"
+          ]
+        },
+        {
+          "role": "enterprise",
+          "name": "Enterprise",
+          "status": "quote",
+          "monthlyPrice": null,
+          "annualPrice": null,
+          "oneTimePrice": null,
+          "currency": "USD",
+          "unit": "organization",
+          "minimumQuantity": null,
+          "scope": "vendor commercial cloud",
+          "notes": "Contact sales: LDAP and SCIM, SLA, onboarding, cloud, private cloud or self-hosted.",
+          "sources": [
+            "https://www.flagsmith.com/pricing"
+          ]
+        }
+      ],
+      "moats": [
+        {
+          "claim": "Open-source core with remote config and experimentation plus a self-hosted enterprise image, and an importer for LaunchDarkly.",
+          "basis": "assessment",
+          "sources": [
+            "https://docs.flagsmith.com/support/faq/open-source-self-hosted",
+            "https://docs.flagsmith.com/integrations/importers/launchdarkly"
+          ]
+        }
+      ],
+      "productReasons": [
+        {
+          "claim": "Feature flags with remote config and experimentation in one open platform.",
+          "basis": "assessment",
+          "sources": [
+            "https://github.com/Flagsmith/flagsmith"
+          ]
+        },
+        {
+          "claim": "Self-hosted open source has no API request limits.",
+          "basis": "assessment",
+          "sources": [
+            "https://docs.flagsmith.com/support/faq/open-source-self-hosted"
+          ]
+        },
+        {
+          "claim": "Cloud, private cloud or on-premises with the same codebase.",
+          "basis": "assessment",
+          "sources": [
+            "https://www.flagsmith.com/pricing"
+          ]
+        }
+      ],
+      "alternativeDetails": {
+        "sponsorship": {
+          "status": "business-fallback",
+          "organizations": [
+            {
+              "name": "Flagsmith",
+              "url": "https://www.flagsmith.com",
+              "relationship": "business-steward",
+              "source": "https://github.com/Flagsmith/flagsmith"
+            }
+          ],
+          "notes": "Maintained by the company that sells the hosted and enterprise versions; no separate corporate sponsor identified.",
+          "sources": [
+            "https://github.com/Flagsmith/flagsmith"
+          ]
+        },
+        "selfHosting": {
+          "mode": "server",
+          "requirements": [
+            {
+              "component": "Flagsmith API and frontend (Docker image)",
+              "necessity": "required",
+              "group": null,
+              "condition": "Runtime",
+              "notes": "docker-compose.yml runs the API, a task processor and Postgres.",
+              "sources": [
+                "https://github.com/Flagsmith/flagsmith/blob/c4121d985121cfc7d2e942cd53e0c90574240462/docker-compose.yml"
+              ]
+            },
+            {
+              "component": "PostgreSQL",
+              "necessity": "required",
+              "group": null,
+              "condition": "Database",
+              "notes": "docker-compose.yml uses postgres 15.5; Oracle and MySQL need the enterprise image.",
+              "sources": [
+                "https://github.com/Flagsmith/flagsmith/blob/c4121d985121cfc7d2e942cd53e0c90574240462/docker-compose.yml"
+              ]
+            },
+            {
+              "component": "Task processor and Redis",
+              "necessity": "optional",
+              "group": null,
+              "condition": "Background tasks and caching",
+              "notes": "Documented as configurable options.",
+              "sources": [
+                "https://docs.flagsmith.com/deployment-self-hosting"
+              ]
+            },
+            {
+              "component": "AWS SES credentials",
+              "necessity": "optional",
+              "group": null,
+              "condition": "Email",
+              "notes": "Passed as environment variables.",
+              "sources": [
+                "https://docs.flagsmith.com/support/faq/open-source-self-hosted"
+              ]
+            }
+          ],
+          "resources": {
+            "cpu": null,
+            "memory": null,
+            "storage": null,
+            "os": null,
+            "notes": "Sizing guide linked from the deployment page; no figures captured.",
+            "sources": [
+              "https://docs.flagsmith.com/deployment-self-hosting"
+            ]
+          },
+          "notes": "Docker Compose, Kubernetes with Helm and manual installs documented; not executed.",
+          "sources": [
+            "https://docs.flagsmith.com/deployment-self-hosting"
+          ]
+        },
+        "oneClickInstall": {
+          "status": "offered",
+          "options": [
+            {
+              "name": "Docker Compose in the repository",
+              "url": "https://github.com/Flagsmith/flagsmith",
+              "kind": "one-command",
+              "officialStatus": "first-party",
+              "notes": "docker-compose.yml starts the stack.",
+              "sources": [
+                "https://github.com/Flagsmith/flagsmith/blob/c4121d985121cfc7d2e942cd53e0c90574240462/docker-compose.yml"
+              ]
+            }
+          ],
+          "notes": "The deployment page also advertises one-click installers; none was individually verified.",
+          "sources": [
+            "https://docs.flagsmith.com/deployment-self-hosting"
+          ],
+          "hasVerifiedOneClick": false
+        }
+      }
+    }
+  },
+  {
+    "id": "flipt",
+    "name": "Flipt",
+    "url": "https://www.flipt.io",
+    "categories": [
+      "feature-management"
+    ],
+    "kind": "oss",
+    "repo": "https://github.com/flipt-io/flipt",
+    "license": "Fair Core License 1.0, MIT Future License (server); MIT (client and Go SDK)",
+    "osi": false,
+    "selfHostable": true,
+    "tier": "S",
+    "locked": [
+      "Competing use is barred: the license grant excludes making the software available in a commercial product or service that substitutes for it",
+      "Pro adds Git provider integration, PRs from the UI, GPG-signed commits, secrets management and email support"
+    ],
+    "hostedOffer": false,
+    "classificationReason": "The root LICENSE pinned at the observed commit is the Fair Core License, Version 1.0, MIT Future License (FCL-1.0-MIT): any purpose except a Competing Use (a commercial product or service substituting for Flipt or offering the same functionality) is permitted, with conversion to MIT by the license schedule. That is source-available, not OSI, so tier S regardless of feature gates; client code and the Go SDK are MIT. Internal use is allowed. Flipt v2 is Git-native (flags stored in Git or the filesystem) with environments, namespaces, segments, rules and rollouts; the README says v1 code remains on the main branch. The internal/coss tree holds license, secrets, signing, storage and webhook code for the commercial offering. Pro costs USD 200 a month. A Flipt Cloud mention exists only as badge text; no hosted plan was confirmed.",
+    "sources": {
+      "license": "https://github.com/flipt-io/flipt/blob/e096b910a1d0feddd59b946ab49aec65ff64e500/LICENSE",
+      "features": "https://docs.flipt.io/v2/concepts",
+      "hosting": "https://github.com/flipt-io/flipt#readme"
+    },
+    "health": {
+      "archived": false,
+      "disabled": false,
+      "pushedAt": "2026-12-01T17:28:18Z",
+      "lastRelease": "v2.14.2",
+      "lastReleaseAt": "2026-11-18T19:24:38Z",
+      "commit": "e096b910a1d0feddd59b946ab49aec65ff64e500",
+      "checkedAt": "2026-12-02",
+      "source": "https://api.github.com/repos/flipt-io/flipt",
+      "rsx": "Quick analysis: 6.6/10; balanced policy passed. Automated repository signals; not a version-specific security audit.",
+      "lastCommitAt": "2026-11-30T17:36:27Z",
+      "releaseSource": "https://github.com/flipt-io/flipt/releases/tag/v2.14.2"
+    },
+    "profile": {
+      "id": "flipt",
+      "checkedAt": "2026-12-02",
+      "organization": {
+        "name": "Flipt Software, Inc.",
+        "kind": "business",
+        "foundedYear": 2016,
+        "ageBasis": "project-started",
+        "ownership": "private",
+        "parent": null,
+        "stockSymbols": [],
+        "funding": "unknown",
+        "investors": [],
+        "notes": "The LICENSE notice reads Copyright 2025 Flipt Software, Inc.; the repository was created 2016-11-05. Funding and investors were not found in public sources read.",
+        "sources": [
+          "https://github.com/flipt-io/flipt"
+        ],
+        "yearsActive": 10,
+        "yearsInBusiness": null
+      },
+      "pricingTiers": [
+        {
+          "role": "entry",
+          "name": "Open Source (FCL)",
+          "status": "free",
+          "monthlyPrice": 0,
+          "annualPrice": null,
+          "oneTimePrice": null,
+          "currency": "USD",
+          "unit": "organization",
+          "minimumQuantity": null,
+          "scope": "free self-hosted",
+          "notes": "Forever free for internal use; competing use is excluded by the license.",
+          "sources": [
+            "https://www.flipt.io/pricing"
+          ]
+        },
+        {
+          "role": "popular",
+          "name": "Pro",
+          "status": "published",
+          "monthlyPrice": 200,
+          "annualPrice": null,
+          "oneTimePrice": null,
+          "currency": "USD",
+          "unit": "organization",
+          "minimumQuantity": null,
+          "scope": "vendor commercial license",
+          "notes": "USD 200 a month, up to 10 instances, no per-seat fees, 14-day trial, annual toggle saves 20 percent (price not shown), email support within 24 hours.",
+          "sources": [
+            "https://www.flipt.io/pricing"
+          ]
+        },
+        {
+          "role": "business",
+          "name": null,
+          "status": "not-offered",
+          "monthlyPrice": null,
+          "annualPrice": null,
+          "oneTimePrice": null,
+          "currency": "USD",
+          "unit": "organization",
+          "minimumQuantity": null,
+          "scope": "n/a",
+          "notes": "No tier between Pro and Enterprise.",
+          "sources": [
+            "https://www.flipt.io/pricing"
+          ]
+        },
+        {
+          "role": "enterprise",
+          "name": "Enterprise",
+          "status": "quote",
+          "monthlyPrice": null,
+          "annualPrice": null,
+          "oneTimePrice": null,
+          "currency": "USD",
+          "unit": "organization",
+          "minimumQuantity": null,
+          "scope": "vendor commercial license",
+          "notes": "Custom: unlimited instances, distribution rights for customer and air-gapped installs, annual contracts and invoicing.",
+          "sources": [
+            "https://www.flipt.io/pricing"
+          ]
+        }
+      ],
+      "moats": [
+        {
+          "claim": "Git-native flag storage with the flags living in a repository you control, and a source-available license that protects the vendor from resale.",
+          "basis": "assessment",
+          "sources": [
+            "https://github.com/flipt-io/flipt",
+            "https://www.flipt.io/pricing"
+          ]
+        }
+      ],
+      "productReasons": [
+        {
+          "claim": "Boolean and variant flags with segments, ordered rules and rollouts.",
+          "basis": "assessment",
+          "sources": [
+            "https://docs.flipt.io/v2/concepts"
+          ]
+        },
+        {
+          "claim": "Environments and namespaces configured through files.",
+          "basis": "assessment",
+          "sources": [
+            "https://docs.flipt.io/v2/concepts"
+          ]
+        },
+        {
+          "claim": "Flat monthly Pro price with no per-seat fee.",
+          "basis": "assessment",
+          "sources": [
+            "https://www.flipt.io/pricing"
+          ]
+        }
+      ],
+      "alternativeDetails": {
+        "sponsorship": {
+          "status": "business-fallback",
+          "organizations": [
+            {
+              "name": "Flipt",
+              "url": "https://www.flipt.io",
+              "relationship": "business-steward",
+              "source": "https://github.com/flipt-io/flipt"
+            }
+          ],
+          "notes": "Maintained by the company that sells Flipt Pro and Enterprise; the README sponsor section is empty.",
+          "sources": [
+            "https://github.com/flipt-io/flipt"
+          ]
+        },
+        "selfHosting": {
+          "mode": "server",
+          "requirements": [
+            {
+              "component": "Flipt server (binary or Docker image)",
+              "necessity": "required",
+              "group": null,
+              "condition": "Runtime",
+              "notes": "Single server; v2 keeps state in Git or the filesystem.",
+              "sources": [
+                "https://github.com/flipt-io/flipt"
+              ]
+            },
+            {
+              "component": "Git repository or local filesystem",
+              "necessity": "required",
+              "group": null,
+              "condition": "Flag storage",
+              "notes": "Flag configuration is files in a Git-backed store.",
+              "sources": [
+                "https://docs.flipt.io/v2/concepts"
+              ]
+            }
+          ],
+          "resources": {
+            "cpu": null,
+            "memory": null,
+            "storage": null,
+            "os": null,
+            "notes": "No hardware minimum found.",
+            "sources": [
+              "https://github.com/flipt-io/flipt"
+            ]
+          },
+          "notes": "Single binary or container; not executed.",
+          "sources": [
+            "https://github.com/flipt-io/flipt"
+          ]
+        },
+        "oneClickInstall": {
+          "status": "offered",
+          "options": [
+            {
+              "name": "curl -fsSL https://get.flipt.io/v2 | sh",
+              "url": "https://github.com/flipt-io/flipt",
+              "kind": "one-command",
+              "officialStatus": "first-party",
+              "notes": "Install script; a docker run command is also given.",
+              "sources": [
+                "https://github.com/flipt-io/flipt"
+              ]
+            }
+          ],
+          "notes": "No browser one-click found.",
+          "sources": [
+            "https://github.com/flipt-io/flipt"
+          ],
+          "hasVerifiedOneClick": false
+        }
+      }
     }
   },
   {
@@ -21134,6 +22980,233 @@
     }
   },
   {
+    "id": "go-feature-flag",
+    "name": "GO Feature Flag",
+    "url": "https://gofeatureflag.org",
+    "categories": [
+      "feature-management"
+    ],
+    "kind": "oss",
+    "repo": "https://github.com/thomaspoignant/go-feature-flag",
+    "license": "MIT",
+    "osi": true,
+    "selfHostable": true,
+    "tier": "A",
+    "locked": [],
+    "hostedOffer": false,
+    "classificationReason": "MIT license pinned at the observed commit; no enterprise directory, edition comparison or hosted offer found (README lists none; the site compares it as free under the MIT license). Flags are defined in a file retrieved from S3, GCS, GitHub, Kubernetes or similar; a self-hosted relay proxy serves them over HTTP and OpenFeature SDKs; a web flag editor helps author the file. No dashboard users, approvals, SSO or audit workflow documented beyond what the operator builds around the file store.",
+    "sources": {
+      "license": "https://github.com/thomaspoignant/go-feature-flag/blob/a5573ce4468075a362505fd21df0c56ec41042ee/LICENSE",
+      "features": "https://gofeatureflag.org/",
+      "hosting": "https://github.com/thomaspoignant/go-feature-flag"
+    },
+    "health": {
+      "archived": false,
+      "disabled": false,
+      "pushedAt": "2026-12-02T06:44:50Z",
+      "lastRelease": "v1.59.1",
+      "lastReleaseAt": "2026-11-18T12:50:52Z",
+      "commit": "a5573ce4468075a362505fd21df0c56ec41042ee",
+      "checkedAt": "2026-12-02",
+      "source": "https://api.github.com/repos/thomaspoignant/go-feature-flag",
+      "rsx": "Quick analysis: 7.3/10; balanced policy passed. Automated repository signals; not a version-specific security audit.",
+      "lastCommitAt": "2026-12-02T06:40:44Z",
+      "releaseSource": "https://github.com/thomaspoignant/go-feature-flag/releases/tag/v1.59.1"
+    },
+    "profile": {
+      "id": "go-feature-flag",
+      "checkedAt": "2026-12-02",
+      "organization": {
+        "name": "Thomas Poignant (GO Feature Flag)",
+        "kind": "individual",
+        "foundedYear": 2020,
+        "ageBasis": "project-started",
+        "ownership": "individual",
+        "parent": null,
+        "stockSymbols": [],
+        "funding": "not-applicable",
+        "investors": [],
+        "notes": "Repository created 2020-12-11 under the thomaspoignant user account; copyright Thomas Poignant. The README lists GitHub sponsors including Swisscom and Cybozu; no funding or company.",
+        "sources": [
+          "https://github.com/thomaspoignant/go-feature-flag",
+          "https://gofeatureflag.org/"
+        ],
+        "yearsActive": 6,
+        "yearsInBusiness": null
+      },
+      "pricingTiers": [
+        {
+          "role": "entry",
+          "name": "Self-hosted (MIT)",
+          "status": "free",
+          "monthlyPrice": 0,
+          "annualPrice": null,
+          "oneTimePrice": null,
+          "currency": "USD",
+          "unit": "organization",
+          "minimumQuantity": null,
+          "scope": "free self-hosted",
+          "notes": "Zero license cost; operator pays for own infrastructure.",
+          "sources": [
+            "https://github.com/thomaspoignant/go-feature-flag/blob/a5573ce4468075a362505fd21df0c56ec41042ee/LICENSE"
+          ]
+        },
+        {
+          "role": "popular",
+          "name": null,
+          "status": "not-offered",
+          "monthlyPrice": null,
+          "annualPrice": null,
+          "oneTimePrice": null,
+          "currency": "USD",
+          "unit": "organization",
+          "minimumQuantity": null,
+          "scope": "n/a",
+          "notes": "No paid or hosted plan found.",
+          "sources": [
+            "https://github.com/thomaspoignant/go-feature-flag"
+          ]
+        },
+        {
+          "role": "business",
+          "name": null,
+          "status": "not-offered",
+          "monthlyPrice": null,
+          "annualPrice": null,
+          "oneTimePrice": null,
+          "currency": "USD",
+          "unit": "organization",
+          "minimumQuantity": null,
+          "scope": "n/a",
+          "notes": "No paid or hosted plan found.",
+          "sources": [
+            "https://github.com/thomaspoignant/go-feature-flag"
+          ]
+        },
+        {
+          "role": "enterprise",
+          "name": null,
+          "status": "not-offered",
+          "monthlyPrice": null,
+          "annualPrice": null,
+          "oneTimePrice": null,
+          "currency": "USD",
+          "unit": "organization",
+          "minimumQuantity": null,
+          "scope": "n/a",
+          "notes": "No enterprise edition or paid support tier in the README.",
+          "sources": [
+            "https://github.com/thomaspoignant/go-feature-flag"
+          ]
+        }
+      ],
+      "moats": [
+        {
+          "claim": "OpenFeature-native design with no database: flag files in familiar stores plus one relay proxy.",
+          "basis": "assessment",
+          "sources": [
+            "https://gofeatureflag.org/"
+          ]
+        }
+      ],
+      "productReasons": [
+        {
+          "claim": "Flags in a file retrieved from S3, Google Cloud, GitHub or Kubernetes.",
+          "basis": "assessment",
+          "sources": [
+            "https://gofeatureflag.org/"
+          ]
+        },
+        {
+          "claim": "Relay proxy exposes an HTTP evaluation API and OpenFeature providers cover many languages.",
+          "basis": "assessment",
+          "sources": [
+            "https://github.com/thomaspoignant/go-feature-flag"
+          ]
+        },
+        {
+          "claim": "A web editor builds the flag file.",
+          "basis": "assessment",
+          "sources": [
+            "https://github.com/thomaspoignant/go-feature-flag"
+          ]
+        }
+      ],
+      "alternativeDetails": {
+        "sponsorship": {
+          "status": "identified",
+          "organizations": [
+            {
+              "name": "Swisscom",
+              "url": "https://www.swisscom.com",
+              "relationship": "corporate-sponsor",
+              "source": "https://github.com/thomaspoignant/go-feature-flag"
+            },
+            {
+              "name": "Cybozu",
+              "url": "https://www.cybozu.com",
+              "relationship": "corporate-sponsor",
+              "source": "https://github.com/thomaspoignant/go-feature-flag"
+            }
+          ],
+          "notes": "README sponsor list names Swisscom and Cybozu; the logos of production users on the site are not recorded as sponsorship.",
+          "sources": [
+            "https://github.com/thomaspoignant/go-feature-flag",
+            "https://gofeatureflag.org/"
+          ]
+        },
+        "selfHosting": {
+          "mode": "server",
+          "requirements": [
+            {
+              "component": "GO Feature Flag relay proxy",
+              "necessity": "required",
+              "group": null,
+              "condition": "Central evaluation API",
+              "notes": "Self-hosted service; libraries can also evaluate in process.",
+              "sources": [
+                "https://github.com/thomaspoignant/go-feature-flag"
+              ]
+            },
+            {
+              "component": "Flag file source (S3, GCS, GitHub, Kubernetes, HTTP or file)",
+              "necessity": "required",
+              "group": null,
+              "condition": "Flag definitions",
+              "notes": "The site says no database is operated.",
+              "sources": [
+                "https://gofeatureflag.org/"
+              ]
+            }
+          ],
+          "resources": {
+            "cpu": null,
+            "memory": null,
+            "storage": null,
+            "os": null,
+            "notes": "No hardware minimum found.",
+            "sources": [
+              "https://gofeatureflag.org/"
+            ]
+          },
+          "notes": "Relay proxy plus a flag file source; not executed.",
+          "sources": [
+            "https://github.com/thomaspoignant/go-feature-flag"
+          ]
+        },
+        "oneClickInstall": {
+          "status": "none-found",
+          "options": [],
+          "notes": "No one-click or marketplace install verified.",
+          "sources": [
+            "https://github.com/thomaspoignant/go-feature-flag"
+          ],
+          "hasVerifiedOneClick": false
+        }
+      }
+    }
+  },
+  {
     "id": "google-analytics-360",
     "name": "Google Analytics 360",
     "url": "https://marketingplatform.google.com/about/analytics-360/",
@@ -22373,6 +24446,407 @@
           "hasVerifiedOneClick": true
         }
       }
+    }
+  },
+  {
+    "id": "growthbook",
+    "name": "GrowthBook",
+    "url": "https://www.growthbook.io",
+    "categories": [
+      "feature-management"
+    ],
+    "kind": "oss",
+    "repo": "https://github.com/growthbook/growthbook",
+    "license": "MIT (core) with GrowthBook Enterprise License in enterprise directories",
+    "osi": true,
+    "selfHostable": true,
+    "tier": "C",
+    "locked": [
+      "Commercial features are gated by license key: the open-source plan gets none of them (accountFeatures.oss is empty)",
+      "Open-source self-hosted plan is limited to 1 project; custom environments, scheduled flags, ramp schedules, approval workflows, sticky bucketing, prerequisite targeting, holdouts and safe rollouts need a paid plan",
+      "SSO, SCIM, custom roles, advanced permissions and exportable audit logs need Enterprise",
+      "Multi-armed and contextual bandits, interleaving, dashboards and AI features need Pro or Enterprise"
+    ],
+    "serviceLimitations": [
+      "Experiment results need a connected data warehouse or event source that the operator provides."
+    ],
+    "hostedOffer": true,
+    "classificationReason": "LICENSE: MIT Expat outside packages/back-end/src/enterprise, packages/front-end/enterprise and packages/shared/src/enterprise, which are under the proprietary GrowthBook Enterprise License (production use requires a paid license; development and testing allowed). The enterprise folders hold license code, bandits, interleaving and dashboard models. license-consts.ts defines about 90 commercial features and assigns none to the open-source plan; the pricing page lists 1 project and default environments only for self-hosted open source. Basic flags, targeting and A/B experiments work without a key, but custom environments, scheduling, approvals, sticky bucketing and multiple projects are daily-workflow capabilities behind the paywall: tier C.",
+    "sources": {
+      "license": "https://github.com/growthbook/growthbook/blob/4f5fb5581a5a499640ae0ecaa74b77588995d852/LICENSE",
+      "features": "https://www.growthbook.io/pricing",
+      "hosting": "https://docs.growthbook.io/self-host"
+    },
+    "health": {
+      "archived": false,
+      "disabled": false,
+      "pushedAt": "2026-12-02T07:18:48Z",
+      "lastRelease": "v5.2.1",
+      "lastReleaseAt": "2026-11-16T20:32:02Z",
+      "commit": "4f5fb5581a5a499640ae0ecaa74b77588995d852",
+      "checkedAt": "2026-12-02",
+      "source": "https://api.github.com/repos/growthbook/growthbook",
+      "rsx": "Quick analysis: 5.9/10; balanced policy passed. Automated repository signals; not a version-specific security audit.",
+      "lastCommitAt": "2026-12-02T05:35:53Z",
+      "releaseSource": "https://github.com/growthbook/growthbook/releases/tag/v5.2.1"
+    },
+    "profile": {
+      "id": "growthbook",
+      "checkedAt": "2026-12-02",
+      "organization": {
+        "name": "GrowthBook, Inc.",
+        "kind": "business",
+        "foundedYear": 2020,
+        "ageBasis": "company-founded",
+        "ownership": "private",
+        "parent": null,
+        "stockSymbols": [],
+        "funding": "funded",
+        "investors": [
+          {
+            "name": "Y Combinator",
+            "source": "https://www.ycombinator.com/companies/growthbook"
+          }
+        ],
+        "notes": "About page: Graham McNicoll and Jeremy Dorn co-founded GrowthBook in 2020; Y Combinator lists it in its directory. The about page says it is backed by firms behind Airbnb, Stripe, DoorDash and Dropbox without naming them; aggregators report a USD 22.6 million Series A in mid-2025, not verified from a primary source.",
+        "sources": [
+          "https://www.growthbook.io/about",
+          "https://www.ycombinator.com/companies/growthbook"
+        ],
+        "yearsActive": 6,
+        "yearsInBusiness": 6
+      },
+      "pricingTiers": [
+        {
+          "role": "entry",
+          "name": "Self-hosted Open Source",
+          "status": "free",
+          "monthlyPrice": 0,
+          "annualPrice": null,
+          "oneTimePrice": null,
+          "currency": "USD",
+          "unit": "organization",
+          "minimumQuantity": null,
+          "scope": "free self-hosted",
+          "notes": "1 project, default environments, unlimited flags and traffic, community support.",
+          "sources": [
+            "https://www.growthbook.io/pricing"
+          ]
+        },
+        {
+          "role": "popular",
+          "name": "Pro",
+          "status": "published",
+          "monthlyPrice": 40,
+          "annualPrice": null,
+          "oneTimePrice": null,
+          "currency": "USD",
+          "unit": "seat",
+          "minimumQuantity": null,
+          "scope": "vendor commercial cloud",
+          "notes": "USD 40 per seat per month (up to 30 users, 3 projects, unlimited flags, experiments and traffic) on Cloud; no annual price shown; usage overages for CDN and managed warehouse events.",
+          "sources": [
+            "https://www.growthbook.io/pricing"
+          ]
+        },
+        {
+          "role": "business",
+          "name": null,
+          "status": "not-offered",
+          "monthlyPrice": null,
+          "annualPrice": null,
+          "oneTimePrice": null,
+          "currency": "USD",
+          "unit": "organization",
+          "minimumQuantity": null,
+          "scope": "n/a",
+          "notes": "No tier between Pro and Enterprise.",
+          "sources": [
+            "https://www.growthbook.io/pricing"
+          ]
+        },
+        {
+          "role": "enterprise",
+          "name": "Enterprise",
+          "status": "quote",
+          "monthlyPrice": null,
+          "annualPrice": null,
+          "oneTimePrice": null,
+          "currency": "USD",
+          "unit": "organization",
+          "minimumQuantity": null,
+          "scope": "vendor commercial cloud",
+          "notes": "Custom: SSO and SCIM, custom environments, approval workflows, ramp schedules, holdouts, 99.99% SLA; cloud or self-hosted.",
+          "sources": [
+            "https://www.growthbook.io/pricing"
+          ]
+        }
+      ],
+      "moats": [
+        {
+          "claim": "Warehouse-native experiment statistics on top of flags, with an open-source stats engine and a LaunchDarkly importer.",
+          "basis": "assessment",
+          "sources": [
+            "https://www.growthbook.io/pricing",
+            "https://docs.growthbook.io/guide/importing"
+          ]
+        }
+      ],
+      "productReasons": [
+        {
+          "claim": "Feature flags and A/B experiments with analysis queried from the customer data warehouse.",
+          "basis": "assessment",
+          "sources": [
+            "https://www.growthbook.io/pricing"
+          ]
+        },
+        {
+          "claim": "Pricing is per seat, not per event or MAU.",
+          "basis": "assessment",
+          "sources": [
+            "https://www.growthbook.io/pricing"
+          ]
+        },
+        {
+          "claim": "Self-hosted open source ships one project and default environments only.",
+          "basis": "assessment",
+          "sources": [
+            "https://www.growthbook.io/pricing"
+          ]
+        }
+      ],
+      "alternativeDetails": {
+        "sponsorship": {
+          "status": "business-fallback",
+          "organizations": [
+            {
+              "name": "GrowthBook",
+              "url": "https://www.growthbook.io",
+              "relationship": "business-steward",
+              "source": "https://github.com/growthbook/growthbook"
+            }
+          ],
+          "notes": "Maintained by the company that sells GrowthBook Cloud and Enterprise; no separate corporate sponsor identified.",
+          "sources": [
+            "https://github.com/growthbook/growthbook"
+          ]
+        },
+        "selfHosting": {
+          "mode": "server",
+          "requirements": [
+            {
+              "component": "GrowthBook Docker image",
+              "necessity": "required",
+              "group": null,
+              "condition": "Runtime",
+              "notes": "Bundles front end, API and Python stats engine.",
+              "sources": [
+                "https://docs.growthbook.io/self-host"
+              ]
+            },
+            {
+              "component": "MongoDB or compatible database",
+              "necessity": "required",
+              "group": null,
+              "condition": "Database",
+              "notes": "Stores credentials, experiment cache and metadata; managed Mongo recommended for production.",
+              "sources": [
+                "https://docs.growthbook.io/self-host"
+              ]
+            },
+            {
+              "component": "Data warehouse or event source",
+              "necessity": "conditional",
+              "group": null,
+              "condition": "Experiment analysis",
+              "notes": "Needed to compute experiment results, not for flag delivery.",
+              "sources": [
+                "https://www.growthbook.io/pricing"
+              ]
+            }
+          ],
+          "resources": {
+            "cpu": null,
+            "memory": null,
+            "storage": null,
+            "os": null,
+            "notes": "No hardware minimum found; production guide linked separately.",
+            "sources": [
+              "https://docs.growthbook.io/self-host"
+            ]
+          },
+          "notes": "Docker Compose quick start (dev or staging) and an official Helm chart; not executed.",
+          "sources": [
+            "https://docs.growthbook.io/self-host"
+          ]
+        },
+        "oneClickInstall": {
+          "status": "offered",
+          "options": [
+            {
+              "name": "docker compose up -d (quick start)",
+              "url": "https://docs.growthbook.io/self-host",
+              "kind": "one-command",
+              "officialStatus": "first-party",
+              "notes": "Runs GrowthBook with MongoDB on port 3000; not for production.",
+              "sources": [
+                "https://docs.growthbook.io/self-host"
+              ]
+            }
+          ],
+          "notes": "No browser one-click found.",
+          "sources": [
+            "https://docs.growthbook.io/self-host"
+          ],
+          "hasVerifiedOneClick": false
+        }
+      }
+    }
+  },
+  {
+    "id": "harness-fme",
+    "name": "Harness Feature Management & Experimentation (formerly Split)",
+    "url": "https://www.harness.io/products/feature-management-experimentation",
+    "categories": [
+      "feature-management"
+    ],
+    "kind": "paid",
+    "pricing": {
+      "model": "quote",
+      "entryAmount": null,
+      "currency": "USD",
+      "period": "quote",
+      "unit": "usage",
+      "billing": "quote",
+      "note": "Split was acquired by Harness (closed 2024-06-11) and sold as Harness FME; split.io/pricing now redirects to harness.io/pricing. Free plan: up to 25 users, 1,000 units a month, community support. Enterprise: custom, unlimited users, volume discounts, 24x7 support. Units are fungible: from 1 unit per 1,000 flag requests, from 1 unit per 5,000 tracked events, 250 units per warehouse-native experiment. The cost of a unit is not published; no self-serve paid tier found.",
+      "source": "https://www.harness.io/pricing"
+    },
+    "profile": {
+      "id": "harness-fme",
+      "checkedAt": "2026-12-02",
+      "organization": {
+        "name": "Harness, Inc. (Split Software, Inc. acquired)",
+        "kind": "business",
+        "foundedYear": 2017,
+        "ageBasis": "company-founded",
+        "ownership": "private",
+        "parent": null,
+        "stockSymbols": [],
+        "funding": "funded",
+        "investors": [
+          {
+            "name": "Goldman Sachs Alternatives",
+            "source": "https://www.harness.io/press-and-news/harness-announces-240m-financing-round-led-by-goldman-sachs"
+          }
+        ],
+        "notes": "Harness announced a definitive agreement to buy Split Software on 2024-05-29 and completed it effective 2024-06-11; the product is now Harness Feature Management & Experimentation. TechCrunch reports Harness was founded in 2017 by Jyoti Bansal and raised a USD 240 million Series E at a USD 5.5 billion valuation in December 2025: USD 200 million led by Goldman Sachs Alternatives plus a USD 40 million tender offer with IVP, Menlo Ventures and Unusual Ventures. Founding year is Harness; Split was a separate company. Historical investor names, not a current cap table.",
+        "sources": [
+          "https://harness.io:443/press-and-news/harness-completes-acquisition-of-split-software",
+          "https://techcrunch.com/2025/12/11/harness-hits-5-5b-valuation-with-240m-to-automate-ais-after-code-gap"
+        ],
+        "yearsActive": 9,
+        "yearsInBusiness": 9
+      },
+      "pricingTiers": [
+        {
+          "role": "entry",
+          "name": "Free plan",
+          "status": "free",
+          "monthlyPrice": 0,
+          "annualPrice": null,
+          "oneTimePrice": null,
+          "currency": "USD",
+          "unit": "organization",
+          "minimumQuantity": null,
+          "scope": "vendor commercial cloud",
+          "notes": "Up to 25 users, 1,000 units a month (reset monthly), community support. Harness customers must start the FME Free Plan to enable the module.",
+          "sources": [
+            "https://www.harness.io/pricing"
+          ]
+        },
+        {
+          "role": "popular",
+          "name": null,
+          "status": "unknown",
+          "monthlyPrice": null,
+          "annualPrice": null,
+          "oneTimePrice": null,
+          "currency": "USD",
+          "unit": "organization",
+          "minimumQuantity": null,
+          "scope": "vendor commercial cloud",
+          "notes": "No highlighted self-serve paid tier or per-unit price published; the rate card is not on the page.",
+          "sources": [
+            "https://www.harness.io/pricing"
+          ]
+        },
+        {
+          "role": "business",
+          "name": null,
+          "status": "unknown",
+          "monthlyPrice": null,
+          "annualPrice": null,
+          "oneTimePrice": null,
+          "currency": "USD",
+          "unit": "organization",
+          "minimumQuantity": null,
+          "scope": "vendor commercial cloud",
+          "notes": "No business tier published.",
+          "sources": [
+            "https://www.harness.io/pricing"
+          ]
+        },
+        {
+          "role": "enterprise",
+          "name": "Enterprise",
+          "status": "quote",
+          "monthlyPrice": null,
+          "annualPrice": null,
+          "oneTimePrice": null,
+          "currency": "USD",
+          "unit": "organization",
+          "minimumQuantity": null,
+          "scope": "vendor commercial cloud",
+          "notes": "Custom pricing through sales: unlimited users, custom units, volume discounts, 24x7 premier support.",
+          "sources": [
+            "https://www.harness.io/pricing"
+          ]
+        }
+      ],
+      "moats": [
+        {
+          "claim": "Sits in a CI/CD, security and cost platform, so flag releases connect to pipelines; warehouse-native experiments are billed as a flat unit count.",
+          "basis": "assessment",
+          "sources": [
+            "https://www.harness.io/pricing",
+            "https://www.harness.io/products/feature-management-experimentation"
+          ]
+        }
+      ],
+      "productReasons": [
+        {
+          "claim": "Feature flags and experimentation inherited from Split, now sold as Harness FME.",
+          "basis": "assessment",
+          "sources": [
+            "https://www.harness.io/products/feature-management-experimentation"
+          ]
+        },
+        {
+          "claim": "Unit-based billing: flag requests, tracked events and warehouse-native experiments share one currency.",
+          "basis": "assessment",
+          "sources": [
+            "https://www.harness.io/pricing"
+          ]
+        },
+        {
+          "claim": "Free plan for 25 users lets teams start before a contract.",
+          "basis": "assessment",
+          "sources": [
+            "https://www.harness.io/pricing"
+          ]
+        }
+      ],
+      "alternativeDetails": null
     }
   },
   {
@@ -28241,6 +30715,181 @@
           "basis": "assessment",
           "sources": [
             "https://www.lansweeper.com/pricing/"
+          ]
+        }
+      ],
+      "alternativeDetails": null
+    }
+  },
+  {
+    "id": "launchdarkly",
+    "name": "LaunchDarkly",
+    "url": "https://launchdarkly.com",
+    "categories": [
+      "feature-management"
+    ],
+    "kind": "paid",
+    "pricing": {
+      "model": "usage",
+      "entryAmount": 10,
+      "currency": "USD",
+      "period": "month",
+      "unit": "usage",
+      "billing": "annual",
+      "note": "Developer plan free: unlimited seats, 1 project, 3 environments, 5 service connections, 1K client-side MAU, 14-day retention. Foundation is pay as you go on top of the free allowance: USD 10 per service connection a month billed yearly (USD 12 monthly) and USD 8.33 per 1K client-side MAU billed yearly (USD 10 monthly); unlimited projects and environments, 30-day retention. Enterprise is custom with SSO/SAML, SCIM, custom roles, required approvals, scheduling and code references. The page also meters session replays, errors, traces, logs and AI runs.",
+      "source": "https://launchdarkly.com/pricing/"
+    },
+    "profile": {
+      "id": "launchdarkly",
+      "checkedAt": "2026-12-02",
+      "organization": {
+        "name": "LaunchDarkly",
+        "kind": "business",
+        "foundedYear": 2014,
+        "ageBasis": "company-founded",
+        "ownership": "private",
+        "parent": null,
+        "stockSymbols": [],
+        "funding": "funded",
+        "investors": [
+          {
+            "name": "Bessemer Venture Partners",
+            "source": "https://launchdarkly.com/about-us/"
+          },
+          {
+            "name": "Redpoint",
+            "source": "https://launchdarkly.com/about-us/"
+          },
+          {
+            "name": "Uncork Capital",
+            "source": "https://launchdarkly.com/about-us/"
+          },
+          {
+            "name": "Vertex Ventures",
+            "source": "https://launchdarkly.com/about-us/"
+          },
+          {
+            "name": "Threshold",
+            "source": "https://launchdarkly.com/about-us/"
+          },
+          {
+            "name": "Lead Edge Capital",
+            "source": "https://launchdarkly.com/about-us/"
+          },
+          {
+            "name": "Bloomberg Beta",
+            "source": "https://launchdarkly.com/about-us/"
+          },
+          {
+            "name": "Insight Partners",
+            "source": "https://launchdarkly.com/about-us/"
+          }
+        ],
+        "notes": "About page: founded 2014 by Edith Harbaugh and John Kodumal; offices in Oakland and London. The page names Bessemer Venture Partners, Redpoint, Uncork Capital, Vertex Ventures, Threshold, Lead Edge Capital, Bloomberg Beta and Insight Partners as backers without round dates or amounts. Historical investor names, not a current cap table.",
+        "sources": [
+          "https://launchdarkly.com/about-us/"
+        ],
+        "yearsActive": 12,
+        "yearsInBusiness": 12
+      },
+      "pricingTiers": [
+        {
+          "role": "entry",
+          "name": "Developer",
+          "status": "free",
+          "monthlyPrice": 0,
+          "annualPrice": null,
+          "oneTimePrice": null,
+          "currency": "USD",
+          "unit": "organization",
+          "minimumQuantity": null,
+          "scope": "vendor commercial cloud",
+          "notes": "Free forever: unlimited seats, 1 project, 3 environments, 5 service connections, 1K client-side MAU, 14-day retention; no approvals, scheduling, SSO or audit logging.",
+          "sources": [
+            "https://launchdarkly.com/pricing/"
+          ]
+        },
+        {
+          "role": "popular",
+          "name": "Foundation",
+          "status": "published",
+          "monthlyPrice": null,
+          "annualPrice": null,
+          "oneTimePrice": null,
+          "currency": "USD",
+          "unit": "usage",
+          "minimumQuantity": null,
+          "scope": "vendor commercial cloud",
+          "notes": "Pay as you go: USD 10 per service connection a month billed yearly or USD 12 monthly, USD 8.33 per 1K client-side MAU yearly or USD 10 monthly, above the free allowance. Page example: 10 connections and 2K MAU cost USD 58.33 a month yearly. Unlimited projects and environments.",
+          "sources": [
+            "https://launchdarkly.com/pricing/"
+          ],
+          "usagePrice": 10,
+          "usageUnit": "service connection per month billed yearly"
+        },
+        {
+          "role": "business",
+          "name": null,
+          "status": "not-offered",
+          "monthlyPrice": null,
+          "annualPrice": null,
+          "oneTimePrice": null,
+          "currency": "USD",
+          "unit": "organization",
+          "minimumQuantity": null,
+          "scope": "n/a",
+          "notes": "No separate business tier: Foundation and Enterprise only.",
+          "sources": [
+            "https://launchdarkly.com/pricing/"
+          ]
+        },
+        {
+          "role": "enterprise",
+          "name": "Enterprise",
+          "status": "quote",
+          "monthlyPrice": null,
+          "annualPrice": null,
+          "oneTimePrice": null,
+          "currency": "USD",
+          "unit": "organization",
+          "minimumQuantity": null,
+          "scope": "vendor commercial cloud",
+          "notes": "Custom contract and volume discounts; adds SCIM, custom roles, unlimited audit history, required approvals, scheduling, workflows, SSO/SAML and compliance reports.",
+          "sources": [
+            "https://launchdarkly.com/pricing/"
+          ]
+        }
+      ],
+      "moats": [
+        {
+          "claim": "Mature SDK, targeting, approval and audit stack for regulated release governance, with experimentation and observability added into the same usage-billed platform.",
+          "basis": "assessment",
+          "sources": [
+            "https://launchdarkly.com/pricing/",
+            "https://launchdarkly.com/about-us/"
+          ]
+        }
+      ],
+      "productReasons": [
+        {
+          "claim": "Flags with targeting, rollouts, scheduling, approvals and workflows per environment.",
+          "basis": "assessment",
+          "sources": [
+            "https://launchdarkly.com/pricing/"
+          ]
+        },
+        {
+          "claim": "Metered per service connection and client MAU, so cost follows deployment scale rather than seats.",
+          "basis": "assessment",
+          "sources": [
+            "https://launchdarkly.com/pricing/"
+          ]
+        },
+        {
+          "claim": "Documents a flag import tool and migration guide for adopting it from other platforms.",
+          "basis": "assessment",
+          "sources": [
+            "https://launchdarkly.com/docs/home/flags/import"
           ]
         }
       ],
@@ -38861,6 +41510,153 @@
     }
   },
   {
+    "id": "optimizely-feature-experimentation",
+    "name": "Optimizely Feature Experimentation",
+    "url": "https://www.optimizely.com/products/feature-experimentation/",
+    "categories": [
+      "feature-management"
+    ],
+    "kind": "paid",
+    "pricing": {
+      "model": "quote",
+      "entryAmount": null,
+      "currency": "USD",
+      "period": "quote",
+      "unit": "organization",
+      "billing": "quote",
+      "note": "No price, free plan or unit published. Optimizely says every plan is individually packaged and priced to the buyer. Feature Experimentation combines flags, rollouts, experiments and SDKs inside the Optimizely digital experience platform.",
+      "source": "https://www.optimizely.com/plans/"
+    },
+    "profile": {
+      "id": "optimizely-feature-experimentation",
+      "checkedAt": "2026-12-02",
+      "organization": {
+        "name": "Optimizely (formerly Episerver)",
+        "kind": "business",
+        "foundedYear": null,
+        "ageBasis": "unknown",
+        "ownership": "private",
+        "parent": null,
+        "stockSymbols": [],
+        "funding": "funded",
+        "investors": [
+          {
+            "name": "Insight Partners",
+            "source": "https://www.optimizely.com/company/press/insight-venture-partners-invests-in-episerver"
+          }
+        ],
+        "notes": "Episerver completed its acquisition of Optimizely on 2020-10-21 and later rebranded as Optimizely; Insight Venture Partners invested in Episerver in 2018 and is described as sponsor of that deal. The company page gives leadership and 1,600 employees but no founding year; no single founding year is asserted for the merged company. Historical investor name, not a current cap table.",
+        "sources": [
+          "https://www.optimizely.com/company/",
+          "https://www.optimizely.com/company/press/episerver-completes-acquisition-of-optimizely",
+          "https://www.optimizely.com/company/press/insight-venture-partners-invests-in-episerver"
+        ],
+        "yearsActive": null,
+        "yearsInBusiness": null
+      },
+      "pricingTiers": [
+        {
+          "role": "entry",
+          "name": null,
+          "status": "unknown",
+          "monthlyPrice": null,
+          "annualPrice": null,
+          "oneTimePrice": null,
+          "currency": "USD",
+          "unit": "organization",
+          "minimumQuantity": null,
+          "scope": "vendor commercial cloud",
+          "notes": "No free plan or price stated on the plans or product pages.",
+          "sources": [
+            "https://www.optimizely.com/plans/"
+          ]
+        },
+        {
+          "role": "popular",
+          "name": null,
+          "status": "unknown",
+          "monthlyPrice": null,
+          "annualPrice": null,
+          "oneTimePrice": null,
+          "currency": "USD",
+          "unit": "organization",
+          "minimumQuantity": null,
+          "scope": "vendor commercial cloud",
+          "notes": "Plans are individually packaged; no highlighted tier.",
+          "sources": [
+            "https://www.optimizely.com/plans/"
+          ]
+        },
+        {
+          "role": "business",
+          "name": null,
+          "status": "unknown",
+          "monthlyPrice": null,
+          "annualPrice": null,
+          "oneTimePrice": null,
+          "currency": "USD",
+          "unit": "organization",
+          "minimumQuantity": null,
+          "scope": "vendor commercial cloud",
+          "notes": "No published business tier.",
+          "sources": [
+            "https://www.optimizely.com/plans/"
+          ]
+        },
+        {
+          "role": "enterprise",
+          "name": "Quote",
+          "status": "quote",
+          "monthlyPrice": null,
+          "annualPrice": null,
+          "oneTimePrice": null,
+          "currency": "USD",
+          "unit": "organization",
+          "minimumQuantity": null,
+          "scope": "vendor commercial cloud",
+          "notes": "Pricing tailored to the buyer; book a demo.",
+          "sources": [
+            "https://www.optimizely.com/plans/"
+          ]
+        }
+      ],
+      "moats": [
+        {
+          "claim": "Experimentation heritage plus a wider digital experience suite (CMS, personalization), so experiments connect to content and marketing workflows.",
+          "basis": "assessment",
+          "sources": [
+            "https://www.optimizely.com/products/feature-experimentation/",
+            "https://www.optimizely.com/company/"
+          ]
+        }
+      ],
+      "productReasons": [
+        {
+          "claim": "Flags with targeting, permissions, approvals and flag governance views.",
+          "basis": "assessment",
+          "sources": [
+            "https://www.optimizely.com/products/feature-experimentation/"
+          ]
+        },
+        {
+          "claim": "Progressive rollouts with a kill switch, plus mutual exclusion for experiments.",
+          "basis": "assessment",
+          "sources": [
+            "https://www.optimizely.com/products/feature-experimentation/"
+          ]
+        },
+        {
+          "claim": "Local evaluation in backend, mobile and edge SDKs with open-source SDKs on GitHub.",
+          "basis": "assessment",
+          "sources": [
+            "https://www.optimizely.com/products/feature-experimentation/"
+          ]
+        }
+      ],
+      "alternativeDetails": null
+    }
+  },
+  {
     "id": "orangehrm-starter",
     "name": "OrangeHRM Starter",
     "url": "https://orangehrm.com/orangehrm-starter-open-source-software",
@@ -43207,6 +46003,7 @@
     "name": "PostHog core",
     "url": "https://posthog.com",
     "categories": [
+      "feature-management",
       "web-analytics"
     ],
     "kind": "oss",
@@ -43221,7 +46018,7 @@
       "Platform packages reserve SAML, RBAC and property access controls"
     ],
     "hostedOffer": true,
-    "classificationReason": "MIT applies outside ee/ and third-party exceptions; ee/ has a separate license. Self-host documentation limits deployment to free-plan functions; packages include daily alert and branding gates as well as enterprise controls. Officially unsupported self-host; no application release cadence guarantee.",
+    "classificationReason": "MIT applies outside ee/ and third-party exceptions; ee/ has a separate license. Self-host documentation limits deployment to free-plan functions; packages include daily alert and branding gates as well as enterprise controls. Officially unsupported self-host; no application release cadence guarantee. feature-management scope: Feature flags, experiments and early access are part of the PostHog product, MIT outside ee/. Self-host documentation limits deployments to the free-plan feature set, is officially unsupported and keeps paid-plan features Cloud-only; Cloud meters feature flag requests with 1M a month free and bills experiments with flags.",
     "sources": {
       "license": "https://github.com/PostHog/posthog/blob/72bb72904c3c22aa744412855ec58bf525276d41/LICENSE",
       "features": "https://posthog.com/platform-packages",
@@ -50310,6 +53107,163 @@
     }
   },
   {
+    "id": "statsig",
+    "name": "Statsig",
+    "url": "https://statsig.com",
+    "categories": [
+      "feature-management"
+    ],
+    "kind": "paid",
+    "pricing": {
+      "model": "mixed",
+      "entryAmount": 150,
+      "currency": "USD",
+      "period": "month",
+      "unit": "account",
+      "billing": "monthly",
+      "note": "Developer plan free: 2M metered events a month, unlimited flag and config checks, unlimited seats. Pro USD 150 a month baseline (per project) with 5M events included, then USD 0.05 per 1K events. Enterprise is custom: warehouse-native deployment, SSO, RBAC, multiple projects. Metered events are exposures, log events, ingested metrics and custom metrics. No annual price shown. Statsig is now part of Amplitude; the pricing page did not mention the change when read.",
+      "source": "https://statsig.com/pricing"
+    },
+    "profile": {
+      "id": "statsig",
+      "checkedAt": "2026-12-02",
+      "organization": {
+        "name": "Statsig, Inc. (now part of Amplitude)",
+        "kind": "business",
+        "foundedYear": 2021,
+        "ageBasis": "company-founded",
+        "ownership": "public-subsidiary",
+        "parent": "Amplitude, Inc.",
+        "stockSymbols": [
+          "AMPL"
+        ],
+        "funding": "funded",
+        "investors": [
+          {
+            "name": "Sequoia Capital",
+            "source": "https://sequoiacap.com/article/statsig-and-openai-a-new-chapter-for-product-experimentation"
+          },
+          {
+            "name": "Madrona",
+            "source": "https://www.madrona.com/statsig-joins-openai-a-successful-unicorn-exit-brighter-future/"
+          },
+          {
+            "name": "ICONIQ",
+            "source": "https://www.iconiq.com/growth/insights/celebrating-statsigs-acquisition-by-openai"
+          }
+        ],
+        "notes": "Statsig started in February 2021. OpenAI announced a definitive agreement to acquire it on 2025-09-02. A later editor note on the Statsig blog says Statsig was acquired by Amplitude on 2026-05-05, the original team stayed at OpenAI, and the product, brand and customers joined Amplitude; Amplitude calls it a strategic partnership in which it takes on the brand and customers and maintains the platform. Terms undisclosed; whether the OpenAI deal closed is not stated in the sources read. Investor names come from investor posts on the OpenAI transaction and are historical, not a cap table.",
+        "sources": [
+          "https://www.statsig.com/blog/openai-acquisition",
+          "https://www.amplitude.com/blog/amplitude-and-statsig-partnership",
+          "https://openai.com/index/vijaye-raji-to-become-cto-of-applications-with-acquisition-of-statsig/"
+        ],
+        "yearsActive": 5,
+        "yearsInBusiness": 5
+      },
+      "pricingTiers": [
+        {
+          "role": "entry",
+          "name": "Developer",
+          "status": "free",
+          "monthlyPrice": 0,
+          "annualPrice": null,
+          "oneTimePrice": null,
+          "currency": "USD",
+          "unit": "organization",
+          "minimumQuantity": null,
+          "scope": "vendor commercial cloud",
+          "notes": "Free: 2M metered events a month, unlimited flag and config checks, 50,000 session replays, unlimited seats.",
+          "sources": [
+            "https://statsig.com/pricing"
+          ]
+        },
+        {
+          "role": "popular",
+          "name": "Pro",
+          "status": "published",
+          "monthlyPrice": 150,
+          "annualPrice": null,
+          "oneTimePrice": null,
+          "currency": "USD",
+          "unit": "organization",
+          "minimumQuantity": null,
+          "scope": "vendor commercial cloud",
+          "notes": "USD 150 a month baseline per project, 5M events included, then USD 0.05 per 1K; billed monthly, overages on the next bill.",
+          "sources": [
+            "https://statsig.com/pricing"
+          ]
+        },
+        {
+          "role": "business",
+          "name": null,
+          "status": "not-offered",
+          "monthlyPrice": null,
+          "annualPrice": null,
+          "oneTimePrice": null,
+          "currency": "USD",
+          "unit": "organization",
+          "minimumQuantity": null,
+          "scope": "n/a",
+          "notes": "No separate business tier between Pro and Enterprise.",
+          "sources": [
+            "https://statsig.com/pricing"
+          ]
+        },
+        {
+          "role": "enterprise",
+          "name": "Enterprise",
+          "status": "quote",
+          "monthlyPrice": null,
+          "annualPrice": null,
+          "oneTimePrice": null,
+          "currency": "USD",
+          "unit": "organization",
+          "minimumQuantity": null,
+          "scope": "vendor commercial cloud",
+          "notes": "Contracts by events or experiments with volume discounts: warehouse-native deployment, SSO, RBAC, multiple projects, HIPAA eligibility.",
+          "sources": [
+            "https://statsig.com/pricing"
+          ]
+        }
+      ],
+      "moats": [
+        {
+          "claim": "Experiment statistics, flags and product analytics share one event stream, with a warehouse-native option for enterprises.",
+          "basis": "assessment",
+          "sources": [
+            "https://statsig.com/pricing",
+            "https://www.amplitude.com/blog/amplitude-and-statsig-partnership"
+          ]
+        }
+      ],
+      "productReasons": [
+        {
+          "claim": "Unlimited flag checks and seats; billing is on metered events and exposures.",
+          "basis": "assessment",
+          "sources": [
+            "https://statsig.com/pricing"
+          ]
+        },
+        {
+          "claim": "A/B tests, feature flags, product analytics and session replay in one product.",
+          "basis": "assessment",
+          "sources": [
+            "https://statsig.com/pricing"
+          ]
+        },
+        {
+          "claim": "Ownership moved from an announced OpenAI acquisition to Amplitude in 2026; roadmap integration is announced, not delivered.",
+          "basis": "assessment",
+          "sources": [
+            "https://www.amplitude.com/blog/amplitude-and-statsig-partnership"
+          ]
+        }
+      ],
+      "alternativeDetails": null
+    }
+  },
+  {
     "id": "status-io",
     "name": "Status.io",
     "url": "https://status.io",
@@ -54978,6 +57932,260 @@
             "https://docs.umami.is/docs/install"
           ],
           "hasVerifiedOneClick": true
+        }
+      }
+    }
+  },
+  {
+    "id": "unleash",
+    "name": "Unleash",
+    "url": "https://www.getunleash.io",
+    "categories": [
+      "feature-management"
+    ],
+    "kind": "oss",
+    "repo": "https://github.com/Unleash/unleash",
+    "license": "AGPL-3.0 (v8.0.0 and later; Apache-2.0 before)",
+    "osi": true,
+    "selfHostable": true,
+    "tier": "C",
+    "locked": [
+      "Open source limited to 1 project and 2 environments",
+      "Change requests, SSO, SCIM, service accounts, custom project roles and user groups are Enterprise only",
+      "Flag and variant dependencies, private projects, release templates, impact metrics and automated release progression with safeguards are Enterprise only",
+      "Flag evaluation metrics kept 48 hours in open source versus 90 days; analytics, event timeline and advanced audit log are Enterprise only"
+    ],
+    "hostedOffer": true,
+    "classificationReason": "Root LICENSE is AGPL-3.0 from v8.0.0 (Apache-2.0 before) and the tree has no enterprise directory, but the official OSS comparison page caps open source at 1 project and 2 environments, with basic RBAC and audit log, 48-hour metrics retention, and community-only support; the pricing page lists 5,000 flags per open-source instance. The project and environment caps cannot be changed on open-source instances (resource-limits page), so daily multi-team and multi-environment flag management needs the paid edition: tier C. Official Docker images are Apache-2.0 for open source. Edge (the open-source proxy) is deprecated in favor of Enterprise with end of life 2026-12-31 per the availability page; the core server is not deprecated.",
+    "sources": {
+      "license": "https://github.com/Unleash/unleash/blob/f0938adb4d75bfc6f676ebeb9a4882ac5d91a1f3/LICENSE",
+      "features": "https://docs.getunleash.io/support/oss-comparison",
+      "hosting": "https://github.com/Unleash/unleash#readme"
+    },
+    "health": {
+      "archived": false,
+      "disabled": false,
+      "pushedAt": "2026-12-02T06:04:00Z",
+      "lastRelease": "v8.3.1",
+      "lastReleaseAt": "2026-10-29T10:29:44Z",
+      "commit": "f0938adb4d75bfc6f676ebeb9a4882ac5d91a1f3",
+      "checkedAt": "2026-12-02",
+      "source": "https://api.github.com/repos/Unleash/unleash",
+      "rsx": "Quick analysis: 5.9/10; balanced policy passed. Automated repository signals; not a version-specific security audit.",
+      "lastCommitAt": "2026-12-02T06:01:44Z",
+      "releaseSource": "https://github.com/Unleash/unleash/releases/tag/v8.3.1"
+    },
+    "profile": {
+      "id": "unleash",
+      "checkedAt": "2026-12-02",
+      "organization": {
+        "name": "Bricks Software AS (Unleash)",
+        "kind": "business",
+        "foundedYear": 2014,
+        "ageBasis": "project-started",
+        "ownership": "private",
+        "parent": null,
+        "stockSymbols": [],
+        "funding": "funded",
+        "investors": [
+          {
+            "name": "One Peak Partners",
+            "source": "https://siliconangle.com/2026/03/04/unleash-raises-35m-rein-ai-driven-software-risk/"
+          },
+          {
+            "name": "Spark Capital",
+            "source": "https://siliconangle.com/2026/03/04/unleash-raises-35m-rein-ai-driven-software-risk/"
+          },
+          {
+            "name": "Frontline Ventures",
+            "source": "https://siliconangle.com/2026/03/04/unleash-raises-35m-rein-ai-driven-software-risk/"
+          },
+          {
+            "name": "Firstminute Capital",
+            "source": "https://siliconangle.com/2026/03/04/unleash-raises-35m-rein-ai-driven-software-risk/"
+          }
+        ],
+        "notes": "Oslo company; the repository was created 2014-09-29 (Dealroom lists company founding 2019, unverified). SiliconANGLE reports a USD 35 million Series B on 2026-03-04 led by One Peak, with Spark Capital, Frontline Ventures and Firstminute Capital participating as existing investors; total funding USD 51.5 million per the company. Historical investor names, not a current cap table.",
+        "sources": [
+          "https://siliconangle.com/2026/03/04/unleash-raises-35m-rein-ai-driven-software-risk/",
+          "https://github.com/Unleash/unleash"
+        ],
+        "yearsActive": 12,
+        "yearsInBusiness": null
+      },
+      "pricingTiers": [
+        {
+          "role": "entry",
+          "name": "Open Source (self-hosted)",
+          "status": "free",
+          "monthlyPrice": 0,
+          "annualPrice": null,
+          "oneTimePrice": null,
+          "currency": "USD",
+          "unit": "organization",
+          "minimumQuantity": null,
+          "scope": "free self-hosted",
+          "notes": "1 project, 2 environments, 5,000 flags, community support.",
+          "sources": [
+            "https://www.getunleash.io/pricing"
+          ]
+        },
+        {
+          "role": "popular",
+          "name": "Pay-As-You-Go",
+          "status": "published",
+          "monthlyPrice": 75,
+          "annualPrice": null,
+          "oneTimePrice": null,
+          "currency": "USD",
+          "unit": "seat",
+          "minimumQuantity": null,
+          "scope": "vendor cloud or self-hosted",
+          "notes": "USD 75 per seat per month billed monthly by card; minimum 5 seats for self-hosted, none stated for Cloud; 14-day trial; unlimited projects, environments and flags; SSO, RBAC, change requests, experiments.",
+          "sources": [
+            "https://www.getunleash.io/pricing"
+          ]
+        },
+        {
+          "role": "business",
+          "name": null,
+          "status": "not-offered",
+          "monthlyPrice": null,
+          "annualPrice": null,
+          "oneTimePrice": null,
+          "currency": "USD",
+          "unit": "organization",
+          "minimumQuantity": null,
+          "scope": "n/a",
+          "notes": "No tier between Pay-As-You-Go and Enterprise.",
+          "sources": [
+            "https://www.getunleash.io/pricing"
+          ]
+        },
+        {
+          "role": "enterprise",
+          "name": "Custom Enterprise",
+          "status": "quote",
+          "monthlyPrice": null,
+          "annualPrice": null,
+          "oneTimePrice": null,
+          "currency": "USD",
+          "unit": "organization",
+          "minimumQuantity": null,
+          "scope": "vendor commercial cloud",
+          "notes": "Annual invoiced contract per seat; Cloud, self-hosted or hybrid; Premium support and 99.99% uptime; add-ons for private instance, edge, access logs.",
+          "sources": [
+            "https://www.getunleash.io/pricing"
+          ]
+        }
+      ],
+      "moats": [
+        {
+          "claim": "Open-source core with strategies, segments, variants and 25+ SDKs; governance features sit in the paid edition.",
+          "basis": "assessment",
+          "sources": [
+            "https://www.getunleash.io/pricing",
+            "https://docs.getunleash.io/support/oss-comparison"
+          ]
+        }
+      ],
+      "productReasons": [
+        {
+          "claim": "Activation strategies, stickiness and gradual rollout per environment within a project.",
+          "basis": "assessment",
+          "sources": [
+            "https://docs.getunleash.io/concepts/feature-flags"
+          ]
+        },
+        {
+          "claim": "25+ SDKs, Terraform provider, webhooks and integrations in both editions.",
+          "basis": "assessment",
+          "sources": [
+            "https://docs.getunleash.io/support/oss-comparison"
+          ]
+        },
+        {
+          "claim": "Open source is capped at one project and two environments.",
+          "basis": "assessment",
+          "sources": [
+            "https://docs.getunleash.io/support/oss-comparison"
+          ]
+        }
+      ],
+      "alternativeDetails": {
+        "sponsorship": {
+          "status": "business-fallback",
+          "organizations": [
+            {
+              "name": "Unleash",
+              "url": "https://www.getunleash.io",
+              "relationship": "business-steward",
+              "source": "https://github.com/Unleash/unleash"
+            }
+          ],
+          "notes": "Maintained by the company that sells Unleash Cloud and Enterprise; no separate corporate sponsor identified.",
+          "sources": [
+            "https://github.com/Unleash/unleash"
+          ]
+        },
+        "selfHosting": {
+          "mode": "server",
+          "requirements": [
+            {
+              "component": "Unleash server (Docker image or Node.js)",
+              "necessity": "required",
+              "group": null,
+              "condition": "Runtime",
+              "notes": "docker-compose.yml runs unleashorg/unleash-server.",
+              "sources": [
+                "https://github.com/Unleash/unleash/blob/f0938adb4d75bfc6f676ebeb9a4882ac5d91a1f3/docker-compose.yml"
+              ]
+            },
+            {
+              "component": "PostgreSQL",
+              "necessity": "required",
+              "group": null,
+              "condition": "Database",
+              "notes": "docker-compose.yml uses postgres 15.",
+              "sources": [
+                "https://github.com/Unleash/unleash/blob/f0938adb4d75bfc6f676ebeb9a4882ac5d91a1f3/docker-compose.yml"
+              ]
+            }
+          ],
+          "resources": {
+            "cpu": null,
+            "memory": null,
+            "storage": null,
+            "os": null,
+            "notes": "OSS comparison says open source is suited to 1-4 instances; no CPU or memory minimum found.",
+            "sources": [
+              "https://docs.getunleash.io/support/oss-comparison"
+            ]
+          },
+          "notes": "Docker Compose quick start; production needs a persistent server; not executed.",
+          "sources": [
+            "https://github.com/Unleash/unleash"
+          ]
+        },
+        "oneClickInstall": {
+          "status": "offered",
+          "options": [
+            {
+              "name": "docker compose up -d (README quick start)",
+              "url": "https://github.com/Unleash/unleash",
+              "kind": "one-command",
+              "officialStatus": "first-party",
+              "notes": "Serves the UI on port 4242 with the default admin login.",
+              "sources": [
+                "https://github.com/Unleash/unleash"
+              ]
+            }
+          ],
+          "notes": "README also links Heroku and DigitalOcean one-click guides; not individually verified.",
+          "sources": [
+            "https://github.com/Unleash/unleash"
+          ],
+          "hasVerifiedOneClick": false
         }
       }
     }

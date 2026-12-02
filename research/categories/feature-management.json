@@ -1,0 +1,874 @@
+{
+  "category": {
+    "id": "feature-management",
+    "name": "Feature flags and experimentation",
+    "description": "Control which users see which code at runtime: feature flags, remote configuration, percentage rollouts and kill switches, with targeting by user attributes and segments, and A/B experiments with statistical results, delivered through server and client SDKs.",
+    "audience": "Software engineering, product and growth teams that ship releases gradually, and platform teams that need runtime control and an audit trail of changes",
+    "audienceReach": "functional",
+    "audienceRationale": "Bought by engineering and product roles at software companies, not by every department. Buying intent differs from monitoring (detecting failures), hosting (running code) and web analytics (measuring traffic): the purchase is runtime control of releases plus controlled experiments. Placed after status pages and ahead of monitoring, which shares the engineering buyers.",
+    "audienceSources": [
+      "https://launchdarkly.com/pricing/",
+      "https://statsig.com/pricing",
+      "https://configcat.com/pricing/",
+      "https://devcycle.com/pricing"
+    ]
+  },
+  "paid": [
+    {
+      "id": "launchdarkly",
+      "name": "LaunchDarkly",
+      "url": "https://launchdarkly.com",
+      "categories": [
+        "feature-management"
+      ],
+      "kind": "paid",
+      "pricing": {
+        "model": "usage",
+        "entryAmount": 10,
+        "currency": "USD",
+        "period": "month",
+        "unit": "usage",
+        "billing": "annual",
+        "note": "Developer plan free: unlimited seats, 1 project, 3 environments, 5 service connections, 1K client-side MAU, 14-day retention. Foundation is pay as you go on top of the free allowance: USD 10 per service connection a month billed yearly (USD 12 monthly) and USD 8.33 per 1K client-side MAU billed yearly (USD 10 monthly); unlimited projects and environments, 30-day retention. Enterprise is custom with SSO/SAML, SCIM, custom roles, required approvals, scheduling and code references. The page also meters session replays, errors, traces, logs and AI runs.",
+        "source": "https://launchdarkly.com/pricing/"
+      }
+    },
+    {
+      "id": "harness-fme",
+      "name": "Harness Feature Management & Experimentation (formerly Split)",
+      "url": "https://www.harness.io/products/feature-management-experimentation",
+      "categories": [
+        "feature-management"
+      ],
+      "kind": "paid",
+      "pricing": {
+        "model": "quote",
+        "entryAmount": null,
+        "currency": "USD",
+        "period": "quote",
+        "unit": "usage",
+        "billing": "quote",
+        "note": "Split was acquired by Harness (closed 2024-06-11) and sold as Harness FME; split.io/pricing now redirects to harness.io/pricing. Free plan: up to 25 users, 1,000 units a month, community support. Enterprise: custom, unlimited users, volume discounts, 24x7 support. Units are fungible: from 1 unit per 1,000 flag requests, from 1 unit per 5,000 tracked events, 250 units per warehouse-native experiment. The cost of a unit is not published; no self-serve paid tier found.",
+        "source": "https://www.harness.io/pricing"
+      }
+    },
+    {
+      "id": "optimizely-feature-experimentation",
+      "name": "Optimizely Feature Experimentation",
+      "url": "https://www.optimizely.com/products/feature-experimentation/",
+      "categories": [
+        "feature-management"
+      ],
+      "kind": "paid",
+      "pricing": {
+        "model": "quote",
+        "entryAmount": null,
+        "currency": "USD",
+        "period": "quote",
+        "unit": "organization",
+        "billing": "quote",
+        "note": "No price, free plan or unit published. Optimizely says every plan is individually packaged and priced to the buyer. Feature Experimentation combines flags, rollouts, experiments and SDKs inside the Optimizely digital experience platform.",
+        "source": "https://www.optimizely.com/plans/"
+      }
+    },
+    {
+      "id": "statsig",
+      "name": "Statsig",
+      "url": "https://statsig.com",
+      "categories": [
+        "feature-management"
+      ],
+      "kind": "paid",
+      "pricing": {
+        "model": "mixed",
+        "entryAmount": 150,
+        "currency": "USD",
+        "period": "month",
+        "unit": "account",
+        "billing": "monthly",
+        "note": "Developer plan free: 2M metered events a month, unlimited flag and config checks, unlimited seats. Pro USD 150 a month baseline (per project) with 5M events included, then USD 0.05 per 1K events. Enterprise is custom: warehouse-native deployment, SSO, RBAC, multiple projects. Metered events are exposures, log events, ingested metrics and custom metrics. No annual price shown. Statsig is now part of Amplitude; the pricing page did not mention the change when read.",
+        "source": "https://statsig.com/pricing"
+      }
+    },
+    {
+      "id": "configcat",
+      "name": "ConfigCat",
+      "url": "https://configcat.com",
+      "categories": [
+        "feature-management"
+      ],
+      "kind": "paid",
+      "pricing": {
+        "model": "flat",
+        "entryAmount": 110,
+        "currency": "USD",
+        "period": "month",
+        "unit": "account",
+        "billing": "monthly",
+        "note": "Forever Free (10 flags, 2 environments, 2 products); Pro USD 110 a month (100 flags, 3 environments); Smart USD 325 (unlimited flags, 10 products); Enterprise USD 900 (2-year audit log, premium SLA); Dedicated USD 4,500. Seats, service connections, MAU and flag reads are unlimited on every plan; plans differ by config JSON downloads (5M to 6B+ a month). Annual billing saves up to 10 percent but annual prices are not shown. Prices shown in USD with a selector for EUR, GBP and AUD.",
+        "source": "https://configcat.com/pricing/"
+      }
+    },
+    {
+      "id": "devcycle",
+      "name": "DevCycle",
+      "url": "https://devcycle.com",
+      "categories": [
+        "feature-management"
+      ],
+      "kind": "paid",
+      "pricing": {
+        "model": "mixed",
+        "entryAmount": 500,
+        "currency": "USD",
+        "period": "month",
+        "unit": "account",
+        "billing": "annual",
+        "note": "Free: unlimited seats, 1,000 client-side MAU. Business USD 500 a month billed annually (USD 625 monthly): 100,000 MAU and 500,000 events a month, audit log and roles; overage USD 2.50 per 1,000 MAU, USD 2 per 10,000 cloud config requests, USD 0.50 per 10,000 events. Enterprise custom with approval workflows, SSO/SAML, SCIM and SLA. Now part of Dynatrace.",
+        "source": "https://devcycle.com/pricing"
+      }
+    },
+    {
+      "id": "eppo",
+      "name": "Eppo (Datadog Experiments)",
+      "url": "https://www.geteppo.com",
+      "categories": [
+        "feature-management"
+      ],
+      "kind": "paid",
+      "pricing": {
+        "model": "quote",
+        "entryAmount": null,
+        "currency": "USD",
+        "period": "quote",
+        "unit": "organization",
+        "billing": "quote",
+        "note": "The Eppo site now reads \"Eppo is now Datadog Experiments\" and offers a demo request only; no price, free plan or unit is published for Eppo experimentation or its feature flagging. Datadog lists a separate Feature Flags product priced per 1M monthly flag configuration requests (annual USD 55 per 1M from 1M to 10M, free below 1M); this page does not state that it applies to the Eppo product.",
+        "source": "https://www.geteppo.com"
+      }
+    }
+  ],
+  "oss": [
+    {
+      "id": "featurevisor",
+      "name": "Featurevisor",
+      "url": "https://featurevisor.com",
+      "categories": [
+        "feature-management"
+      ],
+      "kind": "oss",
+      "repo": "https://github.com/featurevisor/featurevisor",
+      "license": "MIT",
+      "osi": true,
+      "selfHostable": true,
+      "tier": "A",
+      "locked": [],
+      "hostedOffer": false,
+      "classificationReason": "MIT license pinned at the observed commit; no enterprise directory (tree search for ee and enterprise paths found none) and no hosted offer: the documentation says there is no hosted service and nothing is priced per seat or per request. Flags, segments, attributes, rules, percentage rollouts, weighted variations, variables and remote configuration are YAML files in a Git repository, linted, tested and built by a Node.js CLI into static JSON datafiles that the operator publishes to their own CDN or storage; SDKs evaluate them in memory. There is no server, dashboard, user management or built-in audit trail beyond Git history and pull-request review; no experiment results analysis was found. GitHub shows no published releases (404); CLI releases are tagged v4.x and published to npm. It is a toolchain, not a drop-in service.",
+      "sources": {
+        "license": "https://github.com/featurevisor/featurevisor/blob/86930a8f2f24eb3ad45f4ad5201b6537427ac6bf/LICENSE",
+        "features": "https://featurevisor.com/docs/",
+        "hosting": "https://featurevisor.com/docs/"
+      },
+      "health": {
+        "archived": false,
+        "disabled": false,
+        "pushedAt": null,
+        "lastRelease": "v4.15.0",
+        "lastReleaseAt": "2026-12-02T00:09:06Z",
+        "releaseSource": "https://www.npmjs.com/package/@featurevisor/cli",
+        "commit": "86930a8f2f24eb3ad45f4ad5201b6537427ac6bf",
+        "checkedAt": "2026-12-02",
+        "source": "https://api.github.com/repos/featurevisor/featurevisor",
+        "rsx": "Central rsx quick analysis succeeded; informational health signal only."
+      }
+    },
+    {
+      "id": "go-feature-flag",
+      "name": "GO Feature Flag",
+      "url": "https://gofeatureflag.org",
+      "categories": [
+        "feature-management"
+      ],
+      "kind": "oss",
+      "repo": "https://github.com/thomaspoignant/go-feature-flag",
+      "license": "MIT",
+      "osi": true,
+      "selfHostable": true,
+      "tier": "A",
+      "locked": [],
+      "hostedOffer": false,
+      "classificationReason": "MIT license pinned at the observed commit; no enterprise directory, edition comparison or hosted offer found (README lists none; the site compares it as free under the MIT license). Flags are defined in a file retrieved from S3, GCS, GitHub, Kubernetes or similar; a self-hosted relay proxy serves them over HTTP and OpenFeature SDKs; a web flag editor helps author the file. No dashboard users, approvals, SSO or audit workflow documented beyond what the operator builds around the file store.",
+      "sources": {
+        "license": "https://github.com/thomaspoignant/go-feature-flag/blob/a5573ce4468075a362505fd21df0c56ec41042ee/LICENSE",
+        "features": "https://gofeatureflag.org/",
+        "hosting": "https://github.com/thomaspoignant/go-feature-flag"
+      },
+      "health": {
+        "archived": false,
+        "disabled": false,
+        "pushedAt": null,
+        "lastRelease": null,
+        "lastReleaseAt": null,
+        "commit": "a5573ce4468075a362505fd21df0c56ec41042ee",
+        "checkedAt": "2026-12-02",
+        "source": "https://api.github.com/repos/thomaspoignant/go-feature-flag",
+        "rsx": "Central rsx quick analysis succeeded; informational health signal only."
+      }
+    },
+    {
+      "id": "flagd",
+      "name": "flagd",
+      "url": "https://flagd.dev",
+      "categories": [
+        "feature-management"
+      ],
+      "kind": "oss",
+      "repo": "https://github.com/open-feature/flagd",
+      "license": "Apache-2.0",
+      "osi": true,
+      "selfHostable": true,
+      "tier": "A",
+      "locked": [],
+      "hostedOffer": false,
+      "classificationReason": "Apache-2.0 license pinned at the observed commit; no enterprise directory or hosted offer. flagd is an OpenFeature-compliant flag evaluation daemon (binary, container image and libraries) configured with a POSIX-style CLI; flag definitions are read from files, HTTP endpoints, Kubernetes custom resources or gRPC sync sources. The project states it does not include a UI, management console or persistence layer, so it is a building block: authoring, audit trail, approvals and experiment analysis must come from elsewhere. Targeting uses context attributes and a fractional operator for percentage rollout. OpenFeature itself is a specification and CNCF project; only flagd is catalogued.",
+      "sources": {
+        "license": "https://github.com/open-feature/flagd/blob/8d3680093e2a0184f5f47ceeed7ee88c2392c951/LICENSE",
+        "features": "https://flagd.dev/concepts/feature-flagging/",
+        "hosting": "https://flagd.dev/"
+      },
+      "health": {
+        "archived": false,
+        "disabled": false,
+        "pushedAt": null,
+        "lastRelease": null,
+        "lastReleaseAt": null,
+        "commit": "8d3680093e2a0184f5f47ceeed7ee88c2392c951",
+        "checkedAt": "2026-12-02",
+        "source": "https://api.github.com/repos/open-feature/flagd",
+        "rsx": "Central rsx quick analysis succeeded; informational health signal only."
+      }
+    },
+    {
+      "id": "flagr",
+      "name": "Flagr",
+      "url": "https://openflagr.github.io/flagr",
+      "categories": [
+        "feature-management"
+      ],
+      "kind": "oss",
+      "repo": "https://github.com/openflagr/flagr",
+      "license": "Apache-2.0",
+      "osi": true,
+      "selfHostable": true,
+      "tier": "A",
+      "locked": [],
+      "hostedOffer": false,
+      "classificationReason": "Apache-2.0 license pinned at the observed commit; no enterprise directory or hosted offer (only a demo instance). openflagr/flagr continues the original checkr/flagr project: a Go service for feature flags, A/B tests and dynamic configuration with a Vue UI, evaluation API returning a variant and JSON attachment, sticky assignment, and SQLite, MySQL or PostgreSQL storage. No built-in SSO, approvals or experiment results analysis found; latest release 1.2.6 on 2026-11-13.",
+      "sources": {
+        "license": "https://github.com/openflagr/flagr/blob/5d4ff8bfce5f28fdbbea72fe35f86441a0706791/LICENSE",
+        "features": "https://github.com/openflagr/flagr",
+        "hosting": "https://github.com/openflagr/flagr"
+      },
+      "health": {
+        "archived": false,
+        "disabled": false,
+        "pushedAt": null,
+        "lastRelease": null,
+        "lastReleaseAt": null,
+        "commit": "5d4ff8bfce5f28fdbbea72fe35f86441a0706791",
+        "checkedAt": "2026-12-02",
+        "source": "https://api.github.com/repos/openflagr/flagr",
+        "rsx": "Central rsx quick analysis succeeded; informational health signal only."
+      }
+    },
+    {
+      "id": "flagsmith",
+      "name": "Flagsmith",
+      "url": "https://www.flagsmith.com",
+      "categories": [
+        "feature-management"
+      ],
+      "kind": "oss",
+      "repo": "https://github.com/Flagsmith/flagsmith",
+      "license": "BSD-3-Clause",
+      "osi": true,
+      "selfHostable": true,
+      "tier": "B",
+      "locked": [
+        "SAML/SSO, role-based access control and LDAP are closed-source Enterprise Edition features that require a license",
+        "Workflows (change requests and flag scheduling) ship only in the SaaS and enterprise images",
+        "Audit logs, SCIM and on-premises hosting are listed as paid-plan features on the vendor pricing and comparison pages"
+      ],
+      "hostedOffer": true,
+      "classificationReason": "BSD-3-Clause root license pinned at the observed commit; the repository tree shows no ee or enterprise directory because paid code lives in separate private Docker images. The FAQ says self-hosted open source has no API limits and that RBAC and SAML/SSO are closed source and require a license; the enterprise-edition docs say the SaaS image adds SAML, workflows (change requests and flag scheduling) and LDAP and the Enterprise Edition image adds Oracle and MySQL support and needs a license for seat and project limits. Flags, remote config, segments, environments, multivariate and A/B testing, projects, API and integrations are in the open-source code. Tier B because the gated items are administration, identity and approval governance, not daily flag management; flag scheduling is the borderline case.",
+      "sources": {
+        "license": "https://github.com/Flagsmith/flagsmith/blob/c4121d985121cfc7d2e942cd53e0c90574240462/LICENSE.md",
+        "features": "https://docs.flagsmith.com/support/faq/open-source-self-hosted",
+        "hosting": "https://docs.flagsmith.com/deployment-self-hosting"
+      },
+      "health": {
+        "archived": false,
+        "disabled": false,
+        "pushedAt": null,
+        "lastRelease": null,
+        "lastReleaseAt": null,
+        "commit": "c4121d985121cfc7d2e942cd53e0c90574240462",
+        "checkedAt": "2026-12-02",
+        "source": "https://api.github.com/repos/Flagsmith/flagsmith",
+        "rsx": "Central rsx quick analysis succeeded; informational health signal only."
+      }
+    },
+    {
+      "id": "unleash",
+      "name": "Unleash",
+      "url": "https://www.getunleash.io",
+      "categories": [
+        "feature-management"
+      ],
+      "kind": "oss",
+      "repo": "https://github.com/Unleash/unleash",
+      "license": "AGPL-3.0 (v8.0.0 and later; Apache-2.0 before)",
+      "osi": true,
+      "selfHostable": true,
+      "tier": "C",
+      "locked": [
+        "Open source limited to 1 project and 2 environments",
+        "Change requests, SSO, SCIM, service accounts, custom project roles and user groups are Enterprise only",
+        "Flag and variant dependencies, private projects, release templates, impact metrics and automated release progression with safeguards are Enterprise only",
+        "Flag evaluation metrics kept 48 hours in open source versus 90 days; analytics, event timeline and advanced audit log are Enterprise only"
+      ],
+      "hostedOffer": true,
+      "classificationReason": "Root LICENSE is AGPL-3.0 from v8.0.0 (Apache-2.0 before) and the tree has no enterprise directory, but the official OSS comparison page caps open source at 1 project and 2 environments, with basic RBAC and audit log, 48-hour metrics retention, and community-only support; the pricing page lists 5,000 flags per open-source instance. The project and environment caps cannot be changed on open-source instances (resource-limits page), so daily multi-team and multi-environment flag management needs the paid edition: tier C. Official Docker images are Apache-2.0 for open source. Edge (the open-source proxy) is deprecated in favor of Enterprise with end of life 2026-12-31 per the availability page; the core server is not deprecated.",
+      "sources": {
+        "license": "https://github.com/Unleash/unleash/blob/f0938adb4d75bfc6f676ebeb9a4882ac5d91a1f3/LICENSE",
+        "features": "https://docs.getunleash.io/support/oss-comparison",
+        "hosting": "https://github.com/Unleash/unleash#readme"
+      },
+      "health": {
+        "archived": false,
+        "disabled": false,
+        "pushedAt": null,
+        "lastRelease": null,
+        "lastReleaseAt": null,
+        "commit": "f0938adb4d75bfc6f676ebeb9a4882ac5d91a1f3",
+        "checkedAt": "2026-12-02",
+        "source": "https://api.github.com/repos/Unleash/unleash",
+        "rsx": "Central rsx quick analysis succeeded; informational health signal only."
+      }
+    },
+    {
+      "id": "growthbook",
+      "name": "GrowthBook",
+      "url": "https://www.growthbook.io",
+      "categories": [
+        "feature-management"
+      ],
+      "kind": "oss",
+      "repo": "https://github.com/growthbook/growthbook",
+      "license": "MIT (core) with GrowthBook Enterprise License in enterprise directories",
+      "osi": true,
+      "selfHostable": true,
+      "tier": "C",
+      "locked": [
+        "Commercial features are gated by license key: the open-source plan gets none of them (accountFeatures.oss is empty)",
+        "Open-source self-hosted plan is limited to 1 project; custom environments, scheduled flags, ramp schedules, approval workflows, sticky bucketing, prerequisite targeting, holdouts and safe rollouts need a paid plan",
+        "SSO, SCIM, custom roles, advanced permissions and exportable audit logs need Enterprise",
+        "Multi-armed and contextual bandits, interleaving, dashboards and AI features need Pro or Enterprise"
+      ],
+      "serviceLimitations": [
+        "Experiment results need a connected data warehouse or event source that the operator provides."
+      ],
+      "hostedOffer": true,
+      "classificationReason": "LICENSE: MIT Expat outside packages/back-end/src/enterprise, packages/front-end/enterprise and packages/shared/src/enterprise, which are under the proprietary GrowthBook Enterprise License (production use requires a paid license; development and testing allowed). The enterprise folders hold license code, bandits, interleaving and dashboard models. license-consts.ts defines about 90 commercial features and assigns none to the open-source plan; the pricing page lists 1 project and default environments only for self-hosted open source. Basic flags, targeting and A/B experiments work without a key, but custom environments, scheduling, approvals, sticky bucketing and multiple projects are daily-workflow capabilities behind the paywall: tier C.",
+      "sources": {
+        "license": "https://github.com/growthbook/growthbook/blob/4f5fb5581a5a499640ae0ecaa74b77588995d852/LICENSE",
+        "features": "https://www.growthbook.io/pricing",
+        "hosting": "https://docs.growthbook.io/self-host"
+      },
+      "health": {
+        "archived": false,
+        "disabled": false,
+        "pushedAt": null,
+        "lastRelease": null,
+        "lastReleaseAt": null,
+        "commit": "4f5fb5581a5a499640ae0ecaa74b77588995d852",
+        "checkedAt": "2026-12-02",
+        "source": "https://api.github.com/repos/growthbook/growthbook",
+        "rsx": "Central rsx quick analysis succeeded; informational health signal only."
+      }
+    },
+    {
+      "id": "flipt",
+      "name": "Flipt",
+      "url": "https://www.flipt.io",
+      "categories": [
+        "feature-management"
+      ],
+      "kind": "oss",
+      "repo": "https://github.com/flipt-io/flipt",
+      "license": "Fair Core License 1.0, MIT Future License (server); MIT (client and Go SDK)",
+      "osi": false,
+      "selfHostable": true,
+      "tier": "S",
+      "locked": [
+        "Competing use is barred: the license grant excludes making the software available in a commercial product or service that substitutes for it",
+        "Pro adds Git provider integration, PRs from the UI, GPG-signed commits, secrets management and email support"
+      ],
+      "hostedOffer": false,
+      "classificationReason": "The root LICENSE pinned at the observed commit is the Fair Core License, Version 1.0, MIT Future License (FCL-1.0-MIT): any purpose except a Competing Use (a commercial product or service substituting for Flipt or offering the same functionality) is permitted, with conversion to MIT by the license schedule. That is source-available, not OSI, so tier S regardless of feature gates; client code and the Go SDK are MIT. Internal use is allowed. Flipt v2 is Git-native (flags stored in Git or the filesystem) with environments, namespaces, segments, rules and rollouts; the README says v1 code remains on the main branch. The internal/coss tree holds license, secrets, signing, storage and webhook code for the commercial offering. Pro costs USD 200 a month. A Flipt Cloud mention exists only as badge text; no hosted plan was confirmed.",
+      "sources": {
+        "license": "https://github.com/flipt-io/flipt/blob/e096b910a1d0feddd59b946ab49aec65ff64e500/LICENSE",
+        "features": "https://docs.flipt.io/v2/concepts",
+        "hosting": "https://github.com/flipt-io/flipt#readme"
+      },
+      "health": {
+        "archived": false,
+        "disabled": false,
+        "pushedAt": null,
+        "lastRelease": null,
+        "lastReleaseAt": null,
+        "commit": "e096b910a1d0feddd59b946ab49aec65ff64e500",
+        "checkedAt": "2026-12-02",
+        "source": "https://api.github.com/repos/flipt-io/flipt",
+        "rsx": "Central rsx quick analysis succeeded; informational health signal only."
+      }
+    },
+    {
+      "id": "featurehub",
+      "name": "FeatureHub",
+      "url": "https://www.featurehub.io",
+      "categories": [
+        "feature-management"
+      ],
+      "kind": "oss",
+      "repo": "https://github.com/featurehub-io/featurehub",
+      "license": "Apache-2.0 with Commons Clause License Condition v1.0",
+      "osi": false,
+      "selfHostable": true,
+      "tier": "S",
+      "locked": [
+        "The Commons Clause bars selling the software, including for hosting or consulting fees where value derives substantially from it"
+      ],
+      "hostedOffer": true,
+      "classificationReason": "LICENSE.txt pinned at the observed commit prepends the Commons Clause License Condition v1.0 to Apache-2.0 (licensor Anyways Labs Limited): the right to Sell the software is removed, including offering it for a fee for hosting, consulting or support. GitHub detects no SPDX license and the README says only \"Apache 2.0\". Commons Clause is not OSI-approved, so tier S. Describes itself as a cloud-native feature flag, A/B testing and remote configuration service with real-time streaming updates; the README mentions a hosted SaaS with a 30-day trial. Latest release v1.10.1 on 2026-07-19 with repository pushes on 2026-12-01.",
+      "sources": {
+        "license": "https://github.com/featurehub-io/featurehub/blob/a3c08a36d511020a91462a6c17002f39cdf5dd71/LICENSE.txt",
+        "features": "https://github.com/featurehub-io/featurehub",
+        "hosting": "https://github.com/featurehub-io/featurehub"
+      },
+      "health": {
+        "archived": false,
+        "disabled": false,
+        "pushedAt": null,
+        "lastRelease": null,
+        "lastReleaseAt": null,
+        "commit": "a3c08a36d511020a91462a6c17002f39cdf5dd71",
+        "checkedAt": "2026-12-02",
+        "source": "https://api.github.com/repos/featurehub-io/featurehub",
+        "rsx": "Central rsx quick analysis succeeded; informational health signal only."
+      }
+    },
+    {
+      "id": "posthog",
+      "name": "PostHog core",
+      "url": "https://posthog.com",
+      "categories": [
+        "feature-management"
+      ],
+      "kind": "oss",
+      "repo": "https://github.com/PostHog/posthog",
+      "license": "MIT",
+      "osi": true,
+      "selfHostable": true,
+      "tier": "C",
+      "locked": [
+        "Paid-plan features are Cloud-only per self-host documentation",
+        "Platform packages reserve high-frequency/real-time alerts and white labeling",
+        "Platform packages reserve SAML, RBAC and property access controls"
+      ],
+      "hostedOffer": true,
+      "classificationReason": "Feature flags, experiments and early access are part of the PostHog product, MIT outside ee/. Self-host documentation limits deployments to the free-plan feature set, is officially unsupported and keeps paid-plan features Cloud-only; Cloud meters feature flag requests with 1M a month free and bills experiments with flags.",
+      "sources": {
+        "license": "https://github.com/PostHog/posthog/blob/72bb72904c3c22aa744412855ec58bf525276d41/LICENSE",
+        "features": "https://posthog.com/platform-packages",
+        "hosting": "https://posthog.com/pricing"
+      },
+      "health": {
+        "archived": false,
+        "disabled": false,
+        "pushedAt": "2026-10-21T21:28:15Z",
+        "lastRelease": "posthog-cli/v0.18.12",
+        "lastReleaseAt": "2026-10-21T18:12:40Z",
+        "commit": "72bb72904c3c22aa744412855ec58bf525276d41",
+        "checkedAt": "2026-10-21",
+        "source": "https://api.github.com/repos/PostHog/posthog",
+        "rsx": "Shared rsx analyze evidence collected successfully; see rsx/PostHog__posthog.json"
+      }
+    }
+  ],
+  "alternatives": [
+    {
+      "id": "launchdarkly--flagsmith",
+      "from": "launchdarkly",
+      "to": "flagsmith",
+      "fit": "partial",
+      "migrationNotes": "Flagsmith documents an importer that pulls LaunchDarkly environments, boolean flags (on/off state), multivariate flags and archived flags; segments, targeting rules and prerequisites are not described as imported, so rebuild them by hand, and the import overwrites existing environments and flags in the target project. Approvals, scheduling, SAML/SSO, RBAC and LDAP need the paid SaaS or enterprise image; self-hosted availability of the importer is not stated. SDK swap: every application call site moves from the paid SDK to the new SDK or an OpenFeature provider; no data import beyond what is stated.",
+      "sources": [
+        "https://docs.flagsmith.com/integrations/importers/launchdarkly",
+        "https://docs.flagsmith.com/deployment-self-hosting/enterprise-edition",
+        "https://launchdarkly.com/pricing/"
+      ]
+    },
+    {
+      "id": "launchdarkly--growthbook",
+      "from": "launchdarkly",
+      "to": "growthbook",
+      "fit": "partial",
+      "migrationNotes": "GrowthBook imports LaunchDarkly projects, environments and flags with fallback values, targeting rules, rollouts and prerequisites; advanced setups may import incorrectly and updates to existing flags publish immediately without review. Experiment analysis needs a connected warehouse. Custom environments, scheduling, approvals, sticky bucketing and more than one project need a paid license on self-hosted. SDK swap: every application call site moves from the paid SDK to the new SDK or an OpenFeature provider; no data import beyond what is stated.",
+      "sources": [
+        "https://docs.growthbook.io/guide/importing",
+        "https://www.growthbook.io/pricing",
+        "https://launchdarkly.com/pricing/"
+      ]
+    },
+    {
+      "id": "launchdarkly--unleash",
+      "from": "launchdarkly",
+      "to": "unleash",
+      "fit": "partial",
+      "migrationNotes": "Unleash covers flags, activation strategies, stickiness, variants and 25+ SDKs, and supports export and import of its own format; no LaunchDarkly importer was found in the sources read, so recreate flags. Open source is capped at 1 project and 2 environments with basic roles and no change requests, SSO or SCIM, which are paid. SDK swap: every application call site moves from the paid SDK to the new SDK or an OpenFeature provider; no data import beyond what is stated.",
+      "sources": [
+        "https://docs.getunleash.io/support/oss-comparison",
+        "https://www.getunleash.io/pricing",
+        "https://launchdarkly.com/pricing/"
+      ]
+    },
+    {
+      "id": "launchdarkly--featurevisor",
+      "from": "launchdarkly",
+      "to": "featurevisor",
+      "fit": "different-approach",
+      "migrationNotes": "Replaces the dashboard and evaluation service with YAML in Git: segments, rules, percentage rollouts, weighted variations and variables are built into static datafiles that you host on a CDN and SDKs evaluate locally. There is no dashboard or non-engineer editing UI, no importer and no experiment results analysis found; approvals are pull requests. SDK swap: every application call site moves from the paid SDK to the new SDK or an OpenFeature provider; no data import beyond what is stated.",
+      "sources": [
+        "https://featurevisor.com/docs/",
+        "https://github.com/featurevisor/featurevisor",
+        "https://launchdarkly.com/pricing/"
+      ]
+    },
+    {
+      "id": "launchdarkly--go-feature-flag",
+      "from": "launchdarkly",
+      "to": "go-feature-flag",
+      "fit": "partial",
+      "migrationNotes": "OpenFeature-native relay proxy serving flags defined in a file from S3, GCS, GitHub or Kubernetes, with a web editor for the file; no dashboard users, approvals, SSO or audit workflow is documented and no LaunchDarkly importer was found. Targeting and rollout depth was not individually verified against the paid workflow. SDK swap: every application call site moves from the paid SDK to the new SDK or an OpenFeature provider; no data import beyond what is stated.",
+      "sources": [
+        "https://gofeatureflag.org/",
+        "https://github.com/thomaspoignant/go-feature-flag",
+        "https://launchdarkly.com/pricing/"
+      ]
+    },
+    {
+      "id": "launchdarkly--flipt",
+      "from": "launchdarkly",
+      "to": "flipt",
+      "fit": "partial",
+      "migrationNotes": "Flipt v2 offers boolean and variant flags, segments, ordered rules and percentage or segment rollouts with environments and namespaces stored in Git. License is source-available (FCL, competing use excluded, tier S); Pro at USD 200 a month adds Git provider integration and secrets management; no approvals, SSO or audit log appears on the pricing page and no importer was found. SDK swap: every application call site moves from the paid SDK to the new SDK or an OpenFeature provider; no data import beyond what is stated.",
+      "sources": [
+        "https://docs.flipt.io/v2/concepts",
+        "https://www.flipt.io/pricing",
+        "https://launchdarkly.com/pricing/"
+      ]
+    },
+    {
+      "id": "launchdarkly--featurehub",
+      "from": "launchdarkly",
+      "to": "featurehub",
+      "fit": "partial",
+      "migrationNotes": "Feature flags, A/B testing, remote configuration and streaming updates with a broad SDK set. The Commons Clause bars selling or hosting it for a fee (tier S); production database requirements and approval or audit features were not verified and no LaunchDarkly importer was found. SDK swap: every application call site moves from the paid SDK to the new SDK or an OpenFeature provider; no data import beyond what is stated.",
+      "sources": [
+        "https://github.com/featurehub-io/featurehub",
+        "https://launchdarkly.com/pricing/"
+      ]
+    },
+    {
+      "id": "launchdarkly--posthog",
+      "from": "launchdarkly",
+      "to": "posthog",
+      "fit": "partial",
+      "migrationNotes": "PostHog flags and experiments share one event stream and product analytics. Self-hosting is the free-plan feature set under MIT, officially unsupported, with paid-plan features Cloud-only; Cloud gives 1M flag requests a month free then usage billing. No importer was found; approvals, scheduling and audit depth were not compared. SDK swap: every application call site moves from the paid SDK to the new SDK or an OpenFeature provider; no data import beyond what is stated.",
+      "sources": [
+        "https://posthog.com/docs/self-host",
+        "https://posthog.com/pricing",
+        "https://launchdarkly.com/pricing/"
+      ]
+    },
+    {
+      "id": "harness-fme--growthbook",
+      "from": "harness-fme",
+      "to": "growthbook",
+      "fit": "partial",
+      "migrationNotes": "Both pair flags with experimentation; GrowthBook runs experiment analysis against your own warehouse, FME bills units for warehouse-native experiments. GrowthBook has a LaunchDarkly importer but none for Split or Harness FME, so recreate flags and attributes. Approvals, scheduling and custom environments need a paid GrowthBook license. SDK swap: every application call site moves from the paid SDK to the new SDK or an OpenFeature provider; no data import beyond what is stated.",
+      "sources": [
+        "https://www.growthbook.io/pricing",
+        "https://www.harness.io/pricing",
+        "https://docs.growthbook.io/guide/importing"
+      ]
+    },
+    {
+      "id": "harness-fme--unleash",
+      "from": "harness-fme",
+      "to": "unleash",
+      "fit": "partial",
+      "migrationNotes": "Unleash covers flags, strategies, variants and SDKs; open source is limited to 1 project and 2 environments and lacks change requests and SSO. No Split or Harness importer found; experimentation depth is thinner than FME. SDK swap: every application call site moves from the paid SDK to the new SDK or an OpenFeature provider; no data import beyond what is stated.",
+      "sources": [
+        "https://docs.getunleash.io/support/oss-comparison",
+        "https://www.getunleash.io/pricing",
+        "https://www.harness.io/pricing"
+      ]
+    },
+    {
+      "id": "harness-fme--flagsmith",
+      "from": "harness-fme",
+      "to": "flagsmith",
+      "fit": "partial",
+      "migrationNotes": "Flags, remote config, multivariate and A/B testing in the open-source core; RBAC, SAML/SSO, LDAP and change workflows need the paid images. Only a LaunchDarkly importer is documented, so recreate flags and segments. SDK swap: every application call site moves from the paid SDK to the new SDK or an OpenFeature provider; no data import beyond what is stated.",
+      "sources": [
+        "https://docs.flagsmith.com/support/faq/open-source-self-hosted",
+        "https://docs.flagsmith.com/deployment-self-hosting/enterprise-edition",
+        "https://www.harness.io/pricing"
+      ]
+    },
+    {
+      "id": "harness-fme--posthog",
+      "from": "harness-fme",
+      "to": "posthog",
+      "fit": "partial",
+      "migrationNotes": "Flags and experiments with product analytics in one open-source codebase; self-hosting limited to the free-plan features and officially unsupported. No importer; unit-based FME pricing does not map to PostHog request billing. SDK swap: every application call site moves from the paid SDK to the new SDK or an OpenFeature provider; no data import beyond what is stated.",
+      "sources": [
+        "https://posthog.com/docs/self-host",
+        "https://posthog.com/pricing",
+        "https://www.harness.io/pricing"
+      ]
+    },
+    {
+      "id": "optimizely-feature-experimentation--growthbook",
+      "from": "optimizely-feature-experimentation",
+      "to": "growthbook",
+      "fit": "partial",
+      "migrationNotes": "Flags, rollouts and experiments with statistics computed in your warehouse. Optimizely adds governance (permissions, approvals) and a wider digital experience suite; GrowthBook approvals, scheduling and SSO need a paid license. No Optimizely importer found. SDK swap: every application call site moves from the paid SDK to the new SDK or an OpenFeature provider; no data import beyond what is stated.",
+      "sources": [
+        "https://www.growthbook.io/pricing",
+        "https://www.optimizely.com/products/feature-experimentation/",
+        "https://docs.growthbook.io/guide/importing"
+      ]
+    },
+    {
+      "id": "optimizely-feature-experimentation--flagsmith",
+      "from": "optimizely-feature-experimentation",
+      "to": "flagsmith",
+      "fit": "partial",
+      "migrationNotes": "Flags with remote config, segments and multivariate testing; approvals, SSO and RBAC are paid features. Statistical experimentation depth is lighter. No importer for Optimizely. SDK swap: every application call site moves from the paid SDK to the new SDK or an OpenFeature provider; no data import beyond what is stated.",
+      "sources": [
+        "https://docs.flagsmith.com/support/faq/open-source-self-hosted",
+        "https://docs.flagsmith.com/deployment-self-hosting/enterprise-edition",
+        "https://www.optimizely.com/products/feature-experimentation/"
+      ]
+    },
+    {
+      "id": "optimizely-feature-experimentation--unleash",
+      "from": "optimizely-feature-experimentation",
+      "to": "unleash",
+      "fit": "partial",
+      "migrationNotes": "Flags, strategies and variants with progressive rollout; open source is limited to 1 project and 2 environments with no change requests, and there is no experimentation results engine in the sources read. No importer. SDK swap: every application call site moves from the paid SDK to the new SDK or an OpenFeature provider; no data import beyond what is stated.",
+      "sources": [
+        "https://docs.getunleash.io/support/oss-comparison",
+        "https://www.optimizely.com/products/feature-experimentation/"
+      ]
+    },
+    {
+      "id": "optimizely-feature-experimentation--posthog",
+      "from": "optimizely-feature-experimentation",
+      "to": "posthog",
+      "fit": "partial",
+      "migrationNotes": "Flags and experiments with analytics; self-hosting is free-plan features only and unsupported. Optimizely permissions and approval workflows have no documented equivalent here. No importer. SDK swap: every application call site moves from the paid SDK to the new SDK or an OpenFeature provider; no data import beyond what is stated.",
+      "sources": [
+        "https://posthog.com/docs/self-host",
+        "https://posthog.com/pricing",
+        "https://www.optimizely.com/products/feature-experimentation/"
+      ]
+    },
+    {
+      "id": "statsig--growthbook",
+      "from": "statsig",
+      "to": "growthbook",
+      "fit": "partial",
+      "migrationNotes": "Feature flags with experiment analysis, but GrowthBook queries your warehouse instead of metering events; sequential testing, bandits and dashboards sit behind paid plans on self-hosted. No Statsig importer was found in the importing guide (LaunchDarkly only). SDK swap: every application call site moves from the paid SDK to the new SDK or an OpenFeature provider; no data import beyond what is stated.",
+      "sources": [
+        "https://www.growthbook.io/pricing",
+        "https://docs.growthbook.io/guide/importing",
+        "https://statsig.com/pricing"
+      ]
+    },
+    {
+      "id": "statsig--posthog",
+      "from": "statsig",
+      "to": "posthog",
+      "fit": "partial",
+      "migrationNotes": "Flags, experiments, product analytics and session replay in one product, which is the closest functional overlap with Statsig; self-hosting is free-plan features only and unsupported. No importer. SDK swap: every application call site moves from the paid SDK to the new SDK or an OpenFeature provider; no data import beyond what is stated.",
+      "sources": [
+        "https://posthog.com/docs/self-host",
+        "https://posthog.com/pricing",
+        "https://statsig.com/pricing"
+      ]
+    },
+    {
+      "id": "configcat--flagsmith",
+      "from": "configcat",
+      "to": "flagsmith",
+      "fit": "partial",
+      "migrationNotes": "Flags with targeting, percentage rollouts and remote config; open source has no API limits. ConfigCat flat plan prices have no seat or MAU charge, while Flagsmith paid cloud plans meter requests. No ConfigCat importer. SDK swap: every application call site moves from the paid SDK to the new SDK or an OpenFeature provider; no data import beyond what is stated.",
+      "sources": [
+        "https://docs.flagsmith.com/support/faq/open-source-self-hosted",
+        "https://configcat.com/pricing/"
+      ]
+    },
+    {
+      "id": "configcat--unleash",
+      "from": "configcat",
+      "to": "unleash",
+      "fit": "partial",
+      "migrationNotes": "Strategies, variants, environments and SDKs; open source limited to 1 project and 2 environments, versus ConfigCat free at 2 environments and 2 products. No importer. SDK swap: every application call site moves from the paid SDK to the new SDK or an OpenFeature provider; no data import beyond what is stated.",
+      "sources": [
+        "https://docs.getunleash.io/support/oss-comparison",
+        "https://configcat.com/pricing/"
+      ]
+    },
+    {
+      "id": "configcat--go-feature-flag",
+      "from": "configcat",
+      "to": "go-feature-flag",
+      "fit": "partial",
+      "migrationNotes": "File-defined flags served by a relay proxy through OpenFeature SDKs; no dashboard users, audit log or webhooks documented, whereas ConfigCat has permission groups, webhooks and a 7-day to 2-year audit log by plan. No importer. SDK swap: every application call site moves from the paid SDK to the new SDK or an OpenFeature provider; no data import beyond what is stated.",
+      "sources": [
+        "https://gofeatureflag.org/",
+        "https://github.com/thomaspoignant/go-feature-flag",
+        "https://configcat.com/pricing/"
+      ]
+    },
+    {
+      "id": "configcat--featurevisor",
+      "from": "configcat",
+      "to": "featurevisor",
+      "fit": "different-approach",
+      "migrationNotes": "ConfigCat delivers JSON config from a CDN to SDKs; Featurevisor does the same with datafiles you build from Git and host yourself, removing the dashboard, so non-engineers lose self-service editing and there is no audit log beyond Git. No importer. SDK swap: every application call site moves from the paid SDK to the new SDK or an OpenFeature provider; no data import beyond what is stated.",
+      "sources": [
+        "https://featurevisor.com/docs/",
+        "https://configcat.com/pricing/"
+      ]
+    },
+    {
+      "id": "configcat--flipt",
+      "from": "configcat",
+      "to": "flipt",
+      "fit": "partial",
+      "migrationNotes": "Flags, segments, rules and percentage rollouts with environments in Git. Source-available license (tier S); no audit log, webhooks or permission groups on the pricing page. No importer. SDK swap: every application call site moves from the paid SDK to the new SDK or an OpenFeature provider; no data import beyond what is stated.",
+      "sources": [
+        "https://docs.flipt.io/v2/concepts",
+        "https://www.flipt.io/pricing",
+        "https://configcat.com/pricing/"
+      ]
+    },
+    {
+      "id": "configcat--flagr",
+      "from": "configcat",
+      "to": "flagr",
+      "fit": "partial",
+      "migrationNotes": "Evaluation API and JSON attachments cover dynamic config and targeting; Flagr has a Vue UI but no documented SSO, permission groups or audit log. No importer. SDK swap: every application call site moves from the paid SDK to the new SDK or an OpenFeature provider; no data import beyond what is stated.",
+      "sources": [
+        "https://github.com/openflagr/flagr",
+        "https://configcat.com/pricing/"
+      ]
+    },
+    {
+      "id": "devcycle--flagsmith",
+      "from": "devcycle",
+      "to": "flagsmith",
+      "fit": "partial",
+      "migrationNotes": "Flags, remote config, multivariate and A/B tests with open source free of API limits; paid cloud meters requests. DevCycle imports from LaunchDarkly, not to Flagsmith; recreate flags and roles. SAML, RBAC and workflows need the paid images. SDK swap: every application call site moves from the paid SDK to the new SDK or an OpenFeature provider; no data import beyond what is stated.",
+      "sources": [
+        "https://docs.flagsmith.com/support/faq/open-source-self-hosted",
+        "https://docs.flagsmith.com/deployment-self-hosting/enterprise-edition",
+        "https://devcycle.com/pricing"
+      ]
+    },
+    {
+      "id": "devcycle--unleash",
+      "from": "devcycle",
+      "to": "unleash",
+      "fit": "partial",
+      "migrationNotes": "Strategies, variants and 25+ SDKs; open source limited to 1 project and 2 environments with no change requests or SSO. DevCycle is OpenFeature-native; Unleash needs its own SDK or provider. No importer. SDK swap: every application call site moves from the paid SDK to the new SDK or an OpenFeature provider; no data import beyond what is stated.",
+      "sources": [
+        "https://docs.getunleash.io/support/oss-comparison",
+        "https://devcycle.com/pricing"
+      ]
+    },
+    {
+      "id": "devcycle--growthbook",
+      "from": "devcycle",
+      "to": "growthbook",
+      "fit": "partial",
+      "migrationNotes": "Flags with experiments and warehouse analysis; DevCycle bills client MAU and requests while GrowthBook self-host is seat-licensed for paid features. No importer from DevCycle. SDK swap: every application call site moves from the paid SDK to the new SDK or an OpenFeature provider; no data import beyond what is stated.",
+      "sources": [
+        "https://www.growthbook.io/pricing",
+        "https://devcycle.com/pricing"
+      ]
+    },
+    {
+      "id": "devcycle--flagd",
+      "from": "devcycle",
+      "to": "flagd",
+      "fit": "different-approach",
+      "migrationNotes": "Both are OpenFeature-aligned: applications written against the OpenFeature API can swap provider. flagd has no UI, management console or persistence layer, so flag authoring, audit trail and experiments must come from files and other tools. SDK swap: every application call site moves from the paid SDK to the new SDK or an OpenFeature provider; no data import beyond what is stated.",
+      "sources": [
+        "https://flagd.dev/concepts/feature-flagging/",
+        "https://flagd.dev/",
+        "https://devcycle.com/pricing"
+      ]
+    },
+    {
+      "id": "devcycle--go-feature-flag",
+      "from": "devcycle",
+      "to": "go-feature-flag",
+      "fit": "partial",
+      "migrationNotes": "OpenFeature-native relay proxy with file-defined flags; no dashboard users, audit log or experiment events documented. No importer. SDK swap: every application call site moves from the paid SDK to the new SDK or an OpenFeature provider; no data import beyond what is stated.",
+      "sources": [
+        "https://gofeatureflag.org/",
+        "https://devcycle.com/pricing"
+      ]
+    },
+    {
+      "id": "eppo--growthbook",
+      "from": "eppo",
+      "to": "growthbook",
+      "fit": "partial",
+      "migrationNotes": "Warehouse-native experimentation plus flags is the closest overlap with Eppo; GrowthBook open source runs it self-hosted, while holdouts, bandits and approvals need a paid license. No Eppo importer. SDK swap: every application call site moves from the paid SDK to the new SDK or an OpenFeature provider; no data import beyond what is stated.",
+      "sources": [
+        "https://www.growthbook.io/pricing",
+        "https://www.geteppo.com"
+      ]
+    },
+    {
+      "id": "eppo--posthog",
+      "from": "eppo",
+      "to": "posthog",
+      "fit": "partial",
+      "migrationNotes": "Experiments and flags with product analytics; PostHog runs on its own event store rather than your warehouse, and self-hosting is free-plan features only and unsupported. No importer. SDK swap: every application call site moves from the paid SDK to the new SDK or an OpenFeature provider; no data import beyond what is stated.",
+      "sources": [
+        "https://posthog.com/docs/self-host",
+        "https://posthog.com/pricing",
+        "https://www.geteppo.com"
+      ]
+    }
+  ]
+}

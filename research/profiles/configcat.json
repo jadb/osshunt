@@ -1,0 +1,119 @@
+{
+  "id": "configcat",
+  "checkedAt": "2026-12-02",
+  "organization": {
+    "name": "ConfigCat Kft.",
+    "kind": "business",
+    "foundedYear": 2018,
+    "ageBasis": "company-founded",
+    "ownership": "private",
+    "parent": null,
+    "stockSymbols": [],
+    "funding": "unknown",
+    "investors": [],
+    "notes": "ConfigCat Kft. is registered in Budapest (terms page). CB Insights gives 2018 as founding year; other directories differ (2017) and founders are named inconsistently; funding or investors were not found in public sources.",
+    "sources": [
+      "https://configcat.com/pp",
+      "https://www.cbinsights.com/company/configcat"
+    ]
+  },
+  "pricingTiers": [
+    {
+      "role": "entry",
+      "name": "Forever Free",
+      "status": "free",
+      "monthlyPrice": 0,
+      "annualPrice": null,
+      "oneTimePrice": null,
+      "currency": "USD",
+      "unit": "organization",
+      "minimumQuantity": null,
+      "scope": "vendor commercial cloud",
+      "notes": "10 flags, 2 environments, 2 products, 5M config downloads a month, 99% SLA, 7-day audit log.",
+      "sources": [
+        "https://configcat.com/pricing/"
+      ]
+    },
+    {
+      "role": "popular",
+      "name": "Pro",
+      "status": "published",
+      "monthlyPrice": 110,
+      "annualPrice": null,
+      "oneTimePrice": null,
+      "currency": "USD",
+      "unit": "organization",
+      "minimumQuantity": null,
+      "scope": "vendor commercial cloud",
+      "notes": "USD 110 a month: 100 flags, 3 environments, 25M downloads; annual billing saves up to 10 percent, annual price not shown.",
+      "sources": [
+        "https://configcat.com/pricing/"
+      ]
+    },
+    {
+      "role": "business",
+      "name": "Smart",
+      "status": "published",
+      "monthlyPrice": 325,
+      "annualPrice": null,
+      "oneTimePrice": null,
+      "currency": "USD",
+      "unit": "organization",
+      "minimumQuantity": null,
+      "scope": "vendor commercial cloud",
+      "notes": "USD 325 a month: unlimited flags and environments, 10 products, 250M downloads, 99.95% SLA.",
+      "sources": [
+        "https://configcat.com/pricing/"
+      ]
+    },
+    {
+      "role": "enterprise",
+      "name": "Enterprise",
+      "status": "published",
+      "monthlyPrice": 900,
+      "annualPrice": null,
+      "oneTimePrice": null,
+      "currency": "USD",
+      "unit": "organization",
+      "minimumQuantity": null,
+      "scope": "vendor commercial cloud",
+      "notes": "USD 900 a month: 1B downloads, 99.99% SLA, 2-year audit log, premium support. Dedicated plan USD 4,500 a month (6B+ downloads).",
+      "sources": [
+        "https://configcat.com/pricing/"
+      ]
+    }
+  ],
+  "moats": [
+    {
+      "claim": "Pricing ignores seats, MAU and flag reads, so cost is predictable per config download tier for teams with many users.",
+      "basis": "assessment",
+      "sources": [
+        "https://configcat.com/pricing/"
+      ]
+    }
+  ],
+  "productReasons": [
+    {
+      "claim": "Feature flags with targeting rules, percentage options and segments, limited by plan.",
+      "basis": "assessment",
+      "sources": [
+        "https://configcat.com/pricing/"
+      ]
+    },
+    {
+      "claim": "Unlimited seats, service connections, MAU and flag reads on every plan.",
+      "basis": "assessment",
+      "sources": [
+        "https://configcat.com/pricing/"
+      ]
+    },
+    {
+      "claim": "Config delivered as JSON downloads from a CDN with SDKs polling or caching.",
+      "basis": "assessment",
+      "sources": [
+        "https://configcat.com/pricing/"
+      ]
+    }
+  ],
+  "alternativeDetails": null
+}

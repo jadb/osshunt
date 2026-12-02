@@ -39,7 +39,7 @@ Repository: pushed 2026-10-21T19:00:30Z; latest commit 2026-10-21T18:55:21Z; lat
 
 ### PostHog core — C
 
-MIT applies outside ee/ and third-party exceptions; ee/ has a separate license. Self-host documentation limits deployment to free-plan functions; packages include daily alert and branding gates as well as enterprise controls. Officially unsupported self-host; no application release cadence guarantee.
+MIT applies outside ee/ and third-party exceptions; ee/ has a separate license. Self-host documentation limits deployment to free-plan functions; packages include daily alert and branding gates as well as enterprise controls. Officially unsupported self-host; no application release cadence guarantee. feature-management scope: Feature flags, experiments and early access are part of the PostHog product, MIT outside ee/. Self-host documentation limits deployments to the free-plan feature set, is officially unsupported and keeps paid-plan features Cloud-only; Cloud meters feature flag requests with 1M a month free and bills experiments with flags.
 
 License: MIT; identified core OSI: yes; self-hostable: yes; first-party hosted offer: yes. [License](https://github.com/PostHog/posthog/blob/72bb72904c3c22aa744412855ec58bf525276d41/LICENSE), [edition evidence](https://posthog.com/platform-packages), [hosting](https://posthog.com/pricing), [repository](https://github.com/PostHog/posthog).
 

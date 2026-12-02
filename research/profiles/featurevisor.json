@@ -1,0 +1,198 @@
+{
+  "id": "featurevisor",
+  "checkedAt": "2026-12-02",
+  "organization": {
+    "name": "Fahad Heylaal and Featurevisor contributors",
+    "kind": "individual",
+    "foundedYear": 2023,
+    "ageBasis": "project-started",
+    "ownership": "individual",
+    "parent": null,
+    "stockSymbols": [],
+    "funding": "not-applicable",
+    "investors": [],
+    "notes": "README: \"Built by @fahad19 and contributors\"; MIT copyright Fahad Heylaal. Repository created 2023-03-05 under the featurevisor organization; 24 contributors counted. No sponsors, funding or company found.",
+    "sources": [
+      "https://github.com/featurevisor/featurevisor",
+      "https://featurevisor.com"
+    ]
+  },
+  "pricingTiers": [
+    {
+      "role": "entry",
+      "name": "Self-hosted (MIT)",
+      "status": "free",
+      "monthlyPrice": 0,
+      "annualPrice": null,
+      "oneTimePrice": null,
+      "currency": "USD",
+      "unit": "organization",
+      "minimumQuantity": null,
+      "scope": "free self-hosted",
+      "notes": "Zero license cost; operator pays for CI minutes and CDN or object storage.",
+      "sources": [
+        "https://github.com/featurevisor/featurevisor/blob/86930a8f2f24eb3ad45f4ad5201b6537427ac6bf/LICENSE"
+      ]
+    },
+    {
+      "role": "popular",
+      "name": null,
+      "status": "not-offered",
+      "monthlyPrice": null,
+      "annualPrice": null,
+      "oneTimePrice": null,
+      "currency": "USD",
+      "unit": "organization",
+      "minimumQuantity": null,
+      "scope": "n/a",
+      "notes": "No paid or hosted plan.",
+      "sources": [
+        "https://featurevisor.com/docs/"
+      ]
+    },
+    {
+      "role": "business",
+      "name": null,
+      "status": "not-offered",
+      "monthlyPrice": null,
+      "annualPrice": null,
+      "oneTimePrice": null,
+      "currency": "USD",
+      "unit": "organization",
+      "minimumQuantity": null,
+      "scope": "n/a",
+      "notes": "No paid or hosted plan.",
+      "sources": [
+        "https://featurevisor.com/docs/"
+      ]
+    },
+    {
+      "role": "enterprise",
+      "name": null,
+      "status": "not-offered",
+      "monthlyPrice": null,
+      "annualPrice": null,
+      "oneTimePrice": null,
+      "currency": "USD",
+      "unit": "organization",
+      "minimumQuantity": null,
+      "scope": "n/a",
+      "notes": "No paid or hosted plan; no vendor in the middle.",
+      "sources": [
+        "https://featurevisor.com/docs/"
+      ]
+    }
+  ],
+  "moats": [
+    {
+      "claim": "Feature definitions live in the application Git workflow, so review, history and rollback reuse existing pull-request controls and no evaluation service exists to run or secure.",
+      "basis": "assessment",
+      "sources": [
+        "https://featurevisor.com/docs/",
+        "https://github.com/featurevisor/featurevisor"
+      ]
+    }
+  ],
+  "productReasons": [
+    {
+      "claim": "Declarative YAML for attributes, segments, features, variations, variables and environments, with linting and tests in CI.",
+      "basis": "assessment",
+      "sources": [
+        "https://featurevisor.com/docs/"
+      ]
+    },
+    {
+      "claim": "Static datafiles evaluated in memory by SDKs for JavaScript, Go, Python, PHP, Ruby, Java, Kotlin, Swift, Rust, Elixir and OpenFeature.",
+      "basis": "assessment",
+      "sources": [
+        "https://featurevisor.com/docs/"
+      ]
+    },
+    {
+      "claim": "No per-seat or per-request cost; there is also no dashboard or hosted service.",
+      "basis": "assessment",
+      "sources": [
+        "https://featurevisor.com/docs/"
+      ]
+    }
+  ],
+  "alternativeDetails": {
+    "sponsorship": {
+      "status": "none-found",
+      "organizations": [],
+      "notes": "No sponsors, backers or company named on the website or README.",
+      "sources": [
+        "https://featurevisor.com",
+        "https://github.com/featurevisor/featurevisor"
+      ]
+    },
+    "selfHosting": {
+      "mode": "hybrid",
+      "requirements": [
+        {
+          "component": "Node.js and the Featurevisor CLI",
+          "necessity": "required",
+          "group": null,
+          "condition": "Build",
+          "notes": "CLI lints, tests and builds datafiles; applications need only an SDK.",
+          "sources": [
+            "https://featurevisor.com/docs/"
+          ]
+        },
+        {
+          "component": "Git repository and CI pipeline",
+          "necessity": "required",
+          "group": null,
+          "condition": "Change workflow",
+          "notes": "CI builds and uploads datafiles; GitHub Actions is the documented example.",
+          "sources": [
+            "https://github.com/featurevisor/featurevisor"
+          ]
+        },
+        {
+          "component": "CDN or storage to host datafiles",
+          "necessity": "required",
+          "group": null,
+          "condition": "Delivery",
+          "notes": "Operator-controlled; applications fetch datafiles from it.",
+          "sources": [
+            "https://featurevisor.com/docs/"
+          ]
+        }
+      ],
+      "resources": {
+        "cpu": null,
+        "memory": null,
+        "storage": null,
+        "os": null,
+        "notes": "No hardware figures; the CLI runs in CI and clients evaluate locally.",
+        "sources": [
+          "https://featurevisor.com/docs/"
+        ]
+      },
+      "notes": "No server to host: publish static JSON datafiles to a CDN or object store. Not executed.",
+      "sources": [
+        "https://featurevisor.com/docs/"
+      ]
+    },
+    "oneClickInstall": {
+      "status": "offered",
+      "options": [
+        {
+          "name": "npx @featurevisor/cli@latest init",
+          "url": "https://featurevisor.com/docs/",
+          "kind": "one-command",
+          "officialStatus": "first-party",
+          "notes": "Scaffolds a project.",
+          "sources": [
+            "https://featurevisor.com/docs/"
+          ]
+        }
+      ],
+      "notes": "No browser one-click found.",
+      "sources": [
+        "https://featurevisor.com/docs/"
+      ]
+    }
+  }
+}

@@ -1,0 +1,219 @@
+{
+  "id": "flagsmith",
+  "checkedAt": "2026-12-02",
+  "organization": {
+    "name": "Flagsmith (Bullet Train Ltd)",
+    "kind": "business",
+    "foundedYear": 2018,
+    "ageBasis": "project-started",
+    "ownership": "private",
+    "parent": null,
+    "stockSymbols": [],
+    "funding": "funded",
+    "investors": [
+      {
+        "name": "Polychrome Capital",
+        "source": "https://polychromecapital.substack.com/p/our-investment-in-flagsmith"
+      }
+    ],
+    "notes": "Repository created 2018-06-05 as Bullet Train from the agency Solid State Group. Polychrome Capital announced its investment on 2021-01-05, amount undisclosed. Copyright line reads Bullet Train Ltd. Historical investor name, not a current cap table.",
+    "sources": [
+      "https://polychromecapital.substack.com/p/our-investment-in-flagsmith",
+      "https://github.com/Flagsmith/flagsmith"
+    ]
+  },
+  "pricingTiers": [
+    {
+      "role": "entry",
+      "name": "Self-hosted open source",
+      "status": "free",
+      "monthlyPrice": 0,
+      "annualPrice": null,
+      "oneTimePrice": null,
+      "currency": "USD",
+      "unit": "organization",
+      "minimumQuantity": null,
+      "scope": "free self-hosted",
+      "notes": "No API limits in the open-source self-hosted version; free cloud plan has 50,000 requests a month.",
+      "sources": [
+        "https://docs.flagsmith.com/support/faq/open-source-self-hosted"
+      ]
+    },
+    {
+      "role": "popular",
+      "name": "Start-Up",
+      "status": "published",
+      "monthlyPrice": 45,
+      "annualPrice": 480,
+      "oneTimePrice": null,
+      "currency": "USD",
+      "unit": "organization",
+      "minimumQuantity": null,
+      "scope": "vendor commercial cloud",
+      "notes": "USD 45 a month or USD 40 a month billed yearly (USD 480): 1M requests, 3 team members, unlimited projects, A/B and multivariate testing, scheduled flags, 14-day trial.",
+      "sources": [
+        "https://www.flagsmith.com/pricing"
+      ]
+    },
+    {
+      "role": "business",
+      "name": "Scale-Up",
+      "status": "published",
+      "monthlyPrice": 300,
+      "annualPrice": 3000,
+      "oneTimePrice": null,
+      "currency": "USD",
+      "unit": "organization",
+      "minimumQuantity": null,
+      "scope": "vendor commercial cloud",
+      "notes": "USD 300 a month or USD 250 yearly (USD 3,000): 5M requests, up to 20 team members, SAML, roles and permissions, audit logs, change requests.",
+      "sources": [
+        "https://www.flagsmith.com/pricing"
+      ]
+    },
+    {
+      "role": "enterprise",
+      "name": "Enterprise",
+      "status": "quote",
+      "monthlyPrice": null,
+      "annualPrice": null,
+      "oneTimePrice": null,
+      "currency": "USD",
+      "unit": "organization",
+      "minimumQuantity": null,
+      "scope": "vendor commercial cloud",
+      "notes": "Contact sales: LDAP and SCIM, SLA, onboarding, cloud, private cloud or self-hosted.",
+      "sources": [
+        "https://www.flagsmith.com/pricing"
+      ]
+    }
+  ],
+  "moats": [
+    {
+      "claim": "Open-source core with remote config and experimentation plus a self-hosted enterprise image, and an importer for LaunchDarkly.",
+      "basis": "assessment",
+      "sources": [
+        "https://docs.flagsmith.com/support/faq/open-source-self-hosted",
+        "https://docs.flagsmith.com/integrations/importers/launchdarkly"
+      ]
+    }
+  ],
+  "productReasons": [
+    {
+      "claim": "Feature flags with remote config and experimentation in one open platform.",
+      "basis": "assessment",
+      "sources": [
+        "https://github.com/Flagsmith/flagsmith"
+      ]
+    },
+    {
+      "claim": "Self-hosted open source has no API request limits.",
+      "basis": "assessment",
+      "sources": [
+        "https://docs.flagsmith.com/support/faq/open-source-self-hosted"
+      ]
+    },
+    {
+      "claim": "Cloud, private cloud or on-premises with the same codebase.",
+      "basis": "assessment",
+      "sources": [
+        "https://www.flagsmith.com/pricing"
+      ]
+    }
+  ],
+  "alternativeDetails": {
+    "sponsorship": {
+      "status": "business-fallback",
+      "organizations": [
+        {
+          "name": "Flagsmith",
+          "url": "https://www.flagsmith.com",
+          "relationship": "business-steward",
+          "source": "https://github.com/Flagsmith/flagsmith"
+        }
+      ],
+      "notes": "Maintained by the company that sells the hosted and enterprise versions; no separate corporate sponsor identified.",
+      "sources": [
+        "https://github.com/Flagsmith/flagsmith"
+      ]
+    },
+    "selfHosting": {
+      "mode": "server",
+      "requirements": [
+        {
+          "component": "Flagsmith API and frontend (Docker image)",
+          "necessity": "required",
+          "group": null,
+          "condition": "Runtime",
+          "notes": "docker-compose.yml runs the API, a task processor and Postgres.",
+          "sources": [
+            "https://github.com/Flagsmith/flagsmith/blob/c4121d985121cfc7d2e942cd53e0c90574240462/docker-compose.yml"
+          ]
+        },
+        {
+          "component": "PostgreSQL",
+          "necessity": "required",
+          "group": null,
+          "condition": "Database",
+          "notes": "docker-compose.yml uses postgres 15.5; Oracle and MySQL need the enterprise image.",
+          "sources": [
+            "https://github.com/Flagsmith/flagsmith/blob/c4121d985121cfc7d2e942cd53e0c90574240462/docker-compose.yml"
+          ]
+        },
+        {
+          "component": "Task processor and Redis",
+          "necessity": "optional",
+          "group": null,
+          "condition": "Background tasks and caching",
+          "notes": "Documented as configurable options.",
+          "sources": [
+            "https://docs.flagsmith.com/deployment-self-hosting"
+          ]
+        },
+        {
+          "component": "AWS SES credentials",
+          "necessity": "optional",
+          "group": null,
+          "condition": "Email",
+          "notes": "Passed as environment variables.",
+          "sources": [
+            "https://docs.flagsmith.com/support/faq/open-source-self-hosted"
+          ]
+        }
+      ],
+      "resources": {
+        "cpu": null,
+        "memory": null,
+        "storage": null,
+        "os": null,
+        "notes": "Sizing guide linked from the deployment page; no figures captured.",
+        "sources": [
+          "https://docs.flagsmith.com/deployment-self-hosting"
+        ]
+      },
+      "notes": "Docker Compose, Kubernetes with Helm and manual installs documented; not executed.",
+      "sources": [
+        "https://docs.flagsmith.com/deployment-self-hosting"
+      ]
+    },
+    "oneClickInstall": {
+      "status": "offered",
+      "options": [
+        {
+          "name": "Docker Compose in the repository",
+          "url": "https://github.com/Flagsmith/flagsmith",
+          "kind": "one-command",
+          "officialStatus": "first-party",
+          "notes": "docker-compose.yml starts the stack.",
+          "sources": [
+            "https://github.com/Flagsmith/flagsmith/blob/c4121d985121cfc7d2e942cd53e0c90574240462/docker-compose.yml"
+          ]
+        }
+      ],
+      "notes": "The deployment page also advertises one-click installers; none was individually verified.",
+      "sources": [
+        "https://docs.flagsmith.com/deployment-self-hosting"
+      ]
+    }
+  }
+}

@@ -1,0 +1,125 @@
+{
+  "id": "harness-fme",
+  "checkedAt": "2026-12-02",
+  "organization": {
+    "name": "Harness, Inc. (Split Software, Inc. acquired)",
+    "kind": "business",
+    "foundedYear": 2017,
+    "ageBasis": "company-founded",
+    "ownership": "private",
+    "parent": null,
+    "stockSymbols": [],
+    "funding": "funded",
+    "investors": [
+      {
+        "name": "Goldman Sachs Alternatives",
+        "source": "https://www.harness.io/press-and-news/harness-announces-240m-financing-round-led-by-goldman-sachs"
+      }
+    ],
+    "notes": "Harness announced a definitive agreement to buy Split Software on 2024-05-29 and completed it effective 2024-06-11; the product is now Harness Feature Management & Experimentation. TechCrunch reports Harness was founded in 2017 by Jyoti Bansal and raised a USD 240 million Series E at a USD 5.5 billion valuation in December 2025: USD 200 million led by Goldman Sachs Alternatives plus a USD 40 million tender offer with IVP, Menlo Ventures and Unusual Ventures. Founding year is Harness; Split was a separate company. Historical investor names, not a current cap table.",
+    "sources": [
+      "https://harness.io:443/press-and-news/harness-completes-acquisition-of-split-software",
+      "https://techcrunch.com/2025/12/11/harness-hits-5-5b-valuation-with-240m-to-automate-ais-after-code-gap"
+    ]
+  },
+  "pricingTiers": [
+    {
+      "role": "entry",
+      "name": "Free plan",
+      "status": "free",
+      "monthlyPrice": 0,
+      "annualPrice": null,
+      "oneTimePrice": null,
+      "currency": "USD",
+      "unit": "organization",
+      "minimumQuantity": null,
+      "scope": "vendor commercial cloud",
+      "notes": "Up to 25 users, 1,000 units a month (reset monthly), community support. Harness customers must start the FME Free Plan to enable the module.",
+      "sources": [
+        "https://www.harness.io/pricing"
+      ]
+    },
+    {
+      "role": "popular",
+      "name": null,
+      "status": "unknown",
+      "monthlyPrice": null,
+      "annualPrice": null,
+      "oneTimePrice": null,
+      "currency": "USD",
+      "unit": "organization",
+      "minimumQuantity": null,
+      "scope": "vendor commercial cloud",
+      "notes": "No highlighted self-serve paid tier or per-unit price published; the rate card is not on the page.",
+      "sources": [
+        "https://www.harness.io/pricing"
+      ]
+    },
+    {
+      "role": "business",
+      "name": null,
+      "status": "unknown",
+      "monthlyPrice": null,
+      "annualPrice": null,
+      "oneTimePrice": null,
+      "currency": "USD",
+      "unit": "organization",
+      "minimumQuantity": null,
+      "scope": "vendor commercial cloud",
+      "notes": "No business tier published.",
+      "sources": [
+        "https://www.harness.io/pricing"
+      ]
+    },
+    {
+      "role": "enterprise",
+      "name": "Enterprise",
+      "status": "quote",
+      "monthlyPrice": null,
+      "annualPrice": null,
+      "oneTimePrice": null,
+      "currency": "USD",
+      "unit": "organization",
+      "minimumQuantity": null,
+      "scope": "vendor commercial cloud",
+      "notes": "Custom pricing through sales: unlimited users, custom units, volume discounts, 24x7 premier support.",
+      "sources": [
+        "https://www.harness.io/pricing"
+      ]
+    }
+  ],
+  "moats": [
+    {
+      "claim": "Sits in a CI/CD, security and cost platform, so flag releases connect to pipelines; warehouse-native experiments are billed as a flat unit count.",
+      "basis": "assessment",
+      "sources": [
+        "https://www.harness.io/pricing",
+        "https://www.harness.io/products/feature-management-experimentation"
+      ]
+    }
+  ],
+  "productReasons": [
+    {
+      "claim": "Feature flags and experimentation inherited from Split, now sold as Harness FME.",
+      "basis": "assessment",
+      "sources": [
+        "https://www.harness.io/products/feature-management-experimentation"
+      ]
+    },
+    {
+      "claim": "Unit-based billing: flag requests, tracked events and warehouse-native experiments share one currency.",
+      "basis": "assessment",
+      "sources": [
+        "https://www.harness.io/pricing"
+      ]
+    },
+    {
+      "claim": "Free plan for 25 users lets teams start before a contract.",
+      "basis": "assessment",
+      "sources": [
+        "https://www.harness.io/pricing"
+      ]
+    }
+  ],
+  "alternativeDetails": null
+}

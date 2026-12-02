@@ -1,0 +1,192 @@
+{
+  "id": "featurehub",
+  "checkedAt": "2026-12-02",
+  "organization": {
+    "name": "Anyways Labs Limited (FeatureHub)",
+    "kind": "business",
+    "foundedYear": 2020,
+    "ageBasis": "project-started",
+    "ownership": "private",
+    "parent": null,
+    "stockSymbols": [],
+    "funding": "unknown",
+    "investors": [],
+    "notes": "The LICENSE names Anyways Labs Limited as licensor (copyright 2024); the repository was created 2020-04-24. Funding and investors were not found.",
+    "sources": [
+      "https://github.com/featurehub-io/featurehub"
+    ]
+  },
+  "pricingTiers": [
+    {
+      "role": "entry",
+      "name": "Self-hosted (Commons Clause)",
+      "status": "free",
+      "monthlyPrice": 0,
+      "annualPrice": null,
+      "oneTimePrice": null,
+      "currency": "USD",
+      "unit": "organization",
+      "minimumQuantity": null,
+      "scope": "free self-hosted",
+      "notes": "Free to run internally; selling it as a service is excluded.",
+      "sources": [
+        "https://github.com/featurehub-io/featurehub/blob/a3c08a36d511020a91462a6c17002f39cdf5dd71/LICENSE.txt"
+      ]
+    },
+    {
+      "role": "popular",
+      "name": null,
+      "status": "unknown",
+      "monthlyPrice": null,
+      "annualPrice": null,
+      "oneTimePrice": null,
+      "currency": "USD",
+      "unit": "organization",
+      "minimumQuantity": null,
+      "scope": "vendor commercial cloud",
+      "notes": "Hosted SaaS offered with a 30-day free trial; plan prices were not read.",
+      "sources": [
+        "https://github.com/featurehub-io/featurehub"
+      ]
+    },
+    {
+      "role": "business",
+      "name": null,
+      "status": "unknown",
+      "monthlyPrice": null,
+      "annualPrice": null,
+      "oneTimePrice": null,
+      "currency": "USD",
+      "unit": "organization",
+      "minimumQuantity": null,
+      "scope": "vendor commercial cloud",
+      "notes": "No published tier found.",
+      "sources": [
+        "https://github.com/featurehub-io/featurehub"
+      ]
+    },
+    {
+      "role": "enterprise",
+      "name": null,
+      "status": "unknown",
+      "monthlyPrice": null,
+      "annualPrice": null,
+      "oneTimePrice": null,
+      "currency": "USD",
+      "unit": "organization",
+      "minimumQuantity": null,
+      "scope": "vendor commercial cloud",
+      "notes": "No enterprise tier found.",
+      "sources": [
+        "https://github.com/featurehub-io/featurehub"
+      ]
+    }
+  ],
+  "moats": [
+    {
+      "claim": "Streaming feature updates and a broad SDK set from a small vendor, under a license that blocks third-party hosting.",
+      "basis": "assessment",
+      "sources": [
+        "https://github.com/featurehub-io/featurehub"
+      ]
+    }
+  ],
+  "productReasons": [
+    {
+      "claim": "Feature flags, A/B testing and remote configuration service.",
+      "basis": "assessment",
+      "sources": [
+        "https://github.com/featurehub-io/featurehub"
+      ]
+    },
+    {
+      "claim": "Real-time streaming of feature updates to SDKs.",
+      "basis": "assessment",
+      "sources": [
+        "https://github.com/featurehub-io/featurehub"
+      ]
+    },
+    {
+      "claim": "SDKs for Java, JavaScript, React, Python, Go, .NET, Ruby, Android, Swift and Flutter.",
+      "basis": "assessment",
+      "sources": [
+        "https://github.com/featurehub-io/featurehub"
+      ]
+    }
+  ],
+  "alternativeDetails": {
+    "sponsorship": {
+      "status": "business-fallback",
+      "organizations": [
+        {
+          "name": "Anyways Labs",
+          "url": "https://www.featurehub.io",
+          "relationship": "business-steward",
+          "source": "https://github.com/featurehub-io/featurehub"
+        }
+      ],
+      "notes": "Maintained by the licensor that also offers a hosted SaaS.",
+      "sources": [
+        "https://github.com/featurehub-io/featurehub"
+      ]
+    },
+    "selfHosting": {
+      "mode": "server",
+      "requirements": [
+        {
+          "component": "FeatureHub party-server (Docker image)",
+          "necessity": "required",
+          "group": null,
+          "condition": "Runtime",
+          "notes": "Single image for evaluation; Helm chart for Kubernetes.",
+          "sources": [
+            "https://github.com/featurehub-io/featurehub"
+          ]
+        },
+        {
+          "component": "Persistent database",
+          "necessity": "conditional",
+          "group": null,
+          "condition": "Production",
+          "notes": "The quick start mounts a volume at /db; the production database was not verified.",
+          "sources": [
+            "https://github.com/featurehub-io/featurehub"
+          ]
+        }
+      ],
+      "resources": {
+        "cpu": null,
+        "memory": null,
+        "storage": null,
+        "os": null,
+        "notes": "No hardware minimum found.",
+        "sources": [
+          "https://github.com/featurehub-io/featurehub"
+        ]
+      },
+      "notes": "Docker quick start and Helm chart; not executed.",
+      "sources": [
+        "https://github.com/featurehub-io/featurehub"
+      ]
+    },
+    "oneClickInstall": {
+      "status": "offered",
+      "options": [
+        {
+          "name": "docker run featurehub/party-server",
+          "url": "https://github.com/featurehub-io/featurehub",
+          "kind": "one-command",
+          "officialStatus": "first-party",
+          "notes": "README quick start on port 8085.",
+          "sources": [
+            "https://github.com/featurehub-io/featurehub"
+          ]
+        }
+      ],
+      "notes": "No browser one-click found.",
+      "sources": [
+        "https://github.com/featurehub-io/featurehub"
+      ]
+    }
+  }
+}

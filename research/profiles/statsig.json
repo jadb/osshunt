@@ -1,0 +1,136 @@
+{
+  "id": "statsig",
+  "checkedAt": "2026-12-02",
+  "organization": {
+    "name": "Statsig, Inc. (now part of Amplitude)",
+    "kind": "business",
+    "foundedYear": 2021,
+    "ageBasis": "company-founded",
+    "ownership": "public-subsidiary",
+    "parent": "Amplitude, Inc.",
+    "stockSymbols": [
+      "AMPL"
+    ],
+    "funding": "funded",
+    "investors": [
+      {
+        "name": "Sequoia Capital",
+        "source": "https://sequoiacap.com/article/statsig-and-openai-a-new-chapter-for-product-experimentation"
+      },
+      {
+        "name": "Madrona",
+        "source": "https://www.madrona.com/statsig-joins-openai-a-successful-unicorn-exit-brighter-future/"
+      },
+      {
+        "name": "ICONIQ",
+        "source": "https://www.iconiq.com/growth/insights/celebrating-statsigs-acquisition-by-openai"
+      }
+    ],
+    "notes": "Statsig started in February 2021. OpenAI announced a definitive agreement to acquire it on 2025-09-02. A later editor note on the Statsig blog says Statsig was acquired by Amplitude on 2026-05-05, the original team stayed at OpenAI, and the product, brand and customers joined Amplitude; Amplitude calls it a strategic partnership in which it takes on the brand and customers and maintains the platform. Terms undisclosed; whether the OpenAI deal closed is not stated in the sources read. Investor names come from investor posts on the OpenAI transaction and are historical, not a cap table.",
+    "sources": [
+      "https://www.statsig.com/blog/openai-acquisition",
+      "https://www.amplitude.com/blog/amplitude-and-statsig-partnership",
+      "https://openai.com/index/vijaye-raji-to-become-cto-of-applications-with-acquisition-of-statsig/"
+    ]
+  },
+  "pricingTiers": [
+    {
+      "role": "entry",
+      "name": "Developer",
+      "status": "free",
+      "monthlyPrice": 0,
+      "annualPrice": null,
+      "oneTimePrice": null,
+      "currency": "USD",
+      "unit": "organization",
+      "minimumQuantity": null,
+      "scope": "vendor commercial cloud",
+      "notes": "Free: 2M metered events a month, unlimited flag and config checks, 50,000 session replays, unlimited seats.",
+      "sources": [
+        "https://statsig.com/pricing"
+      ]
+    },
+    {
+      "role": "popular",
+      "name": "Pro",
+      "status": "published",
+      "monthlyPrice": 150,
+      "annualPrice": null,
+      "oneTimePrice": null,
+      "currency": "USD",
+      "unit": "organization",
+      "minimumQuantity": null,
+      "scope": "vendor commercial cloud",
+      "notes": "USD 150 a month baseline per project, 5M events included, then USD 0.05 per 1K; billed monthly, overages on the next bill.",
+      "sources": [
+        "https://statsig.com/pricing"
+      ]
+    },
+    {
+      "role": "business",
+      "name": null,
+      "status": "not-offered",
+      "monthlyPrice": null,
+      "annualPrice": null,
+      "oneTimePrice": null,
+      "currency": "USD",
+      "unit": "organization",
+      "minimumQuantity": null,
+      "scope": "n/a",
+      "notes": "No separate business tier between Pro and Enterprise.",
+      "sources": [
+        "https://statsig.com/pricing"
+      ]
+    },
+    {
+      "role": "enterprise",
+      "name": "Enterprise",
+      "status": "quote",
+      "monthlyPrice": null,
+      "annualPrice": null,
+      "oneTimePrice": null,
+      "currency": "USD",
+      "unit": "organization",
+      "minimumQuantity": null,
+      "scope": "vendor commercial cloud",
+      "notes": "Contracts by events or experiments with volume discounts: warehouse-native deployment, SSO, RBAC, multiple projects, HIPAA eligibility.",
+      "sources": [
+        "https://statsig.com/pricing"
+      ]
+    }
+  ],
+  "moats": [
+    {
+      "claim": "Experiment statistics, flags and product analytics share one event stream, with a warehouse-native option for enterprises.",
+      "basis": "assessment",
+      "sources": [
+        "https://statsig.com/pricing",
+        "https://www.amplitude.com/blog/amplitude-and-statsig-partnership"
+      ]
+    }
+  ],
+  "productReasons": [
+    {
+      "claim": "Unlimited flag checks and seats; billing is on metered events and exposures.",
+      "basis": "assessment",
+      "sources": [
+        "https://statsig.com/pricing"
+      ]
+    },
+    {
+      "claim": "A/B tests, feature flags, product analytics and session replay in one product.",
+      "basis": "assessment",
+      "sources": [
+        "https://statsig.com/pricing"
+      ]
+    },
+    {
+      "claim": "Ownership moved from an announced OpenAI acquisition to Amplitude in 2026; roadmap integration is announced, not delivered.",
+      "basis": "assessment",
+      "sources": [
+        "https://www.amplitude.com/blog/amplitude-and-statsig-partnership"
+      ]
+    }
+  ],
+  "alternativeDetails": null
+}

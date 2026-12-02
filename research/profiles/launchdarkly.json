@@ -1,0 +1,154 @@
+{
+  "id": "launchdarkly",
+  "checkedAt": "2026-12-02",
+  "organization": {
+    "name": "LaunchDarkly",
+    "kind": "business",
+    "foundedYear": 2014,
+    "ageBasis": "company-founded",
+    "ownership": "private",
+    "parent": null,
+    "stockSymbols": [],
+    "funding": "funded",
+    "investors": [
+      {
+        "name": "Bessemer Venture Partners",
+        "source": "https://launchdarkly.com/about-us/"
+      },
+      {
+        "name": "Redpoint",
+        "source": "https://launchdarkly.com/about-us/"
+      },
+      {
+        "name": "Uncork Capital",
+        "source": "https://launchdarkly.com/about-us/"
+      },
+      {
+        "name": "Vertex Ventures",
+        "source": "https://launchdarkly.com/about-us/"
+      },
+      {
+        "name": "Threshold",
+        "source": "https://launchdarkly.com/about-us/"
+      },
+      {
+        "name": "Lead Edge Capital",
+        "source": "https://launchdarkly.com/about-us/"
+      },
+      {
+        "name": "Bloomberg Beta",
+        "source": "https://launchdarkly.com/about-us/"
+      },
+      {
+        "name": "Insight Partners",
+        "source": "https://launchdarkly.com/about-us/"
+      }
+    ],
+    "notes": "About page: founded 2014 by Edith Harbaugh and John Kodumal; offices in Oakland and London. The page names Bessemer Venture Partners, Redpoint, Uncork Capital, Vertex Ventures, Threshold, Lead Edge Capital, Bloomberg Beta and Insight Partners as backers without round dates or amounts. Historical investor names, not a current cap table.",
+    "sources": [
+      "https://launchdarkly.com/about-us/"
+    ]
+  },
+  "pricingTiers": [
+    {
+      "role": "entry",
+      "name": "Developer",
+      "status": "free",
+      "monthlyPrice": 0,
+      "annualPrice": null,
+      "oneTimePrice": null,
+      "currency": "USD",
+      "unit": "organization",
+      "minimumQuantity": null,
+      "scope": "vendor commercial cloud",
+      "notes": "Free forever: unlimited seats, 1 project, 3 environments, 5 service connections, 1K client-side MAU, 14-day retention; no approvals, scheduling, SSO or audit logging.",
+      "sources": [
+        "https://launchdarkly.com/pricing/"
+      ]
+    },
+    {
+      "role": "popular",
+      "name": "Foundation",
+      "status": "published",
+      "monthlyPrice": null,
+      "annualPrice": null,
+      "oneTimePrice": null,
+      "currency": "USD",
+      "unit": "usage",
+      "minimumQuantity": null,
+      "scope": "vendor commercial cloud",
+      "notes": "Pay as you go: USD 10 per service connection a month billed yearly or USD 12 monthly, USD 8.33 per 1K client-side MAU yearly or USD 10 monthly, above the free allowance. Page example: 10 connections and 2K MAU cost USD 58.33 a month yearly. Unlimited projects and environments.",
+      "sources": [
+        "https://launchdarkly.com/pricing/"
+      ],
+      "usagePrice": 10,
+      "usageUnit": "service connection per month billed yearly"
+    },
+    {
+      "role": "business",
+      "name": null,
+      "status": "not-offered",
+      "monthlyPrice": null,
+      "annualPrice": null,
+      "oneTimePrice": null,
+      "currency": "USD",
+      "unit": "organization",
+      "minimumQuantity": null,
+      "scope": "n/a",
+      "notes": "No separate business tier: Foundation and Enterprise only.",
+      "sources": [
+        "https://launchdarkly.com/pricing/"
+      ]
+    },
+    {
+      "role": "enterprise",
+      "name": "Enterprise",
+      "status": "quote",
+      "monthlyPrice": null,
+      "annualPrice": null,
+      "oneTimePrice": null,
+      "currency": "USD",
+      "unit": "organization",
+      "minimumQuantity": null,
+      "scope": "vendor commercial cloud",
+      "notes": "Custom contract and volume discounts; adds SCIM, custom roles, unlimited audit history, required approvals, scheduling, workflows, SSO/SAML and compliance reports.",
+      "sources": [
+        "https://launchdarkly.com/pricing/"
+      ]
+    }
+  ],
+  "moats": [
+    {
+      "claim": "Mature SDK, targeting, approval and audit stack for regulated release governance, with experimentation and observability added into the same usage-billed platform.",
+      "basis": "assessment",
+      "sources": [
+        "https://launchdarkly.com/pricing/",
+        "https://launchdarkly.com/about-us/"
+      ]
+    }
+  ],
+  "productReasons": [
+    {
+      "claim": "Flags with targeting, rollouts, scheduling, approvals and workflows per environment.",
+      "basis": "assessment",
+      "sources": [
+        "https://launchdarkly.com/pricing/"
+      ]
+    },
+    {
+      "claim": "Metered per service connection and client MAU, so cost follows deployment scale rather than seats.",
+      "basis": "assessment",
+      "sources": [
+        "https://launchdarkly.com/pricing/"
+      ]
+    },
+    {
+      "claim": "Documents a flag import tool and migration guide for adopting it from other platforms.",
+      "basis": "assessment",
+      "sources": [
+        "https://launchdarkly.com/docs/home/flags/import"
+      ]
+    }
+  ],
+  "alternativeDetails": null
+}

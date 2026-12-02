@@ -20,7 +20,7 @@
     "parent": null,
     "audience": "Software developers, API QA engineers and technical integration teams",
     "audienceReach": "specialist",
-    "audienceRank": 50,
+    "audienceRank": 51,
     "audienceRationale": "Daily utility for API development and quality assurance roles; narrower than general business collaboration tools.",
     "audienceSources": [
       "https://www.postman.com/pricing/",
@@ -250,6 +250,22 @@
     ]
   },
   {
+    "id": "feature-management",
+    "name": "Feature flags and experimentation",
+    "description": "Control which users see which code at runtime: feature flags, remote configuration, percentage rollouts and kill switches, with targeting by user attributes and segments, and A/B experiments with statistical results, delivered through server and client SDKs.",
+    "parent": null,
+    "audience": "Software engineering, product and growth teams that ship releases gradually, and platform teams that need runtime control and an audit trail of changes",
+    "audienceReach": "functional",
+    "audienceRank": 48,
+    "audienceRationale": "Bought by engineering and product roles at software companies, not by every department. Buying intent differs from monitoring (detecting failures), hosting (running code) and web analytics (measuring traffic): the purchase is runtime control of releases plus controlled experiments. Placed after status pages and ahead of monitoring, which shares the engineering buyers.",
+    "audienceSources": [
+      "https://launchdarkly.com/pricing/",
+      "https://statsig.com/pricing",
+      "https://configcat.com/pricing/",
+      "https://devcycle.com/pricing"
+    ]
+  },
+  {
     "id": "file-transfer",
     "name": "File transfer",
     "description": "Send, receive and share large files through browser links or client delivery portals.",
@@ -328,7 +344,7 @@
     "parent": null,
     "audience": "Operations and IT teams, developers and business teams building bespoke internal software",
     "audienceReach": "functional",
-    "audienceRank": 49,
+    "audienceRank": 50,
     "audienceRationale": "Cross-industry use, but direct buyers are teams creating custom internal software rather than every employee.",
     "audienceSources": [
       "https://tooljet.com/pricing",
@@ -398,7 +414,7 @@
     "parent": null,
     "audience": "Engineering, IT operations, site reliability and website owners",
     "audienceReach": "specialist",
-    "audienceRank": 48,
+    "audienceRank": 49,
     "audienceRationale": "Relevant to organizations operating software or websites; specialized users manage it even where business impact is broad.",
     "audienceSources": [
       "https://www.datadoghq.com/pricing/",
@@ -513,7 +529,7 @@
     "parent": null,
     "audience": "Product and platform engineering teams",
     "audienceReach": "specialist",
-    "audienceRank": 51,
+    "audienceRank": 52,
     "audienceRationale": "Engineers maintaining search-backed applications; end users benefit indirectly, but most business employees do not procure or operate search infrastructure.",
     "audienceSources": [
       "https://typesense.org/",

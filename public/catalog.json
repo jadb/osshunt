@@ -3351,9 +3351,11 @@
     "catalogUrl": "https://posthog.com",
     "kind": "oss",
     "categories": [
+      "feature-management",
       "web-analytics"
     ],
     "categoryNames": [
+      "Feature flags and experimentation",
       "Web analytics"
     ],
     "pricingHints": [
@@ -4614,6 +4616,302 @@
     ]
   },
   {
+    "id": "configcat",
+    "name": "ConfigCat",
+    "url": "https://configcat.com",
+    "catalogUrl": "https://configcat.com",
+    "kind": "paid",
+    "categories": [
+      "feature-management"
+    ],
+    "categoryNames": [
+      "Feature flags and experimentation"
+    ],
+    "pricingHints": [
+      "https://configcat.com/pricing/"
+    ],
+    "audienceRank": 48,
+    "productPaths": []
+  },
+  {
+    "id": "devcycle",
+    "name": "DevCycle",
+    "url": "https://devcycle.com",
+    "catalogUrl": "https://devcycle.com",
+    "kind": "paid",
+    "categories": [
+      "feature-management"
+    ],
+    "categoryNames": [
+      "Feature flags and experimentation"
+    ],
+    "pricingHints": [
+      "https://devcycle.com/pricing"
+    ],
+    "audienceRank": 48,
+    "productPaths": []
+  },
+  {
+    "id": "eppo",
+    "name": "Eppo (Datadog Experiments)",
+    "url": "https://www.geteppo.com",
+    "catalogUrl": "https://www.geteppo.com",
+    "kind": "paid",
+    "categories": [
+      "feature-management"
+    ],
+    "categoryNames": [
+      "Feature flags and experimentation"
+    ],
+    "pricingHints": [],
+    "audienceRank": 48,
+    "productPaths": []
+  },
+  {
+    "id": "featurehub",
+    "name": "FeatureHub",
+    "url": "https://www.featurehub.io",
+    "catalogUrl": "https://www.featurehub.io",
+    "kind": "oss",
+    "categories": [
+      "feature-management"
+    ],
+    "categoryNames": [
+      "Feature flags and experimentation"
+    ],
+    "pricingHints": [],
+    "audienceRank": 48,
+    "osi": false,
+    "tier": "S",
+    "productPaths": []
+  },
+  {
+    "id": "featurevisor",
+    "name": "Featurevisor",
+    "url": "https://featurevisor.com",
+    "catalogUrl": "https://featurevisor.com",
+    "kind": "oss",
+    "categories": [
+      "feature-management"
+    ],
+    "categoryNames": [
+      "Feature flags and experimentation"
+    ],
+    "pricingHints": [],
+    "audienceRank": 48,
+    "osi": true,
+    "tier": "A",
+    "productPaths": []
+  },
+  {
+    "id": "flagd",
+    "name": "flagd",
+    "url": "https://flagd.dev",
+    "catalogUrl": "https://flagd.dev",
+    "kind": "oss",
+    "categories": [
+      "feature-management"
+    ],
+    "categoryNames": [
+      "Feature flags and experimentation"
+    ],
+    "pricingHints": [],
+    "audienceRank": 48,
+    "osi": true,
+    "tier": "A",
+    "productPaths": []
+  },
+  {
+    "id": "flagr",
+    "name": "Flagr",
+    "url": "https://openflagr.github.io/flagr",
+    "catalogUrl": "https://openflagr.github.io/flagr",
+    "kind": "oss",
+    "categories": [
+      "feature-management"
+    ],
+    "categoryNames": [
+      "Feature flags and experimentation"
+    ],
+    "pricingHints": [],
+    "audienceRank": 48,
+    "osi": true,
+    "tier": "A",
+    "productPaths": [
+      "/flagr"
+    ]
+  },
+  {
+    "id": "flagsmith",
+    "name": "Flagsmith",
+    "url": "https://www.flagsmith.com",
+    "catalogUrl": "https://www.flagsmith.com",
+    "kind": "oss",
+    "categories": [
+      "feature-management"
+    ],
+    "categoryNames": [
+      "Feature flags and experimentation"
+    ],
+    "pricingHints": [
+      "https://www.flagsmith.com/pricing"
+    ],
+    "audienceRank": 48,
+    "osi": true,
+    "tier": "B",
+    "productPaths": []
+  },
+  {
+    "id": "flipt",
+    "name": "Flipt",
+    "url": "https://www.flipt.io",
+    "catalogUrl": "https://www.flipt.io",
+    "kind": "oss",
+    "categories": [
+      "feature-management"
+    ],
+    "categoryNames": [
+      "Feature flags and experimentation"
+    ],
+    "pricingHints": [
+      "https://www.flipt.io/pricing"
+    ],
+    "audienceRank": 48,
+    "osi": false,
+    "tier": "S",
+    "productPaths": []
+  },
+  {
+    "id": "go-feature-flag",
+    "name": "GO Feature Flag",
+    "url": "https://gofeatureflag.org",
+    "catalogUrl": "https://gofeatureflag.org",
+    "kind": "oss",
+    "categories": [
+      "feature-management"
+    ],
+    "categoryNames": [
+      "Feature flags and experimentation"
+    ],
+    "pricingHints": [],
+    "audienceRank": 48,
+    "osi": true,
+    "tier": "A",
+    "productPaths": []
+  },
+  {
+    "id": "growthbook",
+    "name": "GrowthBook",
+    "url": "https://www.growthbook.io",
+    "catalogUrl": "https://www.growthbook.io",
+    "kind": "oss",
+    "categories": [
+      "feature-management"
+    ],
+    "categoryNames": [
+      "Feature flags and experimentation"
+    ],
+    "pricingHints": [
+      "https://www.growthbook.io/pricing"
+    ],
+    "audienceRank": 48,
+    "osi": true,
+    "tier": "C",
+    "productPaths": []
+  },
+  {
+    "id": "harness-fme",
+    "name": "Harness Feature Management & Experimentation (formerly Split)",
+    "url": "https://www.harness.io/products/feature-management-experimentation",
+    "catalogUrl": "https://www.harness.io/products/feature-management-experimentation",
+    "kind": "paid",
+    "categories": [
+      "feature-management"
+    ],
+    "categoryNames": [
+      "Feature flags and experimentation"
+    ],
+    "pricingHints": [],
+    "audienceRank": 48,
+    "productPaths": [
+      "/products/feature-management-experimentation"
+    ]
+  },
+  {
+    "id": "launchdarkly",
+    "name": "LaunchDarkly",
+    "url": "https://launchdarkly.com",
+    "catalogUrl": "https://launchdarkly.com",
+    "kind": "paid",
+    "categories": [
+      "feature-management"
+    ],
+    "categoryNames": [
+      "Feature flags and experimentation"
+    ],
+    "pricingHints": [
+      "https://launchdarkly.com/pricing/"
+    ],
+    "audienceRank": 48,
+    "productPaths": []
+  },
+  {
+    "id": "optimizely-feature-experimentation",
+    "name": "Optimizely Feature Experimentation",
+    "url": "https://www.optimizely.com/products/feature-experimentation/",
+    "catalogUrl": "https://www.optimizely.com/products/feature-experimentation/",
+    "kind": "paid",
+    "categories": [
+      "feature-management"
+    ],
+    "categoryNames": [
+      "Feature flags and experimentation"
+    ],
+    "pricingHints": [],
+    "audienceRank": 48,
+    "productPaths": [
+      "/products/feature-experimentation"
+    ]
+  },
+  {
+    "id": "statsig",
+    "name": "Statsig",
+    "url": "https://statsig.com",
+    "catalogUrl": "https://statsig.com",
+    "kind": "paid",
+    "categories": [
+      "feature-management"
+    ],
+    "categoryNames": [
+      "Feature flags and experimentation"
+    ],
+    "pricingHints": [
+      "https://statsig.com/pricing"
+    ],
+    "audienceRank": 48,
+    "productPaths": []
+  },
+  {
+    "id": "unleash",
+    "name": "Unleash",
+    "url": "https://www.getunleash.io",
+    "catalogUrl": "https://www.getunleash.io",
+    "kind": "oss",
+    "categories": [
+      "feature-management"
+    ],
+    "categoryNames": [
+      "Feature flags and experimentation"
+    ],
+    "pricingHints": [
+      "https://www.getunleash.io/pricing"
+    ],
+    "audienceRank": 48,
+    "osi": true,
+    "tier": "C",
+    "productPaths": []
+  },
+  {
     "id": "datadog",
     "name": "Datadog",
     "url": "https://www.datadoghq.com/",
@@ -4628,7 +4926,7 @@
     "pricingHints": [
       "https://www.datadoghq.com/pricing/"
     ],
-    "audienceRank": 48,
+    "audienceRank": 49,
     "productPaths": []
   },
   {
@@ -4646,7 +4944,7 @@
     "pricingHints": [
       "https://glitchtip.com/pricing/"
     ],
-    "audienceRank": 48,
+    "audienceRank": 49,
     "osi": true,
     "tier": "A",
     "productPaths": []
@@ -4664,7 +4962,7 @@
       "Monitoring and observability"
     ],
     "pricingHints": [],
-    "audienceRank": 48,
+    "audienceRank": 49,
     "osi": true,
     "tier": "C",
     "productPaths": [
@@ -4686,7 +4984,7 @@
     "pricingHints": [
       "https://www.pingdom.com/pricing/"
     ],
-    "audienceRank": 48,
+    "audienceRank": 49,
     "productPaths": []
   },
   {
@@ -4704,7 +5002,7 @@
     "pricingHints": [
       "https://sentry.io/pricing/"
     ],
-    "audienceRank": 48,
+    "audienceRank": 49,
     "productPaths": []
   },
   {
@@ -4722,7 +5020,7 @@
     "pricingHints": [
       "https://www.appsmith.com/pricing"
     ],
-    "audienceRank": 49,
+    "audienceRank": 50,
     "osi": true,
     "tier": "C",
     "productPaths": []
@@ -4742,7 +5040,7 @@
     "pricingHints": [
       "https://budibase.com/pricing/"
     ],
-    "audienceRank": 49,
+    "audienceRank": 50,
     "osi": true,
     "tier": "C",
     "productPaths": []
@@ -4762,7 +5060,7 @@
     "pricingHints": [
       "https://retool.com/pricing"
     ],
-    "audienceRank": 49,
+    "audienceRank": 50,
     "productPaths": []
   },
   {
@@ -4780,7 +5078,7 @@
     "pricingHints": [
       "https://tooljet.com/pricing"
     ],
-    "audienceRank": 49,
+    "audienceRank": 50,
     "osi": true,
     "tier": "C",
     "productPaths": []
@@ -4800,7 +5098,7 @@
     "pricingHints": [
       "https://www.usebruno.com/pricing"
     ],
-    "audienceRank": 50,
+    "audienceRank": 51,
     "osi": true,
     "tier": "C",
     "productPaths": []
@@ -4820,7 +5118,7 @@
     "pricingHints": [
       "https://hoppscotch.com/pricing"
     ],
-    "audienceRank": 50,
+    "audienceRank": 51,
     "osi": true,
     "tier": "B",
     "productPaths": []
@@ -4840,7 +5138,7 @@
     "pricingHints": [
       "https://insomnia.rest/pricing"
     ],
-    "audienceRank": 50,
+    "audienceRank": 51,
     "productPaths": []
   },
   {
@@ -4858,7 +5156,7 @@
     "pricingHints": [
       "https://www.postman.com/pricing/"
     ],
-    "audienceRank": 50,
+    "audienceRank": 51,
     "productPaths": []
   },
   {
@@ -4876,7 +5174,7 @@
     "pricingHints": [
       "https://www.algolia.com/pricing"
     ],
-    "audienceRank": 51,
+    "audienceRank": 52,
     "productPaths": []
   },
   {
@@ -4892,7 +5190,7 @@
       "Search infrastructure"
     ],
     "pricingHints": [],
-    "audienceRank": 51,
+    "audienceRank": 52,
     "productPaths": [
       "/cloud"
     ],
@@ -4925,7 +5223,7 @@
       "Search infrastructure"
     ],
     "pricingHints": [],
-    "audienceRank": 51,
+    "audienceRank": 52,
     "osi": true,
     "tier": "A",
     "productPaths": []
@@ -4943,7 +5241,7 @@
       "Search infrastructure"
     ],
     "pricingHints": [],
-    "audienceRank": 51,
+    "audienceRank": 52,
     "osi": true,
     "tier": "C",
     "productPaths": []

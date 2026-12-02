@@ -50,6 +50,7 @@ Sourced organization history, ownership, funding, investors and pricing; product
 | [Cloudflare Access](products/cloudflare-access.md) | Cloudflare, Inc. | public | funded | 2009 | company-founded |
 | [Collabora Online (CODE)](products/collabora-online.md) | Collabora Productivity | unknown | unknown | 2013 | company-founded |
 | [Coneshare](products/coneshare.md) | Coneshare | unknown | unknown | 2025 | project-started |
+| [ConfigCat](products/configcat.md) | ConfigCat Kft. | private | unknown | 2018 | company-founded |
 | [Confluence](products/confluence.md) | Atlassian Corporation | public | mixed | 2002 | company-founded |
 | [Coolify](products/coolify.md) | coolLabs Solutions Kft. | private | bootstrapped | unknown | unknown |
 | [copyparty](products/copyparty.md) | 9001 and copyparty contributors | individual | unknown | unknown | unknown |
@@ -57,6 +58,7 @@ Sourced organization history, ownership, funding, investors and pricing; product
 | [darktable](products/darktable.md) | darktable community | community | not-applicable | 2009 | product-launched |
 | [Datadog](products/datadog.md) | Datadog, Inc. | public | funded | 2010 | company-founded |
 | [Datasite](products/datasite.md) | Datasite | private | funded | 1968 | company-founded |
+| [DevCycle](products/devcycle.md) | Taplytics Inc. (dba DevCycle), now Dynatrace | public-subsidiary | unknown | unknown | unknown |
 | [Digify](products/digify.md) | Digify Inc. | unknown | unknown | 2011 | product-launched |
 | [Docebo](products/docebo.md) | Docebo Inc. | public | funded | 2005 | company-founded |
 | [Docmost Community](products/docmost.md) | Docmost, Inc. | unknown | unknown | 2024 | product-launched |
@@ -73,16 +75,23 @@ Sourced organization history, ownership, funding, investors and pricing; product
 | [Easy!Appointments](products/easyappointments.md) | Alex Tselegidis / AT Software Development Agency | individual | unknown | 2013 | project-started |
 | [Elastic Cloud](products/elastic-cloud.md) | Elastic N.V. | public | funded | 2012 | company-founded |
 | [Element Server Suite Community](products/element.md) | Element | unknown | funded | 2017 | company-founded |
+| [Eppo (Datadog Experiments)](products/eppo.md) | Eppo, Inc. (now Datadog) | public-subsidiary | funded | 2021 | company-founded |
 | [ERPNext](products/erpnext.md) | Frappe Technologies | private | funded | 2008 | company-founded |
 | [EspoCRM](products/espocrm.md) | EspoCRM team/company | private | unknown | 2011 | company-founded |
 | [Excalidraw](products/excalidraw.md) | Excalidraw s.r.o. | private | unknown | unknown | unknown |
 | [Expensify](products/expensify.md) | Expensify, Inc. | public | funded | 2008 | company-founded |
 | [Fastmail Business](products/fastmail.md) | Fastmail | private | unknown | 1999 | product-launched |
+| [FeatureHub](products/featurehub.md) | Anyways Labs Limited (FeatureHub) | private | unknown | 2020 | project-started |
+| [Featurevisor](products/featurevisor.md) | Fahad Heylaal and Featurevisor contributors | individual | not-applicable | 2023 | project-started |
 | [FigJam](products/figjam.md) | Figma, Inc. | public | funded | 2012 | company-founded |
 | [Figma Design](products/figma.md) | Figma, Inc. | public | funded | 2012 | company-founded |
 | [Final Cut Pro](products/final-cut-pro.md) | Apple Inc. | public | funded | 1976 | company-founded |
 | [Firebase](products/firebase.md) | Google LLC | public-subsidiary | funded | 1998 | company-founded |
 | [Fireflies.ai](products/fireflies.md) | Fireflies.ai | private | funded | 2016 | company-founded |
+| [flagd](products/flagd.md) | OpenFeature project (CNCF) | community | not-applicable | 2022 | project-started |
+| [Flagr](products/flagr.md) | openflagr community (continuing checkr/flagr) | community | not-applicable | 2017 | project-started |
+| [Flagsmith](products/flagsmith.md) | Flagsmith (Bullet Train Ltd) | private | funded | 2018 | project-started |
+| [Flipt](products/flipt.md) | Flipt Software, Inc. | private | unknown | 2016 | project-started |
 | [Formbricks Community Edition](products/formbricks.md) | Formbricks GmbH | private | funded | 2022 | project-started |
 | [Frappe HR](products/frappe-hr.md) | Frappe Technologies | private | funded | 2008 | company-founded |
 | [FreeScout](products/freescout.md) | FreeScout project | community | unknown | unknown | unknown |
@@ -94,12 +103,15 @@ Sourced organization history, ownership, funding, investors and pricing; product
 | [GIMP](products/gimp.md) | GIMP community | community | not-applicable | 1995 | project-started |
 | [GlitchTip](products/glitchtip.md) | Burke Software and Consulting | private | unknown | unknown | unknown |
 | [GLPI](products/glpi.md) | Teclib' | private | unknown | 2009 | company-founded |
+| [GO Feature Flag](products/go-feature-flag.md) | Thomas Poignant (GO Feature Flag) | individual | not-applicable | 2020 | project-started |
 | [Google Analytics 360](products/google-analytics-360.md) | Google LLC | public-subsidiary | funded | 1998 | company-founded |
 | [Google Meet](products/google-meet.md) | Google LLC | public-subsidiary | funded | 1998 | company-founded |
 | [Google Workspace](products/google-workspace.md) | Google LLC | public-subsidiary | funded | 1998 | company-founded |
 | [Grafana OSS](products/grafana.md) | Grafana Labs | private | funded | 2014 | company-founded |
 | [Greenhouse](products/greenhouse.md) | Greenhouse Software | private | funded | 2012 | company-founded |
 | [Grist Community](products/grist.md) | Grist Labs | private | mixed | 2014 | company-founded |
+| [GrowthBook](products/growthbook.md) | GrowthBook, Inc. | private | funded | 2020 | company-founded |
+| [Harness Feature Management & Experimentation (formerly Split)](products/harness-fme.md) | Harness, Inc. (Split Software, Inc. acquired) | private | funded | 2017 | company-founded |
 | [Harvest](products/harvest.md) | Harvest / Bending Spoons Operations S.p.A. | public-subsidiary | funded | 2006 | product-launched |
 | [Headscale](products/headscale.md) | Headscale authors | community | unknown | unknown | unknown |
 | [Heroku](products/heroku.md) | Heroku (Salesforce) | public-subsidiary | funded | 2007 | company-founded |
@@ -126,6 +138,7 @@ Sourced organization history, ownership, funding, investors and pricing; product
 | [Krita](products/krita.md) | Krita Foundation | nonprofit | not-applicable | 2012 | company-founded |
 | [Kutt](products/kutt.md) | Kutt (thedevs-network) | community | unknown | 2018 | project-started |
 | [Lansweeper](products/lansweeper.md) | Lansweeper NV | private | funded | 2004 | company-founded |
+| [LaunchDarkly](products/launchdarkly.md) | LaunchDarkly | private | funded | 2014 | company-founded |
 | [Lever](products/lever.md) | Lever / Employ Inc. | private | funded | 2012 | company-founded |
 | [LimeSurvey Community Edition](products/limesurvey.md) | LimeSurvey GmbH | private | unknown | unknown | unknown |
 | [Linear](products/linear.md) | Linear | private | funded | 2019 | company-founded |
@@ -169,6 +182,7 @@ Sourced organization history, ownership, funding, investors and pricing; product
 | [OpenSearch](products/opensearch.md) | Open Search Software Foundation | nonprofit | not-applicable | 2021 | product-launched |
 | [OpenSign](products/opensign.md) | Qik Innovations Private Limited (OpenSign) | private | unknown | 2023 | product-launched |
 | [OpenStatus](products/openstatus.md) | OpenStatus (Thibault Le Ouay Ducasse and Maximilian Kaske) | private | bootstrapped | 2023 | project-started |
+| [Optimizely Feature Experimentation](products/optimizely-feature-experimentation.md) | Optimizely (formerly Episerver) | private | funded | unknown | unknown |
 | [OrangeHRM Starter](products/orangehrm-starter.md) | OrangeHRM Inc. | private | funded | 2005 | company-founded |
 | [Otter.ai](products/otter.md) | Otter.ai, Inc. | unknown | funded | 2016 | company-founded |
 | [Outline (source-available)](products/outline.md) | General Outline, Inc. | private | bootstrapped | 2020 | company-founded |
@@ -217,6 +231,7 @@ Sourced organization history, ownership, funding, investors and pricing; product
 | [Spendesk](products/spendesk.md) | Spendesk | private | funded | 2016 | company-founded |
 | [Squarespace](products/squarespace.md) | Squarespace, Inc. | private | funded | 2003 | company-founded |
 | [Stalwart Community](products/stalwart.md) | Stalwart Labs | private | unknown | 2019 | company-founded |
+| [Statsig](products/statsig.md) | Statsig, Inc. (now part of Amplitude) | public-subsidiary | funded | 2021 | company-founded |
 | [Status.io](products/status-io.md) | T3CH.com LLC (Status.io) | private | unknown | 2013 | product-launched |
 | [Atlassian Statuspage](products/statuspage.md) | Atlassian (Statuspage) | public-subsidiary | unknown | 2013 | company-founded |
 | [Stirling PDF](products/stirling-pdf.md) | Stirling PDF, Inc. | private | funded | unknown | unknown |
@@ -237,6 +252,7 @@ Sourced organization history, ownership, funding, investors and pricing; product
 | [Typeform](products/typeform.md) | Typeform | private | funded | 2012 | company-founded |
 | [Typesense](products/typesense.md) | Typesense, Inc. | private | bootstrapped | 2018 | product-launched |
 | [Umami](products/umami.md) | Umami Software, Inc. | private | funded | unknown | unknown |
+| [Unleash](products/unleash.md) | Bricks Software AS (Unleash) | private | funded | 2014 | project-started |
 | [Upptime](products/upptime.md) | Anand Chowdhary (Upptime) | individual | not-applicable | 2020 | project-started |
 | [Uptime Kuma](products/uptime-kuma.md) | Louis Lam / Uptime Kuma contributors | individual | not-applicable | unknown | unknown |
 | [Vaultwarden](products/vaultwarden.md) | Vaultwarden maintainers | community | unknown | unknown | unknown |

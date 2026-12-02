@@ -1,0 +1,211 @@
+{
+  "id": "unleash",
+  "checkedAt": "2026-12-02",
+  "organization": {
+    "name": "Bricks Software AS (Unleash)",
+    "kind": "business",
+    "foundedYear": 2014,
+    "ageBasis": "project-started",
+    "ownership": "private",
+    "parent": null,
+    "stockSymbols": [],
+    "funding": "funded",
+    "investors": [
+      {
+        "name": "One Peak Partners",
+        "source": "https://siliconangle.com/2026/03/04/unleash-raises-35m-rein-ai-driven-software-risk/"
+      },
+      {
+        "name": "Spark Capital",
+        "source": "https://siliconangle.com/2026/03/04/unleash-raises-35m-rein-ai-driven-software-risk/"
+      },
+      {
+        "name": "Frontline Ventures",
+        "source": "https://siliconangle.com/2026/03/04/unleash-raises-35m-rein-ai-driven-software-risk/"
+      },
+      {
+        "name": "Firstminute Capital",
+        "source": "https://siliconangle.com/2026/03/04/unleash-raises-35m-rein-ai-driven-software-risk/"
+      }
+    ],
+    "notes": "Oslo company; the repository was created 2014-09-29 (Dealroom lists company founding 2019, unverified). SiliconANGLE reports a USD 35 million Series B on 2026-03-04 led by One Peak, with Spark Capital, Frontline Ventures and Firstminute Capital participating as existing investors; total funding USD 51.5 million per the company. Historical investor names, not a current cap table.",
+    "sources": [
+      "https://siliconangle.com/2026/03/04/unleash-raises-35m-rein-ai-driven-software-risk/",
+      "https://github.com/Unleash/unleash"
+    ]
+  },
+  "pricingTiers": [
+    {
+      "role": "entry",
+      "name": "Open Source (self-hosted)",
+      "status": "free",
+      "monthlyPrice": 0,
+      "annualPrice": null,
+      "oneTimePrice": null,
+      "currency": "USD",
+      "unit": "organization",
+      "minimumQuantity": null,
+      "scope": "free self-hosted",
+      "notes": "1 project, 2 environments, 5,000 flags, community support.",
+      "sources": [
+        "https://www.getunleash.io/pricing"
+      ]
+    },
+    {
+      "role": "popular",
+      "name": "Pay-As-You-Go",
+      "status": "published",
+      "monthlyPrice": 75,
+      "annualPrice": null,
+      "oneTimePrice": null,
+      "currency": "USD",
+      "unit": "seat",
+      "minimumQuantity": null,
+      "scope": "vendor cloud or self-hosted",
+      "notes": "USD 75 per seat per month billed monthly by card; minimum 5 seats for self-hosted, none stated for Cloud; 14-day trial; unlimited projects, environments and flags; SSO, RBAC, change requests, experiments.",
+      "sources": [
+        "https://www.getunleash.io/pricing"
+      ]
+    },
+    {
+      "role": "business",
+      "name": null,
+      "status": "not-offered",
+      "monthlyPrice": null,
+      "annualPrice": null,
+      "oneTimePrice": null,
+      "currency": "USD",
+      "unit": "organization",
+      "minimumQuantity": null,
+      "scope": "n/a",
+      "notes": "No tier between Pay-As-You-Go and Enterprise.",
+      "sources": [
+        "https://www.getunleash.io/pricing"
+      ]
+    },
+    {
+      "role": "enterprise",
+      "name": "Custom Enterprise",
+      "status": "quote",
+      "monthlyPrice": null,
+      "annualPrice": null,
+      "oneTimePrice": null,
+      "currency": "USD",
+      "unit": "organization",
+      "minimumQuantity": null,
+      "scope": "vendor commercial cloud",
+      "notes": "Annual invoiced contract per seat; Cloud, self-hosted or hybrid; Premium support and 99.99% uptime; add-ons for private instance, edge, access logs.",
+      "sources": [
+        "https://www.getunleash.io/pricing"
+      ]
+    }
+  ],
+  "moats": [
+    {
+      "claim": "Open-source core with strategies, segments, variants and 25+ SDKs; governance features sit in the paid edition.",
+      "basis": "assessment",
+      "sources": [
+        "https://www.getunleash.io/pricing",
+        "https://docs.getunleash.io/support/oss-comparison"
+      ]
+    }
+  ],
+  "productReasons": [
+    {
+      "claim": "Activation strategies, stickiness and gradual rollout per environment within a project.",
+      "basis": "assessment",
+      "sources": [
+        "https://docs.getunleash.io/concepts/feature-flags"
+      ]
+    },
+    {
+      "claim": "25+ SDKs, Terraform provider, webhooks and integrations in both editions.",
+      "basis": "assessment",
+      "sources": [
+        "https://docs.getunleash.io/support/oss-comparison"
+      ]
+    },
+    {
+      "claim": "Open source is capped at one project and two environments.",
+      "basis": "assessment",
+      "sources": [
+        "https://docs.getunleash.io/support/oss-comparison"
+      ]
+    }
+  ],
+  "alternativeDetails": {
+    "sponsorship": {
+      "status": "business-fallback",
+      "organizations": [
+        {
+          "name": "Unleash",
+          "url": "https://www.getunleash.io",
+          "relationship": "business-steward",
+          "source": "https://github.com/Unleash/unleash"
+        }
+      ],
+      "notes": "Maintained by the company that sells Unleash Cloud and Enterprise; no separate corporate sponsor identified.",
+      "sources": [
+        "https://github.com/Unleash/unleash"
+      ]
+    },
+    "selfHosting": {
+      "mode": "server",
+      "requirements": [
+        {
+          "component": "Unleash server (Docker image or Node.js)",
+          "necessity": "required",
+          "group": null,
+          "condition": "Runtime",
+          "notes": "docker-compose.yml runs unleashorg/unleash-server.",
+          "sources": [
+            "https://github.com/Unleash/unleash/blob/f0938adb4d75bfc6f676ebeb9a4882ac5d91a1f3/docker-compose.yml"
+          ]
+        },
+        {
+          "component": "PostgreSQL",
+          "necessity": "required",
+          "group": null,
+          "condition": "Database",
+          "notes": "docker-compose.yml uses postgres 15.",
+          "sources": [
+            "https://github.com/Unleash/unleash/blob/f0938adb4d75bfc6f676ebeb9a4882ac5d91a1f3/docker-compose.yml"
+          ]
+        }
+      ],
+      "resources": {
+        "cpu": null,
+        "memory": null,
+        "storage": null,
+        "os": null,
+        "notes": "OSS comparison says open source is suited to 1-4 instances; no CPU or memory minimum found.",
+        "sources": [
+          "https://docs.getunleash.io/support/oss-comparison"
+        ]
+      },
+      "notes": "Docker Compose quick start; production needs a persistent server; not executed.",
+      "sources": [
+        "https://github.com/Unleash/unleash"
+      ]
+    },
+    "oneClickInstall": {
+      "status": "offered",
+      "options": [
+        {
+          "name": "docker compose up -d (README quick start)",
+          "url": "https://github.com/Unleash/unleash",
+          "kind": "one-command",
+          "officialStatus": "first-party",
+          "notes": "Serves the UI on port 4242 with the default admin login.",
+          "sources": [
+            "https://github.com/Unleash/unleash"
+          ]
+        }
+      ],
+      "notes": "README also links Heroku and DigitalOcean one-click guides; not individually verified.",
+      "sources": [
+        "https://github.com/Unleash/unleash"
+      ]
+    }
+  }
+}
