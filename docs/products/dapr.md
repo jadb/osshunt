@@ -35,10 +35,8 @@ Monthly is the monthly-billed amount; annual is the full annual amount. Annual t
 
 ## Corporate sponsorship
 
-Status: **identified**. Maintainers from Diagrid and Microsoft work on Dapr as listed in the community MAINTAINERS file (staff time); Microsoft originated the project. Diagrid also sells a managed offering separate from the open project. Roster affiliation is not proof of a funding agreement. [1](https://github.com/dapr/community/blob/master/MAINTAINERS.md) [2](https://www.cncf.io/announcements/2024/11/12/cloud-native-computing-foundation-announces-dapr-graduation/) [3](https://www.cncf.io/projects/dapr/)
+Status: **none-found**. Dapr's own site and README present no company as a sponsor or backer. The Microsoft logo on dapr.io appears in the adopters section; Diagrid appears only as links to its own services. Maintainers from Diagrid and Microsoft are listed in the community MAINTAINERS file; maintainer affiliation is not recorded as sponsorship. [1](https://dapr.io/) [2](https://github.com/dapr/dapr) [3](https://github.com/dapr/community/blob/master/MAINTAINERS.md)
 
-- [Diagrid](https://www.diagrid.io): corporate-sponsor. [Evidence](https://github.com/dapr/community/blob/master/MAINTAINERS.md).
-- [Microsoft](https://www.microsoft.com): corporate-sponsor. [Evidence](https://github.com/dapr/community/blob/master/MAINTAINERS.md).
 
 ## Self-operation requirements
 
