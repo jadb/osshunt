@@ -1,0 +1,182 @@
+{
+  "id": "rivet",
+  "checkedAt": "2026-12-02",
+  "organization": {
+    "name": "Rivet (rivet-dev)",
+    "kind": "business",
+    "foundedYear": 2023,
+    "ageBasis": "project-started",
+    "ownership": "private",
+    "parent": null,
+    "stockSymbols": [],
+    "funding": "unknown",
+    "investors": [],
+    "notes": "Repository created 2023-06-16 (renamed from rivet-gg; rivet.gg redirects to rivet.dev). Company founding and funding not established from a primary source in this run.",
+    "sources": [
+      "https://github.com/rivet-dev/rivet",
+      "https://www.rivet.dev/pricing"
+    ]
+  },
+  "pricingTiers": [
+    {
+      "role": "entry",
+      "name": "Free",
+      "status": "free",
+      "monthlyPrice": 0,
+      "annualPrice": null,
+      "oneTimePrice": null,
+      "currency": "USD",
+      "unit": "organization",
+      "minimumQuantity": null,
+      "scope": "vendor cloud",
+      "notes": "Free Rivet Cloud: 1 control plane node in 1 availability zone, up to 1 Actor Node (R-5 or R-10), community support.",
+      "sources": [
+        "https://www.rivet.dev/pricing"
+      ]
+    },
+    {
+      "role": "popular",
+      "name": null,
+      "status": "not-offered",
+      "monthlyPrice": null,
+      "annualPrice": null,
+      "oneTimePrice": null,
+      "currency": "USD",
+      "unit": "organization",
+      "minimumQuantity": null,
+      "scope": "n/a",
+      "notes": "The pricing page marks no plan as most popular.",
+      "sources": [
+        "https://www.rivet.dev/pricing"
+      ]
+    },
+    {
+      "role": "business",
+      "name": "Team",
+      "status": "published",
+      "monthlyPrice": 156,
+      "annualPrice": null,
+      "oneTimePrice": null,
+      "currency": "USD",
+      "unit": "organization",
+      "minimumQuantity": null,
+      "scope": "vendor cloud",
+      "notes": "USD 156 a month control plane: 3 nodes across 3 availability zones, up to 10 Actor Nodes, Slack and email support. Actor Nodes are billed per node per month: R-5 USD 18, R-10 USD 29, R-20 USD 52, R-40 USD 148, R-160 USD 327. Hobby (USD 18, up to 3 Actor Nodes) sits below it.",
+      "sources": [
+        "https://www.rivet.dev/pricing"
+      ]
+    },
+    {
+      "role": "enterprise",
+      "name": "Enterprise",
+      "status": "published",
+      "monthlyPrice": 740,
+      "annualPrice": null,
+      "oneTimePrice": null,
+      "currency": "USD",
+      "unit": "organization",
+      "minimumQuantity": null,
+      "scope": "vendor cloud",
+      "notes": "USD 740 a month control plane: 5 nodes across 3 availability zones, up to 50 Actor Nodes, dedicated support. Enterprise Edition (multi-tenancy, access controls, backups) also offered for BYOC and self-hosted; terms not stated.",
+      "sources": [
+        "https://www.rivet.dev/pricing"
+      ]
+    }
+  ],
+  "moats": [
+    {
+      "claim": "Rust engine that stores every actor's data in an object store with local NVMe, pairing actor primitives (state, SQLite, WebSockets, scheduling, hibernation) with agent-oriented workflows and sandboxes.",
+      "basis": "assessment",
+      "sources": [
+        "https://www.rivet.dev/docs"
+      ]
+    }
+  ],
+  "productReasons": [
+    {
+      "claim": "Actor per agent, user, session or tenant with in-memory state, SQLite, WebSockets and scheduling.",
+      "basis": "assessment",
+      "sources": [
+        "https://www.rivet.dev/docs"
+      ]
+    },
+    {
+      "claim": "Hibernates idle actors and wakes them on request; all data lives in an object store.",
+      "basis": "assessment",
+      "sources": [
+        "https://www.rivet.dev/docs"
+      ]
+    },
+    {
+      "claim": "Client packages for TypeScript, Rust, Python and Swift in the same repository.",
+      "basis": "assessment",
+      "sources": [
+        "https://www.rivet.dev/docs"
+      ]
+    }
+  ],
+  "alternativeDetails": {
+    "sponsorship": {
+      "status": "business-fallback",
+      "organizations": [
+        {
+          "name": "Rivet",
+          "url": "https://www.rivet.dev",
+          "relationship": "business-steward",
+          "source": "https://github.com/rivet-dev/rivet"
+        }
+      ],
+      "notes": "Maintained by the company that sells Rivet Cloud; no separate corporate sponsor identified.",
+      "sources": [
+        "https://github.com/rivet-dev/rivet"
+      ]
+    },
+    "selfHosting": {
+      "mode": "server",
+      "requirements": [
+        {
+          "component": "rivetdev/engine control plane (3 or more instances for production)",
+          "necessity": "required",
+          "group": null,
+          "condition": "Runtime",
+          "notes": "Each instance has its own persistent disk; NVMe recommended.",
+          "sources": [
+            "https://www.rivet.dev/docs/self-hosting"
+          ]
+        },
+        {
+          "component": "Object store: S3, S3-compatible, Google Cloud Storage or Azure Blob Storage",
+          "necessity": "one-of",
+          "group": "object-store",
+          "condition": "Durable storage",
+          "notes": "One per cluster; holds the durable copy of every actor's data.",
+          "sources": [
+            "https://www.rivet.dev/docs/self-hosting"
+          ]
+        }
+      ],
+      "resources": {
+        "cpu": null,
+        "memory": null,
+        "storage": null,
+        "os": null,
+        "notes": "Hardware minimum not stated beyond local disk per instance.",
+        "sources": [
+          "https://www.rivet.dev/docs/self-hosting"
+        ]
+      },
+      "notes": "Docker Compose single instance for trial; Kubernetes, VM and bare metal, Hetzner and AWS ECS guides for production; no database or message bus.",
+      "sources": [
+        "https://www.rivet.dev/docs/self-hosting"
+      ]
+    },
+    "oneClickInstall": {
+      "status": "none-found",
+      "options": [],
+      "notes": "The self-hosting page describes no one-click deployment; Railway and Render run a single instance.",
+      "sources": [
+        "https://github.com/rivet-dev/rivet"
+      ]
+    }
+  }
+}

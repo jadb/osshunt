@@ -1,0 +1,145 @@
+{
+  "id": "cloudflare-durable-objects",
+  "checkedAt": "2026-12-02",
+  "organization": {
+    "name": "Cloudflare, Inc.",
+    "kind": "business",
+    "foundedYear": 2009,
+    "ageBasis": "company-founded",
+    "ownership": "public",
+    "parent": null,
+    "stockSymbols": [
+      "NYSE: NET"
+    ],
+    "funding": "funded",
+    "investors": [
+      {
+        "name": "Fidelity",
+        "source": "https://blog.cloudflare.com/why-we-raised-110m-from-fidelity-google-microsoft-baidu-and-qualcomm/"
+      },
+      {
+        "name": "Google",
+        "source": "https://blog.cloudflare.com/why-we-raised-110m-from-fidelity-google-microsoft-baidu-and-qualcomm/"
+      },
+      {
+        "name": "Microsoft",
+        "source": "https://blog.cloudflare.com/why-we-raised-110m-from-fidelity-google-microsoft-baidu-and-qualcomm/"
+      },
+      {
+        "name": "Baidu",
+        "source": "https://blog.cloudflare.com/why-we-raised-110m-from-fidelity-google-microsoft-baidu-and-qualcomm/"
+      },
+      {
+        "name": "Qualcomm",
+        "source": "https://blog.cloudflare.com/why-we-raised-110m-from-fidelity-google-microsoft-baidu-and-qualcomm/"
+      }
+    ],
+    "notes": "Cloudflare, Inc. was incorporated in Delaware in July 2009 (Form 10-K for 2024, Corporate Information); public on NYSE as NET since 2019-09-13 (company overview page). Durable Objects is a feature of the Workers developer platform with its own pricing page; the original beta had a 10 GB account cap and no SLA, SQLite-backed objects reached general availability in 2025 and SQLite storage billing began 2026-01-07. Investor names are historical 2015 financing participants, not a current cap table.",
+    "sources": [
+      "https://www.sec.gov/Archives/edgar/data/1477333/000147733325000043/cloud-20241231.htm",
+      "https://www.cloudflare.com/about-overview/",
+      "https://blog.cloudflare.com/why-we-raised-110m-from-fidelity-google-microsoft-baidu-and-qualcomm/"
+    ]
+  },
+  "pricingTiers": [
+    {
+      "role": "entry",
+      "name": "Workers Free",
+      "status": "free",
+      "monthlyPrice": 0,
+      "annualPrice": null,
+      "oneTimePrice": null,
+      "currency": "USD",
+      "unit": "organization",
+      "minimumQuantity": null,
+      "scope": "vendor commercial cloud",
+      "notes": "SQLite-backed Durable Objects only: 100,000 requests a day, 13,000 GB-s a day, 5,000,000 rows read a day, 100,000 rows written a day, 5 GB stored.",
+      "sources": [
+        "https://developers.cloudflare.com/durable-objects/platform/pricing/"
+      ]
+    },
+    {
+      "role": "popular",
+      "name": null,
+      "status": "not-offered",
+      "monthlyPrice": null,
+      "annualPrice": null,
+      "oneTimePrice": null,
+      "currency": "USD",
+      "unit": "organization",
+      "minimumQuantity": null,
+      "scope": "n/a",
+      "notes": "The pricing page marks no plan as most popular.",
+      "sources": [
+        "https://developers.cloudflare.com/durable-objects/platform/pricing/"
+      ]
+    },
+    {
+      "role": "business",
+      "name": "Workers Paid",
+      "status": "published",
+      "monthlyPrice": 5,
+      "annualPrice": null,
+      "oneTimePrice": null,
+      "currency": "USD",
+      "unit": "usage",
+      "minimumQuantity": null,
+      "scope": "vendor commercial cloud",
+      "notes": "USD 5 a month minimum usage. Included monthly: 1,000,000 requests, 400,000 GB-s, 25 billion rows read, 50 million rows written, 5 GB-month. Overage USD 0.15 per million requests, USD 12.50 per million GB-s, USD 0.001 per million rows read, USD 1.00 per million rows written, USD 0.20 per GB-month. Usage unit shown is requests; GB-s and rows are separate meters.",
+      "sources": [
+        "https://developers.cloudflare.com/durable-objects/platform/pricing/"
+      ],
+      "usagePrice": 0.15,
+      "usageUnit": "million requests beyond the included 1,000,000 a month"
+    },
+    {
+      "role": "enterprise",
+      "name": "Enterprise",
+      "status": "unknown",
+      "monthlyPrice": null,
+      "annualPrice": null,
+      "oneTimePrice": null,
+      "currency": "USD",
+      "unit": "organization",
+      "minimumQuantity": null,
+      "scope": "vendor commercial cloud",
+      "notes": "The Durable Objects pricing page does not mention an enterprise plan; not verified in scope.",
+      "sources": [
+        "https://developers.cloudflare.com/durable-objects/platform/pricing/"
+      ]
+    }
+  ],
+  "moats": [
+    {
+      "claim": "The reference implementation of the model: globally unique names, single-threaded execution, co-located transactional SQLite, WebSocket hibernation and alarms inside the Workers network, billed per request and duration with no idle cost for hibernating objects.",
+      "basis": "assessment",
+      "sources": [
+        "https://developers.cloudflare.com/durable-objects/platform/pricing/"
+      ]
+    }
+  ],
+  "productReasons": [
+    {
+      "claim": "Unique-name addressing with one object instance serialising all requests for that name.",
+      "basis": "assessment",
+      "sources": [
+        "https://developers.cloudflare.com/durable-objects/platform/pricing/"
+      ]
+    },
+    {
+      "claim": "Embedded SQLite per object with point-in-time recovery, so state lives next to the code.",
+      "basis": "assessment",
+      "sources": [
+        "https://developers.cloudflare.com/durable-objects/platform/pricing/"
+      ]
+    },
+    {
+      "claim": "WebSocket hibernation and alarms let idle objects cost nothing while connections stay open.",
+      "basis": "assessment",
+      "sources": [
+        "https://developers.cloudflare.com/durable-objects/platform/pricing/"
+      ]
+    }
+  ],
+  "alternativeDetails": null
+}

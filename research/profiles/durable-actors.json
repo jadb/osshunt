@@ -1,0 +1,202 @@
+{
+  "id": "durable-actors",
+  "checkedAt": "2026-12-02",
+  "organization": {
+    "name": "Terse",
+    "kind": "business",
+    "foundedYear": 2026,
+    "ageBasis": "project-started",
+    "ownership": "private",
+    "parent": null,
+    "stockSymbols": [],
+    "funding": "unknown",
+    "investors": [],
+    "notes": "Fondo's launch write-up describes Terse as a YC Fall 2026 startup (co-founders Thomas Elias Karatzas and Olivier Simard-Morissette) and names no funding amount; repository created 2026-08-30. Participation in an accelerator is not recorded as an investor.",
+    "sources": [
+      "https://fondo.com/blog/terse-gives-ai-agents-persistent-state-without-a-shared-database-scramble",
+      "https://github.com/TerseAI/durable-actors"
+    ]
+  },
+  "pricingTiers": [
+    {
+      "role": "entry",
+      "name": "Open source (self-hosted)",
+      "status": "free",
+      "monthlyPrice": 0,
+      "annualPrice": null,
+      "oneTimePrice": null,
+      "currency": "USD",
+      "unit": "organization",
+      "minimumQuantity": null,
+      "scope": "free self-hosted",
+      "notes": "MIT runtime with a Helm chart; self-hosted use is free.",
+      "sources": [
+        "https://github.com/TerseAI/durable-actors"
+      ]
+    },
+    {
+      "role": "popular",
+      "name": null,
+      "status": "not-offered",
+      "monthlyPrice": null,
+      "annualPrice": null,
+      "oneTimePrice": null,
+      "currency": "USD",
+      "unit": "organization",
+      "minimumQuantity": null,
+      "scope": "n/a",
+      "notes": "No published plans found.",
+      "sources": [
+        "https://github.com/TerseAI/durable-actors"
+      ]
+    },
+    {
+      "role": "business",
+      "name": "Terse Cloud",
+      "status": "unknown",
+      "monthlyPrice": null,
+      "annualPrice": null,
+      "oneTimePrice": null,
+      "currency": "USD",
+      "unit": "organization",
+      "minimumQuantity": null,
+      "scope": "vendor cloud",
+      "notes": "Hosted version exists; Product Hunt shows a Free Options label and no price.",
+      "sources": [
+        "https://producthunt.com/products/terse-durable-actors"
+      ]
+    },
+    {
+      "role": "enterprise",
+      "name": null,
+      "status": "not-offered",
+      "monthlyPrice": null,
+      "annualPrice": null,
+      "oneTimePrice": null,
+      "currency": "USD",
+      "unit": "organization",
+      "minimumQuantity": null,
+      "scope": "n/a",
+      "notes": "No enterprise plan found.",
+      "sources": [
+        "https://github.com/TerseAI/durable-actors"
+      ]
+    }
+  ],
+  "moats": [
+    {
+      "claim": "Purpose-built clone of the Durable Objects model for agent coordination: serialised actors with SQLite and WebSockets, typed clients, an observer UI and an open runtime.",
+      "basis": "assessment",
+      "sources": [
+        "https://github.com/TerseAI/durable-actors#readme"
+      ]
+    }
+  ],
+  "productReasons": [
+    {
+      "claim": "Actor classes with @Persisted fields and one request at a time per actor.",
+      "basis": "assessment",
+      "sources": [
+        "https://github.com/TerseAI/durable-actors#readme"
+      ]
+    },
+    {
+      "claim": "SQLite and a WebSocket server per actor, with idle actors backed up to object storage.",
+      "basis": "assessment",
+      "sources": [
+        "https://github.com/TerseAI/durable-actors#readme"
+      ]
+    },
+    {
+      "claim": "Typed client generation for TypeScript and Python, a local dev server and an observer UI package.",
+      "basis": "assessment",
+      "sources": [
+        "https://github.com/TerseAI/durable-actors#readme"
+      ]
+    }
+  ],
+  "alternativeDetails": {
+    "sponsorship": {
+      "status": "business-fallback",
+      "organizations": [
+        {
+          "name": "Terse",
+          "url": "https://www.useterse.ai",
+          "relationship": "business-steward",
+          "source": "https://github.com/TerseAI/durable-actors"
+        }
+      ],
+      "notes": "Maintained by Terse, which also operates the hosted version.",
+      "sources": [
+        "https://fondo.com/blog/terse-gives-ai-agents-persistent-state-without-a-shared-database-scramble"
+      ]
+    },
+    "selfHosting": {
+      "mode": "server",
+      "requirements": [
+        {
+          "component": "Durable Actors controller (Helm chart) on GKE Standard with a gVisor sandbox node pool",
+          "necessity": "required",
+          "group": null,
+          "condition": "Runtime",
+          "notes": "Documented platform is Google Cloud.",
+          "sources": [
+            "https://github.com/TerseAI/durable-actors/blob/main/docs/self-hosting.md"
+          ]
+        },
+        {
+          "component": "PostgreSQL",
+          "necessity": "required",
+          "group": null,
+          "condition": "Database",
+          "notes": "Controller metadata and migrations.",
+          "sources": [
+            "https://github.com/TerseAI/durable-actors/blob/main/docs/self-hosting.md"
+          ]
+        },
+        {
+          "component": "Standard Google Cloud Storage bucket",
+          "necessity": "required",
+          "group": null,
+          "condition": "State store",
+          "notes": "Code, state snapshots and, by default, actor ownership.",
+          "sources": [
+            "https://github.com/TerseAI/durable-actors/blob/main/docs/self-hosting.md"
+          ]
+        },
+        {
+          "component": "Redis",
+          "necessity": "conditional",
+          "group": null,
+          "condition": "More than one controller replica",
+          "notes": "TLS and a replicated tier in production.",
+          "sources": [
+            "https://github.com/TerseAI/durable-actors/blob/main/docs/self-hosting.md"
+          ]
+        }
+      ],
+      "resources": {
+        "cpu": null,
+        "memory": null,
+        "storage": null,
+        "os": null,
+        "notes": "Sizing not stated.",
+        "sources": [
+          "https://github.com/TerseAI/durable-actors/blob/main/docs/self-hosting.md"
+        ]
+      },
+      "notes": "Local development runs with one command (bunx durable-actors dev).",
+      "sources": [
+        "https://github.com/TerseAI/durable-actors/blob/main/docs/self-hosting.md"
+      ]
+    },
+    "oneClickInstall": {
+      "status": "none-found",
+      "options": [],
+      "notes": "README offers a local dev command and a hosted install CLI; no one-click self-host option.",
+      "sources": [
+        "https://fondo.com/blog/terse-gives-ai-agents-persistent-state-without-a-shared-database-scramble"
+      ]
+    }
+  }
+}

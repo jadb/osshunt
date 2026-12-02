@@ -1,0 +1,131 @@
+{
+  "id": "azure-durable-functions",
+  "checkedAt": "2026-12-02",
+  "organization": {
+    "name": "Microsoft Corporation",
+    "kind": "business",
+    "foundedYear": 1975,
+    "ageBasis": "company-founded",
+    "ownership": "public",
+    "parent": null,
+    "stockSymbols": [
+      "NASDAQ:MSFT"
+    ],
+    "funding": "funded",
+    "investors": [
+      {
+        "name": "Technology Venture Investors (historical)",
+        "source": "https://www.augustcap.com/team/david-marquardt/"
+      }
+    ],
+    "notes": "1975 company founding, not product launch; public since 1986, NASDAQ:MSFT. Durable entities ship in the Durable Functions extension of Azure Functions and the Durable Task SDKs; the entities page is dated 2026-11-23. Investor listing is historical, not a cap table.",
+    "sources": [
+      "https://news.microsoft.com/facts-about-microsoft/",
+      "https://www.microsoft.com/en-us/investor/FAQ",
+      "https://www.augustcap.com/team/david-marquardt/"
+    ]
+  },
+  "pricingTiers": [
+    {
+      "role": "entry",
+      "name": "Durable Task Scheduler Consumption",
+      "status": "published",
+      "monthlyPrice": null,
+      "annualPrice": null,
+      "oneTimePrice": null,
+      "currency": "USD",
+      "unit": "action",
+      "minimumQuantity": null,
+      "scope": "vendor commercial cloud",
+      "notes": "USD 0.003 per action, no minimum, up to 500 actions a second, 30-day retention. Compute billed separately (Functions Consumption: USD 0.20 per million executions, 1 million free a month). Price read from a JS-rendered page; unit looks high, flagged.",
+      "sources": [
+        "https://azure.microsoft.com/en-us/pricing/details/functions/",
+        "https://learn.microsoft.com/en-us/azure/durable-task/scheduler/durable-task-scheduler-billing"
+      ],
+      "usagePrice": 0.003,
+      "usageUnit": "action"
+    },
+    {
+      "role": "popular",
+      "name": null,
+      "status": "not-offered",
+      "monthlyPrice": null,
+      "annualPrice": null,
+      "oneTimePrice": null,
+      "currency": "USD",
+      "unit": "organization",
+      "minimumQuantity": null,
+      "scope": "n/a",
+      "notes": "No plan is marked most popular.",
+      "sources": [
+        "https://azure.microsoft.com/en-us/pricing/details/functions/"
+      ]
+    },
+    {
+      "role": "business",
+      "name": "Durable Task Scheduler Dedicated",
+      "status": "published",
+      "monthlyPrice": 500,
+      "annualPrice": null,
+      "oneTimePrice": null,
+      "currency": "USD",
+      "unit": "capacity unit",
+      "minimumQuantity": 1,
+      "scope": "vendor commercial cloud",
+      "notes": "USD 500 a month per capacity unit (page text '$500.001'); one CU required, three for high availability; 2,000 actions a second and 50 GB per CU; 90-day retention. Compute billed separately by the Functions hosting plan.",
+      "sources": [
+        "https://azure.microsoft.com/en-us/pricing/details/functions/",
+        "https://learn.microsoft.com/en-us/azure/durable-task/scheduler/durable-task-scheduler-billing"
+      ]
+    },
+    {
+      "role": "enterprise",
+      "name": null,
+      "status": "not-offered",
+      "monthlyPrice": null,
+      "annualPrice": null,
+      "oneTimePrice": null,
+      "currency": "USD",
+      "unit": "organization",
+      "minimumQuantity": null,
+      "scope": "n/a",
+      "notes": "No enterprise tier on the Durable Task Scheduler pricing; Azure enterprise agreements are outside the page.",
+      "sources": [
+        "https://azure.microsoft.com/en-us/pricing/details/functions/"
+      ]
+    }
+  ],
+  "moats": [
+    {
+      "claim": "Entities integrate with Durable Functions orchestrations, the Azure identity and networking stack and several languages, with the state backend managed by Azure.",
+      "basis": "assessment",
+      "sources": [
+        "https://learn.microsoft.com/en-us/azure/durable-task/scheduler/durable-task-scheduler-billing"
+      ]
+    }
+  ],
+  "productReasons": [
+    {
+      "claim": "Entity ID pair (name, key) gives each instance a unique identity and one operation at a time.",
+      "basis": "assessment",
+      "sources": [
+        "https://learn.microsoft.com/en-us/azure/durable-task/scheduler/durable-task-scheduler-billing"
+      ]
+    },
+    {
+      "claim": "Orchestrations can signal, call and lock entities, mixing workflow and actor patterns.",
+      "basis": "assessment",
+      "sources": [
+        "https://learn.microsoft.com/en-us/azure/durable-task/scheduler/durable-task-scheduler-billing"
+      ]
+    },
+    {
+      "claim": "Runs inside the Azure Functions hosting plans, so scaling and billing follow Functions.",
+      "basis": "assessment",
+      "sources": [
+        "https://learn.microsoft.com/en-us/azure/durable-task/scheduler/durable-task-scheduler-billing"
+      ]
+    }
+  ],
+  "alternativeDetails": null
+}

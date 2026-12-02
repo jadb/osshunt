@@ -157,6 +157,17 @@
     ]
   },
   {
+    "id": "akka--pekko",
+    "from": "akka",
+    "to": "pekko",
+    "fit": "partial",
+    "migrationNotes": "Pekko is the Apache fork of Akka 2.6 with actors, cluster sharding and persistence as libraries, and its documentation links a migration guide from Akka to Pekko (package and dependency renames). It is a library only: Akka's managed platform, Akka SDK components and newer Akka 3 features are not included, and you build deployment, storage and operations yourself. Code on Akka versions after the license change needs porting by hand.",
+    "sources": [
+      "https://pekko.apache.org/docs/pekko/current/typed/cluster-sharding.html",
+      "https://github.com/akka/akka-core/blob/main/LICENSE"
+    ]
+  },
+  {
     "id": "algolia--typesense",
     "from": "algolia",
     "to": "typesense",
@@ -248,6 +259,40 @@
     "migrationNotes": "Customer and B2B identity infrastructure with managed or self-hosted deployment. Adapt application issuer/client settings and migrate users, organizations and policies; not an SDK-compatible swap.",
     "sources": [
       "https://zitadel.com/docs"
+    ]
+  },
+  {
+    "id": "azure-durable-functions--dapr",
+    "from": "azure-durable-functions",
+    "to": "dapr",
+    "fit": "different-approach",
+    "migrationNotes": "Dapr actors cover the keyed, single-threaded entity pattern across languages with timers and reminders; Dapr has no orchestration equivalent bundled in this mapping, so orchestrations that signal or lock entities need Dapr workflows or a rewrite. You run the sidecar, placement service and state store. No importer.",
+    "sources": [
+      "https://docs.dapr.io/developing-applications/building-blocks/actors/actors-overview/",
+      "https://learn.microsoft.com/en-us/azure/durable-task/common/durable-task-entities"
+    ]
+  },
+  {
+    "id": "azure-durable-functions--orleans",
+    "from": "azure-durable-functions",
+    "to": "orleans",
+    "fit": "different-approach",
+    "migrationNotes": "Both address stateful single-threaded objects by key from .NET: entities by (name, key) with serial operations versus grains with user-defined keys. Orleans adds placement, streams and transactions and is hosted by you instead of on the Functions plans and Durable Task Scheduler. Code is rewritten around grains; entity state does not import. Neither provides WebSocket hibernation.",
+    "sources": [
+      "https://learn.microsoft.com/en-us/azure/durable-task/common/durable-task-entities",
+      "https://learn.microsoft.com/en-us/dotnet/orleans/overview"
+    ]
+  },
+  {
+    "id": "azure-durable-functions--restate",
+    "from": "azure-durable-functions",
+    "to": "restate",
+    "fit": "partial",
+    "migrationNotes": "Restate combines durable execution (the orchestration side of Durable Functions) with keyed Virtual Objects (the entity side), with one writer per key. Handlers are rewritten against a Restate SDK; no importer; orchestration history and entity state do not transfer. Restate server is BUSL 1.1 (tier S); Restate Cloud has a free 100,000-action monthly plan.",
+    "sources": [
+      "https://docs.restate.dev/foundations/services",
+      "https://www.restate.dev/pricing",
+      "https://learn.microsoft.com/en-us/azure/durable-task/common/durable-task-entities"
     ]
   },
   {
@@ -488,6 +533,72 @@
       "https://www.cloudflare.com/sase/products/access/",
       "https://docs.netbird.io/about-netbird/self-hosted-vs-cloud",
       "https://docs.netbird.io/selfhosted/enterprise"
+    ]
+  },
+  {
+    "id": "cloudflare-durable-objects--celld",
+    "from": "cloudflare-durable-objects",
+    "to": "celld",
+    "fit": "partial",
+    "migrationNotes": "celld runs Wrangler projects and Durable Object classes with one SQLite database per object in your own bucket, so code and the SQLite storage API, alarms and hibernatable WebSockets carry over within its documented compatibility boundary; the vendor says apps run unchanged, which is a claim, not a demonstrated migration. No data importer: existing objects' state on Cloudflare does not transfer, so plan an export through your own code. Gaps: no jurisdiction or placement guarantees, class rename and delete migrations unsupported, 30-second transaction limit, WebSocket sockets close when a cell moves, beta v0.6. You operate the nodes and the bucket; celld is merging into workerd per a 2026-10-09 announcement.",
+    "sources": [
+      "https://celld.dev/docs/services/durable-objects",
+      "https://celld.dev",
+      "https://blog.cloudflare.com/deno-joins-cloudflare/"
+    ]
+  },
+  {
+    "id": "cloudflare-durable-objects--dapr",
+    "from": "cloudflare-durable-objects",
+    "to": "dapr",
+    "fit": "different-approach",
+    "migrationNotes": "Dapr virtual actors give a keyed actor with turn-based single-threaded access, persisted state and timers or reminders, but state sits in an external transactional state store you configure and there is no WebSocket or hibernation layer. A sidecar and placement service are required. Code is rewritten against the Dapr actor SDK; no importer.",
+    "sources": [
+      "https://docs.dapr.io/developing-applications/building-blocks/actors/actors-overview/"
+    ]
+  },
+  {
+    "id": "cloudflare-durable-objects--durable-actors",
+    "from": "cloudflare-durable-objects",
+    "to": "durable-actors",
+    "fit": "partial",
+    "migrationNotes": "Durable Actors is explicitly built as an open alternative: an actor class with persisted fields, one request at a time, SQLite and a WebSocket server per actor. The API is its own TypeScript or Python class model, so Durable Object classes must be rewritten; no importer, no state transfer. Alarms were not confirmed. Documented self-hosting is Google Cloud only (GKE Sandbox, PostgreSQL, GCS, Redis for several replicas); the project is young (v0.x).",
+    "sources": [
+      "https://github.com/TerseAI/durable-actors",
+      "https://github.com/TerseAI/durable-actors/blob/main/docs/self-hosting.md"
+    ]
+  },
+  {
+    "id": "cloudflare-durable-objects--orleans",
+    "from": "cloudflare-durable-objects",
+    "to": "orleans",
+    "fit": "different-approach",
+    "migrationNotes": "Orleans grains are virtual actors with stable keys, on-demand activation, persistent state and durable reminders, in a .NET application you host and scale. State goes to a provider you choose, with no embedded per-object SQLite and no WebSocket layer. C# rewrite required; no importer.",
+    "sources": [
+      "https://learn.microsoft.com/en-us/dotnet/orleans/overview"
+    ]
+  },
+  {
+    "id": "cloudflare-durable-objects--restate",
+    "from": "cloudflare-durable-objects",
+    "to": "restate",
+    "fit": "different-approach",
+    "migrationNotes": "Restate replaces the single-writer entity: a Virtual Object has a unique key, durable K/V state and one write handler at a time per key, with durable execution and delayed calls on top. It has no co-located SQL database, no WebSocket or hibernation layer (clients call over HTTP) and no Cloudflare API compatibility, so real-time fan-out must be built separately. Code is rewritten against a Restate SDK; no importer. Server is BUSL 1.1 (source-available).",
+    "sources": [
+      "https://docs.restate.dev/foundations/services",
+      "https://github.com/restatedev/restate/blob/main/LICENSE"
+    ]
+  },
+  {
+    "id": "cloudflare-durable-objects--rivet",
+    "from": "cloudflare-durable-objects",
+    "to": "rivet",
+    "fit": "partial",
+    "migrationNotes": "Rivet Actors cover the same primitives (long-lived actor with in-memory state, SQLite, WebSockets, scheduling, hibernation) in a different API: classes are rewritten with RivetKit, not ported from Cloudflare's. No importer; existing object state does not transfer. You operate 3+ control plane instances with local disks and an object store, or pay for Rivet Cloud. Enterprise Edition items (multi-tenancy, access controls, backups) may need a paid edition.",
+    "sources": [
+      "https://www.rivet.dev/docs",
+      "https://www.rivet.dev/docs/self-hosting",
+      "https://www.rivet.dev/pricing"
     ]
   },
   {

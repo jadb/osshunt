@@ -56,3 +56,4 @@ Checked 2026-10-21. Audience order is an editorial estimate of potential busines
 | 50 | [Internal tools and low-code apps](categories/internal-tools.md) | Retool | Appsmith **C** · Budibase **C** · ToolJet **C** |
 | 51 | [API clients and testing](categories/api-testing.md) | Insomnia paid plans, Postman | Hoppscotch Community Edition **B** · Bruno **C** |
 | 52 | [Search infrastructure](categories/search-infrastructure.md) | Algolia, Elastic Cloud | OpenSearch **A** · Typesense **C** |
+| 53 | [Stateful serverless and actors](categories/stateful-serverless.md) | Akka, Azure Durable Functions (durable entities), Cloudflare Durable Objects | Apache Pekko **A** · celld **A** · Dapr **A** · Durable Actors **A** · Orleans **A** · Rivet **B** · Restate **S** |

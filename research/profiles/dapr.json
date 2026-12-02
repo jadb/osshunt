@@ -1,0 +1,174 @@
+{
+  "id": "dapr",
+  "checkedAt": "2026-12-02",
+  "organization": {
+    "name": "Dapr project (CNCF)",
+    "kind": "foundation",
+    "foundedYear": 2019,
+    "ageBasis": "project-started",
+    "ownership": "community",
+    "parent": null,
+    "stockSymbols": [],
+    "funding": "not-applicable",
+    "investors": [],
+    "notes": "Repository created 2019-06-19. CNCF maturity level not verified in this run.",
+    "sources": [
+      "https://github.com/dapr/dapr"
+    ]
+  },
+  "pricingTiers": [
+    {
+      "role": "entry",
+      "name": "Open source",
+      "status": "free",
+      "monthlyPrice": 0,
+      "annualPrice": null,
+      "oneTimePrice": null,
+      "currency": "USD",
+      "unit": "organization",
+      "minimumQuantity": null,
+      "scope": "free self-hosted",
+      "notes": "Apache-2.0 runtime, free to self-host.",
+      "sources": [
+        "https://github.com/dapr/dapr"
+      ]
+    },
+    {
+      "role": "popular",
+      "name": null,
+      "status": "not-offered",
+      "monthlyPrice": null,
+      "annualPrice": null,
+      "oneTimePrice": null,
+      "currency": "USD",
+      "unit": "organization",
+      "minimumQuantity": null,
+      "scope": "n/a",
+      "notes": "No paid plans for the project.",
+      "sources": [
+        "https://github.com/dapr/dapr"
+      ]
+    },
+    {
+      "role": "business",
+      "name": null,
+      "status": "not-offered",
+      "monthlyPrice": null,
+      "annualPrice": null,
+      "oneTimePrice": null,
+      "currency": "USD",
+      "unit": "organization",
+      "minimumQuantity": null,
+      "scope": "n/a",
+      "notes": "No paid plans for the project.",
+      "sources": [
+        "https://github.com/dapr/dapr"
+      ]
+    },
+    {
+      "role": "enterprise",
+      "name": null,
+      "status": "not-offered",
+      "monthlyPrice": null,
+      "annualPrice": null,
+      "oneTimePrice": null,
+      "currency": "USD",
+      "unit": "organization",
+      "minimumQuantity": null,
+      "scope": "n/a",
+      "notes": "No paid plans for the project.",
+      "sources": [
+        "https://github.com/dapr/dapr"
+      ]
+    }
+  ],
+  "moats": [
+    {
+      "claim": "Language-neutral sidecar with pluggable state stores, pub/sub and workflows plus a virtual actor model, backed by a large contributor base.",
+      "basis": "assessment",
+      "sources": [
+        "https://docs.dapr.io/developing-applications/building-blocks/actors/actors-overview/"
+      ]
+    }
+  ],
+  "productReasons": [
+    {
+      "claim": "Virtual actors with turn-based access, timers and persisted reminders.",
+      "basis": "assessment",
+      "sources": [
+        "https://docs.dapr.io/developing-applications/building-blocks/actors/actors-overview/"
+      ]
+    },
+    {
+      "claim": "Pluggable transactional state stores instead of embedded storage.",
+      "basis": "assessment",
+      "sources": [
+        "https://docs.dapr.io/developing-applications/building-blocks/actors/actors-overview/"
+      ]
+    },
+    {
+      "claim": "Also provides pub/sub, workflow and other building blocks next to actors, with SDKs in several languages.",
+      "basis": "assessment",
+      "sources": [
+        "https://docs.dapr.io/developing-applications/building-blocks/actors/actors-overview/"
+      ]
+    }
+  ],
+  "alternativeDetails": {
+    "sponsorship": {
+      "status": "none-found",
+      "organizations": [],
+      "notes": "No corporate sponsor identified from the repository pages read; the project is community-governed.",
+      "sources": [
+        "https://github.com/dapr/dapr"
+      ]
+    },
+    "selfHosting": {
+      "mode": "hybrid",
+      "requirements": [
+        {
+          "component": "Dapr sidecar and placement service",
+          "necessity": "required",
+          "group": null,
+          "condition": "Runtime",
+          "notes": "Actors use the placement service.",
+          "sources": [
+            "https://docs.dapr.io/"
+          ]
+        },
+        {
+          "component": "Transactional state store with actorStateStore=true",
+          "necessity": "required",
+          "group": null,
+          "condition": "State store",
+          "notes": "One store for all actors.",
+          "sources": [
+            "https://docs.dapr.io/developing-applications/building-blocks/actors/actors-overview/"
+          ]
+        }
+      ],
+      "resources": {
+        "cpu": null,
+        "memory": null,
+        "storage": null,
+        "os": null,
+        "notes": "No hardware minimum recorded.",
+        "sources": [
+          "https://docs.dapr.io/"
+        ]
+      },
+      "notes": "Hosting details beyond the actor page not read.",
+      "sources": [
+        "https://docs.dapr.io/"
+      ]
+    },
+    "oneClickInstall": {
+      "status": "none-found",
+      "options": [],
+      "notes": "No verified one-click option recorded.",
+      "sources": [
+        "https://github.com/dapr/dapr"
+      ]
+    }
+  }
+}

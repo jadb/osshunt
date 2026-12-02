@@ -1,0 +1,175 @@
+{
+  "id": "pekko",
+  "checkedAt": "2026-12-02",
+  "organization": {
+    "name": "Apache Software Foundation (Apache Pekko)",
+    "kind": "foundation",
+    "foundedYear": 2022,
+    "ageBasis": "project-started",
+    "ownership": "nonprofit",
+    "parent": null,
+    "stockSymbols": [],
+    "funding": "not-applicable",
+    "investors": [],
+    "notes": "Repository created 2022-10-31 as a fork of Akka 2.6 (before Akka's move to the Business Source License).",
+    "sources": [
+      "https://github.com/apache/pekko",
+      "https://pekko.apache.org"
+    ]
+  },
+  "pricingTiers": [
+    {
+      "role": "entry",
+      "name": "Open source",
+      "status": "free",
+      "monthlyPrice": 0,
+      "annualPrice": null,
+      "oneTimePrice": null,
+      "currency": "USD",
+      "unit": "organization",
+      "minimumQuantity": null,
+      "scope": "free self-hosted",
+      "notes": "Apache-2.0 library, free to use.",
+      "sources": [
+        "https://pekko.apache.org"
+      ]
+    },
+    {
+      "role": "popular",
+      "name": null,
+      "status": "not-offered",
+      "monthlyPrice": null,
+      "annualPrice": null,
+      "oneTimePrice": null,
+      "currency": "USD",
+      "unit": "organization",
+      "minimumQuantity": null,
+      "scope": "n/a",
+      "notes": "No paid plans.",
+      "sources": [
+        "https://pekko.apache.org"
+      ]
+    },
+    {
+      "role": "business",
+      "name": null,
+      "status": "not-offered",
+      "monthlyPrice": null,
+      "annualPrice": null,
+      "oneTimePrice": null,
+      "currency": "USD",
+      "unit": "organization",
+      "minimumQuantity": null,
+      "scope": "n/a",
+      "notes": "No paid plans.",
+      "sources": [
+        "https://pekko.apache.org"
+      ]
+    },
+    {
+      "role": "enterprise",
+      "name": null,
+      "status": "not-offered",
+      "monthlyPrice": null,
+      "annualPrice": null,
+      "oneTimePrice": null,
+      "currency": "USD",
+      "unit": "organization",
+      "minimumQuantity": null,
+      "scope": "n/a",
+      "notes": "No paid plans.",
+      "sources": [
+        "https://pekko.apache.org"
+      ]
+    }
+  ],
+  "moats": [
+    {
+      "claim": "Apache-governed continuation of the Akka 2.6 actor toolkit, with typed actors, cluster sharding and event sourcing and a documented migration path from Akka.",
+      "basis": "assessment",
+      "sources": [
+        "https://pekko.apache.org/docs/pekko/current/typed/cluster-sharding.html"
+      ]
+    }
+  ],
+  "productReasons": [
+    {
+      "claim": "Cluster sharding with one entity per id and passivation of idle entities.",
+      "basis": "assessment",
+      "sources": [
+        "https://pekko.apache.org/docs/pekko/current/typed/cluster-sharding.html"
+      ]
+    },
+    {
+      "claim": "Persistence plugins for event-sourced state.",
+      "basis": "assessment",
+      "sources": [
+        "https://pekko.apache.org/docs/pekko/current/typed/cluster-sharding.html"
+      ]
+    },
+    {
+      "claim": "Documented migration from Akka to Pekko.",
+      "basis": "assessment",
+      "sources": [
+        "https://pekko.apache.org/docs/pekko/current/typed/cluster-sharding.html"
+      ]
+    }
+  ],
+  "alternativeDetails": {
+    "sponsorship": {
+      "status": "none-found",
+      "organizations": [],
+      "notes": "Foundation-governed; no corporate sponsor identified from the pages read.",
+      "sources": [
+        "https://github.com/apache/pekko"
+      ]
+    },
+    "selfHosting": {
+      "mode": "library",
+      "requirements": [
+        {
+          "component": "JVM application using Pekko cluster sharding",
+          "necessity": "required",
+          "group": null,
+          "condition": "Runtime",
+          "notes": "Library added as dependencies.",
+          "sources": [
+            "https://pekko.apache.org"
+          ]
+        },
+        {
+          "component": "Persistence journal and snapshot store (plugin)",
+          "necessity": "optional",
+          "group": null,
+          "condition": "State store",
+          "notes": "Needed only for persistent entities.",
+          "sources": [
+            "https://pekko.apache.org"
+          ]
+        }
+      ],
+      "resources": {
+        "cpu": null,
+        "memory": null,
+        "storage": null,
+        "os": null,
+        "notes": "No hardware minimum recorded.",
+        "sources": [
+          "https://pekko.apache.org"
+        ]
+      },
+      "notes": "Library; no standalone server.",
+      "sources": [
+        "https://pekko.apache.org"
+      ]
+    },
+    "oneClickInstall": {
+      "status": "not-applicable",
+      "options": [],
+      "notes": "Library, not a server product.",
+      "sources": [
+        "https://github.com/apache/pekko"
+      ]
+    }
+  }
+}

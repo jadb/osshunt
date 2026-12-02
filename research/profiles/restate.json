@@ -1,0 +1,172 @@
+{
+  "id": "restate",
+  "checkedAt": "2026-12-02",
+  "organization": {
+    "name": "Restate Software, Inc. / Restate GmbH",
+    "kind": "business",
+    "foundedYear": 2023,
+    "ageBasis": "project-started",
+    "ownership": "private",
+    "parent": null,
+    "stockSymbols": [],
+    "funding": "unknown",
+    "investors": [],
+    "notes": "Repository created 2023-01-04; license header reads (c) 2023-2026 Restate Software, Inc., Restate GmbH. Funding not established in this run.",
+    "sources": [
+      "https://github.com/restatedev/restate/blob/main/LICENSE",
+      "https://www.restate.dev/pricing"
+    ]
+  },
+  "pricingTiers": [
+    {
+      "role": "entry",
+      "name": "Free (Restate Cloud)",
+      "status": "free",
+      "monthlyPrice": 0,
+      "annualPrice": null,
+      "oneTimePrice": null,
+      "currency": "USD",
+      "unit": "organization",
+      "minimumQuantity": null,
+      "scope": "vendor cloud",
+      "notes": "100,000 durable actions a month, community support, no credit card. A durable action is one started 64 KiB of payload for steps, RPC or state.",
+      "sources": [
+        "https://www.restate.dev/pricing"
+      ]
+    },
+    {
+      "role": "popular",
+      "name": null,
+      "status": "not-offered",
+      "monthlyPrice": null,
+      "annualPrice": null,
+      "oneTimePrice": null,
+      "currency": "USD",
+      "unit": "organization",
+      "minimumQuantity": null,
+      "scope": "n/a",
+      "notes": "No plan marked most popular; named tiers and prices not shown.",
+      "sources": [
+        "https://www.restate.dev/pricing"
+      ]
+    },
+    {
+      "role": "business",
+      "name": "Higher usage tiers",
+      "status": "quote",
+      "monthlyPrice": null,
+      "annualPrice": null,
+      "oneTimePrice": null,
+      "currency": "USD",
+      "unit": "organization",
+      "minimumQuantity": null,
+      "scope": "vendor cloud",
+      "notes": "Each plan includes a monthly allotment of actions, overage billed per million with volume discounts; amounts not published on the page.",
+      "sources": [
+        "https://www.restate.dev/pricing"
+      ]
+    },
+    {
+      "role": "enterprise",
+      "name": "Enterprise and BYOC",
+      "status": "quote",
+      "monthlyPrice": null,
+      "annualPrice": null,
+      "oneTimePrice": null,
+      "currency": "USD",
+      "unit": "organization",
+      "minimumQuantity": null,
+      "scope": "vendor cloud",
+      "notes": "Custom pricing; BYOC runs Restate's managed service in your cloud account.",
+      "sources": [
+        "https://www.restate.dev/pricing"
+      ]
+    }
+  ],
+  "moats": [
+    {
+      "claim": "Durable execution engine with single-writer Virtual Objects, workflows and durable promises across several SDK languages, run as one server binary.",
+      "basis": "assessment",
+      "sources": [
+        "https://docs.restate.dev/foundations/services"
+      ]
+    }
+  ],
+  "productReasons": [
+    {
+      "claim": "Virtual Objects: keyed entities with durable K/V state and one writer at a time.",
+      "basis": "assessment",
+      "sources": [
+        "https://docs.restate.dev/foundations/services"
+      ]
+    },
+    {
+      "claim": "Durable execution: handlers survive crashes and resume without custom retry code.",
+      "basis": "assessment",
+      "sources": [
+        "https://docs.restate.dev/foundations/services"
+      ]
+    },
+    {
+      "claim": "SDKs in several languages register services with the server over HTTP or gRPC.",
+      "basis": "assessment",
+      "sources": [
+        "https://docs.restate.dev/foundations/services"
+      ]
+    }
+  ],
+  "alternativeDetails": {
+    "sponsorship": {
+      "status": "business-fallback",
+      "organizations": [
+        {
+          "name": "Restate",
+          "url": "https://restate.dev",
+          "relationship": "business-steward",
+          "source": "https://github.com/restatedev/restate"
+        }
+      ],
+      "notes": "Maintained by the company that sells Restate Cloud.",
+      "sources": [
+        "https://github.com/restatedev/restate/blob/main/LICENSE"
+      ]
+    },
+    "selfHosting": {
+      "mode": "server",
+      "requirements": [
+        {
+          "component": "Restate server (single binary or container)",
+          "necessity": "required",
+          "group": null,
+          "condition": "Runtime",
+          "notes": "Embedded storage; service deployments register over HTTP or gRPC.",
+          "sources": [
+            "https://restate.dev"
+          ]
+        }
+      ],
+      "resources": {
+        "cpu": null,
+        "memory": null,
+        "storage": null,
+        "os": null,
+        "notes": "No hardware minimum recorded.",
+        "sources": [
+          "https://restate.dev"
+        ]
+      },
+      "notes": "Operational detail (clustering, snapshots) not read in this run.",
+      "sources": [
+        "https://restate.dev"
+      ]
+    },
+    "oneClickInstall": {
+      "status": "none-found",
+      "options": [],
+      "notes": "No verified one-click option recorded.",
+      "sources": [
+        "https://github.com/restatedev/restate/blob/main/LICENSE"
+      ]
+    }
+  }
+}

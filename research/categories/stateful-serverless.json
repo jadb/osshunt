@@ -1,0 +1,523 @@
+{
+  "category": {
+    "id": "stateful-serverless",
+    "name": "Stateful serverless and actors",
+    "description": "Run code next to its own state: addressable stateful objects (actors) with one instance per key, serialised execution, co-located durable storage, WebSocket connections that hibernate and timers or alarms, as pioneered by Cloudflare Durable Objects; also durable-execution runtimes and actor frameworks that give keyed single-writer state. Used for collaboration, multiplayer, agent coordination, rate limiting and per-tenant state.",
+    "audience": "Backend and platform engineers building collaboration, real-time, agent-coordination and per-tenant stateful services",
+    "audienceReach": "specialist",
+    "audienceRationale": "Bought and operated by backend and platform engineers; narrower than application hosting, which serves every web team, and without a business-user buyer. Buying intent differs from hosting-backend (running stateless code and managed backends), automation (business workflows) and search-infrastructure (query indexes): the purchase is per-key state with serialised execution next to the code. Placed last, with the other developer specialist categories.",
+    "audienceSources": [
+      "https://developers.cloudflare.com/durable-objects/platform/pricing/",
+      "https://www.restate.dev/pricing",
+      "https://www.rivet.dev/pricing",
+      "https://learn.microsoft.com/en-us/azure/durable-task/scheduler/durable-task-scheduler-billing"
+    ]
+  },
+  "paid": [
+    {
+      "id": "akka",
+      "name": "Akka",
+      "url": "https://akka.io",
+      "categories": [
+        "stateful-serverless"
+      ],
+      "kind": "paid",
+      "pricing": {
+        "model": "quote",
+        "entryAmount": null,
+        "currency": "USD",
+        "period": "quote",
+        "unit": "organization",
+        "billing": "quote",
+        "note": "akka.io/pricing now shows no plan prices, only an AI-spend comparison and a calculator; the guide on idle agent cost says Akka bills on platform tier and service cores, with platform cores disclosed separately for in-VPC tiers. Search snippets mention a USD 10 a month Hobby plan, hourly Akka Hour tiers and annual per-region Automated Operations; these are not on the current page and are not recorded as prices.",
+        "source": "https://akka.io/guides/what-idle-agents-cost"
+      }
+    },
+    {
+      "id": "azure-durable-functions",
+      "name": "Azure Durable Functions (durable entities)",
+      "url": "https://learn.microsoft.com/azure/azure-functions/durable/durable-functions-overview",
+      "categories": [
+        "stateful-serverless"
+      ],
+      "kind": "paid",
+      "pricing": {
+        "model": "usage",
+        "entryAmount": 500,
+        "currency": "USD",
+        "period": "month",
+        "unit": "usage",
+        "billing": "monthly",
+        "note": "No Durable Functions fee of its own: cost is Azure Functions compute plus a state backend. Durable Task Scheduler, US prices read with a browser (JS-rendered page): Dedicated USD 500 a month per capacity unit (page shows '$500.001', digit 1 read as a footnote marker; unverified), 2,000 actions a second and 50 GB per CU, 90-day retention, high availability needs 3 CUs; Consumption USD 0.003 per action (read as shown; unit looks high against Dedicated, unverified), 500 actions a second, 30-day retention. Functions Consumption: USD 0.20 per million executions and USD 0.000016 per GB-s, with 1 million executions and 400,000 GB-s free each month. Entity operations count as actions. Other backends (Azure Storage, MSSQL) are priced as those services.",
+        "source": "https://learn.microsoft.com/en-us/azure/durable-task/scheduler/durable-task-scheduler-billing"
+      }
+    },
+    {
+      "id": "cloudflare-durable-objects",
+      "name": "Cloudflare Durable Objects",
+      "url": "https://developers.cloudflare.com/durable-objects/",
+      "categories": [
+        "stateful-serverless"
+      ],
+      "kind": "paid",
+      "pricing": {
+        "model": "usage",
+        "entryAmount": 5,
+        "currency": "USD",
+        "period": "month",
+        "unit": "usage",
+        "billing": "monthly",
+        "note": "Workers Free: SQLite-backed Durable Objects only, 100,000 requests a day, 13,000 GB-s a day, 5,000,000 rows read a day, 100,000 rows written a day, 5 GB stored. Workers Paid: USD 5 a month minimum; 1,000,000 requests a month included then USD 0.15 per million; 400,000 GB-s a month included then USD 12.50 per million GB-s (wall-clock, 128 MB allocated); SQLite storage 25 billion rows read and 50 million rows written a month included then USD 0.001 per million rows read and USD 1.00 per million rows written; 5 GB-month stored included then USD 0.20 per GB-month (SQLite storage billing from 2026-01-07). Requests include HTTP, RPC, WebSocket messages and alarm invocations; incoming WebSocket messages count 20:1; outgoing free; setAlarm bills one row written. Key-value backend (paid plan only): USD 0.20 per million read units, USD 1.00 per million write and delete units, USD 0.20 per GB-month.",
+        "source": "https://developers.cloudflare.com/durable-objects/platform/pricing/"
+      }
+    }
+  ],
+  "oss": [
+    {
+      "id": "celld",
+      "name": "celld",
+      "url": "https://celld.dev",
+      "categories": [
+        "stateful-serverless"
+      ],
+      "kind": "oss",
+      "repo": "https://github.com/denoland/celld",
+      "license": "Apache-2.0",
+      "osi": true,
+      "selfHostable": true,
+      "tier": "A",
+      "locked": [],
+      "serviceLimitations": [
+        "Needs an S3-compatible, Google Cloud Storage or Azure Blob bucket you operate; no managed celld service is offered",
+        "Cloudflare network, GPU and browser-rendering services are out of scope"
+      ],
+      "hostedOffer": false,
+      "classificationReason": "Apache-2.0 root LICENSE pinned at the observed commit; no enterprise directory and no paid edition or hosted offer found (celld.dev describes only self-hosting). celld is a self-hosted daemon that runs Cloudflare Workers and Durable Objects bundles on V8 with one SQLite database per object, replicated to a bucket you own; each cell has one writer at a time with epoch fencing, and the docs cover alarms, hibernatable WebSockets (the socket survives hibernation on the same node and closes when a cell moves), KV, Queues, D1, R2, Workflows and Cron. Release v0.6.3 is a beta line. Known gaps include no jurisdiction or placement guarantees, class rename or delete migrations unsupported, and a 30-second transaction limit. Ownership: Deno Land maintains it, and on 2026-10-09 Cloudflare announced the Deno team is joining Cloudflare and celld is merging into workerd; closing and the future of the repository are not stated. Treat as a runtime to operate, not a UI product.",
+      "sources": {
+        "license": "https://github.com/denoland/celld/blob/8702f6d186c77698dbfb30cf29e3b1922a88f008/LICENSE",
+        "features": "https://celld.dev/docs/services/durable-objects",
+        "hosting": "https://celld.dev/docs"
+      },
+      "health": {
+        "archived": false,
+        "disabled": false,
+        "pushedAt": null,
+        "lastRelease": "v0.6.3",
+        "lastReleaseAt": "2026-10-21T21:12:44Z",
+        "commit": "8702f6d186c77698dbfb30cf29e3b1922a88f008",
+        "checkedAt": "2026-12-02",
+        "source": "https://api.github.com/repos/denoland/celld",
+        "rsx": "Central rsx quick analysis succeeded; informational health signal only."
+      }
+    },
+    {
+      "id": "dapr",
+      "name": "Dapr",
+      "url": "https://dapr.io",
+      "categories": [
+        "stateful-serverless"
+      ],
+      "kind": "oss",
+      "repo": "https://github.com/dapr/dapr",
+      "license": "Apache-2.0",
+      "osi": true,
+      "selfHostable": true,
+      "tier": "A",
+      "locked": [],
+      "serviceLimitations": [
+        "Actors need a transactional state store component with actorStateStore enabled (one store for all actors) and a placement service"
+      ],
+      "hostedOffer": false,
+      "classificationReason": "Apache-2.0 root LICENSE pinned at the observed commit; no ee or enterprise directory and no first-party managed service (managed Dapr is sold by a separate company and was not evaluated). Dapr is a sidecar runtime; its actor building block implements the virtual actor pattern: actors need not be created or destroyed, access is turn-based and single-threaded, state outlives the object in the configured transactional state store, and timers (stateless) and reminders (persisted) schedule work. It has no WebSocket layer and no co-located storage: state lives in the external store you configure. It is a building block, so UI, routing, hibernating sockets and per-actor storage must come from elsewhere.",
+      "sources": {
+        "license": "https://github.com/dapr/dapr/blob/37cea6c7ed15fa901754cffb3fbf8c74bee02855/LICENSE",
+        "features": "https://docs.dapr.io/developing-applications/building-blocks/actors/actors-overview/",
+        "hosting": "https://docs.dapr.io/"
+      },
+      "health": {
+        "archived": false,
+        "disabled": false,
+        "pushedAt": null,
+        "lastRelease": "v1.19.2",
+        "lastReleaseAt": "2026-11-19T10:10:35Z",
+        "commit": "37cea6c7ed15fa901754cffb3fbf8c74bee02855",
+        "checkedAt": "2026-12-02",
+        "source": "https://api.github.com/repos/dapr/dapr",
+        "rsx": "Central rsx quick analysis succeeded; informational health signal only."
+      }
+    },
+    {
+      "id": "durable-actors",
+      "name": "Durable Actors",
+      "url": "https://www.useterse.ai",
+      "categories": [
+        "stateful-serverless"
+      ],
+      "kind": "oss",
+      "repo": "https://github.com/TerseAI/durable-actors",
+      "license": "MIT",
+      "osi": true,
+      "selfHostable": true,
+      "tier": "A",
+      "locked": [],
+      "serviceLimitations": [
+        "Documented self-hosting targets Google Cloud (GKE Sandbox with gVisor, PostgreSQL, one Standard GCS bucket, Redis for several controller replicas); other platforms are not documented",
+        "Terse Cloud is the vendor-operated hosted version"
+      ],
+      "hostedOffer": true,
+      "classificationReason": "MIT license in the root and in every package directory checked (sdk, sdk-python, observer-ui, pi-durable), pinned at the observed commit; no ee, enterprise or coss directory. Each actor is a class with persisted fields and serialised execution, pairing a SQLite store with a WebSocket server and going dormant to object storage when idle (launch coverage says about 10 seconds); TypeScript and Python SDKs generate typed clients. A hosted version exists at Terse Cloud (price not published). The project is young: the repository was created 2026-08-30 and releases are v0.x. Alarms and scheduled wakeups were not confirmed in the pages read.",
+      "sources": {
+        "license": "https://github.com/TerseAI/durable-actors/blob/3d1ffef1d853a83f3d7f4eb96fe0768bf7ddf355/LICENSE",
+        "features": "https://github.com/TerseAI/durable-actors#readme",
+        "hosting": "https://github.com/TerseAI/durable-actors/blob/main/docs/self-hosting.md"
+      },
+      "health": {
+        "archived": false,
+        "disabled": false,
+        "pushedAt": null,
+        "lastRelease": "v0.22.1",
+        "lastReleaseAt": "2026-12-01T22:11:16Z",
+        "commit": "3d1ffef1d853a83f3d7f4eb96fe0768bf7ddf355",
+        "checkedAt": "2026-12-02",
+        "source": "https://api.github.com/repos/TerseAI/durable-actors",
+        "rsx": "Central rsx quick analysis succeeded; informational health signal only."
+      }
+    },
+    {
+      "id": "orleans",
+      "name": "Orleans",
+      "url": "https://learn.microsoft.com/dotnet/orleans",
+      "categories": [
+        "stateful-serverless"
+      ],
+      "kind": "oss",
+      "repo": "https://github.com/dotnet/orleans",
+      "license": "MIT",
+      "osi": true,
+      "selfHostable": true,
+      "tier": "A",
+      "locked": [],
+      "serviceLimitations": [
+        "Persistence and clustering need a provider you run (for example Redis, SQL or cosmos); the framework is .NET only"
+      ],
+      "hostedOffer": false,
+      "classificationReason": "MIT root LICENSE pinned at the observed commit; the sample directories carry their own LICENSE.md and no enterprise code was found. Orleans is a .NET framework: grains are virtual actors with user-defined keys, activated on demand and deactivated when idle, with persistent state, timers and durable reminders, streams and transactions. It runs on Kubernetes, Azure App Service or Azure Container Apps. It ships no WebSocket layer and no per-grain embedded database; state goes to a storage provider you choose. It is a framework (building block) and requires a C# application.",
+      "sources": {
+        "license": "https://github.com/dotnet/orleans/blob/8ff8c035fd4fedf6cdff3f0e2e14f5769a4ddf6c/LICENSE",
+        "features": "https://learn.microsoft.com/en-us/dotnet/orleans/overview",
+        "hosting": "https://learn.microsoft.com/en-us/dotnet/orleans/overview"
+      },
+      "health": {
+        "archived": false,
+        "disabled": false,
+        "pushedAt": null,
+        "lastRelease": "v10.4.2",
+        "lastReleaseAt": "2026-10-30T01:53:05Z",
+        "commit": "8ff8c035fd4fedf6cdff3f0e2e14f5769a4ddf6c",
+        "checkedAt": "2026-12-02",
+        "source": "https://api.github.com/repos/dotnet/orleans",
+        "rsx": "Central rsx quick analysis succeeded; informational health signal only."
+      }
+    },
+    {
+      "id": "pekko",
+      "name": "Apache Pekko",
+      "url": "https://pekko.apache.org",
+      "categories": [
+        "stateful-serverless"
+      ],
+      "kind": "oss",
+      "repo": "https://github.com/apache/pekko",
+      "license": "Apache-2.0",
+      "osi": true,
+      "selfHostable": true,
+      "tier": "A",
+      "locked": [],
+      "serviceLimitations": [
+        "JVM library; no hosting, no WebSocket or storage layer included beyond persistence plugins"
+      ],
+      "hostedOffer": false,
+      "classificationReason": "Apache-2.0 LICENSE pinned at the observed commit (GitHub reports NOASSERTION because the file appends third-party notices after the Apache text); an Apache Software Foundation project with no enterprise edition. Pekko is a JVM toolkit for actors, clustering, cluster sharding and persistence; a sharded entity is addressed by an entity id, runs at one place at a time, can persist its state and is passivated when idle, with remember-entities as a separate option. It is a library, so a deployed service, storage backend, WebSocket gateway and scheduling must be built on it. Releases are tags (v2.0.0, 2026-11-02) rather than GitHub releases.",
+      "sources": {
+        "license": "https://github.com/apache/pekko/blob/7bef04384dfbb2f19d0d234ddbbb82d81f1f060e/LICENSE",
+        "features": "https://pekko.apache.org/docs/pekko/current/typed/cluster-sharding.html",
+        "hosting": "https://pekko.apache.org"
+      },
+      "health": {
+        "archived": false,
+        "disabled": false,
+        "pushedAt": null,
+        "lastRelease": "v2.0.0",
+        "lastReleaseAt": "2026-11-02",
+        "commit": "7bef04384dfbb2f19d0d234ddbbb82d81f1f060e",
+        "checkedAt": "2026-12-02",
+        "source": "https://api.github.com/repos/apache/pekko",
+        "rsx": "Central rsx quick analysis succeeded; informational health signal only.",
+        "releaseSource": "https://github.com/apache/pekko/tags"
+      }
+    },
+    {
+      "id": "restate",
+      "name": "Restate",
+      "url": "https://restate.dev",
+      "categories": [
+        "stateful-serverless"
+      ],
+      "kind": "oss",
+      "repo": "https://github.com/restatedev/restate",
+      "license": "Business Source License 1.1 (Restate Software, Inc., Restate GmbH)",
+      "osi": false,
+      "selfHostable": true,
+      "tier": "S",
+      "locked": [
+        "Additional Use Grant bars offering a Public Restate Platform Service: a managed service where third parties register their own service deployments and invoke them through Restate's APIs"
+      ],
+      "serviceLimitations": [],
+      "hostedOffer": true,
+      "classificationReason": "The root LICENSE pinned at the observed commit is Business Source License 1.1; the Additional Use Grant allows any production use except a Public Restate Platform Service (a managed service letting third parties register and invoke their own deployments), explicitly permitting internal and own-service production deployments. GitHub reports NOASSERTION. That is source-available, not OSI, so tier S; the pricing page describes it as open source under a permissive license, which disagrees with the license file (the file governs). Restate is a durable execution server; Virtual Objects give a unique key, K/V state retained indefinitely and at most one write handler at a time per key, with concurrent read-only shared handlers. It has no co-located WebSocket layer: clients call handlers over HTTP/gRPC. Restate Cloud is a managed service: Free plan with 100,000 durable actions a month, usage billed per million durable actions above plan allotments, enterprise custom, BYOC offered.",
+      "sources": {
+        "license": "https://github.com/restatedev/restate/blob/e41860e573681e244380a0cb73b9df9ff1ea7b42/LICENSE",
+        "features": "https://docs.restate.dev/foundations/services",
+        "hosting": "https://restate.dev/pricing"
+      },
+      "health": {
+        "archived": false,
+        "disabled": false,
+        "pushedAt": null,
+        "lastRelease": "v1.8.1",
+        "lastReleaseAt": "2026-10-21T12:31:17Z",
+        "commit": "e41860e573681e244380a0cb73b9df9ff1ea7b42",
+        "checkedAt": "2026-12-02",
+        "source": "https://api.github.com/repos/restatedev/restate",
+        "rsx": "Central rsx quick analysis succeeded; informational health signal only."
+      }
+    },
+    {
+      "id": "rivet",
+      "name": "Rivet",
+      "url": "https://www.rivet.dev",
+      "categories": [
+        "stateful-serverless"
+      ],
+      "kind": "oss",
+      "repo": "https://github.com/rivet-dev/rivet",
+      "license": "Apache-2.0",
+      "osi": true,
+      "selfHostable": true,
+      "tier": "B",
+      "locked": [
+        "Enterprise Edition adds multi-tenancy, access controls, backups and deployment guidance for BYOC or self-hosted deployments, per the pricing page; the Enterprise Edition license terms are not stated there"
+      ],
+      "serviceLimitations": [],
+      "hostedOffer": true,
+      "classificationReason": "Apache-2.0 root LICENSE pinned at the observed commit; the tree has no ee, enterprise or coss directory (vendor/ holds third-party licenses only). Rivet Actors are long-lived processes with in-memory state, an embedded SQLite database, WebSockets and scheduling, one per agent, user, session or tenant, hibernating when idle; the README claims 4.99 ms p99 cold starts and 72 KB per Actor (vendor figures, not verified here). Self-hosting runs 3 or more control plane instances from the rivetdev/engine image with local disk each and one object store (S3, S3-compatible, GCS or Azure Blob); the docs state no database and no message bus. Rivet Cloud is a first-party managed service (Free, Hobby USD 18, Team USD 156, Enterprise USD 740 a month control plane plus per-node pricing). The pricing page advertises an Enterprise Edition for self-hosted and BYOC (multi-tenancy, access controls, backups) with no separate license terms, so tier B pending confirmation of whether any of it is withheld from the open code. The repository now describes itself as an orchestrator for agentic workloads; actors remain the core primitive. TypeScript, Rust, Python and Swift client packages in the tree.",
+      "sources": {
+        "license": "https://github.com/rivet-dev/rivet/blob/a3970853120b1f7ef6df5fe03b64b3ec5b9032cb/LICENSE",
+        "features": "https://www.rivet.dev/docs",
+        "hosting": "https://www.rivet.dev/docs/self-hosting"
+      },
+      "health": {
+        "archived": false,
+        "disabled": false,
+        "pushedAt": null,
+        "lastRelease": "v3.1.2",
+        "lastReleaseAt": "2026-12-02T19:48:01Z",
+        "commit": "a3970853120b1f7ef6df5fe03b64b3ec5b9032cb",
+        "checkedAt": "2026-12-02",
+        "source": "https://api.github.com/repos/rivet-dev/rivet",
+        "rsx": "Central rsx quick analysis succeeded; informational health signal only."
+      }
+    }
+  ],
+  "alternatives": [
+    {
+      "id": "cloudflare-durable-objects--celld",
+      "from": "cloudflare-durable-objects",
+      "to": "celld",
+      "fit": "partial",
+      "migrationNotes": "celld runs Wrangler projects and Durable Object classes with one SQLite database per object in your own bucket, so code and the SQLite storage API, alarms and hibernatable WebSockets carry over within its documented compatibility boundary; the vendor says apps run unchanged, which is a claim, not a demonstrated migration. No data importer: existing objects' state on Cloudflare does not transfer, so plan an export through your own code. Gaps: no jurisdiction or placement guarantees, class rename and delete migrations unsupported, 30-second transaction limit, WebSocket sockets close when a cell moves, beta v0.6. You operate the nodes and the bucket; celld is merging into workerd per a 2026-10-09 announcement.",
+      "sources": [
+        "https://celld.dev/docs/services/durable-objects",
+        "https://celld.dev",
+        "https://blog.cloudflare.com/deno-joins-cloudflare/"
+      ]
+    },
+    {
+      "id": "cloudflare-durable-objects--rivet",
+      "from": "cloudflare-durable-objects",
+      "to": "rivet",
+      "fit": "partial",
+      "migrationNotes": "Rivet Actors cover the same primitives (long-lived actor with in-memory state, SQLite, WebSockets, scheduling, hibernation) in a different API: classes are rewritten with RivetKit, not ported from Cloudflare's. No importer; existing object state does not transfer. You operate 3+ control plane instances with local disks and an object store, or pay for Rivet Cloud. Enterprise Edition items (multi-tenancy, access controls, backups) may need a paid edition.",
+      "sources": [
+        "https://www.rivet.dev/docs",
+        "https://www.rivet.dev/docs/self-hosting",
+        "https://www.rivet.dev/pricing"
+      ]
+    },
+    {
+      "id": "cloudflare-durable-objects--durable-actors",
+      "from": "cloudflare-durable-objects",
+      "to": "durable-actors",
+      "fit": "partial",
+      "migrationNotes": "Durable Actors is explicitly built as an open alternative: an actor class with persisted fields, one request at a time, SQLite and a WebSocket server per actor. The API is its own TypeScript or Python class model, so Durable Object classes must be rewritten; no importer, no state transfer. Alarms were not confirmed. Documented self-hosting is Google Cloud only (GKE Sandbox, PostgreSQL, GCS, Redis for several replicas); the project is young (v0.x).",
+      "sources": [
+        "https://github.com/TerseAI/durable-actors",
+        "https://github.com/TerseAI/durable-actors/blob/main/docs/self-hosting.md"
+      ]
+    },
+    {
+      "id": "cloudflare-durable-objects--restate",
+      "from": "cloudflare-durable-objects",
+      "to": "restate",
+      "fit": "different-approach",
+      "migrationNotes": "Restate replaces the single-writer entity: a Virtual Object has a unique key, durable K/V state and one write handler at a time per key, with durable execution and delayed calls on top. It has no co-located SQL database, no WebSocket or hibernation layer (clients call over HTTP) and no Cloudflare API compatibility, so real-time fan-out must be built separately. Code is rewritten against a Restate SDK; no importer. Server is BUSL 1.1 (source-available).",
+      "sources": [
+        "https://docs.restate.dev/foundations/services",
+        "https://github.com/restatedev/restate/blob/main/LICENSE"
+      ]
+    },
+    {
+      "id": "cloudflare-durable-objects--dapr",
+      "from": "cloudflare-durable-objects",
+      "to": "dapr",
+      "fit": "different-approach",
+      "migrationNotes": "Dapr virtual actors give a keyed actor with turn-based single-threaded access, persisted state and timers or reminders, but state sits in an external transactional state store you configure and there is no WebSocket or hibernation layer. A sidecar and placement service are required. Code is rewritten against the Dapr actor SDK; no importer.",
+      "sources": [
+        "https://docs.dapr.io/developing-applications/building-blocks/actors/actors-overview/"
+      ]
+    },
+    {
+      "id": "cloudflare-durable-objects--orleans",
+      "from": "cloudflare-durable-objects",
+      "to": "orleans",
+      "fit": "different-approach",
+      "migrationNotes": "Orleans grains are virtual actors with stable keys, on-demand activation, persistent state and durable reminders, in a .NET application you host and scale. State goes to a provider you choose, with no embedded per-object SQLite and no WebSocket layer. C# rewrite required; no importer.",
+      "sources": [
+        "https://learn.microsoft.com/en-us/dotnet/orleans/overview"
+      ]
+    },
+    {
+      "id": "azure-durable-functions--orleans",
+      "from": "azure-durable-functions",
+      "to": "orleans",
+      "fit": "different-approach",
+      "migrationNotes": "Both address stateful single-threaded objects by key from .NET: entities by (name, key) with serial operations versus grains with user-defined keys. Orleans adds placement, streams and transactions and is hosted by you instead of on the Functions plans and Durable Task Scheduler. Code is rewritten around grains; entity state does not import. Neither provides WebSocket hibernation.",
+      "sources": [
+        "https://learn.microsoft.com/en-us/azure/durable-task/common/durable-task-entities",
+        "https://learn.microsoft.com/en-us/dotnet/orleans/overview"
+      ]
+    },
+    {
+      "id": "azure-durable-functions--dapr",
+      "from": "azure-durable-functions",
+      "to": "dapr",
+      "fit": "different-approach",
+      "migrationNotes": "Dapr actors cover the keyed, single-threaded entity pattern across languages with timers and reminders; Dapr has no orchestration equivalent bundled in this mapping, so orchestrations that signal or lock entities need Dapr workflows or a rewrite. You run the sidecar, placement service and state store. No importer.",
+      "sources": [
+        "https://docs.dapr.io/developing-applications/building-blocks/actors/actors-overview/",
+        "https://learn.microsoft.com/en-us/azure/durable-task/common/durable-task-entities"
+      ]
+    },
+    {
+      "id": "azure-durable-functions--restate",
+      "from": "azure-durable-functions",
+      "to": "restate",
+      "fit": "partial",
+      "migrationNotes": "Restate combines durable execution (the orchestration side of Durable Functions) with keyed Virtual Objects (the entity side), with one writer per key. Handlers are rewritten against a Restate SDK; no importer; orchestration history and entity state do not transfer. Restate server is BUSL 1.1 (tier S); Restate Cloud has a free 100,000-action monthly plan.",
+      "sources": [
+        "https://docs.restate.dev/foundations/services",
+        "https://www.restate.dev/pricing",
+        "https://learn.microsoft.com/en-us/azure/durable-task/common/durable-task-entities"
+      ]
+    },
+    {
+      "id": "akka--pekko",
+      "from": "akka",
+      "to": "pekko",
+      "fit": "partial",
+      "migrationNotes": "Pekko is the Apache fork of Akka 2.6 with actors, cluster sharding and persistence as libraries, and its documentation links a migration guide from Akka to Pekko (package and dependency renames). It is a library only: Akka's managed platform, Akka SDK components and newer Akka 3 features are not included, and you build deployment, storage and operations yourself. Code on Akka versions after the license change needs porting by hand.",
+      "sources": [
+        "https://pekko.apache.org/docs/pekko/current/typed/cluster-sharding.html",
+        "https://github.com/akka/akka-core/blob/main/LICENSE"
+      ]
+    }
+  ],
+  "exclusions": [
+    {
+      "id": "temporal",
+      "reason": "Workflow engine: no keyed state object, no co-located storage, no WebSocket layer; overlap is limited to timers.",
+      "url": "https://temporal.io"
+    },
+    {
+      "id": "convex",
+      "reason": "Reactive document database with functions; no addressable single-writer actor; backend license reported as NOASSERTION.",
+      "url": "https://github.com/get-convex/convex-backend"
+    },
+    {
+      "id": "inngest",
+      "reason": "Durable step functions and queues without per-key object state or sockets; license NOASSERTION.",
+      "url": "https://github.com/inngest/inngest"
+    },
+    {
+      "id": "partykit",
+      "reason": "Framework on Cloudflare Durable Objects (cloudflare/partykit, ISC); depends on the product it would replace.",
+      "url": "https://github.com/cloudflare/partykit"
+    },
+    {
+      "id": "liveblocks",
+      "reason": "Proprietary realtime collaboration SaaS (rooms, presence), not a programmable stateful runtime.",
+      "url": "https://liveblocks.io"
+    },
+    {
+      "id": "y-sweet",
+      "reason": "Yjs document store backed by S3; not a general actor runtime.",
+      "url": "https://github.com/jamsocket/y-sweet"
+    },
+    {
+      "id": "aws-lambda",
+      "reason": "Stateless functions: environments are recycled every few hours and /tmp is only a cache; Lambda durable functions checkpoint workflows, they are not addressable objects.",
+      "url": "https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtime-environment.html"
+    },
+    {
+      "id": "amazon-api-gateway",
+      "reason": "Request routing and WebSocket front door; no per-key state or serialised execution.",
+      "url": "https://aws.amazon.com/api-gateway/"
+    },
+    {
+      "id": "aws-appsync",
+      "reason": "Managed GraphQL with realtime subscriptions; state lives in other stores.",
+      "url": "https://aws.amazon.com/appsync/"
+    },
+    {
+      "id": "azure-signalr-service",
+      "reason": "Realtime connection hub (push, groups, scale); no per-entity state, serialisation or storage.",
+      "url": "https://learn.microsoft.com/en-us/azure/azure-signalr/signalr-overview"
+    },
+    {
+      "id": "socket-io",
+      "reason": "Realtime transport library (MIT); no durable state.",
+      "url": "https://socket.io"
+    },
+    {
+      "id": "workerd",
+      "reason": "Apache-2.0 runtime for local Workers; not a distributed self-host product yet; celld is merging into it. Revisit.",
+      "url": "https://github.com/cloudflare/workerd"
+    },
+    {
+      "id": "akka-core",
+      "reason": "Same product as paid Akka; Business Source License 1.1 with change date 2029-11-12; Apache Pekko is the open fork.",
+      "url": "https://github.com/akka/akka-core/blob/main/LICENSE"
+    }
+  ],
+  "uncertainties": [
+    "Rivet tier B rests on the pricing page's Enterprise Edition for self-hosted and BYOC (multi-tenancy, access controls, backups) with no stated license terms; tier A if none of it is withheld from the Apache-2.0 code.",
+    "celld is merging into workerd per a 2026-10-09 Cloudflare announcement of the Deno team joining Cloudflare; closing and the future of the denoland/celld repository are not stated. Deno Land maintains it today.",
+    "Restate pricing page says the server is open source under a permissive license; the LICENSE file is BUSL 1.1 (source-available), which governs and gives tier S.",
+    "Azure Durable Task Scheduler prices were read from a JavaScript-rendered page: the Dedicated figure appears as '$500.001' (read as USD 500 with a footnote marker) and Consumption as USD 0.003 per action; both unverified against the Azure calculator. Regional prices vary.",
+    "Akka's pricing page no longer lists plan prices (earlier Hobby and hourly tiers appear only in search snippets), so Akka is recorded as quote-only; Lightbend's founding year and funding were not established from a primary source.",
+    "Durable Actors is young (repository created 2026-08-30, v0.x); alarms were not confirmed and documented self-hosting is Google Cloud only. Rivet, Deno Land, Terse and Restate founding years and funding were not established from primary sources.",
+    "Cloudflare SQLite-backed Durable Objects general availability date differs between the changelog (2025-04-07) and the release notes (2025-10-25); SQLite storage billing began 2026-01-07.",
+    "Dapr, Orleans and Pekko are building blocks (sidecar runtime, .NET framework, JVM toolkit): none provides co-located storage or WebSocket hibernation, so mappings are partial or different-approach only.",
+    "Workerd, Temporal, Convex, Inngest, Y-Sweet, PartyKit, Liveblocks, AWS Lambda, API Gateway, AppSync, Azure SignalR and Socket.IO were rejected as not substituting for the Durable Objects workflow; workerd should be revisited once the celld merge ships."
+  ]
+}

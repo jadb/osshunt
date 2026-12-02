@@ -565,6 +565,22 @@
     "parent": null
   },
   {
+    "id": "stateful-serverless",
+    "name": "Stateful serverless and actors",
+    "description": "Run code next to its own state: addressable stateful objects (actors) with one instance per key, serialised execution, co-located durable storage, WebSocket connections that hibernate and timers or alarms, as pioneered by Cloudflare Durable Objects; also durable-execution runtimes and actor frameworks that give keyed single-writer state. Used for collaboration, multiplayer, agent coordination, rate limiting and per-tenant state.",
+    "audience": "Backend and platform engineers building collaboration, real-time, agent-coordination and per-tenant stateful services",
+    "audienceReach": "specialist",
+    "audienceRationale": "Bought and operated by backend and platform engineers; narrower than application hosting, which serves every web team, and without a business-user buyer. Buying intent differs from hosting-backend (running stateless code and managed backends), automation (business workflows) and search-infrastructure (query indexes): the purchase is per-key state with serialised execution next to the code. Placed last, with the other developer specialist categories.",
+    "audienceSources": [
+      "https://developers.cloudflare.com/durable-objects/platform/pricing/",
+      "https://www.restate.dev/pricing",
+      "https://www.rivet.dev/pricing",
+      "https://learn.microsoft.com/en-us/azure/durable-task/scheduler/durable-task-scheduler-billing"
+    ],
+    "audienceRank": 53,
+    "parent": null
+  },
+  {
     "id": "status-pages",
     "name": "Status pages and incident communication",
     "description": "Publish service status, incidents and scheduled maintenance to customers on a branded or custom-domain page, with component health, subscriber notifications, uptime history and an API.",

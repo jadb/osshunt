@@ -13,13 +13,13 @@ Information architecture for the Astro site. Entry: the buyer's incumbent. Count
 | Route | Source | Count | Purpose |
 |---|---|---|---|
 | `/` | all | 1 | Find incumbent (search), top categories by reach, trust stats, method link |
-| `/categories/` | categories | 1 | All 52, grouped by `audienceReach` (universal 5, broad 30, functional 12, specialist 5), ordered by `audienceRank` |
-| `/categories/[id]/` | categories + products + alternatives | 52 | Incumbents in category, their alternatives, tier/fit filters, S/U group |
+| `/categories/` | categories | 1 | All 53, grouped by `audienceReach` (universal 5, broad 30, functional 12, specialist 6), ordered by `audienceRank` |
+| `/categories/[id]/` | categories + products + alternatives | 53 | Incumbents in category, their alternatives, tier/fit filters, S/U group |
 | `/software/` | products (paid) | 1 | A–Z index of paid tools businesses replace |
-| `/software/[id]/` | paid product + mappings | 117 | Incumbent profile: pricing roles, moat, then ranked alternatives with fit + migration notes |
+| `/software/[id]/` | paid product + mappings | 120 | Incumbent profile: pricing roles, moat, then ranked alternatives with fit + migration notes |
 | `/alternatives/` | products (oss) | 1 | Filterable index: tier, license, OSI, self-hostable, hosted offer, repo health |
-| `/alternatives/[id]/` | oss product + mappings | 155 | Alternative profile: license + tier, locked features, health, deployment, install shortcuts, sponsors, replaces-list |
-| `/compare/[from]--[to]/` | alternatives mapping | 279 | Head-to-head: fit, migration notes, pricing vs cost-to-run, locked features, sources |
+| `/alternatives/[id]/` | oss product + mappings | 162 | Alternative profile: license + tier, locked features, health, deployment, install shortcuts, sponsors, replaces-list |
+| `/compare/[from]--[to]/` | alternatives mapping | 289 | Head-to-head: fit, migration notes, pricing vs cost-to-run, locked features, sources |
 | `/pricing/` | products.pricing | 1 | Cross-incumbent entry-price table, per-seat normalised, sortable |
 | `/methodology/` | docs/methodology, product-profile-methodology | 1 | Audience ranking, tiers A/B/C/S/U, fit scale, claim dating, limits |
 | `/methodology/research/` | docs/research-workflow | 1 | Refresh workflow, evidence gaps |
@@ -28,7 +28,7 @@ Information architecture for the Astro site. Entry: the buyer's incumbent. Count
 | `/404` | — | 1 | Search + category list |
 | `/sitemap-index.xml`, `/rss.xml` (changes), `/robots.txt` | build | — | SEO + refresh feed |
 
-Dynamic page total: 603 (52 + 117 + 155 + 279). Static pages: 10 plus build outputs.
+Dynamic page total: 624 (53 + 120 + 162 + 289). Static pages: 10 plus build outputs.
 
 ## Two entrypoints, one comparison
 

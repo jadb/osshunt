@@ -2265,6 +2265,153 @@
     }
   },
   {
+    "id": "akka",
+    "name": "Akka",
+    "url": "https://akka.io",
+    "categories": [
+      "stateful-serverless"
+    ],
+    "profile": {
+      "id": "akka",
+      "checkedAt": "2026-12-02",
+      "organization": {
+        "name": "Akka (Lightbend, Inc. dba Akka)",
+        "kind": "business",
+        "foundedYear": null,
+        "ageBasis": "unknown",
+        "yearsActive": null,
+        "yearsInBusiness": null,
+        "ownership": "private",
+        "parent": null,
+        "stockSymbols": [],
+        "funding": "unknown",
+        "investors": [],
+        "notes": "Lightbend, Inc. renamed itself Akka on 2024-11-14 with the launch of Akka 3 (blog post by Tyler Jewell; earlier Typesafe renamed Lightbend in 2016 per mailing-list thread). The post says Jonas Bonér created Akka about 15 years earlier but gives no company founding year; funding and investors not verified from a primary source. Akka libraries moved to the Business Source License 1.1 (change date 2029-11-12 in akka-core).",
+        "sources": [
+          "https://akka.io/blog/lightbend-is-now-akka"
+        ]
+      },
+      "pricingTiers": [
+        {
+          "role": "entry",
+          "name": null,
+          "status": "unknown",
+          "monthlyPrice": null,
+          "annualPrice": null,
+          "oneTimePrice": null,
+          "usagePrice": null,
+          "usageUnit": null,
+          "currency": "USD",
+          "unit": "service core",
+          "minimumQuantity": null,
+          "scope": "vendor commercial cloud",
+          "notes": "No plan prices on the current pricing page; earlier Hobby plan seen only in a search snippet.",
+          "sources": [
+            "https://akka.io/pricing"
+          ]
+        },
+        {
+          "role": "popular",
+          "name": null,
+          "status": "not-offered",
+          "monthlyPrice": null,
+          "annualPrice": null,
+          "oneTimePrice": null,
+          "usagePrice": null,
+          "usageUnit": null,
+          "currency": "USD",
+          "unit": "organization",
+          "minimumQuantity": null,
+          "scope": "n/a",
+          "notes": "No plan marked most popular.",
+          "sources": [
+            "https://akka.io/pricing"
+          ]
+        },
+        {
+          "role": "business",
+          "name": null,
+          "status": "not-offered",
+          "monthlyPrice": null,
+          "annualPrice": null,
+          "oneTimePrice": null,
+          "usagePrice": null,
+          "usageUnit": null,
+          "currency": "USD",
+          "unit": "organization",
+          "minimumQuantity": null,
+          "scope": "n/a",
+          "notes": "No tier published.",
+          "sources": [
+            "https://akka.io/pricing"
+          ]
+        },
+        {
+          "role": "enterprise",
+          "name": "Platform tiers (Serverless, BYOC, in-VPC)",
+          "status": "quote",
+          "monthlyPrice": null,
+          "annualPrice": null,
+          "oneTimePrice": null,
+          "usagePrice": null,
+          "usageUnit": null,
+          "currency": "USD",
+          "unit": "service core",
+          "minimumQuantity": null,
+          "scope": "vendor commercial cloud",
+          "notes": "Billed on platform tier and service cores; no amounts published.",
+          "sources": [
+            "https://akka.io/guides/what-idle-agents-cost"
+          ]
+        }
+      ],
+      "moats": [
+        {
+          "claim": "JVM actor model heritage with event-sourced and key-value entities, clustering and a managed runtime across cloud, BYOC and edge.",
+          "basis": "assessment",
+          "sources": [
+            "https://akka.io/guides/what-idle-agents-cost"
+          ]
+        }
+      ],
+      "productReasons": [
+        {
+          "claim": "Entities with a single writer per id, event-sourced or key-value, with state kept by the platform.",
+          "basis": "assessment",
+          "sources": [
+            "https://akka.io/guides/what-idle-agents-cost"
+          ]
+        },
+        {
+          "claim": "Akka libraries remain part of the platform; Pekko is the Apache fork of Akka 2.6.",
+          "basis": "assessment",
+          "sources": [
+            "https://akka.io/guides/what-idle-agents-cost"
+          ]
+        },
+        {
+          "claim": "Deployable serverless, in your cloud account or in your VPC.",
+          "basis": "assessment",
+          "sources": [
+            "https://akka.io/guides/what-idle-agents-cost"
+          ]
+        }
+      ],
+      "alternativeDetails": null
+    },
+    "kind": "paid",
+    "pricing": {
+      "model": "quote",
+      "entryAmount": null,
+      "currency": "USD",
+      "period": "quote",
+      "unit": "organization",
+      "billing": "quote",
+      "note": "akka.io/pricing now shows no plan prices, only an AI-spend comparison and a calculator; the guide on idle agent cost says Akka bills on platform tier and service cores, with platform cores disclosed separately for in-VPC tiers. Search snippets mention a USD 10 a month Hobby plan, hourly Akka Hour tiers and annual per-region Automated Operations; these are not on the current page and are not recorded as prices.",
+      "source": "https://akka.io/guides/what-idle-agents-cost"
+    }
+  },
+  {
     "id": "algolia",
     "name": "Algolia",
     "url": "https://www.algolia.com/pricing",
@@ -5196,6 +5343,164 @@
       "checkedAt": "2026-10-21",
       "source": "https://api.github.com/repos/goauthentik/authentik",
       "rsx": "Quick analysis: 5.4/10; balanced policy passed. Automated repository signals; not a version-specific security audit."
+    }
+  },
+  {
+    "id": "azure-durable-functions",
+    "name": "Azure Durable Functions (durable entities)",
+    "url": "https://learn.microsoft.com/azure/azure-functions/durable/durable-functions-overview",
+    "categories": [
+      "stateful-serverless"
+    ],
+    "profile": {
+      "id": "azure-durable-functions",
+      "checkedAt": "2026-12-02",
+      "organization": {
+        "name": "Microsoft Corporation",
+        "kind": "business",
+        "foundedYear": 1975,
+        "ageBasis": "company-founded",
+        "yearsActive": 51,
+        "yearsInBusiness": 51,
+        "ownership": "public",
+        "parent": null,
+        "stockSymbols": [
+          "NASDAQ:MSFT"
+        ],
+        "funding": "funded",
+        "investors": [
+          {
+            "name": "Technology Venture Investors (historical)",
+            "source": "https://www.augustcap.com/team/david-marquardt/"
+          }
+        ],
+        "notes": "1975 company founding, not product launch; public since 1986, NASDAQ:MSFT. Durable entities ship in the Durable Functions extension of Azure Functions and the Durable Task SDKs; the entities page is dated 2026-11-23. Investor listing is historical, not a cap table.",
+        "sources": [
+          "https://news.microsoft.com/facts-about-microsoft/",
+          "https://www.microsoft.com/en-us/investor/FAQ",
+          "https://www.augustcap.com/team/david-marquardt/"
+        ]
+      },
+      "pricingTiers": [
+        {
+          "role": "entry",
+          "name": "Durable Task Scheduler Consumption",
+          "status": "published",
+          "monthlyPrice": null,
+          "annualPrice": null,
+          "oneTimePrice": null,
+          "usagePrice": 0.003,
+          "usageUnit": "action",
+          "currency": "USD",
+          "unit": "action",
+          "minimumQuantity": null,
+          "scope": "vendor commercial cloud",
+          "notes": "USD 0.003 per action, no minimum, up to 500 actions a second, 30-day retention. Compute billed separately (Functions Consumption: USD 0.20 per million executions, 1 million free a month). Price read from a JS-rendered page; unit looks high, flagged.",
+          "sources": [
+            "https://azure.microsoft.com/en-us/pricing/details/functions/",
+            "https://learn.microsoft.com/en-us/azure/durable-task/scheduler/durable-task-scheduler-billing"
+          ]
+        },
+        {
+          "role": "popular",
+          "name": null,
+          "status": "not-offered",
+          "monthlyPrice": null,
+          "annualPrice": null,
+          "oneTimePrice": null,
+          "usagePrice": null,
+          "usageUnit": null,
+          "currency": "USD",
+          "unit": "organization",
+          "minimumQuantity": null,
+          "scope": "n/a",
+          "notes": "No plan is marked most popular.",
+          "sources": [
+            "https://azure.microsoft.com/en-us/pricing/details/functions/"
+          ]
+        },
+        {
+          "role": "business",
+          "name": "Durable Task Scheduler Dedicated",
+          "status": "published",
+          "monthlyPrice": 500,
+          "annualPrice": null,
+          "oneTimePrice": null,
+          "usagePrice": null,
+          "usageUnit": null,
+          "currency": "USD",
+          "unit": "capacity unit",
+          "minimumQuantity": 1,
+          "scope": "vendor commercial cloud",
+          "notes": "USD 500 a month per capacity unit (page text '$500.001'); one CU required, three for high availability; 2,000 actions a second and 50 GB per CU; 90-day retention. Compute billed separately by the Functions hosting plan.",
+          "sources": [
+            "https://azure.microsoft.com/en-us/pricing/details/functions/",
+            "https://learn.microsoft.com/en-us/azure/durable-task/scheduler/durable-task-scheduler-billing"
+          ]
+        },
+        {
+          "role": "enterprise",
+          "name": null,
+          "status": "not-offered",
+          "monthlyPrice": null,
+          "annualPrice": null,
+          "oneTimePrice": null,
+          "usagePrice": null,
+          "usageUnit": null,
+          "currency": "USD",
+          "unit": "organization",
+          "minimumQuantity": null,
+          "scope": "n/a",
+          "notes": "No enterprise tier on the Durable Task Scheduler pricing; Azure enterprise agreements are outside the page.",
+          "sources": [
+            "https://azure.microsoft.com/en-us/pricing/details/functions/"
+          ]
+        }
+      ],
+      "moats": [
+        {
+          "claim": "Entities integrate with Durable Functions orchestrations, the Azure identity and networking stack and several languages, with the state backend managed by Azure.",
+          "basis": "assessment",
+          "sources": [
+            "https://learn.microsoft.com/en-us/azure/durable-task/scheduler/durable-task-scheduler-billing"
+          ]
+        }
+      ],
+      "productReasons": [
+        {
+          "claim": "Entity ID pair (name, key) gives each instance a unique identity and one operation at a time.",
+          "basis": "assessment",
+          "sources": [
+            "https://learn.microsoft.com/en-us/azure/durable-task/scheduler/durable-task-scheduler-billing"
+          ]
+        },
+        {
+          "claim": "Orchestrations can signal, call and lock entities, mixing workflow and actor patterns.",
+          "basis": "assessment",
+          "sources": [
+            "https://learn.microsoft.com/en-us/azure/durable-task/scheduler/durable-task-scheduler-billing"
+          ]
+        },
+        {
+          "claim": "Runs inside the Azure Functions hosting plans, so scaling and billing follow Functions.",
+          "basis": "assessment",
+          "sources": [
+            "https://learn.microsoft.com/en-us/azure/durable-task/scheduler/durable-task-scheduler-billing"
+          ]
+        }
+      ],
+      "alternativeDetails": null
+    },
+    "kind": "paid",
+    "pricing": {
+      "model": "usage",
+      "entryAmount": 500,
+      "currency": "USD",
+      "period": "month",
+      "unit": "usage",
+      "billing": "monthly",
+      "note": "No Durable Functions fee of its own: cost is Azure Functions compute plus a state backend. Durable Task Scheduler, US prices read with a browser (JS-rendered page): Dedicated USD 500 a month per capacity unit (page shows '$500.001', digit 1 read as a footnote marker; unverified), 2,000 actions a second and 50 GB per CU, 90-day retention, high availability needs 3 CUs; Consumption USD 0.003 per action (read as shown; unit looks high against Dedicated, unverified), 500 actions a second, 30-day retention. Functions Consumption: USD 0.20 per million executions and USD 0.000016 per GB-s, with 1 million executions and 400,000 GB-s free each month. Entity operations count as actions. Other backends (Azure Storage, MSSQL) are priced as those services.",
+      "source": "https://learn.microsoft.com/en-us/azure/durable-task/scheduler/durable-task-scheduler-billing"
     }
   },
   {
@@ -9850,6 +10155,238 @@
     }
   },
   {
+    "id": "celld",
+    "name": "celld",
+    "url": "https://celld.dev",
+    "categories": [
+      "stateful-serverless"
+    ],
+    "profile": {
+      "id": "celld",
+      "checkedAt": "2026-12-02",
+      "organization": {
+        "name": "Deno Land Inc.",
+        "kind": "business",
+        "foundedYear": 2025,
+        "ageBasis": "project-started",
+        "yearsActive": 1,
+        "yearsInBusiness": null,
+        "ownership": "private",
+        "parent": null,
+        "stockSymbols": [],
+        "funding": "unknown",
+        "investors": [],
+        "notes": "Repository created 2025-04-25 under denoland. Cloudflare's 2026-10-09 post says the Deno team is joining Cloudflare and celld is merging into workerd; the post does not say the deal closed, so no parent is recorded. Company founding year and funding not established in this run (the company predates the project).",
+        "sources": [
+          "https://blog.cloudflare.com/deno-joins-cloudflare/",
+          "https://github.com/denoland/celld"
+        ]
+      },
+      "pricingTiers": [
+        {
+          "role": "entry",
+          "name": "Open source (self-hosted)",
+          "status": "free",
+          "monthlyPrice": 0,
+          "annualPrice": null,
+          "oneTimePrice": null,
+          "usagePrice": null,
+          "usageUnit": null,
+          "currency": "USD",
+          "unit": "organization",
+          "minimumQuantity": null,
+          "scope": "free self-hosted",
+          "notes": "Apache-2.0 daemon; no paid plans listed on celld.dev.",
+          "sources": [
+            "https://celld.dev"
+          ]
+        },
+        {
+          "role": "popular",
+          "name": null,
+          "status": "not-offered",
+          "monthlyPrice": null,
+          "annualPrice": null,
+          "oneTimePrice": null,
+          "usagePrice": null,
+          "usageUnit": null,
+          "currency": "USD",
+          "unit": "organization",
+          "minimumQuantity": null,
+          "scope": "n/a",
+          "notes": "No paid plans.",
+          "sources": [
+            "https://celld.dev"
+          ]
+        },
+        {
+          "role": "business",
+          "name": null,
+          "status": "not-offered",
+          "monthlyPrice": null,
+          "annualPrice": null,
+          "oneTimePrice": null,
+          "usagePrice": null,
+          "usageUnit": null,
+          "currency": "USD",
+          "unit": "organization",
+          "minimumQuantity": null,
+          "scope": "n/a",
+          "notes": "No paid plans.",
+          "sources": [
+            "https://celld.dev"
+          ]
+        },
+        {
+          "role": "enterprise",
+          "name": null,
+          "status": "not-offered",
+          "monthlyPrice": null,
+          "annualPrice": null,
+          "oneTimePrice": null,
+          "usagePrice": null,
+          "usageUnit": null,
+          "currency": "USD",
+          "unit": "organization",
+          "minimumQuantity": null,
+          "scope": "n/a",
+          "notes": "No enterprise plan found.",
+          "sources": [
+            "https://celld.dev"
+          ]
+        }
+      ],
+      "moats": [
+        {
+          "claim": "Runs unchanged Cloudflare Workers and Durable Objects projects on any host with bucket-based ownership and no consensus service, so the code written for the reference product moves as-is.",
+          "basis": "assessment",
+          "sources": [
+            "https://celld.dev/docs/services/durable-objects"
+          ]
+        }
+      ],
+      "productReasons": [
+        {
+          "claim": "Wrangler bundles and Durable Object classes run without code changes within the documented compatibility boundary.",
+          "basis": "assessment",
+          "sources": [
+            "https://celld.dev/docs/services/durable-objects"
+          ]
+        },
+        {
+          "claim": "One writer per cell with epoch fencing; state and alarms are durable in your bucket.",
+          "basis": "assessment",
+          "sources": [
+            "https://celld.dev/docs/services/durable-objects"
+          ]
+        },
+        {
+          "claim": "Hibernatable WebSockets, alarms, KV, Queues, D1, R2 and Workflows bindings supported.",
+          "basis": "assessment",
+          "sources": [
+            "https://celld.dev/docs/services/durable-objects"
+          ]
+        }
+      ],
+      "alternativeDetails": {
+        "sponsorship": {
+          "status": "business-fallback",
+          "organizations": [
+            {
+              "name": "Deno Land Inc.",
+              "url": "https://deno.com",
+              "relationship": "business-steward",
+              "source": "https://celld.dev"
+            }
+          ],
+          "notes": "Maintained by Deno Land; no separate corporate sponsor identified.",
+          "sources": [
+            "https://blog.cloudflare.com/deno-joins-cloudflare/"
+          ]
+        },
+        "selfHosting": {
+          "mode": "server",
+          "requirements": [
+            {
+              "component": "celld daemon (one process per node)",
+              "necessity": "required",
+              "group": null,
+              "condition": "Runtime",
+              "notes": "Embeds V8; deploy reads a Wrangler project and builds the bundle with esbuild.",
+              "sources": [
+                "https://celld.dev"
+              ]
+            },
+            {
+              "component": "S3-compatible, Google Cloud Storage or Azure Blob bucket",
+              "necessity": "one-of",
+              "group": "bucket",
+              "condition": "State store",
+              "notes": "Holds every cell's SQLite replica and fleet leases.",
+              "sources": [
+                "https://celld.dev"
+              ]
+            }
+          ],
+          "resources": {
+            "cpu": null,
+            "memory": null,
+            "storage": null,
+            "os": null,
+            "notes": "Per-node RAM figure from vendor cost example only.",
+            "sources": [
+              "https://celld.dev"
+            ]
+          },
+          "notes": "Vendor example sizing: about USD 48 a month per 8 GB node, up to 2,500 resident cells per node (vendor estimate, not verified).",
+          "sources": [
+            "https://celld.dev"
+          ]
+        },
+        "oneClickInstall": {
+          "status": "none-found",
+          "hasVerifiedOneClick": false,
+          "options": [],
+          "notes": "celld.dev shows no first-party one-click option; a third-party Railway template appeared in search and is not recorded.",
+          "sources": [
+            "https://blog.cloudflare.com/deno-joins-cloudflare/"
+          ]
+        }
+      }
+    },
+    "kind": "oss",
+    "repo": "https://github.com/denoland/celld",
+    "license": "Apache-2.0",
+    "osi": true,
+    "selfHostable": true,
+    "tier": "A",
+    "locked": [],
+    "serviceLimitations": [
+      "Needs an S3-compatible, Google Cloud Storage or Azure Blob bucket you operate; no managed celld service is offered",
+      "Cloudflare network, GPU and browser-rendering services are out of scope"
+    ],
+    "hostedOffer": false,
+    "classificationReason": "Apache-2.0 root LICENSE pinned at the observed commit; no enterprise directory and no paid edition or hosted offer found (celld.dev describes only self-hosting). celld is a self-hosted daemon that runs Cloudflare Workers and Durable Objects bundles on V8 with one SQLite database per object, replicated to a bucket you own; each cell has one writer at a time with epoch fencing, and the docs cover alarms, hibernatable WebSockets (the socket survives hibernation on the same node and closes when a cell moves), KV, Queues, D1, R2, Workflows and Cron. Release v0.6.3 is a beta line. Known gaps include no jurisdiction or placement guarantees, class rename or delete migrations unsupported, and a 30-second transaction limit. Ownership: Deno Land maintains it, and on 2026-10-09 Cloudflare announced the Deno team is joining Cloudflare and celld is merging into workerd; closing and the future of the repository are not stated. Treat as a runtime to operate, not a UI product.",
+    "sources": {
+      "license": "https://github.com/denoland/celld/blob/8702f6d186c77698dbfb30cf29e3b1922a88f008/LICENSE",
+      "features": "https://celld.dev/docs/services/durable-objects",
+      "hosting": "https://celld.dev/docs"
+    },
+    "health": {
+      "archived": false,
+      "disabled": false,
+      "pushedAt": "2026-10-21T21:12:49Z",
+      "lastCommitAt": "2026-10-21T20:40:37Z",
+      "lastRelease": "v0.6.3",
+      "lastReleaseAt": "2026-10-21T21:12:44Z",
+      "releaseSource": "https://github.com/denoland/celld/releases/tag/v0.6.3",
+      "commit": "8702f6d186c77698dbfb30cf29e3b1922a88f008",
+      "checkedAt": "2026-12-02",
+      "source": "https://api.github.com/repos/denoland/celld",
+      "rsx": "Quick analysis: 5.6/10; balanced policy passed. Automated repository signals; not a version-specific security audit."
+    }
+  },
+  {
     "id": "chatwoot",
     "name": "Chatwoot",
     "url": "https://www.chatwoot.com",
@@ -10371,6 +10908,178 @@
       "billing": "annual",
       "note": "Pay-as-you-go $7/user/month paid annually. Product page also offers a free plan for teams under 50 users; paid product remains distinct from open-source connector software.",
       "source": "https://www.cloudflare.com/sase/products/access/"
+    }
+  },
+  {
+    "id": "cloudflare-durable-objects",
+    "name": "Cloudflare Durable Objects",
+    "url": "https://developers.cloudflare.com/durable-objects/",
+    "categories": [
+      "stateful-serverless"
+    ],
+    "profile": {
+      "id": "cloudflare-durable-objects",
+      "checkedAt": "2026-12-02",
+      "organization": {
+        "name": "Cloudflare, Inc.",
+        "kind": "business",
+        "foundedYear": 2009,
+        "ageBasis": "company-founded",
+        "yearsActive": 17,
+        "yearsInBusiness": 17,
+        "ownership": "public",
+        "parent": null,
+        "stockSymbols": [
+          "NYSE: NET"
+        ],
+        "funding": "funded",
+        "investors": [
+          {
+            "name": "Fidelity",
+            "source": "https://blog.cloudflare.com/why-we-raised-110m-from-fidelity-google-microsoft-baidu-and-qualcomm/"
+          },
+          {
+            "name": "Google",
+            "source": "https://blog.cloudflare.com/why-we-raised-110m-from-fidelity-google-microsoft-baidu-and-qualcomm/"
+          },
+          {
+            "name": "Microsoft",
+            "source": "https://blog.cloudflare.com/why-we-raised-110m-from-fidelity-google-microsoft-baidu-and-qualcomm/"
+          },
+          {
+            "name": "Baidu",
+            "source": "https://blog.cloudflare.com/why-we-raised-110m-from-fidelity-google-microsoft-baidu-and-qualcomm/"
+          },
+          {
+            "name": "Qualcomm",
+            "source": "https://blog.cloudflare.com/why-we-raised-110m-from-fidelity-google-microsoft-baidu-and-qualcomm/"
+          }
+        ],
+        "notes": "Cloudflare, Inc. was incorporated in Delaware in July 2009 (Form 10-K for 2024, Corporate Information); public on NYSE as NET since 2019-09-13 (company overview page). Durable Objects is a feature of the Workers developer platform with its own pricing page; the original beta had a 10 GB account cap and no SLA, SQLite-backed objects reached general availability in 2025 and SQLite storage billing began 2026-01-07. Investor names are historical 2015 financing participants, not a current cap table.",
+        "sources": [
+          "https://www.sec.gov/Archives/edgar/data/1477333/000147733325000043/cloud-20241231.htm",
+          "https://www.cloudflare.com/about-overview/",
+          "https://blog.cloudflare.com/why-we-raised-110m-from-fidelity-google-microsoft-baidu-and-qualcomm/"
+        ]
+      },
+      "pricingTiers": [
+        {
+          "role": "entry",
+          "name": "Workers Free",
+          "status": "free",
+          "monthlyPrice": 0,
+          "annualPrice": null,
+          "oneTimePrice": null,
+          "usagePrice": null,
+          "usageUnit": null,
+          "currency": "USD",
+          "unit": "organization",
+          "minimumQuantity": null,
+          "scope": "vendor commercial cloud",
+          "notes": "SQLite-backed Durable Objects only: 100,000 requests a day, 13,000 GB-s a day, 5,000,000 rows read a day, 100,000 rows written a day, 5 GB stored.",
+          "sources": [
+            "https://developers.cloudflare.com/durable-objects/platform/pricing/"
+          ]
+        },
+        {
+          "role": "popular",
+          "name": null,
+          "status": "not-offered",
+          "monthlyPrice": null,
+          "annualPrice": null,
+          "oneTimePrice": null,
+          "usagePrice": null,
+          "usageUnit": null,
+          "currency": "USD",
+          "unit": "organization",
+          "minimumQuantity": null,
+          "scope": "n/a",
+          "notes": "The pricing page marks no plan as most popular.",
+          "sources": [
+            "https://developers.cloudflare.com/durable-objects/platform/pricing/"
+          ]
+        },
+        {
+          "role": "business",
+          "name": "Workers Paid",
+          "status": "published",
+          "monthlyPrice": 5,
+          "annualPrice": null,
+          "oneTimePrice": null,
+          "usagePrice": 0.15,
+          "usageUnit": "million requests beyond the included 1,000,000 a month",
+          "currency": "USD",
+          "unit": "usage",
+          "minimumQuantity": null,
+          "scope": "vendor commercial cloud",
+          "notes": "USD 5 a month minimum usage. Included monthly: 1,000,000 requests, 400,000 GB-s, 25 billion rows read, 50 million rows written, 5 GB-month. Overage USD 0.15 per million requests, USD 12.50 per million GB-s, USD 0.001 per million rows read, USD 1.00 per million rows written, USD 0.20 per GB-month. Usage unit shown is requests; GB-s and rows are separate meters.",
+          "sources": [
+            "https://developers.cloudflare.com/durable-objects/platform/pricing/"
+          ]
+        },
+        {
+          "role": "enterprise",
+          "name": "Enterprise",
+          "status": "unknown",
+          "monthlyPrice": null,
+          "annualPrice": null,
+          "oneTimePrice": null,
+          "usagePrice": null,
+          "usageUnit": null,
+          "currency": "USD",
+          "unit": "organization",
+          "minimumQuantity": null,
+          "scope": "vendor commercial cloud",
+          "notes": "The Durable Objects pricing page does not mention an enterprise plan; not verified in scope.",
+          "sources": [
+            "https://developers.cloudflare.com/durable-objects/platform/pricing/"
+          ]
+        }
+      ],
+      "moats": [
+        {
+          "claim": "The reference implementation of the model: globally unique names, single-threaded execution, co-located transactional SQLite, WebSocket hibernation and alarms inside the Workers network, billed per request and duration with no idle cost for hibernating objects.",
+          "basis": "assessment",
+          "sources": [
+            "https://developers.cloudflare.com/durable-objects/platform/pricing/"
+          ]
+        }
+      ],
+      "productReasons": [
+        {
+          "claim": "Unique-name addressing with one object instance serialising all requests for that name.",
+          "basis": "assessment",
+          "sources": [
+            "https://developers.cloudflare.com/durable-objects/platform/pricing/"
+          ]
+        },
+        {
+          "claim": "Embedded SQLite per object with point-in-time recovery, so state lives next to the code.",
+          "basis": "assessment",
+          "sources": [
+            "https://developers.cloudflare.com/durable-objects/platform/pricing/"
+          ]
+        },
+        {
+          "claim": "WebSocket hibernation and alarms let idle objects cost nothing while connections stay open.",
+          "basis": "assessment",
+          "sources": [
+            "https://developers.cloudflare.com/durable-objects/platform/pricing/"
+          ]
+        }
+      ],
+      "alternativeDetails": null
+    },
+    "kind": "paid",
+    "pricing": {
+      "model": "usage",
+      "entryAmount": 5,
+      "currency": "USD",
+      "period": "month",
+      "unit": "usage",
+      "billing": "monthly",
+      "note": "Workers Free: SQLite-backed Durable Objects only, 100,000 requests a day, 13,000 GB-s a day, 5,000,000 rows read a day, 100,000 rows written a day, 5 GB stored. Workers Paid: USD 5 a month minimum; 1,000,000 requests a month included then USD 0.15 per million; 400,000 GB-s a month included then USD 12.50 per million GB-s (wall-clock, 128 MB allocated); SQLite storage 25 billion rows read and 50 million rows written a month included then USD 0.001 per million rows read and USD 1.00 per million rows written; 5 GB-month stored included then USD 0.20 per GB-month (SQLite storage billing from 2026-01-07). Requests include HTTP, RPC, WebSocket messages and alarm invocations; incoming WebSocket messages count 20:1; outgoing free; setAlarm bills one row written. Key-value backend (paid plan only): USD 0.20 per million read units, USD 1.00 per million write and delete units, USD 0.20 per GB-month.",
+      "source": "https://developers.cloudflare.com/durable-objects/platform/pricing/"
     }
   },
   {
@@ -12160,6 +12869,229 @@
       "checkedAt": "2026-12-02",
       "source": "https://api.github.com/repos/cstate/cstate",
       "rsx": "Quick analysis: 6/10; balanced policy passed. Automated repository signals; not a version-specific security audit."
+    }
+  },
+  {
+    "id": "dapr",
+    "name": "Dapr",
+    "url": "https://dapr.io",
+    "categories": [
+      "stateful-serverless"
+    ],
+    "profile": {
+      "id": "dapr",
+      "checkedAt": "2026-12-02",
+      "organization": {
+        "name": "Dapr project (CNCF)",
+        "kind": "foundation",
+        "foundedYear": 2019,
+        "ageBasis": "project-started",
+        "yearsActive": 7,
+        "yearsInBusiness": null,
+        "ownership": "community",
+        "parent": null,
+        "stockSymbols": [],
+        "funding": "not-applicable",
+        "investors": [],
+        "notes": "Repository created 2019-06-19. CNCF maturity level not verified in this run.",
+        "sources": [
+          "https://github.com/dapr/dapr"
+        ]
+      },
+      "pricingTiers": [
+        {
+          "role": "entry",
+          "name": "Open source",
+          "status": "free",
+          "monthlyPrice": 0,
+          "annualPrice": null,
+          "oneTimePrice": null,
+          "usagePrice": null,
+          "usageUnit": null,
+          "currency": "USD",
+          "unit": "organization",
+          "minimumQuantity": null,
+          "scope": "free self-hosted",
+          "notes": "Apache-2.0 runtime, free to self-host.",
+          "sources": [
+            "https://github.com/dapr/dapr"
+          ]
+        },
+        {
+          "role": "popular",
+          "name": null,
+          "status": "not-offered",
+          "monthlyPrice": null,
+          "annualPrice": null,
+          "oneTimePrice": null,
+          "usagePrice": null,
+          "usageUnit": null,
+          "currency": "USD",
+          "unit": "organization",
+          "minimumQuantity": null,
+          "scope": "n/a",
+          "notes": "No paid plans for the project.",
+          "sources": [
+            "https://github.com/dapr/dapr"
+          ]
+        },
+        {
+          "role": "business",
+          "name": null,
+          "status": "not-offered",
+          "monthlyPrice": null,
+          "annualPrice": null,
+          "oneTimePrice": null,
+          "usagePrice": null,
+          "usageUnit": null,
+          "currency": "USD",
+          "unit": "organization",
+          "minimumQuantity": null,
+          "scope": "n/a",
+          "notes": "No paid plans for the project.",
+          "sources": [
+            "https://github.com/dapr/dapr"
+          ]
+        },
+        {
+          "role": "enterprise",
+          "name": null,
+          "status": "not-offered",
+          "monthlyPrice": null,
+          "annualPrice": null,
+          "oneTimePrice": null,
+          "usagePrice": null,
+          "usageUnit": null,
+          "currency": "USD",
+          "unit": "organization",
+          "minimumQuantity": null,
+          "scope": "n/a",
+          "notes": "No paid plans for the project.",
+          "sources": [
+            "https://github.com/dapr/dapr"
+          ]
+        }
+      ],
+      "moats": [
+        {
+          "claim": "Language-neutral sidecar with pluggable state stores, pub/sub and workflows plus a virtual actor model, backed by a large contributor base.",
+          "basis": "assessment",
+          "sources": [
+            "https://docs.dapr.io/developing-applications/building-blocks/actors/actors-overview/"
+          ]
+        }
+      ],
+      "productReasons": [
+        {
+          "claim": "Virtual actors with turn-based access, timers and persisted reminders.",
+          "basis": "assessment",
+          "sources": [
+            "https://docs.dapr.io/developing-applications/building-blocks/actors/actors-overview/"
+          ]
+        },
+        {
+          "claim": "Pluggable transactional state stores instead of embedded storage.",
+          "basis": "assessment",
+          "sources": [
+            "https://docs.dapr.io/developing-applications/building-blocks/actors/actors-overview/"
+          ]
+        },
+        {
+          "claim": "Also provides pub/sub, workflow and other building blocks next to actors, with SDKs in several languages.",
+          "basis": "assessment",
+          "sources": [
+            "https://docs.dapr.io/developing-applications/building-blocks/actors/actors-overview/"
+          ]
+        }
+      ],
+      "alternativeDetails": {
+        "sponsorship": {
+          "status": "none-found",
+          "organizations": [],
+          "notes": "No corporate sponsor identified from the repository pages read; the project is community-governed.",
+          "sources": [
+            "https://github.com/dapr/dapr"
+          ]
+        },
+        "selfHosting": {
+          "mode": "hybrid",
+          "requirements": [
+            {
+              "component": "Dapr sidecar and placement service",
+              "necessity": "required",
+              "group": null,
+              "condition": "Runtime",
+              "notes": "Actors use the placement service.",
+              "sources": [
+                "https://docs.dapr.io/"
+              ]
+            },
+            {
+              "component": "Transactional state store with actorStateStore=true",
+              "necessity": "required",
+              "group": null,
+              "condition": "State store",
+              "notes": "One store for all actors.",
+              "sources": [
+                "https://docs.dapr.io/developing-applications/building-blocks/actors/actors-overview/"
+              ]
+            }
+          ],
+          "resources": {
+            "cpu": null,
+            "memory": null,
+            "storage": null,
+            "os": null,
+            "notes": "No hardware minimum recorded.",
+            "sources": [
+              "https://docs.dapr.io/"
+            ]
+          },
+          "notes": "Hosting details beyond the actor page not read.",
+          "sources": [
+            "https://docs.dapr.io/"
+          ]
+        },
+        "oneClickInstall": {
+          "status": "none-found",
+          "hasVerifiedOneClick": false,
+          "options": [],
+          "notes": "No verified one-click option recorded.",
+          "sources": [
+            "https://github.com/dapr/dapr"
+          ]
+        }
+      }
+    },
+    "kind": "oss",
+    "repo": "https://github.com/dapr/dapr",
+    "license": "Apache-2.0",
+    "osi": true,
+    "selfHostable": true,
+    "tier": "A",
+    "locked": [],
+    "serviceLimitations": [
+      "Actors need a transactional state store component with actorStateStore enabled (one store for all actors) and a placement service"
+    ],
+    "hostedOffer": false,
+    "classificationReason": "Apache-2.0 root LICENSE pinned at the observed commit; no ee or enterprise directory and no first-party managed service (managed Dapr is sold by a separate company and was not evaluated). Dapr is a sidecar runtime; its actor building block implements the virtual actor pattern: actors need not be created or destroyed, access is turn-based and single-threaded, state outlives the object in the configured transactional state store, and timers (stateless) and reminders (persisted) schedule work. It has no WebSocket layer and no co-located storage: state lives in the external store you configure. It is a building block, so UI, routing, hibernating sockets and per-actor storage must come from elsewhere.",
+    "sources": {
+      "license": "https://github.com/dapr/dapr/blob/37cea6c7ed15fa901754cffb3fbf8c74bee02855/LICENSE",
+      "features": "https://docs.dapr.io/developing-applications/building-blocks/actors/actors-overview/",
+      "hosting": "https://docs.dapr.io/"
+    },
+    "health": {
+      "archived": false,
+      "disabled": false,
+      "pushedAt": "2026-12-02T14:02:07Z",
+      "lastCommitAt": "2026-12-02T10:54:08Z",
+      "lastRelease": "v1.19.2",
+      "lastReleaseAt": "2026-11-19T10:10:35Z",
+      "releaseSource": "https://github.com/dapr/dapr/releases/tag/v1.19.2",
+      "commit": "37cea6c7ed15fa901754cffb3fbf8c74bee02855",
+      "checkedAt": "2026-12-02",
+      "source": "https://api.github.com/repos/dapr/dapr",
+      "rsx": "Quick analysis: 6.8/10; balanced policy passed. Automated repository signals; not a version-specific security audit."
     }
   },
   {
@@ -16008,6 +16940,258 @@
       "checkedAt": "2026-11-30",
       "source": "https://api.github.com/repos/dubinc/dub.link",
       "rsx": "Quick analysis: 5.3/10; balanced policy passed. Automated repository signals; not a version-specific security audit."
+    }
+  },
+  {
+    "id": "durable-actors",
+    "name": "Durable Actors",
+    "url": "https://www.useterse.ai",
+    "categories": [
+      "stateful-serverless"
+    ],
+    "profile": {
+      "id": "durable-actors",
+      "checkedAt": "2026-12-02",
+      "organization": {
+        "name": "Terse",
+        "kind": "business",
+        "foundedYear": 2026,
+        "ageBasis": "project-started",
+        "yearsActive": 0,
+        "yearsInBusiness": null,
+        "ownership": "private",
+        "parent": null,
+        "stockSymbols": [],
+        "funding": "unknown",
+        "investors": [],
+        "notes": "Fondo's launch write-up describes Terse as a YC Fall 2026 startup (co-founders Thomas Elias Karatzas and Olivier Simard-Morissette) and names no funding amount; repository created 2026-08-30. Participation in an accelerator is not recorded as an investor.",
+        "sources": [
+          "https://fondo.com/blog/terse-gives-ai-agents-persistent-state-without-a-shared-database-scramble",
+          "https://github.com/TerseAI/durable-actors"
+        ]
+      },
+      "pricingTiers": [
+        {
+          "role": "entry",
+          "name": "Open source (self-hosted)",
+          "status": "free",
+          "monthlyPrice": 0,
+          "annualPrice": null,
+          "oneTimePrice": null,
+          "usagePrice": null,
+          "usageUnit": null,
+          "currency": "USD",
+          "unit": "organization",
+          "minimumQuantity": null,
+          "scope": "free self-hosted",
+          "notes": "MIT runtime with a Helm chart; self-hosted use is free.",
+          "sources": [
+            "https://github.com/TerseAI/durable-actors"
+          ]
+        },
+        {
+          "role": "popular",
+          "name": null,
+          "status": "not-offered",
+          "monthlyPrice": null,
+          "annualPrice": null,
+          "oneTimePrice": null,
+          "usagePrice": null,
+          "usageUnit": null,
+          "currency": "USD",
+          "unit": "organization",
+          "minimumQuantity": null,
+          "scope": "n/a",
+          "notes": "No published plans found.",
+          "sources": [
+            "https://github.com/TerseAI/durable-actors"
+          ]
+        },
+        {
+          "role": "business",
+          "name": "Terse Cloud",
+          "status": "unknown",
+          "monthlyPrice": null,
+          "annualPrice": null,
+          "oneTimePrice": null,
+          "usagePrice": null,
+          "usageUnit": null,
+          "currency": "USD",
+          "unit": "organization",
+          "minimumQuantity": null,
+          "scope": "vendor cloud",
+          "notes": "Hosted version exists; Product Hunt shows a Free Options label and no price.",
+          "sources": [
+            "https://producthunt.com/products/terse-durable-actors"
+          ]
+        },
+        {
+          "role": "enterprise",
+          "name": null,
+          "status": "not-offered",
+          "monthlyPrice": null,
+          "annualPrice": null,
+          "oneTimePrice": null,
+          "usagePrice": null,
+          "usageUnit": null,
+          "currency": "USD",
+          "unit": "organization",
+          "minimumQuantity": null,
+          "scope": "n/a",
+          "notes": "No enterprise plan found.",
+          "sources": [
+            "https://github.com/TerseAI/durable-actors"
+          ]
+        }
+      ],
+      "moats": [
+        {
+          "claim": "Purpose-built clone of the Durable Objects model for agent coordination: serialised actors with SQLite and WebSockets, typed clients, an observer UI and an open runtime.",
+          "basis": "assessment",
+          "sources": [
+            "https://github.com/TerseAI/durable-actors#readme"
+          ]
+        }
+      ],
+      "productReasons": [
+        {
+          "claim": "Actor classes with @Persisted fields and one request at a time per actor.",
+          "basis": "assessment",
+          "sources": [
+            "https://github.com/TerseAI/durable-actors#readme"
+          ]
+        },
+        {
+          "claim": "SQLite and a WebSocket server per actor, with idle actors backed up to object storage.",
+          "basis": "assessment",
+          "sources": [
+            "https://github.com/TerseAI/durable-actors#readme"
+          ]
+        },
+        {
+          "claim": "Typed client generation for TypeScript and Python, a local dev server and an observer UI package.",
+          "basis": "assessment",
+          "sources": [
+            "https://github.com/TerseAI/durable-actors#readme"
+          ]
+        }
+      ],
+      "alternativeDetails": {
+        "sponsorship": {
+          "status": "business-fallback",
+          "organizations": [
+            {
+              "name": "Terse",
+              "url": "https://www.useterse.ai",
+              "relationship": "business-steward",
+              "source": "https://github.com/TerseAI/durable-actors"
+            }
+          ],
+          "notes": "Maintained by Terse, which also operates the hosted version.",
+          "sources": [
+            "https://fondo.com/blog/terse-gives-ai-agents-persistent-state-without-a-shared-database-scramble"
+          ]
+        },
+        "selfHosting": {
+          "mode": "server",
+          "requirements": [
+            {
+              "component": "Durable Actors controller (Helm chart) on GKE Standard with a gVisor sandbox node pool",
+              "necessity": "required",
+              "group": null,
+              "condition": "Runtime",
+              "notes": "Documented platform is Google Cloud.",
+              "sources": [
+                "https://github.com/TerseAI/durable-actors/blob/main/docs/self-hosting.md"
+              ]
+            },
+            {
+              "component": "PostgreSQL",
+              "necessity": "required",
+              "group": null,
+              "condition": "Database",
+              "notes": "Controller metadata and migrations.",
+              "sources": [
+                "https://github.com/TerseAI/durable-actors/blob/main/docs/self-hosting.md"
+              ]
+            },
+            {
+              "component": "Standard Google Cloud Storage bucket",
+              "necessity": "required",
+              "group": null,
+              "condition": "State store",
+              "notes": "Code, state snapshots and, by default, actor ownership.",
+              "sources": [
+                "https://github.com/TerseAI/durable-actors/blob/main/docs/self-hosting.md"
+              ]
+            },
+            {
+              "component": "Redis",
+              "necessity": "conditional",
+              "group": null,
+              "condition": "More than one controller replica",
+              "notes": "TLS and a replicated tier in production.",
+              "sources": [
+                "https://github.com/TerseAI/durable-actors/blob/main/docs/self-hosting.md"
+              ]
+            }
+          ],
+          "resources": {
+            "cpu": null,
+            "memory": null,
+            "storage": null,
+            "os": null,
+            "notes": "Sizing not stated.",
+            "sources": [
+              "https://github.com/TerseAI/durable-actors/blob/main/docs/self-hosting.md"
+            ]
+          },
+          "notes": "Local development runs with one command (bunx durable-actors dev).",
+          "sources": [
+            "https://github.com/TerseAI/durable-actors/blob/main/docs/self-hosting.md"
+          ]
+        },
+        "oneClickInstall": {
+          "status": "none-found",
+          "hasVerifiedOneClick": false,
+          "options": [],
+          "notes": "README offers a local dev command and a hosted install CLI; no one-click self-host option.",
+          "sources": [
+            "https://fondo.com/blog/terse-gives-ai-agents-persistent-state-without-a-shared-database-scramble"
+          ]
+        }
+      }
+    },
+    "kind": "oss",
+    "repo": "https://github.com/TerseAI/durable-actors",
+    "license": "MIT",
+    "osi": true,
+    "selfHostable": true,
+    "tier": "A",
+    "locked": [],
+    "serviceLimitations": [
+      "Documented self-hosting targets Google Cloud (GKE Sandbox with gVisor, PostgreSQL, one Standard GCS bucket, Redis for several controller replicas); other platforms are not documented",
+      "Terse Cloud is the vendor-operated hosted version"
+    ],
+    "hostedOffer": true,
+    "classificationReason": "MIT license in the root and in every package directory checked (sdk, sdk-python, observer-ui, pi-durable), pinned at the observed commit; no ee, enterprise or coss directory. Each actor is a class with persisted fields and serialised execution, pairing a SQLite store with a WebSocket server and going dormant to object storage when idle (launch coverage says about 10 seconds); TypeScript and Python SDKs generate typed clients. A hosted version exists at Terse Cloud (price not published). The project is young: the repository was created 2026-08-30 and releases are v0.x. Alarms and scheduled wakeups were not confirmed in the pages read.",
+    "sources": {
+      "license": "https://github.com/TerseAI/durable-actors/blob/3d1ffef1d853a83f3d7f4eb96fe0768bf7ddf355/LICENSE.md",
+      "features": "https://github.com/TerseAI/durable-actors#readme",
+      "hosting": "https://github.com/TerseAI/durable-actors/blob/main/docs/self-hosting.md"
+    },
+    "health": {
+      "archived": false,
+      "disabled": false,
+      "pushedAt": "2026-12-02T06:11:14Z",
+      "lastCommitAt": "2026-12-02T02:13:45Z",
+      "lastRelease": "v0.22.1",
+      "lastReleaseAt": "2026-12-01T22:11:16Z",
+      "releaseSource": "https://github.com/TerseAI/durable-actors/releases/tag/v0.22.1",
+      "commit": "3d1ffef1d853a83f3d7f4eb96fe0768bf7ddf355",
+      "checkedAt": "2026-12-02",
+      "source": "https://api.github.com/repos/TerseAI/durable-actors",
+      "rsx": "Quick analysis: 6.9/10; balanced policy passed. Automated repository signals; not a version-specific security audit."
     }
   },
   {
@@ -43287,6 +44471,239 @@
     }
   },
   {
+    "id": "orleans",
+    "name": "Orleans",
+    "url": "https://learn.microsoft.com/dotnet/orleans",
+    "categories": [
+      "stateful-serverless"
+    ],
+    "profile": {
+      "id": "orleans",
+      "checkedAt": "2026-12-02",
+      "organization": {
+        "name": "Microsoft Corporation (dotnet/orleans)",
+        "kind": "business",
+        "foundedYear": 2014,
+        "ageBasis": "project-started",
+        "yearsActive": 12,
+        "yearsInBusiness": null,
+        "ownership": "public",
+        "parent": null,
+        "stockSymbols": [
+          "NASDAQ:MSFT"
+        ],
+        "funding": "not-applicable",
+        "investors": [],
+        "notes": "Repository created 2014-12-19 under the dotnet organization; the overview page says Microsoft uses Orleans in Azure, Xbox, Skype, Halo and other services.",
+        "sources": [
+          "https://github.com/dotnet/orleans",
+          "https://learn.microsoft.com/en-us/dotnet/orleans/overview"
+        ]
+      },
+      "pricingTiers": [
+        {
+          "role": "entry",
+          "name": "Open source",
+          "status": "free",
+          "monthlyPrice": 0,
+          "annualPrice": null,
+          "oneTimePrice": null,
+          "usagePrice": null,
+          "usageUnit": null,
+          "currency": "USD",
+          "unit": "organization",
+          "minimumQuantity": null,
+          "scope": "free self-hosted",
+          "notes": "MIT framework, free to use.",
+          "sources": [
+            "https://github.com/dotnet/orleans"
+          ]
+        },
+        {
+          "role": "popular",
+          "name": null,
+          "status": "not-offered",
+          "monthlyPrice": null,
+          "annualPrice": null,
+          "oneTimePrice": null,
+          "usagePrice": null,
+          "usageUnit": null,
+          "currency": "USD",
+          "unit": "organization",
+          "minimumQuantity": null,
+          "scope": "n/a",
+          "notes": "No paid plans.",
+          "sources": [
+            "https://github.com/dotnet/orleans"
+          ]
+        },
+        {
+          "role": "business",
+          "name": null,
+          "status": "not-offered",
+          "monthlyPrice": null,
+          "annualPrice": null,
+          "oneTimePrice": null,
+          "usagePrice": null,
+          "usageUnit": null,
+          "currency": "USD",
+          "unit": "organization",
+          "minimumQuantity": null,
+          "scope": "n/a",
+          "notes": "No paid plans.",
+          "sources": [
+            "https://github.com/dotnet/orleans"
+          ]
+        },
+        {
+          "role": "enterprise",
+          "name": null,
+          "status": "not-offered",
+          "monthlyPrice": null,
+          "annualPrice": null,
+          "oneTimePrice": null,
+          "usagePrice": null,
+          "usageUnit": null,
+          "currency": "USD",
+          "unit": "organization",
+          "minimumQuantity": null,
+          "scope": "n/a",
+          "notes": "No paid plans.",
+          "sources": [
+            "https://github.com/dotnet/orleans"
+          ]
+        }
+      ],
+      "moats": [
+        {
+          "claim": "The original virtual actor framework, with a decade of production use in Microsoft services and first-party .NET and Aspire integration.",
+          "basis": "assessment",
+          "sources": [
+            "https://learn.microsoft.com/en-us/dotnet/orleans/overview"
+          ]
+        }
+      ],
+      "productReasons": [
+        {
+          "claim": "Grains with stable user-defined keys that always exist virtually.",
+          "basis": "assessment",
+          "sources": [
+            "https://learn.microsoft.com/en-us/dotnet/orleans/overview"
+          ]
+        },
+        {
+          "claim": "Persistent state, timers, durable reminders and distributed ACID transactions.",
+          "basis": "assessment",
+          "sources": [
+            "https://learn.microsoft.com/en-us/dotnet/orleans/overview"
+          ]
+        },
+        {
+          "claim": "Grain placement and versioning for rolling upgrades of stateful services.",
+          "basis": "assessment",
+          "sources": [
+            "https://learn.microsoft.com/en-us/dotnet/orleans/overview"
+          ]
+        }
+      ],
+      "alternativeDetails": {
+        "sponsorship": {
+          "status": "business-fallback",
+          "organizations": [
+            {
+              "name": "Microsoft",
+              "url": "https://www.microsoft.com",
+              "relationship": "business-steward",
+              "source": "https://github.com/dotnet/orleans"
+            }
+          ],
+          "notes": "Maintained under the dotnet organization by Microsoft.",
+          "sources": [
+            "https://github.com/dotnet/orleans"
+          ]
+        },
+        "selfHosting": {
+          "mode": "library",
+          "requirements": [
+            {
+              "component": ".NET 8, 9 or 10 application hosting a silo",
+              "necessity": "required",
+              "group": null,
+              "condition": "Runtime",
+              "notes": "Orleans 10.x targets .NET 8.0 to 10.0.",
+              "sources": [
+                "https://learn.microsoft.com/en-us/dotnet/orleans/overview"
+              ]
+            },
+            {
+              "component": "Clustering and persistence provider (Redis, Cosmos DB, SQL, Cassandra and others)",
+              "necessity": "required",
+              "group": null,
+              "condition": "State store",
+              "notes": "Provider choice is yours.",
+              "sources": [
+                "https://learn.microsoft.com/en-us/dotnet/orleans/overview"
+              ]
+            }
+          ],
+          "resources": {
+            "cpu": null,
+            "memory": null,
+            "storage": null,
+            "os": null,
+            "notes": "No hardware minimum recorded.",
+            "sources": [
+              "https://learn.microsoft.com/en-us/dotnet/orleans/overview"
+            ]
+          },
+          "notes": "Library; runs wherever .NET runs.",
+          "sources": [
+            "https://learn.microsoft.com/en-us/dotnet/orleans/overview"
+          ]
+        },
+        "oneClickInstall": {
+          "status": "not-applicable",
+          "hasVerifiedOneClick": false,
+          "options": [],
+          "notes": "Library, not a server product.",
+          "sources": [
+            "https://github.com/dotnet/orleans"
+          ]
+        }
+      }
+    },
+    "kind": "oss",
+    "repo": "https://github.com/dotnet/orleans",
+    "license": "MIT",
+    "osi": true,
+    "selfHostable": true,
+    "tier": "A",
+    "locked": [],
+    "serviceLimitations": [
+      "Persistence and clustering need a provider you run (for example Redis, SQL or cosmos); the framework is .NET only"
+    ],
+    "hostedOffer": false,
+    "classificationReason": "MIT root LICENSE pinned at the observed commit; the sample directories carry their own LICENSE.md and no enterprise code was found. Orleans is a .NET framework: grains are virtual actors with user-defined keys, activated on demand and deactivated when idle, with persistent state, timers and durable reminders, streams and transactions. It runs on Kubernetes, Azure App Service or Azure Container Apps. It ships no WebSocket layer and no per-grain embedded database; state goes to a storage provider you choose. It is a framework (building block) and requires a C# application.",
+    "sources": {
+      "license": "https://github.com/dotnet/orleans/blob/8ff8c035fd4fedf6cdff3f0e2e14f5769a4ddf6c/LICENSE",
+      "features": "https://learn.microsoft.com/en-us/dotnet/orleans/overview",
+      "hosting": "https://learn.microsoft.com/en-us/dotnet/orleans/overview"
+    },
+    "health": {
+      "archived": false,
+      "disabled": false,
+      "pushedAt": "2026-12-02T16:03:39Z",
+      "lastCommitAt": "2026-11-30T20:31:09Z",
+      "lastRelease": "v10.4.2",
+      "lastReleaseAt": "2026-10-30T01:53:05Z",
+      "releaseSource": "https://github.com/dotnet/orleans/releases/tag/v10.4.2",
+      "commit": "8ff8c035fd4fedf6cdff3f0e2e14f5769a4ddf6c",
+      "checkedAt": "2026-12-02",
+      "source": "https://api.github.com/repos/dotnet/orleans",
+      "rsx": "Quick analysis: 7.5/10; balanced policy passed. Automated repository signals; not a version-specific security audit."
+    }
+  },
+  {
     "id": "otter",
     "name": "Otter.ai",
     "url": "https://otter.ai",
@@ -45502,6 +46919,230 @@
       "checkedAt": "2026-10-21",
       "source": "https://api.github.com/repos/torakiki/pdfsam",
       "rsx": "Quick analysis: 5.7/10; balanced policy passed. Automated repository signals; not a version-specific security audit."
+    }
+  },
+  {
+    "id": "pekko",
+    "name": "Apache Pekko",
+    "url": "https://pekko.apache.org",
+    "categories": [
+      "stateful-serverless"
+    ],
+    "profile": {
+      "id": "pekko",
+      "checkedAt": "2026-12-02",
+      "organization": {
+        "name": "Apache Software Foundation (Apache Pekko)",
+        "kind": "foundation",
+        "foundedYear": 2022,
+        "ageBasis": "project-started",
+        "yearsActive": 4,
+        "yearsInBusiness": null,
+        "ownership": "nonprofit",
+        "parent": null,
+        "stockSymbols": [],
+        "funding": "not-applicable",
+        "investors": [],
+        "notes": "Repository created 2022-10-31 as a fork of Akka 2.6 (before Akka's move to the Business Source License).",
+        "sources": [
+          "https://github.com/apache/pekko",
+          "https://pekko.apache.org"
+        ]
+      },
+      "pricingTiers": [
+        {
+          "role": "entry",
+          "name": "Open source",
+          "status": "free",
+          "monthlyPrice": 0,
+          "annualPrice": null,
+          "oneTimePrice": null,
+          "usagePrice": null,
+          "usageUnit": null,
+          "currency": "USD",
+          "unit": "organization",
+          "minimumQuantity": null,
+          "scope": "free self-hosted",
+          "notes": "Apache-2.0 library, free to use.",
+          "sources": [
+            "https://pekko.apache.org"
+          ]
+        },
+        {
+          "role": "popular",
+          "name": null,
+          "status": "not-offered",
+          "monthlyPrice": null,
+          "annualPrice": null,
+          "oneTimePrice": null,
+          "usagePrice": null,
+          "usageUnit": null,
+          "currency": "USD",
+          "unit": "organization",
+          "minimumQuantity": null,
+          "scope": "n/a",
+          "notes": "No paid plans.",
+          "sources": [
+            "https://pekko.apache.org"
+          ]
+        },
+        {
+          "role": "business",
+          "name": null,
+          "status": "not-offered",
+          "monthlyPrice": null,
+          "annualPrice": null,
+          "oneTimePrice": null,
+          "usagePrice": null,
+          "usageUnit": null,
+          "currency": "USD",
+          "unit": "organization",
+          "minimumQuantity": null,
+          "scope": "n/a",
+          "notes": "No paid plans.",
+          "sources": [
+            "https://pekko.apache.org"
+          ]
+        },
+        {
+          "role": "enterprise",
+          "name": null,
+          "status": "not-offered",
+          "monthlyPrice": null,
+          "annualPrice": null,
+          "oneTimePrice": null,
+          "usagePrice": null,
+          "usageUnit": null,
+          "currency": "USD",
+          "unit": "organization",
+          "minimumQuantity": null,
+          "scope": "n/a",
+          "notes": "No paid plans.",
+          "sources": [
+            "https://pekko.apache.org"
+          ]
+        }
+      ],
+      "moats": [
+        {
+          "claim": "Apache-governed continuation of the Akka 2.6 actor toolkit, with typed actors, cluster sharding and event sourcing and a documented migration path from Akka.",
+          "basis": "assessment",
+          "sources": [
+            "https://pekko.apache.org/docs/pekko/current/typed/cluster-sharding.html"
+          ]
+        }
+      ],
+      "productReasons": [
+        {
+          "claim": "Cluster sharding with one entity per id and passivation of idle entities.",
+          "basis": "assessment",
+          "sources": [
+            "https://pekko.apache.org/docs/pekko/current/typed/cluster-sharding.html"
+          ]
+        },
+        {
+          "claim": "Persistence plugins for event-sourced state.",
+          "basis": "assessment",
+          "sources": [
+            "https://pekko.apache.org/docs/pekko/current/typed/cluster-sharding.html"
+          ]
+        },
+        {
+          "claim": "Documented migration from Akka to Pekko.",
+          "basis": "assessment",
+          "sources": [
+            "https://pekko.apache.org/docs/pekko/current/typed/cluster-sharding.html"
+          ]
+        }
+      ],
+      "alternativeDetails": {
+        "sponsorship": {
+          "status": "none-found",
+          "organizations": [],
+          "notes": "Foundation-governed; no corporate sponsor identified from the pages read.",
+          "sources": [
+            "https://github.com/apache/pekko"
+          ]
+        },
+        "selfHosting": {
+          "mode": "library",
+          "requirements": [
+            {
+              "component": "JVM application using Pekko cluster sharding",
+              "necessity": "required",
+              "group": null,
+              "condition": "Runtime",
+              "notes": "Library added as dependencies.",
+              "sources": [
+                "https://pekko.apache.org"
+              ]
+            },
+            {
+              "component": "Persistence journal and snapshot store (plugin)",
+              "necessity": "optional",
+              "group": null,
+              "condition": "State store",
+              "notes": "Needed only for persistent entities.",
+              "sources": [
+                "https://pekko.apache.org"
+              ]
+            }
+          ],
+          "resources": {
+            "cpu": null,
+            "memory": null,
+            "storage": null,
+            "os": null,
+            "notes": "No hardware minimum recorded.",
+            "sources": [
+              "https://pekko.apache.org"
+            ]
+          },
+          "notes": "Library; no standalone server.",
+          "sources": [
+            "https://pekko.apache.org"
+          ]
+        },
+        "oneClickInstall": {
+          "status": "not-applicable",
+          "hasVerifiedOneClick": false,
+          "options": [],
+          "notes": "Library, not a server product.",
+          "sources": [
+            "https://github.com/apache/pekko"
+          ]
+        }
+      }
+    },
+    "kind": "oss",
+    "repo": "https://github.com/apache/pekko",
+    "license": "Apache-2.0",
+    "osi": true,
+    "selfHostable": true,
+    "tier": "A",
+    "locked": [],
+    "serviceLimitations": [
+      "JVM library; no hosting, no WebSocket or storage layer included beyond persistence plugins"
+    ],
+    "hostedOffer": false,
+    "classificationReason": "Apache-2.0 LICENSE pinned at the observed commit (GitHub reports NOASSERTION because the file appends third-party notices after the Apache text); an Apache Software Foundation project with no enterprise edition. Pekko is a JVM toolkit for actors, clustering, cluster sharding and persistence; a sharded entity is addressed by an entity id, runs at one place at a time, can persist its state and is passivated when idle, with remember-entities as a separate option. It is a library, so a deployed service, storage backend, WebSocket gateway and scheduling must be built on it. Releases are tags (v2.0.0, 2026-11-02) rather than GitHub releases.",
+    "sources": {
+      "license": "https://github.com/apache/pekko/blob/7bef04384dfbb2f19d0d234ddbbb82d81f1f060e/LICENSE",
+      "features": "https://pekko.apache.org/docs/pekko/current/typed/cluster-sharding.html",
+      "hosting": "https://pekko.apache.org"
+    },
+    "health": {
+      "archived": false,
+      "disabled": false,
+      "pushedAt": "2026-12-01T19:45:06Z",
+      "lastCommitAt": "2026-12-01T19:45:05Z",
+      "lastRelease": "v2.0.0",
+      "lastReleaseAt": "2026-11-02",
+      "releaseSource": "https://github.com/apache/pekko/tags",
+      "commit": "7bef04384dfbb2f19d0d234ddbbb82d81f1f060e",
+      "checkedAt": "2026-12-02",
+      "source": "https://api.github.com/repos/apache/pekko",
+      "rsx": "Quick analysis: 6.6/10; balanced policy passed. Automated repository signals; not a version-specific security audit."
     }
   },
   {
@@ -49706,6 +51347,227 @@
     }
   },
   {
+    "id": "restate",
+    "name": "Restate",
+    "url": "https://restate.dev",
+    "categories": [
+      "stateful-serverless"
+    ],
+    "profile": {
+      "id": "restate",
+      "checkedAt": "2026-12-02",
+      "organization": {
+        "name": "Restate Software, Inc. / Restate GmbH",
+        "kind": "business",
+        "foundedYear": 2023,
+        "ageBasis": "project-started",
+        "yearsActive": 3,
+        "yearsInBusiness": null,
+        "ownership": "private",
+        "parent": null,
+        "stockSymbols": [],
+        "funding": "unknown",
+        "investors": [],
+        "notes": "Repository created 2023-01-04; license header reads (c) 2023-2026 Restate Software, Inc., Restate GmbH. Funding not established in this run.",
+        "sources": [
+          "https://github.com/restatedev/restate/blob/main/LICENSE",
+          "https://www.restate.dev/pricing"
+        ]
+      },
+      "pricingTiers": [
+        {
+          "role": "entry",
+          "name": "Free (Restate Cloud)",
+          "status": "free",
+          "monthlyPrice": 0,
+          "annualPrice": null,
+          "oneTimePrice": null,
+          "usagePrice": null,
+          "usageUnit": null,
+          "currency": "USD",
+          "unit": "organization",
+          "minimumQuantity": null,
+          "scope": "vendor cloud",
+          "notes": "100,000 durable actions a month, community support, no credit card. A durable action is one started 64 KiB of payload for steps, RPC or state.",
+          "sources": [
+            "https://www.restate.dev/pricing"
+          ]
+        },
+        {
+          "role": "popular",
+          "name": null,
+          "status": "not-offered",
+          "monthlyPrice": null,
+          "annualPrice": null,
+          "oneTimePrice": null,
+          "usagePrice": null,
+          "usageUnit": null,
+          "currency": "USD",
+          "unit": "organization",
+          "minimumQuantity": null,
+          "scope": "n/a",
+          "notes": "No plan marked most popular; named tiers and prices not shown.",
+          "sources": [
+            "https://www.restate.dev/pricing"
+          ]
+        },
+        {
+          "role": "business",
+          "name": "Higher usage tiers",
+          "status": "quote",
+          "monthlyPrice": null,
+          "annualPrice": null,
+          "oneTimePrice": null,
+          "usagePrice": null,
+          "usageUnit": null,
+          "currency": "USD",
+          "unit": "organization",
+          "minimumQuantity": null,
+          "scope": "vendor cloud",
+          "notes": "Each plan includes a monthly allotment of actions, overage billed per million with volume discounts; amounts not published on the page.",
+          "sources": [
+            "https://www.restate.dev/pricing"
+          ]
+        },
+        {
+          "role": "enterprise",
+          "name": "Enterprise and BYOC",
+          "status": "quote",
+          "monthlyPrice": null,
+          "annualPrice": null,
+          "oneTimePrice": null,
+          "usagePrice": null,
+          "usageUnit": null,
+          "currency": "USD",
+          "unit": "organization",
+          "minimumQuantity": null,
+          "scope": "vendor cloud",
+          "notes": "Custom pricing; BYOC runs Restate's managed service in your cloud account.",
+          "sources": [
+            "https://www.restate.dev/pricing"
+          ]
+        }
+      ],
+      "moats": [
+        {
+          "claim": "Durable execution engine with single-writer Virtual Objects, workflows and durable promises across several SDK languages, run as one server binary.",
+          "basis": "assessment",
+          "sources": [
+            "https://docs.restate.dev/foundations/services"
+          ]
+        }
+      ],
+      "productReasons": [
+        {
+          "claim": "Virtual Objects: keyed entities with durable K/V state and one writer at a time.",
+          "basis": "assessment",
+          "sources": [
+            "https://docs.restate.dev/foundations/services"
+          ]
+        },
+        {
+          "claim": "Durable execution: handlers survive crashes and resume without custom retry code.",
+          "basis": "assessment",
+          "sources": [
+            "https://docs.restate.dev/foundations/services"
+          ]
+        },
+        {
+          "claim": "SDKs in several languages register services with the server over HTTP or gRPC.",
+          "basis": "assessment",
+          "sources": [
+            "https://docs.restate.dev/foundations/services"
+          ]
+        }
+      ],
+      "alternativeDetails": {
+        "sponsorship": {
+          "status": "business-fallback",
+          "organizations": [
+            {
+              "name": "Restate",
+              "url": "https://restate.dev",
+              "relationship": "business-steward",
+              "source": "https://github.com/restatedev/restate"
+            }
+          ],
+          "notes": "Maintained by the company that sells Restate Cloud.",
+          "sources": [
+            "https://github.com/restatedev/restate/blob/main/LICENSE"
+          ]
+        },
+        "selfHosting": {
+          "mode": "server",
+          "requirements": [
+            {
+              "component": "Restate server (single binary or container)",
+              "necessity": "required",
+              "group": null,
+              "condition": "Runtime",
+              "notes": "Embedded storage; service deployments register over HTTP or gRPC.",
+              "sources": [
+                "https://restate.dev"
+              ]
+            }
+          ],
+          "resources": {
+            "cpu": null,
+            "memory": null,
+            "storage": null,
+            "os": null,
+            "notes": "No hardware minimum recorded.",
+            "sources": [
+              "https://restate.dev"
+            ]
+          },
+          "notes": "Operational detail (clustering, snapshots) not read in this run.",
+          "sources": [
+            "https://restate.dev"
+          ]
+        },
+        "oneClickInstall": {
+          "status": "none-found",
+          "hasVerifiedOneClick": false,
+          "options": [],
+          "notes": "No verified one-click option recorded.",
+          "sources": [
+            "https://github.com/restatedev/restate/blob/main/LICENSE"
+          ]
+        }
+      }
+    },
+    "kind": "oss",
+    "repo": "https://github.com/restatedev/restate",
+    "license": "Business Source License 1.1 (Restate Software, Inc., Restate GmbH)",
+    "osi": false,
+    "selfHostable": true,
+    "tier": "S",
+    "locked": [
+      "Additional Use Grant bars offering a Public Restate Platform Service: a managed service where third parties register their own service deployments and invoke them through Restate's APIs"
+    ],
+    "serviceLimitations": [],
+    "hostedOffer": true,
+    "classificationReason": "The root LICENSE pinned at the observed commit is Business Source License 1.1; the Additional Use Grant allows any production use except a Public Restate Platform Service (a managed service letting third parties register and invoke their own deployments), explicitly permitting internal and own-service production deployments. GitHub reports NOASSERTION. That is source-available, not OSI, so tier S; the pricing page describes it as open source under a permissive license, which disagrees with the license file (the file governs). Restate is a durable execution server; Virtual Objects give a unique key, K/V state retained indefinitely and at most one write handler at a time per key, with concurrent read-only shared handlers. It has no co-located WebSocket layer: clients call handlers over HTTP/gRPC. Restate Cloud is a managed service: Free plan with 100,000 durable actions a month, usage billed per million durable actions above plan allotments, enterprise custom, BYOC offered.",
+    "sources": {
+      "license": "https://github.com/restatedev/restate/blob/e41860e573681e244380a0cb73b9df9ff1ea7b42/LICENSE",
+      "features": "https://docs.restate.dev/foundations/services",
+      "hosting": "https://restate.dev/pricing"
+    },
+    "health": {
+      "archived": false,
+      "disabled": false,
+      "pushedAt": "2026-12-02T19:28:03Z",
+      "lastCommitAt": "2026-12-02T19:09:29Z",
+      "lastRelease": "v1.8.1",
+      "lastReleaseAt": "2026-10-21T12:31:17Z",
+      "releaseSource": "https://github.com/restatedev/restate/releases/tag/v1.8.1",
+      "commit": "e41860e573681e244380a0cb73b9df9ff1ea7b42",
+      "checkedAt": "2026-12-02",
+      "source": "https://api.github.com/repos/restatedev/restate",
+      "rsx": "Quick analysis: 6.1/10; balanced policy passed. Automated repository signals; not a version-specific security audit."
+    }
+  },
+  {
     "id": "restic",
     "name": "restic",
     "url": "https://restic.net/",
@@ -50316,6 +52178,237 @@
       "billing": "annual",
       "note": "Core US list price per user/month paid annually; official search-indexed pricing card. Canonical page extraction omitted the card; regional offers and add-ons differ.",
       "source": "https://www.ringcentral.com/office/plansandpricing.html?bmid=SEM2301GGL964077"
+    }
+  },
+  {
+    "id": "rivet",
+    "name": "Rivet",
+    "url": "https://www.rivet.dev",
+    "categories": [
+      "stateful-serverless"
+    ],
+    "profile": {
+      "id": "rivet",
+      "checkedAt": "2026-12-02",
+      "organization": {
+        "name": "Rivet (rivet-dev)",
+        "kind": "business",
+        "foundedYear": 2023,
+        "ageBasis": "project-started",
+        "yearsActive": 3,
+        "yearsInBusiness": null,
+        "ownership": "private",
+        "parent": null,
+        "stockSymbols": [],
+        "funding": "unknown",
+        "investors": [],
+        "notes": "Repository created 2023-06-16 (renamed from rivet-gg; rivet.gg redirects to rivet.dev). Company founding and funding not established from a primary source in this run.",
+        "sources": [
+          "https://github.com/rivet-dev/rivet",
+          "https://www.rivet.dev/pricing"
+        ]
+      },
+      "pricingTiers": [
+        {
+          "role": "entry",
+          "name": "Free",
+          "status": "free",
+          "monthlyPrice": 0,
+          "annualPrice": null,
+          "oneTimePrice": null,
+          "usagePrice": null,
+          "usageUnit": null,
+          "currency": "USD",
+          "unit": "organization",
+          "minimumQuantity": null,
+          "scope": "vendor cloud",
+          "notes": "Free Rivet Cloud: 1 control plane node in 1 availability zone, up to 1 Actor Node (R-5 or R-10), community support.",
+          "sources": [
+            "https://www.rivet.dev/pricing"
+          ]
+        },
+        {
+          "role": "popular",
+          "name": null,
+          "status": "not-offered",
+          "monthlyPrice": null,
+          "annualPrice": null,
+          "oneTimePrice": null,
+          "usagePrice": null,
+          "usageUnit": null,
+          "currency": "USD",
+          "unit": "organization",
+          "minimumQuantity": null,
+          "scope": "n/a",
+          "notes": "The pricing page marks no plan as most popular.",
+          "sources": [
+            "https://www.rivet.dev/pricing"
+          ]
+        },
+        {
+          "role": "business",
+          "name": "Team",
+          "status": "published",
+          "monthlyPrice": 156,
+          "annualPrice": null,
+          "oneTimePrice": null,
+          "usagePrice": null,
+          "usageUnit": null,
+          "currency": "USD",
+          "unit": "organization",
+          "minimumQuantity": null,
+          "scope": "vendor cloud",
+          "notes": "USD 156 a month control plane: 3 nodes across 3 availability zones, up to 10 Actor Nodes, Slack and email support. Actor Nodes are billed per node per month: R-5 USD 18, R-10 USD 29, R-20 USD 52, R-40 USD 148, R-160 USD 327. Hobby (USD 18, up to 3 Actor Nodes) sits below it.",
+          "sources": [
+            "https://www.rivet.dev/pricing"
+          ]
+        },
+        {
+          "role": "enterprise",
+          "name": "Enterprise",
+          "status": "published",
+          "monthlyPrice": 740,
+          "annualPrice": null,
+          "oneTimePrice": null,
+          "usagePrice": null,
+          "usageUnit": null,
+          "currency": "USD",
+          "unit": "organization",
+          "minimumQuantity": null,
+          "scope": "vendor cloud",
+          "notes": "USD 740 a month control plane: 5 nodes across 3 availability zones, up to 50 Actor Nodes, dedicated support. Enterprise Edition (multi-tenancy, access controls, backups) also offered for BYOC and self-hosted; terms not stated.",
+          "sources": [
+            "https://www.rivet.dev/pricing"
+          ]
+        }
+      ],
+      "moats": [
+        {
+          "claim": "Rust engine that stores every actor's data in an object store with local NVMe, pairing actor primitives (state, SQLite, WebSockets, scheduling, hibernation) with agent-oriented workflows and sandboxes.",
+          "basis": "assessment",
+          "sources": [
+            "https://www.rivet.dev/docs"
+          ]
+        }
+      ],
+      "productReasons": [
+        {
+          "claim": "Actor per agent, user, session or tenant with in-memory state, SQLite, WebSockets and scheduling.",
+          "basis": "assessment",
+          "sources": [
+            "https://www.rivet.dev/docs"
+          ]
+        },
+        {
+          "claim": "Hibernates idle actors and wakes them on request; all data lives in an object store.",
+          "basis": "assessment",
+          "sources": [
+            "https://www.rivet.dev/docs"
+          ]
+        },
+        {
+          "claim": "Client packages for TypeScript, Rust, Python and Swift in the same repository.",
+          "basis": "assessment",
+          "sources": [
+            "https://www.rivet.dev/docs"
+          ]
+        }
+      ],
+      "alternativeDetails": {
+        "sponsorship": {
+          "status": "business-fallback",
+          "organizations": [
+            {
+              "name": "Rivet",
+              "url": "https://www.rivet.dev",
+              "relationship": "business-steward",
+              "source": "https://github.com/rivet-dev/rivet"
+            }
+          ],
+          "notes": "Maintained by the company that sells Rivet Cloud; no separate corporate sponsor identified.",
+          "sources": [
+            "https://github.com/rivet-dev/rivet"
+          ]
+        },
+        "selfHosting": {
+          "mode": "server",
+          "requirements": [
+            {
+              "component": "rivetdev/engine control plane (3 or more instances for production)",
+              "necessity": "required",
+              "group": null,
+              "condition": "Runtime",
+              "notes": "Each instance has its own persistent disk; NVMe recommended.",
+              "sources": [
+                "https://www.rivet.dev/docs/self-hosting"
+              ]
+            },
+            {
+              "component": "Object store: S3, S3-compatible, Google Cloud Storage or Azure Blob Storage",
+              "necessity": "one-of",
+              "group": "object-store",
+              "condition": "Durable storage",
+              "notes": "One per cluster; holds the durable copy of every actor's data.",
+              "sources": [
+                "https://www.rivet.dev/docs/self-hosting"
+              ]
+            }
+          ],
+          "resources": {
+            "cpu": null,
+            "memory": null,
+            "storage": null,
+            "os": null,
+            "notes": "Hardware minimum not stated beyond local disk per instance.",
+            "sources": [
+              "https://www.rivet.dev/docs/self-hosting"
+            ]
+          },
+          "notes": "Docker Compose single instance for trial; Kubernetes, VM and bare metal, Hetzner and AWS ECS guides for production; no database or message bus.",
+          "sources": [
+            "https://www.rivet.dev/docs/self-hosting"
+          ]
+        },
+        "oneClickInstall": {
+          "status": "none-found",
+          "hasVerifiedOneClick": false,
+          "options": [],
+          "notes": "The self-hosting page describes no one-click deployment; Railway and Render run a single instance.",
+          "sources": [
+            "https://github.com/rivet-dev/rivet"
+          ]
+        }
+      }
+    },
+    "kind": "oss",
+    "repo": "https://github.com/rivet-dev/rivet",
+    "license": "Apache-2.0",
+    "osi": true,
+    "selfHostable": true,
+    "tier": "B",
+    "locked": [
+      "Enterprise Edition adds multi-tenancy, access controls, backups and deployment guidance for BYOC or self-hosted deployments, per the pricing page; the Enterprise Edition license terms are not stated there"
+    ],
+    "serviceLimitations": [],
+    "hostedOffer": true,
+    "classificationReason": "Apache-2.0 root LICENSE pinned at the observed commit; the tree has no ee, enterprise or coss directory (vendor/ holds third-party licenses only). Rivet Actors are long-lived processes with in-memory state, an embedded SQLite database, WebSockets and scheduling, one per agent, user, session or tenant, hibernating when idle; the README claims 4.99 ms p99 cold starts and 72 KB per Actor (vendor figures, not verified here). Self-hosting runs 3 or more control plane instances from the rivetdev/engine image with local disk each and one object store (S3, S3-compatible, GCS or Azure Blob); the docs state no database and no message bus. Rivet Cloud is a first-party managed service (Free, Hobby USD 18, Team USD 156, Enterprise USD 740 a month control plane plus per-node pricing). The pricing page advertises an Enterprise Edition for self-hosted and BYOC (multi-tenancy, access controls, backups) with no separate license terms, so tier B pending confirmation of whether any of it is withheld from the open code. The repository now describes itself as an orchestrator for agentic workloads; actors remain the core primitive. TypeScript, Rust, Python and Swift client packages in the tree.",
+    "sources": {
+      "license": "https://github.com/rivet-dev/rivet/blob/a3970853120b1f7ef6df5fe03b64b3ec5b9032cb/LICENSE",
+      "features": "https://www.rivet.dev/docs",
+      "hosting": "https://www.rivet.dev/docs/self-hosting"
+    },
+    "health": {
+      "archived": false,
+      "disabled": false,
+      "pushedAt": "2026-12-02T19:47:56Z",
+      "lastCommitAt": "2026-12-02T18:59:19Z",
+      "lastRelease": "v3.1.2",
+      "lastReleaseAt": "2026-12-02T19:48:01Z",
+      "releaseSource": "https://github.com/rivet-dev/rivet/releases/tag/v3.1.2",
+      "commit": "a3970853120b1f7ef6df5fe03b64b3ec5b9032cb",
+      "checkedAt": "2026-12-02",
+      "source": "https://api.github.com/repos/rivet-dev/rivet",
+      "rsx": "Quick analysis: 6.6/10; balanced policy passed. Automated repository signals; not a version-specific security audit."
     }
   },
   {

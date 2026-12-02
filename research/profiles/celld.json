@@ -1,0 +1,182 @@
+{
+  "id": "celld",
+  "checkedAt": "2026-12-02",
+  "organization": {
+    "name": "Deno Land Inc.",
+    "kind": "business",
+    "foundedYear": 2025,
+    "ageBasis": "project-started",
+    "ownership": "private",
+    "parent": null,
+    "stockSymbols": [],
+    "funding": "unknown",
+    "investors": [],
+    "notes": "Repository created 2025-04-25 under denoland. Cloudflare's 2026-10-09 post says the Deno team is joining Cloudflare and celld is merging into workerd; the post does not say the deal closed, so no parent is recorded. Company founding year and funding not established in this run (the company predates the project).",
+    "sources": [
+      "https://blog.cloudflare.com/deno-joins-cloudflare/",
+      "https://github.com/denoland/celld"
+    ]
+  },
+  "pricingTiers": [
+    {
+      "role": "entry",
+      "name": "Open source (self-hosted)",
+      "status": "free",
+      "monthlyPrice": 0,
+      "annualPrice": null,
+      "oneTimePrice": null,
+      "currency": "USD",
+      "unit": "organization",
+      "minimumQuantity": null,
+      "scope": "free self-hosted",
+      "notes": "Apache-2.0 daemon; no paid plans listed on celld.dev.",
+      "sources": [
+        "https://celld.dev"
+      ]
+    },
+    {
+      "role": "popular",
+      "name": null,
+      "status": "not-offered",
+      "monthlyPrice": null,
+      "annualPrice": null,
+      "oneTimePrice": null,
+      "currency": "USD",
+      "unit": "organization",
+      "minimumQuantity": null,
+      "scope": "n/a",
+      "notes": "No paid plans.",
+      "sources": [
+        "https://celld.dev"
+      ]
+    },
+    {
+      "role": "business",
+      "name": null,
+      "status": "not-offered",
+      "monthlyPrice": null,
+      "annualPrice": null,
+      "oneTimePrice": null,
+      "currency": "USD",
+      "unit": "organization",
+      "minimumQuantity": null,
+      "scope": "n/a",
+      "notes": "No paid plans.",
+      "sources": [
+        "https://celld.dev"
+      ]
+    },
+    {
+      "role": "enterprise",
+      "name": null,
+      "status": "not-offered",
+      "monthlyPrice": null,
+      "annualPrice": null,
+      "oneTimePrice": null,
+      "currency": "USD",
+      "unit": "organization",
+      "minimumQuantity": null,
+      "scope": "n/a",
+      "notes": "No enterprise plan found.",
+      "sources": [
+        "https://celld.dev"
+      ]
+    }
+  ],
+  "moats": [
+    {
+      "claim": "Runs unchanged Cloudflare Workers and Durable Objects projects on any host with bucket-based ownership and no consensus service, so the code written for the reference product moves as-is.",
+      "basis": "assessment",
+      "sources": [
+        "https://celld.dev/docs/services/durable-objects"
+      ]
+    }
+  ],
+  "productReasons": [
+    {
+      "claim": "Wrangler bundles and Durable Object classes run without code changes within the documented compatibility boundary.",
+      "basis": "assessment",
+      "sources": [
+        "https://celld.dev/docs/services/durable-objects"
+      ]
+    },
+    {
+      "claim": "One writer per cell with epoch fencing; state and alarms are durable in your bucket.",
+      "basis": "assessment",
+      "sources": [
+        "https://celld.dev/docs/services/durable-objects"
+      ]
+    },
+    {
+      "claim": "Hibernatable WebSockets, alarms, KV, Queues, D1, R2 and Workflows bindings supported.",
+      "basis": "assessment",
+      "sources": [
+        "https://celld.dev/docs/services/durable-objects"
+      ]
+    }
+  ],
+  "alternativeDetails": {
+    "sponsorship": {
+      "status": "business-fallback",
+      "organizations": [
+        {
+          "name": "Deno Land Inc.",
+          "url": "https://deno.com",
+          "relationship": "business-steward",
+          "source": "https://celld.dev"
+        }
+      ],
+      "notes": "Maintained by Deno Land; no separate corporate sponsor identified.",
+      "sources": [
+        "https://blog.cloudflare.com/deno-joins-cloudflare/"
+      ]
+    },
+    "selfHosting": {
+      "mode": "server",
+      "requirements": [
+        {
+          "component": "celld daemon (one process per node)",
+          "necessity": "required",
+          "group": null,
+          "condition": "Runtime",
+          "notes": "Embeds V8; deploy reads a Wrangler project and builds the bundle with esbuild.",
+          "sources": [
+            "https://celld.dev"
+          ]
+        },
+        {
+          "component": "S3-compatible, Google Cloud Storage or Azure Blob bucket",
+          "necessity": "one-of",
+          "group": "bucket",
+          "condition": "State store",
+          "notes": "Holds every cell's SQLite replica and fleet leases.",
+          "sources": [
+            "https://celld.dev"
+          ]
+        }
+      ],
+      "resources": {
+        "cpu": null,
+        "memory": null,
+        "storage": null,
+        "os": null,
+        "notes": "Per-node RAM figure from vendor cost example only.",
+        "sources": [
+          "https://celld.dev"
+        ]
+      },
+      "notes": "Vendor example sizing: about USD 48 a month per 8 GB node, up to 2,500 resident cells per node (vendor estimate, not verified).",
+      "sources": [
+        "https://celld.dev"
+      ]
+    },
+    "oneClickInstall": {
+      "status": "none-found",
+      "options": [],
+      "notes": "celld.dev shows no first-party one-click option; a third-party Railway template appeared in search and is not recorded.",
+      "sources": [
+        "https://blog.cloudflare.com/deno-joins-cloudflare/"
+      ]
+    }
+  }
+}

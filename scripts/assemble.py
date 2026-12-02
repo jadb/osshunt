@@ -13,7 +13,7 @@ ORDER = ['office-files', 'email-clients', 'passwords', 'pdf-tools', 'team-chat',
  'diagramming', 'video-editing', 'social-publishing', 'url-shortening', 'automation', 'web-analytics', 'screen-recording',
  'hr', 'telephony', 'digital-assets', 'business-intelligence', 'recruiting', 'email-hosting',
  'login-sso', 'vpn-access', 'it-assets', 'hosting-backend', 'status-pages', 'feature-management', 'monitoring', 'internal-tools',
- 'api-testing', 'search-infrastructure']
+ 'api-testing', 'search-infrastructure', 'stateful-serverless']
 
 
 def main():
