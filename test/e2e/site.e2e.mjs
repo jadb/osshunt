@@ -1596,19 +1596,36 @@ async function verifyConsentBannerAndUmami(browser, baseUrl) {
       activeIsFooterPrefs: document.activeElement === document.querySelector('footer [data-consent-preferences]'),
     }));
     assert.equal(afterWithdraw.umamiPresent, false, 'Umami must stay absent after consent withdrawal');
-    assert.ok(afterWithdraw.activeIsFooterPrefs, 'Withdrawal reload should restore focus to footer Consent');
+    assert.ok(afterWithdraw.activeIsFooterPrefs, 'Withdrawal reload should restore focus to footer Cookies');
 
-    // Verify footer splits <a href="/privacy/">Privacy</a> and <button data-consent-preferences>Consent</button>.
+    // Verify footer renders Cookies (<button data-consent-preferences>) before Privacy (<a href="/privacy/">): API · Badges · Cookies · Privacy · Terms.
     const footerSplit = await page.evaluate(() => {
       const privacyLink = document.querySelector('footer a[href="/privacy/"]');
       const consentBtn = document.querySelector('footer button[data-consent-preferences]');
+      const footerNav = consentBtn?.closest('nav');
+      const navLabels = footerNav
+        ? [...footerNav.querySelectorAll('a, button')].map((el) => el.textContent?.trim() ?? '')
+        : [];
+      const cookiesBeforePrivacy = Boolean(
+        consentBtn &&
+          privacyLink &&
+          (consentBtn.compareDocumentPosition(privacyLink) & Node.DOCUMENT_POSITION_FOLLOWING) !== 0,
+      );
       return {
         privacyText: privacyLink?.textContent?.trim() ?? null,
         consentText: consentBtn?.textContent?.trim() ?? null,
+        navLabels,
+        cookiesBeforePrivacy,
       };
     });
-    assert.equal(footerSplit.privacyText, 'Privacy', 'Footer must expose separate Privacy link');
-    assert.equal(footerSplit.consentText, 'Consent', 'Footer must expose separate Consent button');
+    assert.equal(footerSplit.consentText, 'Cookies', 'Footer must expose Cookies trigger');
+    assert.equal(footerSplit.privacyText, 'Privacy', 'Footer must expose Privacy link');
+    assert.ok(footerSplit.cookiesBeforePrivacy, 'Footer Cookies button must precede Privacy link');
+    assert.deepEqual(
+      footerSplit.navLabels,
+      ['Methodology', 'Submit correction', 'API', 'Badges', 'Cookies', 'Privacy', 'Terms'],
+      `Footer link order mismatch: ${JSON.stringify(footerSplit.navLabels)}`,
+    );
 
     // Footer Privacy navigates to /privacy/ (instead of opening consent modal).
     await page.waitForLoadState('networkidle').catch(() => {});
@@ -1622,22 +1639,22 @@ async function verifyConsentBannerAndUmami(browser, baseUrl) {
     await page.waitForTimeout(500);
     assert.equal(new URL(page.url()).pathname, '/privacy/', 'Footer Privacy link must navigate to /privacy/');
 
-    // /privacy/ copy references "Consent" and its [data-consent-preferences] button opens State B modal.
+    // /privacy/ copy references "Cookies" and its [data-consent-preferences] button ("Cookie preferences") opens State B modal.
     const privacyBodyText = await page.locator('main').innerText();
     assert.ok(
-      privacyBodyText.includes('withdraw at any time with "Consent" at the foot of every page'),
-      '/privacy/ copy must reference "Consent" at the foot of every page',
+      privacyBodyText.includes('withdraw at any time with "Cookies" at the foot of every page'),
+      '/privacy/ copy must reference "Cookies" at the foot of every page',
     );
     const privacyPagePrefsBtn = page.locator('main button[data-consent-preferences]');
-    assert.equal((await privacyPagePrefsBtn.innerText()).trim(), 'Consent preferences');
+    assert.equal((await privacyPagePrefsBtn.innerText()).trim(), 'Cookie preferences');
     await privacyPagePrefsBtn.click();
     await dialog.waitFor({ state: 'visible' });
     await page.keyboard.press('Escape');
     await dialog.waitFor({ state: 'hidden' });
     const focusedPrivacyBtn = await privacyPagePrefsBtn.evaluate((el) => document.activeElement === el);
-    assert.ok(focusedPrivacyBtn, 'Closing State B from /privacy/ must return focus to Consent preferences button');
+    assert.ok(focusedPrivacyBtn, 'Closing State B from /privacy/ must return focus to Cookie preferences button');
 
-    // Mobile drawer splits <a href="/privacy/">Privacy</a> and <button data-consent-preferences>Consent</button> and both work independently.
+    // Mobile drawer renders Cookies (<button data-consent-preferences>) before Privacy (<a href="/privacy/">) and both work independently.
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto(`${baseUrl}/`, { waitUntil: 'load' });
     await waitForIslands(page);
@@ -1646,12 +1663,32 @@ async function verifyConsentBannerAndUmami(browser, baseUrl) {
     await page.locator('#mobile-menu-open').click();
     const drawer = page.locator('#mobile-nav-drawer');
     await drawer.waitFor({ state: 'visible' });
-    const drawerSplit = await drawer.evaluate((d) => ({
-      privacyText: d.querySelector('a[href="/privacy/"]')?.textContent?.trim() ?? null,
-      consentText: d.querySelector('button[data-consent-preferences]')?.textContent?.trim() ?? null,
-    }));
-    assert.equal(drawerSplit.privacyText, 'Privacy', 'Mobile drawer must expose separate Privacy link');
-    assert.equal(drawerSplit.consentText, 'Consent', 'Mobile drawer must expose separate Consent button');
+    const drawerSplit = await drawer.evaluate((d) => {
+      const privacyLink = d.querySelector('a[href="/privacy/"]');
+      const consentBtn = d.querySelector('button[data-consent-preferences]');
+      const rowLabels = consentBtn?.parentElement
+        ? [...consentBtn.parentElement.querySelectorAll('a, button')].map((el) => el.textContent?.trim() ?? '')
+        : [];
+      const cookiesBeforePrivacy = Boolean(
+        consentBtn &&
+          privacyLink &&
+          (consentBtn.compareDocumentPosition(privacyLink) & Node.DOCUMENT_POSITION_FOLLOWING) !== 0,
+      );
+      return {
+        privacyText: privacyLink?.textContent?.trim() ?? null,
+        consentText: consentBtn?.textContent?.trim() ?? null,
+        rowLabels,
+        cookiesBeforePrivacy,
+      };
+    });
+    assert.equal(drawerSplit.consentText, 'Cookies', 'Mobile drawer must expose Cookies trigger');
+    assert.equal(drawerSplit.privacyText, 'Privacy', 'Mobile drawer must expose Privacy link');
+    assert.ok(drawerSplit.cookiesBeforePrivacy, 'Mobile drawer Cookies button must precede Privacy link');
+    assert.deepEqual(
+      drawerSplit.rowLabels,
+      ['Cookies', 'Privacy'],
+      `Mobile drawer footer row mismatch: ${JSON.stringify(drawerSplit.rowLabels)}`,
+    );
 
     await drawer.locator('button[data-consent-preferences]').click();
     await dialog.waitFor({ state: 'visible' });
