@@ -3,11 +3,11 @@ import { type Fit } from '../lib/home';
 import FitMark from './FitMark.astro';
 import TierBox from './TierBox.astro';
 import License from './License.astro';
-import SelfHost from './SelfHost.astro';
+import Requires from './Requires.astro';
 import SourceLinks from './SourceLinks.astro';
 interface Props {
   id?: string; name: string; logo?: string; fit?: Fit; license: string; osi: boolean; tier: string;
-  selfHost: boolean; limits: number; incumbent?: string; hideHead?: boolean; noFit?: boolean; url?: string; repo?: string;
+  selfHost: boolean; reqs?: { component: string; necessity: string; group: string | null }[]; limits: number; incumbent?: string; hideHead?: boolean; noFit?: boolean; url?: string; repo?: string;
 }
 const a = Astro.props;
 ---
@@ -16,8 +16,6 @@ const a = Astro.props;
   {!a.noFit && a.fit && <div class="facts-row fit"><span>Fit for {a.incumbent}</span><FitMark fit={a.fit} /></div>}
   <div class="facts-row" class:list={[{ lead: a.noFit }]}><span>License</span><License license={a.license} osi={a.osi} /></div>
   <div class="facts-row"><span>Paid-feature tier</span><TierBox tier={a.tier} /></div>
-  <div class="facts-row"><span>Self-host</span>
-    <SelfHost on={a.selfHost} />
-  </div>
+  <div class="facts-row"><span>Self-host needs</span><Requires reqs={a.reqs} /></div>
   <div class="facts-row"><span>Paid-feature limits</span>{a.limits ? <span data-fx>{a.limits} noted</span> : <span class="u" data-fx>None established</span>}</div>
 </article>

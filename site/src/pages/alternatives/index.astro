@@ -5,13 +5,13 @@ const { oss } = await indexData();
 const open = oss.filter((o) => 'ABC'.includes(o.tier));
 const rest = oss.filter((o) => !'ABC'.includes(o.tier));
 ---
-<Page title="Open-source alternatives | OSSHunt" description={`${open.length} open-source alternatives and ${rest.length} source-available or unresolved candidates, each mapped to the paid tools it replaces.`}>
+<Page title="Open-source alternatives | OSSHunt" description={`${open.length} open-source alternatives and ${rest.length} source-available candidates, each mapped to the paid tools it replaces.`}>
   <main id="main" class="wrap ix">
     <h1>Alternatives</h1>
     <p class="lede">{open.length} open-source projects. The number is how many paid tools each is mapped from.</p>
     <ul>{open.map((p) => <li><a href={`/alternatives/${p.id}/`}>{p.name}<span>{p.n}</span></a></li>)}</ul>
-    <h2>Source-available or unresolved</h2>
-    <p class="lede">Kept apart: not OSI open source, or license scope not settled.</p>
+    <h2>Source-available</h2>
+    <p class="lede">Kept apart: not OSI open source.</p>
     <ul>{rest.map((p) => <li><a href={`/alternatives/${p.id}/`}>{p.name}<span>{p.tier}</span></a></li>)}</ul>
   </main>
 </Page>

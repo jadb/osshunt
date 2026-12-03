@@ -1,4 +1,4 @@
-import { getCollection } from 'astro:content';
+import { getCollection } from './content';
 import { CHECKED, FIT_LABEL, type Fit } from './home';
 
 export { LOGOS } from './logos';

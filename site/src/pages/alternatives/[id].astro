@@ -33,7 +33,7 @@ const price = (p: (typeof replaces)[number]['pricing']) =>
     <div class="cols">
       <section aria-labelledby="facts-h">
         <h2 id="facts-h">Facts</h2>
-        <FactsLabel name={alt.name} noFit hideHead license={alt.license} osi={alt.osi} tier={alt.tier} selfHost={alt.selfHostable}
+        <FactsLabel name={alt.name} noFit hideHead license={alt.license} osi={alt.osi} tier={alt.tier} selfHost={alt.selfHostable} reqs={host?.requirements}
           limits={alt.locked.length} />
         {alt.locked.length > 0 && <ul class="locked">{alt.locked.map((l) => <li>{l}</li>)}</ul>}
         <p class="note">Tier {alt.tier}: {alt.classificationReason} <a href={alt.sources.license}>License source</a>. Repository: <a href={alt.repo}>{new URL(alt.repo).pathname.slice(1)}</a>. Self-host: {host ? host.mode : 'not established'}; hosted offer from the project: {alt.hostedOffer ? 'yes' : 'no'}.</p>

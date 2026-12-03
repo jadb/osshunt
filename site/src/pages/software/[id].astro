@@ -54,8 +54,8 @@ const total = open.length + restricted.length;
 
         {restricted.length > 0 && (
           <section aria-labelledby="res-h">
-            <h2 id="res-h">Source-available or unresolved</h2>
-            <p class="note">Kept apart: these are not open source by the OSI definition, or their license scope is not settled.</p>
+            <h2 id="res-h">Source-available</h2>
+            <p class="note">Kept apart: these are not open source by the OSI definition.</p>
             <ul class="list">
               {restricted.map((a) => (
                 <li>

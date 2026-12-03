@@ -2,8 +2,10 @@
 import { readFileSync } from 'node:fs';
 import { LOGOS } from '../lib/logos';
 import { BRAND_COLORS } from '../lib/brandColors';
-interface Props { items: { id: string; name: string }[]; max?: number }
-const { items, max = 3 } = Astro.props;
+interface Props { items: { id: string; name: string }[]; max?: number; href?: (id: string) => string; fold?: number; tips?: boolean }
+const { items, max = 3, href, fold, tips = true } = Astro.props;
+const tipCls = tips ? ' dtip' : '';
+const Wrap = href ? 'a' : 'span'; // linked circles are anchors to each product's page
 
 // Wide wordmarks are unreadable in a 32px circle; those fall back to an initial.
 const mark = (file: string) => {
@@ -22,17 +24,24 @@ const all = items.map((i) => ({ ...i, file: LOGOS[i.id] && mark(LOGOS[i.id]) ? L
 // Real logos first, then brand-coloured initials, then neutral initials; order is otherwise preserved.
 const rank = (i: (typeof all)[number]) => (i.file ? 0 : i.color ? 1 : 2);
 all.sort((a, b) => rank(a) - rank(b));
-const head = all.slice(0, max);
-const more = all.length - head.length;
+// fold: all circles are rendered; those past `fold` start collapsed behind a +N that a script counts down as they appear.
+const head = fold === undefined ? all.slice(0, max) : all;
+const more = fold === undefined ? all.length - head.length : Math.max(0, all.length - fold);
 ---
 {all.length > 0 && (
-  <span class="avatars" role="img" aria-label={all.map((i) => i.name).join(', ')}>
-    {head.map((i, n) => i.file
-      ? <span class="av dtip" data-tip={i.name} style={`z-index:${max - n}`}><img src={`/logos/${i.file}.svg`} alt="" width="28" height="28" loading="lazy" /></span>
-      : i.color
-        ? <span class="ini brand dtip" data-tip={i.name} style={`z-index:${max - n};background:${i.color};color:${ink(i.color)}`}>{initial(i.name)}</span>
-        : <span class="ini dtip" data-tip={i.name} style={`z-index:${max - n}`}>{initial(i.name)}</span>)}
-    {more > 0 && <span class="ini more">+{more}</span>}
+  <span class="avatars" data-avatars={fold !== undefined ? '' : undefined} role={href ? undefined : 'img'} aria-label={href ? undefined : all.map((i) => i.name).join(', ')}>
+    {head.map((i, n) => {
+      const z = `z-index:${(fold === undefined ? max : all.length) - n}`;
+      const circle = i.file
+        ? <Wrap class={`av${tipCls}`} data-tip={tips ? i.name : undefined} data-name={i.name} href={href?.(i.id)} aria-label={href ? i.name : undefined} style={z}><img src={`/logos/${i.file}.svg`} alt="" width="28" height="28" loading="lazy" /></Wrap>
+        : i.color
+          ? <Wrap class={`ini brand${tipCls}`} data-tip={tips ? i.name : undefined} data-name={i.name} href={href?.(i.id)} aria-label={href ? i.name : undefined} style={`${z};background:${i.color};color:${ink(i.color)}`}>{initial(i.name)}</Wrap>
+          : <Wrap class={`ini${tipCls}`} data-tip={tips ? i.name : undefined} data-name={i.name} href={href?.(i.id)} aria-label={href ? i.name : undefined} style={z}>{initial(i.name)}</Wrap>;
+      return fold === undefined ? circle : <span class:list={['lw', { on: n < fold }]} data-late={n >= fold ? '' : undefined}>{circle}</span>;
+    })}
+    {more > 0 && (fold === undefined
+      ? <span class="ini more">+{more}</span>
+      : <span class="lw on" data-bubble><span class="ini more" data-n={more}>+{more}</span></span>)}
   </span>
 )}
 
@@ -46,4 +55,13 @@ const more = all.length - head.length;
   .ini { place-items: center; padding: 0; font-size: 0.8125rem; font-weight: 700; color: var(--ink-2); background: #e6e6e6; border-style: dashed; }
   .ini.brand { border-style: solid; }
   .more { font-size: 0.6875rem; }
+  a.av:hover { background: none; }
+  a.av, a.ini { cursor: pointer; }
+  /* Folded stacks: circles past the fold slide in one after another; the +N bubble gives way to them. */
+  .lw { display: inline-flex; flex: none; margin-left: calc(var(--ov, 9px) * -1); max-width: calc(var(--av, 32px) + 4px); transition: max-width 0.28s ease-out, margin-left 0.28s ease-out, opacity 0.22s ease-out, transform 0.28s ease-out; }
+  .lw:first-child { margin-left: 0; }
+  .lw > .av, .lw > .ini { margin-left: 0; }
+  .lw:not(.on) { max-width: 0; margin-left: 0; opacity: 0; transform: scale(0.4); pointer-events: none; }
+  .lw:not(.on) > * { visibility: visible; }
+  @media (prefers-reduced-motion: reduce) { .lw { transition: none; } }
 </style>

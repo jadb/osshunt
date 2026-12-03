@@ -19,9 +19,9 @@ const LABEL: Record<string, string> = { Permissions: 'May', Conditions: 'Must', 
             ? <span class="tdesc clamp">{t.info.description}</span>
             : <span class="tdesc">Not a standard license, so GitHub's license summaries don't cover it. Read the project's license text before relying on it.</span>}
           {groups.filter(([, rs]) => rs.length).map(([title, rs]) => (
-            <span class={`tg ${title.toLowerCase()}`}>
+            <span class={`tg ${title === 'Conditions' ? 'must' : title === 'Limitations' ? 'no' : 'may'}`}>
               <span class="tl">{LABEL[title]}</span>
-              <span class="chips">{rs.map((r) => <span class="chip2" title="">{r.label}</span>)}</span>
+              <span class="vals">{rs.map((r) => <span class="vt">{r.label}</span>)}</span>
             </span>
           ))}
           {t.info && <span class="tsrc">Summary from GitHub's choosealicense.com</span>}

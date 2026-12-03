@@ -22,7 +22,7 @@ for (const r of oneOf) groups.set(r.group ?? 'other', [...(groups.get(r.group ??
 <div class="runkit">
   <ul class="row" aria-label="Capabilities">
     {caps.map((c) => (
-      <li class={`tile ${state(c.v)}`} tabindex="0" data-tip={`${c.label}: ${word(c.v)}`} aria-label={`${c.label}: ${word(c.v)}`}><Icon name={c.icon} /></li>
+      <li class={`tile dtip ${state(c.v)}`} tabindex="0" data-tip={`${c.label}: ${word(c.v)}`} aria-label={`${c.label}: ${word(c.v)}`}><Icon name={c.icon} /></li>
     ))}
   </ul>
 
@@ -30,7 +30,7 @@ for (const r of oneOf) groups.set(r.group ?? 'other', [...(groups.get(r.group ??
   {required.length > 0 && (
     <ul class="row" aria-label="Required components">
       {marks(required).map((m) => (
-        <li class="tile yes" tabindex="0" data-tip={`Required: ${m.label}`} aria-label={`Required: ${m.label}`}>
+        <li class="tile dtip yes" tabindex="0" data-tip={`Required: ${m.label}`} aria-label={`Required: ${m.label}`}>
           {'logo' in m && m.logo ? <img src={`/logos/${m.logo}.svg`} alt="" width="28" height="28" /> : 'icon' in m && m.icon ? <Icon name={m.icon} /> : <span class="txt">{m.label}</span>}
         </li>
       ))}
@@ -42,7 +42,7 @@ for (const r of oneOf) groups.set(r.group ?? 'other', [...(groups.get(r.group ??
       {marks(names).map((m, i) => (
         <>
           {i > 0 && <li class="or" aria-hidden="true">or</li>}
-          <li class="tile yes" tabindex="0" data-tip={`${g}: ${m.label}`} aria-label={`One of (${g}): ${m.label}`}>
+          <li class="tile dtip yes" tabindex="0" data-tip={`${g}: ${m.label}`} aria-label={`One of (${g}): ${m.label}`}>
             {'logo' in m && m.logo ? <img src={`/logos/${m.logo}.svg`} alt="" width="28" height="28" /> : 'icon' in m && m.icon ? <Icon name={m.icon} /> : <span class="txt">{m.label}</span>}
           </li>
         </>
@@ -64,7 +64,5 @@ for (const r of oneOf) groups.set(r.group ?? 'other', [...(groups.get(r.group ??
   .stack { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
   .row.alt { padding: 4px; background: #ececec; }
   .or { font-size: 0.75rem; font-weight: 700; color: var(--ink-2); }
-  .tile::after { content: attr(data-tip); position: absolute; left: 0; bottom: calc(100% + 8px); background: var(--paper); color: var(--ink); border: 3px solid var(--ink); font-size: 0.75rem; font-weight: 700; padding: 4px 8px; white-space: nowrap; opacity: 0; pointer-events: none; z-index: 3; }
-  .tile:hover::after, .tile:focus-visible::after { opacity: 1; }
   .hint { margin: 0; font-size: 0.75rem; color: var(--ink-2); }
 </style>

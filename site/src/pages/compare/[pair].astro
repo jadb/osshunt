@@ -62,7 +62,7 @@ const logoOf = (id: string) => LOGOS[id];
       <div class="sheet-col">
         <div class="who">{logoOf(alt.id) && <span class="tile"><img src={`/logos/${logoOf(alt.id)}.svg`} alt="" width="48" height="48" /></span>}<p><b><a href={`/alternatives/${alt.id}/`}>{alt.name}</a></b><span>Open-source alternative</span></p><SourceLinks url={alt.url} repo={alt.repo} name={alt.name} /></div>
         <FactsLabel name={alt.name} fit={map.fit} license={alt.license} osi={alt.osi} tier={alt.tier}
-          selfHost={alt.selfHostable}
+          selfHost={alt.selfHostable} reqs={host?.requirements}
           limits={alt.locked.length} incumbent={inc.name} hideHead />
         {altTiers.length > 0 && (
           <table class="tiers"><caption>{alt.name} plans reviewed</caption><tbody>

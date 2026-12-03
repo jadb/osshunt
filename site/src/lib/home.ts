@@ -1,4 +1,4 @@
-import { getCollection } from 'astro:content';
+import { getCollection } from './content';
 import { LOGOS } from './logos';
 import { shortName } from './names';
 
@@ -57,7 +57,7 @@ export async function homeData() {
       const a = P.get(m.data.to)!;
       if (a.kind !== 'oss') throw new Error(`${m.data.to} is not an alternative`);
       return { id: a.id, logo: LOGOS[a.id], name: a.name, short: shortName(a.name), fit: m.data.fit as Fit, license: a.license, osi: a.osi,
-        tier: a.tier, selfHost: a.selfHostable, url: a.url, repo: a.repo, limits: a.locked.length };
+        tier: a.tier, selfHost: a.selfHostable, reqs: a.profile?.alternativeDetails?.selfHosting?.requirements?.map((r) => ({ component: r.component, necessity: r.necessity, group: r.group ?? null })), url: a.url, repo: a.repo, limits: a.locked.length };
     }).sort((x, y) => {
       const lx = (s.lead as readonly string[]).indexOf(x.id), ly = (s.lead as readonly string[]).indexOf(y.id);
       if ((lx >= 0) !== (ly >= 0)) return lx >= 0 ? -1 : 1;
@@ -72,7 +72,7 @@ export async function homeData() {
     .filter((p) => p.kind === 'paid' && p.pricing.entryAmount != null && p.pricing.unit === 'seat')
     .sort((a, b) => rankOf(a) - rankOf(b) || a.name.localeCompare(b.name))
     .slice(0, 10)
-    .map((p) => ({ id: p.id, name: p.name, price: money((p as any).pricing), yearly: (p as any).pricing.period === 'year', source: (p as any).pricing.source, alts: altCount.get(p.id) ?? 0 }));
+    .map((p) => ({ id: p.id, name: p.name, price: money((p as any).pricing), yearly: (p as any).pricing.period === 'year', source: (p as any).pricing.source, alts: altCount.get(p.id) ?? 0, altList: maps.filter((m) => m.data.from === p.id).map((m) => ({ id: m.data.to, name: P.get(m.data.to)!.name })) }));
 
   const reachOrder = ['universal', 'broad', 'functional', 'specialist'] as const;
   const groups = reachOrder.map((reach) => ({
