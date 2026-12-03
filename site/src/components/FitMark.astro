@@ -1,18 +1,54 @@
 ---
 import Icon from './Icon.astro';
 import Tip from './Tip.astro';
-import { FIT_LABEL, type Fit } from '../lib/home';
-// Icon for a fit value; the name and meaning live in the popup and the accessible label.
-interface Props { fit: Fit; size?: number; align?: 'left' | 'right' }
-const { fit, size = 22, align = 'right' } = Astro.props;
-const NAME: Record<Fit, string> = { 'drop-in': 'fit-drop', partial: 'fit-partial', 'different-approach': 'fit-diff' };
+import { type Fit } from '../lib/home';
+
+interface Props {
+  fit: Fit;
+  size?: number;
+  align?: 'left' | 'right';
+  showLabel?: boolean;
+  strong?: boolean;
+}
+
+const {
+  fit,
+  size = 16,
+  align = 'right',
+  showLabel = true,
+  strong = false,
+} = Astro.props;
+
+const NAME: Record<Fit, string> = {
+  'drop-in': 'fit-drop',
+  partial: 'fit-partial',
+  'different-approach': 'fit-diff',
+};
+
+const LABEL: Record<Fit, string> = {
+  'drop-in': 'Drop-in',
+  partial: 'Partial fit',
+  'different-approach': 'Different approach',
+};
+
 const MEANING: Record<Fit, string> = {
   'drop-in': 'Everyday workflows carry over with little rebuilding.',
   partial: 'Core overlap exists; named gaps need replacing or rebuilding.',
   'different-approach': 'Solves the same job differently; plan a redesign, not a copy.',
 };
 ---
-<Tip label={`Fit: ${FIT_LABEL[fit]}. ${MEANING[fit]}`} align={align} class="fitmark">
-  <Icon name={NAME[fit]} size={size} />
-  <span slot="tip"><b>Fit: {FIT_LABEL[fit]}</b><span class="tdesc">{MEANING[fit]}</span><span class="tdesc">Fit is not feature parity.</span></span>
+<Tip label={`Fit: ${LABEL[fit]}. ${MEANING[fit]}`} align={align} class="fitmark inline-flex items-center gap-2">
+  <span class="inline-flex items-center gap-2">
+    <Icon name={NAME[fit]} size={size} />
+    {showLabel && (
+      <span class:list={['text-[14px] leading-[20px] text-[var(--ink)] whitespace-nowrap', strong ? 'font-black' : 'font-bold']}>
+        {LABEL[fit]}
+      </span>
+    )}
+  </span>
+  <span slot="tip">
+    <b>Fit: {LABEL[fit]}</b>
+    <span class="tdesc">{MEANING[fit]}</span>
+    <span class="tdesc">Fit is not feature parity.</span>
+  </span>
 </Tip>

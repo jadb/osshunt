@@ -1,18 +1,115 @@
 ---
 import Icon from './Icon.astro';
+import Arrow from './Arrow.astro';
 import { sourceLinks } from '../lib/links';
-interface Props { url?: string; repo?: string; name: string }
-const { url, repo, name } = Astro.props;
+
+interface Props {
+  url?: string;
+  repo?: string;
+  name: string;
+  sources?: string[];
+  showLabels?: boolean;
+  class?: string;
+}
+
+const {
+  url,
+  repo,
+  name,
+  sources = [],
+  showLabels = false,
+  class: cls,
+} = Astro.props;
+
 const l = sourceLinks(url, repo);
 const HOST = { github: 'GitHub', gitlab: 'GitLab', code: 'Source code' } as const;
+
+const domainLabel = (raw: string) => {
+  try {
+    const u = new URL(raw);
+    const path = u.pathname === '/' ? '' : u.pathname.replace(/\/+$/, '');
+    return `${u.hostname.replace(/^www\./, '')}${path}`;
+  } catch {
+    return raw;
+  }
+};
 ---
 {(l.website || l.repo) && (
-  <span class="slinks">
-    {l.website && <a href={l.website} rel="noopener" aria-label={`${name} website`}><Icon name="globe" size={20} /></a>}
+  <span class:list={['slinks inline-flex flex-wrap items-center gap-2', cls]}>
+    {l.website && (
+      <a
+        href={l.website}
+        rel="noopener noreferrer"
+        aria-label={`${name} website`}
+        data-tip={showLabels ? undefined : 'Website'}
+        class:list={[
+          'sl-tile focus-halo-bordered inline-flex min-h-11 items-center justify-center border border-[var(--ink)] bg-[var(--paper)] text-[var(--ink)] no-underline transition-colors hover:bg-[var(--band)]',
+          showLabels ? 'gap-2 px-3 text-[13px] leading-[16px] font-bold' : 'dtip w-11 gap-0.5',
+        ]}
+      >
+        {showLabels ? (
+          <>
+            <span>Website</span>
+            <Arrow role="outbound" size={16} />
+          </>
+        ) : (
+          <>
+            <Icon name="globe" size={16} />
+            <Arrow role="outbound" size={12} />
+          </>
+        )}
+      </a>
+    )}
     {l.repo && l.host && (
-      <a href={l.repo} rel="noopener" aria-label={`${name} on ${HOST[l.host]}`}>
-        {l.host === 'code' ? <Icon name="code" size={20} /> : <span class="mk" style={`--m:url(/logos/host-${l.host}.svg)`} />}
+      <a
+        href={l.repo}
+        rel="noopener noreferrer"
+        aria-label={`${name} on ${HOST[l.host]}`}
+        data-tip={showLabels ? undefined : HOST[l.host]}
+        class:list={[
+          'sl-tile focus-halo-bordered inline-flex min-h-11 items-center justify-center border border-[var(--ink)] bg-[var(--paper)] text-[var(--ink)] no-underline transition-colors hover:bg-[var(--band)]',
+          showLabels ? 'gap-2 px-3 text-[13px] leading-[16px] font-bold' : 'dtip w-11 gap-0.5',
+        ]}
+      >
+        {showLabels ? (
+          <>
+            <span>{HOST[l.host]}</span>
+            <Arrow role="outbound" size={16} />
+          </>
+        ) : (
+          <>
+            {l.host === 'code'
+              ? <Icon name="code" size={16} />
+              : <span class="mk inline-block size-4 shrink-0" style={`--m:url(/logos/host-${l.host}.svg)`} aria-hidden="true" />}
+            <Arrow role="outbound" size={12} />
+          </>
+        )}
       </a>
     )}
   </span>
 )}
+
+{sources.length > 0 && (
+  <ul class:list={['m-0 flex list-none flex-col gap-1.5 p-0', cls]}>
+    {sources.map((src) => (
+      <li class="min-w-0">
+        <a
+          href={src}
+          rel="noopener noreferrer"
+          class="focus-halo inline-flex max-w-full items-center gap-1.5 text-[12px] leading-[16px] font-semibold text-[var(--ink)] no-underline hover:bg-[var(--band)]"
+        >
+          <span class="border-b border-[var(--ink)] break-all">{domainLabel(src)}</span>
+          <Arrow role="outbound" size={12} />
+        </a>
+      </li>
+    ))}
+  </ul>
+)}
+
+<style>
+  .sl-tile .mk {
+    background-color: currentColor;
+    -webkit-mask: var(--m) center / contain no-repeat;
+    mask: var(--m) center / contain no-repeat;
+  }
+</style>

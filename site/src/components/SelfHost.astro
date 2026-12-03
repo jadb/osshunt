@@ -1,11 +1,48 @@
 ---
 import Tip from './Tip.astro';
 import Icon from './Icon.astro';
-// Server icon: solid when the project can be run on your own server, grey and hatched when not.
-interface Props { on: boolean; align?: 'left' | 'right' }
-const { on, align = 'right' } = Astro.props;
+
+// Server capability indicator:
+// - true: crisp 16px Ink server icon + "Yes · Server"
+// - false: 28px Hatch Grey absent tile + muted server icon + "No · Cloud-only" in Ink
+// - null/undefined: explicit italic "Not established"
+interface Props {
+  on: boolean | null | undefined;
+  align?: 'left' | 'right';
+  showLabel?: boolean;
+}
+
+const { on, align = 'right', showLabel = true } = Astro.props;
 ---
-<Tip label={`Self-hostable: ${on ? 'yes' : 'no'}`} align={align}>
-  <span class:list={['ic', on ? 'yes' : 'no']}><Icon name="server" size={20} /></span>
-  <span slot="tip"><b>Self-hostable: {on ? 'yes' : 'no'}</b><span class="tdesc">{on ? 'You can run it on your own server.' : 'Not offered as software you run yourself.'}</span></span>
-</Tip>
+{on == null ? (
+  <span class="u text-[14px] leading-[22px]">Not established</span>
+) : (
+  <Tip label={`Self-hostable: ${on ? 'yes' : 'no'}`} align={align} class="selfhost inline-flex items-center gap-2">
+    {on ? (
+      <span class="inline-flex items-center gap-2">
+        <Icon name="server" size={16} />
+        {showLabel && (
+          <span class="text-[14px] leading-[22px] font-normal text-[var(--ink)] whitespace-nowrap">Yes · Server</span>
+        )}
+      </span>
+    ) : (
+      <span class="inline-flex items-center gap-2">
+        <svg viewBox="0 0 28 28" width="28" height="28" class="block shrink-0" aria-hidden="true">
+          <rect x="0.5" y="0.5" width="27" height="27" fill="var(--paper)" stroke="var(--ink)" />
+          <path d="M1 9 9 1M1 17 17 1M1 25 25 1M5 27 27 5M13 27 27 13M21 27 27 21" fill="none" stroke="var(--hatch-grey)" stroke-width="2" />
+          <path d="M8 8.5h12v4.5H8zM8 15h12v4.5H8z" fill="var(--paper)" stroke="var(--ink-3)" stroke-width="1.5" />
+          <path d="M10.5 10.75h1.5M10.5 17.25h1.5" fill="none" stroke="var(--ink-3)" stroke-width="1.5" />
+        </svg>
+        {showLabel && (
+          <span class="text-[14px] leading-[22px] font-normal text-[var(--ink)] whitespace-nowrap">No · Cloud-only</span>
+        )}
+      </span>
+    )}
+    <span slot="tip">
+      <b>Self-hostable: {on ? 'yes' : 'no'}</b>
+      <span class="tdesc">
+        {on ? 'You can run it on your own server.' : 'Not offered as software you run yourself.'}
+      </span>
+    </span>
+  </Tip>
+)}

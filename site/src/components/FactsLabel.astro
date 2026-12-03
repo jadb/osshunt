@@ -1,21 +1,199 @@
 ---
-import { type Fit } from '../lib/home';
+import { CHECKED, type Fit } from '../lib/home';
 import FitMark from './FitMark.astro';
 import TierBox from './TierBox.astro';
 import License from './License.astro';
 import Requires from './Requires.astro';
+import SelfHost from './SelfHost.astro';
 import SourceLinks from './SourceLinks.astro';
+import ProductMark from './ProductMark.astro';
+import Arrow from './Arrow.astro';
+
 interface Props {
-  id?: string; name: string; logo?: string; fit?: Fit; license: string; osi: boolean; tier: string;
-  selfHost: boolean; reqs?: { component: string; necessity: string; group: string | null }[]; limits: number; incumbent?: string; hideHead?: boolean; noFit?: boolean; url?: string; repo?: string;
+  id?: string;
+  name: string;
+  logo?: string;
+  fit?: Fit;
+  license: string;
+  osi: boolean;
+  tier: string;
+  selfHost: boolean | null | undefined;
+  reqs?: { component: string; necessity: string; group: string | null }[];
+  limits: number;
+  limitsText?: string;
+  incumbent?: string;
+  hideHead?: boolean;
+  hideFoot?: boolean;
+  noFit?: boolean;
+  url?: string;
+  repo?: string;
+  outsideSponsor?: string | null;
+  source?: string;
+  subtitle?: string;
+  checked?: string;
+  class?: string;
 }
+
 const a = Astro.props;
+const checkedDate = a.checked ?? CHECKED;
+const hasReqs = (a.reqs?.length ?? 0) > 0;
+const sourceLabel = (raw: string) => {
+  try {
+    const u = new URL(raw);
+    const path = u.pathname === '/' ? '' : u.pathname.replace(/\/+$/, '');
+    return `${u.hostname.replace(/^www\./, '')}${path}`;
+  } catch {
+    return raw;
+  }
+};
 ---
-<article class="facts">
-  {!a.hideHead && <header class="facts-head">{a.logo && <img src={`/logos/${a.logo}.svg`} alt="" width="28" height="28" />}<h3>{a.id ? <a href={`/alternatives/${a.id}/`} data-fx>{a.name}</a> : a.name}</h3><SourceLinks url={a.url} repo={a.repo} name={a.name} /></header>}
-  {!a.noFit && a.fit && <div class="facts-row fit"><span>Fit for {a.incumbent}</span><FitMark fit={a.fit} /></div>}
-  <div class="facts-row" class:list={[{ lead: a.noFit }]}><span>License</span><License license={a.license} osi={a.osi} /></div>
-  <div class="facts-row"><span>Paid-feature tier</span><TierBox tier={a.tier} /></div>
-  <div class="facts-row"><span>Self-host needs</span><Requires reqs={a.reqs} /></div>
-  <div class="facts-row"><span>Paid-feature limits</span>{a.limits ? <span data-fx>{a.limits} noted</span> : <span class="u" data-fx>None established</span>}</div>
+<article class:list={['facts border-[3px] border-[var(--ink)] bg-[var(--paper)] p-0 text-[14px] leading-[22px] text-[var(--ink)] tabular-nums', a.class]}>
+  {!a.hideHead && (
+    <header class="facts-head flex items-center gap-3 border-b-[8px] border-[var(--ink)] px-4 py-2.5">
+      <ProductMark id={a.id ?? ''} name={a.name} kind="oss" logo={a.logo} tileSize={44} size={24} />
+      <div class="min-w-0 flex-1">
+        <h3 class="font-[var(--display)] text-[22px] leading-[26px] font-black text-[var(--ink)] sm:text-[28px] sm:leading-[30px]">
+          {a.id
+            ? <a href={`/alternatives/${a.id}/`} class="focus-halo no-underline hover:underline hover:bg-transparent" data-fx>{a.name}</a>
+            : <span data-fx>{a.name}</span>}
+        </h3>
+        {a.subtitle && (
+          <p class="mt-0.5 text-[12px] leading-[16px] text-[var(--ink-2)]">{a.subtitle}</p>
+        )}
+      </div>
+      {(a.url || a.repo) && <SourceLinks url={a.url} repo={a.repo} name={a.name} />}
+    </header>
+  )}
+
+  {!a.noFit && a.fit && (
+    <div class="facts-row fit flex flex-wrap items-center justify-between gap-4 border-b-[4px] border-[var(--ink)] bg-[var(--band)] px-4 py-3 font-black">
+      <span class="shrink-0 text-[15px] leading-[22px] font-black text-[var(--ink)]">
+        Fit for {a.incumbent}
+      </span>
+      <FitMark fit={a.fit} size={16} strong />
+    </div>
+  )}
+
+  <div class="facts-rows">
+    <div class="facts-row">
+      <span class="facts-k">License</span>
+      <span class="facts-v"><License license={a.license} osi={a.osi} /></span>
+    </div>
+    <div class="facts-row">
+      <span class="facts-k">Paid-feature tier</span>
+      <span class="facts-v"><TierBox tier={a.tier} /></span>
+    </div>
+    <div class="facts-row">
+      <span class="facts-k">Self-host</span>
+      <span class="facts-v"><SelfHost on={a.selfHost} /></span>
+    </div>
+    {hasReqs && (
+      <div class="facts-row">
+        <span class="facts-k">Self-host needs</span>
+        <span class="facts-v"><Requires reqs={a.reqs} /></span>
+      </div>
+    )}
+    <div class="facts-row">
+      <span class="facts-k">Paid-feature limits</span>
+      <span class="facts-v">
+        {a.limitsText
+          ? <span data-fx>{a.limitsText}</span>
+          : a.limits > 0
+            ? <span data-fx>{a.limits} noted</span>
+            : <span class="u" data-fx>None established</span>}
+      </span>
+    </div>
+    {a.outsideSponsor !== undefined && (
+      <div class="facts-row">
+        <span class="facts-k">Outside sponsor</span>
+        <span class="facts-v">
+          {a.outsideSponsor
+            ? <span data-fx>{a.outsideSponsor}</span>
+            : <span class="u" data-fx>None established</span>}
+        </span>
+      </div>
+    )}
+    {a.source && (
+      <div class="facts-row">
+        <span class="facts-k">Source</span>
+        <span class="facts-v">
+          <a
+            href={a.source}
+            rel="noopener noreferrer"
+            class="focus-halo inline-flex max-w-full items-center gap-1.5 text-[14px] leading-[21px] text-[var(--ink)] no-underline hover:bg-[var(--band)]"
+          >
+            <span class="border-b border-[var(--ink)] break-all">{sourceLabel(a.source)}</span>
+            <Arrow role="outbound" size={12} />
+          </a>
+        </span>
+      </div>
+    )}
+  </div>
+
+  {!a.hideFoot && (
+    <footer class="facts-foot flex flex-wrap items-center gap-1.5 border-t-[3px] border-[var(--ink)] px-4 py-2.5 text-[12px] leading-[16px]">
+      <span class="text-[var(--ink-2)]">Checked {checkedDate}.</span>
+      <strong class="font-bold text-[var(--ink)]">Fit is not feature parity.</strong>
+    </footer>
+  )}
 </article>
+
+<style>
+  .facts {
+    border: 3px solid var(--ink);
+    padding: 0;
+    background: var(--paper);
+  }
+  .facts-head {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    border-bottom: 8px solid var(--ink);
+    padding: 10px 16px;
+  }
+  .facts-head :global(.slinks) {
+    margin-left: auto;
+  }
+  .facts-row.fit {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px 16px;
+    border-top: 0;
+    border-bottom: 4px solid var(--ink);
+    background: var(--band);
+    padding: 12px 16px;
+    margin-inline: 0;
+  }
+  .facts-rows > .facts-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px 16px;
+    border-bottom: 1px solid var(--ink);
+    padding: 10px 16px;
+  }
+  .facts-rows > .facts-row:last-child {
+    border-bottom: 0;
+  }
+  .facts-k {
+    flex: none;
+    font-weight: 700;
+    color: var(--ink);
+  }
+  .facts-v {
+    margin-left: auto;
+    min-width: 0;
+    text-align: right;
+    overflow-wrap: anywhere;
+  }
+  .facts-foot {
+    margin: 0;
+    border-top: 3px solid var(--ink);
+    padding: 10px 16px;
+    font-size: 12px;
+    line-height: 16px;
+  }
+</style>

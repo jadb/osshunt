@@ -1,9 +1,57 @@
 ---
-// Focusable trigger with a styled popup; the popup is real content so it can hold lists.
-interface Props { label: string; align?: 'left' | 'right'; class?: string }
+// Focusable trigger with a styled Paper p-3-0 popup; holds rich definitions or lists.
+interface Props {
+  label: string;
+  align?: 'left' | 'right';
+  class?: string;
+}
+
 const { label, align = 'right', class: cls } = Astro.props;
 ---
-<span class:list={['tipwrap', cls]} tabindex="0" role="img" aria-label={label}>
+<span
+  class:list={['tipwrap focus-halo-bordered', cls]}
+  tabindex="0"
+  role="img"
+  aria-label={label}
+>
   <slot />
-  <span class={`tipbox ${align}`} aria-hidden="true"><slot name="tip" /></span>
+  <span class={`tipbox ${align}`} aria-hidden="true">
+    <slot name="tip" />
+  </span>
 </span>
+
+<style>
+  .tipwrap {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    cursor: help;
+  }
+  .tipwrap > .tipbox {
+    position: absolute;
+    top: calc(100% + 8px);
+    z-index: 30;
+    display: none;
+    flex-direction: column;
+    width: max-content;
+    max-width: min(340px, 80vw);
+    padding: 10px 12px 6px;
+    background: var(--paper);
+    color: var(--ink);
+    border: 3px solid var(--ink);
+    font-size: 0.875rem;
+    font-weight: 400;
+    line-height: 1.35;
+    text-align: left;
+  }
+  .tipbox.right { right: 0; }
+  .tipbox.left { left: 0; }
+  .tipwrap:hover > .tipbox,
+  .tipwrap:focus-visible > .tipbox {
+    display: flex;
+  }
+  @media (max-width: 639px) {
+    .tipbox.right { right: auto; left: 0; }
+  }
+</style>

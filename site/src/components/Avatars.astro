@@ -1,67 +1,117 @@
 ---
-import { readFileSync } from 'node:fs';
-import { LOGOS } from '../lib/logos';
-import { BRAND_COLORS } from '../lib/brandColors';
-interface Props { items: { id: string; name: string }[]; max?: number; href?: (id: string) => string; fold?: number; tips?: boolean }
-const { items, max = 3, href, fold, tips = true } = Astro.props;
-const tipCls = tips ? ' dtip' : '';
-const Wrap = href ? 'a' : 'span'; // linked circles are anchors to each product's page
+import ProductMark from './ProductMark.astro';
+import { getCollection } from '../lib/content';
 
-// Wide wordmarks are unreadable in a 32px circle; those fall back to an initial.
-const mark = (file: string) => {
-  try {
-    const svg = readFileSync(`${process.cwd()}/public/logos/${file}.svg`, 'utf8');
-    const vb = svg.match(/viewBox="[-\d.]+[ ,]+[-\d.]+[ ,]+([\d.]+)[ ,]+([\d.]+)"/);
-    return vb ? Number(vb[1]) / Number(vb[2]) <= 1.8 : true;
-  } catch { return false; }
+interface Props {
+  items: { id: string; name: string }[];
+  kind?: 'paid' | 'oss';
+  max?: number;
+  size?: number;
+  tileSize?: number;
+  href?: (id: string) => string;
+  fold?: number;
+  tips?: boolean;
+  class?: string;
+}
+
+const {
+  items,
+  kind,
+  max = 2,
+  size = 18,
+  tileSize = 28,
+  href,
+  fold,
+  tips = true,
+  class: cls,
+} = Astro.props;
+
+let kindMapPromise: Promise<Map<string, 'paid' | 'oss'>> | null = null;
+const resolveKind = async (): Promise<'paid' | 'oss'> => {
+  if (kind) return kind;
+  if (items.length === 0) return 'paid';
+  if (!kindMapPromise) {
+    kindMapPromise = getCollection('products').then(
+      (rows) => new Map(rows.map((r) => [r.data.id as string, r.data.kind as 'paid' | 'oss'])),
+    );
+  }
+  const map = await kindMapPromise;
+  return map.get(items[0].id) ?? 'paid';
 };
-const initial = (n: string) => n.replace(/[^A-Za-z0-9]/g, '').charAt(0).toUpperCase();
-const ink = (hex: string) => {
-  const n = parseInt(hex.slice(1), 16);
-  return (0.299 * (n >> 16) + 0.587 * ((n >> 8) & 255) + 0.114 * (n & 255)) / 255 > 0.6 ? '#0d0d0d' : '#ffffff';
-};
-const all = items.map((i) => ({ ...i, file: LOGOS[i.id] && mark(LOGOS[i.id]) ? LOGOS[i.id] : null, color: BRAND_COLORS[i.id] ?? null }));
-// Real logos first, then brand-coloured initials, then neutral initials; order is otherwise preserved.
-const rank = (i: (typeof all)[number]) => (i.file ? 0 : i.color ? 1 : 2);
-all.sort((a, b) => rank(a) - rank(b));
-// fold: all circles are rendered; those past `fold` start collapsed behind a +N that a script counts down as they appear.
-const head = fold === undefined ? all.slice(0, max) : all;
-const more = fold === undefined ? all.length - head.length : Math.max(0, all.length - fold);
+
+const resolvedKind = await resolveKind();
+const head = fold === undefined ? items.slice(0, max) : items;
+const more = fold === undefined ? Math.max(0, items.length - head.length) : Math.max(0, items.length - fold);
+const Wrap = href ? 'a' : 'span';
+const countBg = resolvedKind === 'oss' ? 'var(--ink)' : 'var(--paper)';
+const countColor = resolvedKind === 'oss' ? 'var(--paper)' : 'var(--ink)';
 ---
-{all.length > 0 && (
-  <span class="avatars" data-avatars={fold !== undefined ? '' : undefined} role={href ? undefined : 'img'} aria-label={href ? undefined : all.map((i) => i.name).join(', ')}>
-    {head.map((i, n) => {
-      const z = `z-index:${(fold === undefined ? max : all.length) - n}`;
-      const circle = i.file
-        ? <Wrap class={`av${tipCls}`} data-tip={tips ? i.name : undefined} data-name={i.name} href={href?.(i.id)} aria-label={href ? i.name : undefined} style={z}><img src={`/logos/${i.file}.svg`} alt="" width="28" height="28" loading="lazy" /></Wrap>
-        : i.color
-          ? <Wrap class={`ini brand${tipCls}`} data-tip={tips ? i.name : undefined} data-name={i.name} href={href?.(i.id)} aria-label={href ? i.name : undefined} style={`${z};background:${i.color};color:${ink(i.color)}`}>{initial(i.name)}</Wrap>
-          : <Wrap class={`ini${tipCls}`} data-tip={tips ? i.name : undefined} data-name={i.name} href={href?.(i.id)} aria-label={href ? i.name : undefined} style={z}>{initial(i.name)}</Wrap>;
-      return fold === undefined ? circle : <span class:list={['lw', { on: n < fold }]} data-late={n >= fold ? '' : undefined}>{circle}</span>;
+{items.length > 0 && (
+  <span
+    class:list={['avatars inline-flex items-center gap-1', cls]}
+    data-avatars={fold !== undefined ? '' : undefined}
+    role={href ? undefined : 'img'}
+    aria-label={href ? undefined : items.map((i) => i.name).join(', ')}
+  >
+    {head.map((item, n) => {
+      const tile = (
+        <Wrap
+          class:list={[
+            'av-tile inline-flex shrink-0 items-center justify-center no-underline',
+            tips && 'dtip',
+            href && 'focus-halo-bordered hover:outline-2 hover:outline-[var(--ink)]',
+          ]}
+          data-tip={tips ? item.name : undefined}
+          data-name={item.name}
+          href={href?.(item.id)}
+          aria-label={href ? item.name : undefined}
+        >
+          <ProductMark id={item.id} name={item.name} kind={resolvedKind} size={size} tileSize={tileSize} />
+        </Wrap>
+      );
+      return fold === undefined
+        ? tile
+        : <span class:list={['lw', { on: n < fold }]} data-late={n >= fold ? '' : undefined}>{tile}</span>;
     })}
-    {more > 0 && (fold === undefined
-      ? <span class="ini more">+{more}</span>
-      : <span class="lw on" data-bubble><span class="ini more" data-n={more}>+{more}</span></span>)}
+    {more > 0 && (
+      fold === undefined ? (
+        <span
+          class="av-more inline-flex shrink-0 items-center justify-center border border-[var(--ink)] font-bold tabular-nums"
+          style={`width:${tileSize}px;height:${tileSize}px;background:${countBg};color:${countColor};font-size:12px;line-height:16px;`}
+          aria-hidden="true"
+        >+{more}</span>
+      ) : (
+        <span class="lw on" data-bubble>
+          <span
+            class="av-more more inline-flex shrink-0 items-center justify-center border border-[var(--ink)] font-bold tabular-nums"
+            data-n={more}
+            style={`width:${tileSize}px;height:${tileSize}px;background:${countBg};color:${countColor};font-size:12px;line-height:16px;`}
+            aria-hidden="true"
+          >+{more}</span>
+        </span>
+      )
+    )}
   </span>
 )}
 
 <style>
-  .avatars { display: inline-flex; align-items: center; }
-  /* Every circle is a flex item of the same row (the logo wrapper too), so they share one vertical centre. */
-  .av { display: inline-flex; position: relative; flex: none; margin-left: calc(var(--ov, 9px) * -1); }
-  .av:first-child, .ini:first-child { margin-left: 0; }
-  img, .ini { width: var(--av, 32px); height: var(--av, 32px); border-radius: 50%; border: 2px solid var(--ink); background: var(--paper); padding: var(--avp, 7px); object-fit: contain; flex: none; display: block; }
-  .ini { margin-left: calc(var(--ov, 9px) * -1); position: relative; display: grid; }
-  .ini { place-items: center; padding: 0; font-size: 0.8125rem; font-weight: 700; color: var(--ink-2); background: #e6e6e6; border-style: dashed; }
-  .ini.brand { border-style: solid; }
-  .more { font-size: 0.6875rem; }
-  a.av:hover { background: none; }
-  a.av, a.ini { cursor: pointer; }
-  /* Folded stacks: circles past the fold slide in one after another; the +N bubble gives way to them. */
-  .lw { display: inline-flex; flex: none; margin-left: calc(var(--ov, 9px) * -1); max-width: calc(var(--av, 32px) + 4px); transition: max-width 0.28s ease-out, margin-left 0.28s ease-out, opacity 0.22s ease-out, transform 0.28s ease-out; }
-  .lw:first-child { margin-left: 0; }
-  .lw > .av, .lw > .ini { margin-left: 0; }
-  .lw:not(.on) { max-width: 0; margin-left: 0; opacity: 0; transform: scale(0.4); pointer-events: none; }
-  .lw:not(.on) > * { visibility: visible; }
-  @media (prefers-reduced-motion: reduce) { .lw { transition: none; } }
+  .av-tile:hover { background: none; }
+  a.av-tile { cursor: pointer; }
+  .lw {
+    display: inline-flex;
+    flex: none;
+    max-width: 36px;
+    transition: max-width 0.28s ease-out, opacity 0.22s ease-out, transform 0.28s ease-out;
+  }
+  .lw:not(.on) {
+    max-width: 0;
+    margin-left: -4px;
+    opacity: 0;
+    transform: scale(0.4);
+    pointer-events: none;
+    overflow: hidden;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .lw { transition: none; }
+  }
 </style>

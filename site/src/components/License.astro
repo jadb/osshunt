@@ -2,31 +2,79 @@
 import Tip from './Tip.astro';
 import Icon from './Icon.astro';
 import { licenseTokens } from '../lib/license';
-interface Props { license: string; osi?: boolean; align?: 'left' | 'right' }
-const { license, osi, align = 'right' } = Astro.props;
-const tokens = licenseTokens(license);
+
+interface Props {
+  license: string;
+  osi?: boolean;
+  align?: 'left' | 'right';
+  variant?: 'inline' | 'stacked' | 'icon';
+}
+
+const { license, osi, align = 'right', variant = 'inline' } = Astro.props;
+const clean = license?.trim() ?? '';
+const tokens = clean ? licenseTokens(clean) : [];
 const LABEL: Record<string, string> = { Permissions: 'May', Conditions: 'Must', Limitations: 'No' };
+const primary = tokens[0];
+const primaryGroups = primary?.info
+  ? [['Permissions', primary.info.permissions], ['Conditions', primary.info.conditions], ['Limitations', primary.info.limitations]] as const
+  : [];
 ---
-<span class="lic">
-  {tokens.map((t, i) => {
-    const groups = t.info ? [['Permissions', t.info.permissions], ['Conditions', t.info.conditions], ['Limitations', t.info.limitations]] as const : [];
-    return (
-      <Tip label={`${t.info ? t.info.title : t.label}${osi && i === 0 ? ', OSI approved' : ''}`} align={align}>
-        <span class="licmark">{t.logo ? <img src={`/logos/${t.logo}.svg`} alt="" width="20" height="20" /> : <Icon name="doc" size={20} />}</span>
-        <span slot="tip" class="lictip">
-          <b class="th">{t.info ? t.info.title : `${t.label} (custom license)`}</b>
-          {t.info
-            ? <span class="tdesc clamp">{t.info.description}</span>
-            : <span class="tdesc">Not a standard license, so GitHub's license summaries don't cover it. Read the project's license text before relying on it.</span>}
-          {groups.filter(([, rs]) => rs.length).map(([title, rs]) => (
-            <span class={`tg ${title === 'Conditions' ? 'must' : title === 'Limitations' ? 'no' : 'may'}`}>
-              <span class="tl">{LABEL[title]}</span>
-              <span class="vals">{rs.map((r) => <span class="vt">{r.label}</span>)}</span>
-            </span>
-          ))}
-          {t.info && <span class="tsrc">Summary from GitHub's choosealicense.com</span>}
+{!clean ? (
+  <span class="u text-[14px] leading-[22px]">None established</span>
+) : variant === 'icon' ? (
+  <span class="lic inline-flex items-center gap-1.5">
+    {tokens.map((t, i) => {
+      const groups = t.info ? [['Permissions', t.info.permissions], ['Conditions', t.info.conditions], ['Limitations', t.info.limitations]] as const : [];
+      return (
+        <Tip label={`${t.info ? t.info.title : t.label}${osi && i === 0 ? ', OSI approved' : ''}`} align={align}>
+          <span class="licmark">{t.logo ? <img src={`/logos/${t.logo}.svg`} alt="" width="20" height="20" /> : <Icon name="doc" size={20} />}</span>
+          <span slot="tip" class="lictip">
+            <b class="th">{t.info ? t.info.title : `${t.label} (custom license)`}</b>
+            {t.info
+              ? <span class="tdesc clamp">{t.info.description}</span>
+              : <span class="tdesc">Not a standard license, so GitHub's license summaries don't cover it. Read the project's license text before relying on it.</span>}
+            {groups.filter(([, rs]) => rs.length).map(([title, rs]) => (
+              <span class={`tg ${title === 'Conditions' ? 'must' : title === 'Limitations' ? 'no' : 'may'}`}>
+                <span class="tl">{LABEL[title]}</span>
+                <span class="vals">{rs.map((r) => <span class="vt">{r.label}</span>)}</span>
+              </span>
+            ))}
+            {t.info && <span class="tsrc">Summary from GitHub's choosealicense.com</span>}
+          </span>
+        </Tip>
+      );
+    })}
+  </span>
+) : (
+  <Tip
+    label={`${clean}${osi ? ', OSI approved' : osi === false ? ', not OSI approved' : ''}`}
+    align={align}
+    class="lic inline-flex items-center"
+  >
+    {variant === 'stacked' ? (
+      <span class="flex flex-col gap-0.5 text-left">
+        <span class="text-[14px] leading-[20px] font-bold text-[var(--ink)]">{clean}</span>
+        <span class="text-[12px] leading-[16px] text-[var(--ink-2)]">
+          {osi ? 'OSI approved' : 'Source-available'}
         </span>
-      </Tip>
-    );
-  })}
-</span>
+      </span>
+    ) : (
+      <span class="text-[14px] leading-[22px] text-[var(--ink)]">
+        {clean}{osi ? ' · OSI' : ''}
+      </span>
+    )}
+    <span slot="tip" class="lictip">
+      <b class="th">{primary?.info ? primary.info.title : `${clean} (license)`}</b>
+      {primary?.info
+        ? <span class="tdesc clamp">{primary.info.description}</span>
+        : <span class="tdesc">Not a standard license, so GitHub's license summaries don't cover it. Read the project's license text before relying on it.</span>}
+      {primaryGroups.filter(([, rs]) => rs.length).map(([title, rs]) => (
+        <span class={`tg ${title === 'Conditions' ? 'must' : title === 'Limitations' ? 'no' : 'may'}`}>
+          <span class="tl">{LABEL[title]}</span>
+          <span class="vals">{rs.map((r) => <span class="vt">{r.label}</span>)}</span>
+        </span>
+      ))}
+      {primary?.info && <span class="tsrc">Summary from GitHub's choosealicense.com</span>}
+    </span>
+  </Tip>
+)}

@@ -1,16 +1,43 @@
 ---
 import Tip from './Tip.astro';
-const TIER: Record<string, string> = {
+
+const TIER_SHORT: Record<string, string> = {
+  A: 'No core limits',
+  B: 'Enterprise add-ons',
+  C: 'Core limits',
+  S: 'Source-available',
+  U: 'Unresolved',
+};
+
+const TIER_DESC: Record<string, string> = {
   A: 'No paid feature gates in the self-run edition',
   B: 'Paid extras for admin, identity or audit',
   C: 'Daily-workflow features need a paid edition',
   S: 'Source-available license, not OSI',
   U: 'License or parity scope unresolved',
 };
-interface Props { tier: string; align?: 'left' | 'right' }
-const { tier, align = 'right' } = Astro.props;
+
+interface Props {
+  tier: string;
+  align?: 'left' | 'right';
+  showLabel?: boolean;
+}
+
+const { tier, align = 'right', showLabel = true } = Astro.props;
+const short = TIER_SHORT[tier] ?? tier;
+const desc = TIER_DESC[tier] ?? '';
 ---
-<Tip label={`Tier ${tier}: ${TIER[tier]}`} align={align}>
-  <b class="tierbox">{tier}</b>
-  <span slot="tip"><b>Tier {tier}</b><span class="tdesc">{TIER[tier]}</span></span>
+<Tip label={`Tier ${tier}: ${desc || short}`} align={align} class="tiermark inline-flex items-center gap-2">
+  <span class="inline-flex items-center gap-2">
+    <b class="inline-flex size-6 min-w-6 h-6 shrink-0 items-center justify-center border-[3px] border-[var(--ink)] bg-[var(--paper)] p-0 text-[13px] leading-[14px] font-black text-[var(--ink)] tabular-nums">
+      {tier}
+    </b>
+    {showLabel && (
+      <span class="text-[14px] leading-[20px] font-normal text-[var(--ink)] whitespace-nowrap">{short}</span>
+    )}
+  </span>
+  <span slot="tip">
+    <b>Tier {tier} · {short}</b>
+    {desc && <span class="tdesc">{desc}</span>}
+  </span>
 </Tip>

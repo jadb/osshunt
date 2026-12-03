@@ -3,9 +3,14 @@ import Icon from './Icon.astro';
 import { marks } from '../lib/stack';
 
 interface Props {
-  hosted: boolean; selfHost: boolean | null; oneClick: boolean | null; hardware: boolean;
-  required: string[]; oneOf: { group: string | null; name: string }[];
+  hosted: boolean;
+  selfHost: boolean | null;
+  oneClick: boolean | null;
+  hardware: boolean;
+  required: string[];
+  oneOf: { group: string | null; name: string }[];
 }
+
 const { hosted, selfHost, oneClick, hardware, required, oneOf } = Astro.props;
 // null = not established (dashed); false = no (struck through); true = yes.
 const caps = [
@@ -19,50 +24,110 @@ const word = (v: boolean | null) => (v === true ? 'yes' : v === false ? 'no' : '
 const groups = new Map<string, string[]>();
 for (const r of oneOf) groups.set(r.group ?? 'other', [...(groups.get(r.group ?? 'other') ?? []), r.name]);
 ---
-<div class="runkit">
-  <ul class="row" aria-label="Capabilities">
+<div class="runkit grid gap-3">
+  <ul class="row m-0 flex list-none flex-wrap items-center gap-2 p-0" aria-label="Capabilities">
     {caps.map((c) => (
-      <li class={`tile dtip ${state(c.v)}`} tabindex="0" data-tip={`${c.label}: ${word(c.v)}`} aria-label={`${c.label}: ${word(c.v)}`}><Icon name={c.icon} /></li>
+      <li
+        class={`tile dtip focus-halo-bordered ${state(c.v)}`}
+        tabindex="0"
+        data-tip={`${c.label}: ${word(c.v)}`}
+        aria-label={`${c.label}: ${word(c.v)}`}
+      >
+        <Icon name={c.icon} size={28} />
+      </li>
     ))}
   </ul>
 
-  <div class="stack">
-  {required.length > 0 && (
-    <ul class="row" aria-label="Required components">
-      {marks(required).map((m) => (
-        <li class="tile dtip yes" tabindex="0" data-tip={`Required: ${m.label}`} aria-label={`Required: ${m.label}`}>
-          {'logo' in m && m.logo ? <img src={`/logos/${m.logo}.svg`} alt="" width="28" height="28" /> : 'icon' in m && m.icon ? <Icon name={m.icon} /> : <span class="txt">{m.label}</span>}
-        </li>
-      ))}
-    </ul>
-  )}
-
-  {[...groups.entries()].map(([g, names]) => (
-    <ul class="row alt" aria-label={`One of, ${g}`}>
-      {marks(names).map((m, i) => (
-        <>
-          {i > 0 && <li class="or" aria-hidden="true">or</li>}
-          <li class="tile dtip yes" tabindex="0" data-tip={`${g}: ${m.label}`} aria-label={`One of (${g}): ${m.label}`}>
-            {'logo' in m && m.logo ? <img src={`/logos/${m.logo}.svg`} alt="" width="28" height="28" /> : 'icon' in m && m.icon ? <Icon name={m.icon} /> : <span class="txt">{m.label}</span>}
+  <div class="stack flex flex-wrap items-center gap-2.5">
+    {required.length > 0 && (
+      <ul class="row m-0 flex list-none flex-wrap items-center gap-2 p-0" aria-label="Required components">
+        {marks(required).map((m) => (
+          <li
+            class="tile dtip focus-halo-bordered yes"
+            tabindex="0"
+            data-tip={`Required: ${m.label}`}
+            aria-label={`Required: ${m.label}`}
+          >
+            {'logo' in m && m.logo
+              ? <img src={`/logos/${m.logo}.svg`} alt="" width="28" height="28" />
+              : 'icon' in m && m.icon
+                ? <Icon name={m.icon} size={28} />
+                : <span class="txt">{m.label}</span>}
           </li>
-        </>
-      ))}
-    </ul>
-  ))}
+        ))}
+      </ul>
+    )}
+
+    {[...groups.entries()].map(([g, names]) => (
+      <ul class="row alt m-0 flex list-none flex-wrap items-center gap-2 p-1" aria-label={`One of, ${g}`}>
+        {marks(names).map((m, i) => (
+          <>
+            {i > 0 && <li class="or" aria-hidden="true">or</li>}
+            <li
+              class="tile dtip focus-halo-bordered yes"
+              tabindex="0"
+              data-tip={`${g}: ${m.label}`}
+              aria-label={`One of (${g}): ${m.label}`}
+            >
+              {'logo' in m && m.logo
+                ? <img src={`/logos/${m.logo}.svg`} alt="" width="28" height="28" />
+                : 'icon' in m && m.icon
+                  ? <Icon name={m.icon} size={28} />
+                  : <span class="txt">{m.label}</span>}
+            </li>
+          </>
+        ))}
+      </ul>
+    ))}
   </div>
-  <p class="hint">Hover or focus an icon for its name. Dashed means not established; struck through means no; grouped icons are alternatives.</p>
+  <p class="hint m-0 text-[12px] leading-[16px] text-[var(--ink-2)]">
+    Hover or focus an icon for its name. Dashed means not established; struck through means no; grouped icons are alternatives.
+  </p>
 </div>
 
 <style>
-  .runkit { display: grid; gap: 12px; }
-  .row { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-  .tile { position: relative; min-width: 52px; min-height: 52px; padding: 0 8px; border: 3px solid var(--ink); display: grid; place-items: center; background: var(--paper); color: var(--ink); }
-  .tile img { width: 28px; height: 28px; object-fit: contain; }
-  .tile .txt { font-size: 0.75rem; font-weight: 700; line-height: 1.1; text-align: center; max-width: 150px; overflow-wrap: anywhere; }
-  .tile.no { color: #767676; border-color: #767676; background: repeating-linear-gradient(135deg, transparent 0 9px, #cfcfcf 9px 10px); }
-  .tile.unk { color: #767676; border: 3px dashed #767676; }
-  .stack { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
-  .row.alt { padding: 4px; background: #ececec; }
-  .or { font-size: 0.75rem; font-weight: 700; color: var(--ink-2); }
-  .hint { margin: 0; font-size: 0.75rem; color: var(--ink-2); }
+  .tile {
+    position: relative;
+    min-width: 52px;
+    min-height: 52px;
+    padding: 0 8px;
+    border: 3px solid var(--ink);
+    display: grid;
+    place-items: center;
+    background: var(--paper);
+    color: var(--ink);
+  }
+  .tile img {
+    width: 28px;
+    height: 28px;
+    object-fit: contain;
+  }
+  .tile .txt {
+    font-size: 12px;
+    line-height: 16px;
+    font-weight: 700;
+    text-align: center;
+    max-width: 150px;
+    overflow-wrap: anywhere;
+  }
+  .tile.no {
+    color: var(--ink-3);
+    border-color: var(--ink);
+    background: repeating-linear-gradient(135deg, transparent 0 9px, var(--hatch-grey) 9px 10px);
+  }
+  .tile.unk {
+    color: var(--ink-3);
+    border: 3px dashed var(--ink-2);
+  }
+  .row.alt {
+    padding: 4px;
+    background: var(--wash-grey);
+    border: 1px solid var(--ink);
+  }
+  .or {
+    font-size: 12px;
+    line-height: 16px;
+    font-weight: 700;
+    color: var(--ink-2);
+  }
 </style>

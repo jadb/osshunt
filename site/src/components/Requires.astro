@@ -2,21 +2,31 @@
 import Tip from './Tip.astro';
 import Icon from './Icon.astro';
 import { marks } from '../lib/stack';
+
 // What it takes to run it yourself: logos of the required components, plus the first option of each "one of" group.
-interface Props { reqs?: { component: string; necessity: string; group: string | null }[]; align?: 'left' | 'right' }
+interface Props {
+  reqs?: { component: string; necessity: string; group: string | null }[];
+  align?: 'left' | 'right';
+}
+
 const { reqs = [], align = 'right' } = Astro.props;
 const required = reqs.filter((r) => r.necessity === 'required').map((r) => r.component);
 const groups = new Map<string, string[]>();
-for (const r of reqs.filter((r) => r.necessity === 'one-of')) groups.set(r.group ?? 'other', [...(groups.get(r.group ?? 'other') ?? []), r.component]);
+for (const r of reqs.filter((r) => r.necessity === 'one-of')) {
+  groups.set(r.group ?? 'other', [...(groups.get(r.group ?? 'other') ?? []), r.component]);
+}
 const picks = [...required, ...[...groups.values()].map((g) => g[0])];
 const shown = marks(picks).filter((m) => ('logo' in m && m.logo) || ('icon' in m && m.icon));
 const MAX = 4;
 const head = shown.slice(0, MAX);
 const more = shown.length - head.length;
+
 // Rows: OS first (the required components), then DB and FS, then any other group by its own name.
 const labelOf = (g: string) => (/data(base|-?store)/i.test(g) ? 'DB' : /(file|storage)/i.test(g) ? 'FS' : g.replace(/-/g, ' ').toUpperCase());
 const byLabel = new Map<string, string[]>();
-for (const [g, cs] of groups) byLabel.set(labelOf(g), [...(byLabel.get(labelOf(g)) ?? []), ...cs]);
+for (const [g, cs] of groups) {
+  byLabel.set(labelOf(g), [...(byLabel.get(labelOf(g)) ?? []), ...cs]);
+}
 const order = (l: string) => (l === 'DB' ? 0 : l === 'FS' ? 1 : 2);
 const rows = [
   ...(required.length ? [{ label: 'OS', items: marks(required) }] : []),
@@ -25,13 +35,15 @@ const rows = [
 const names = (cs: string[]) => marks(cs).map((m) => m.label).join(', ');
 ---
 {reqs.length === 0
-  ? <span class="u">Not established</span>
+  ? <span class="u text-[14px] leading-[22px]">Not established</span>
   : (
-    <Tip label={`To self-host: ${required.length ? `requires ${names(required)}` : 'no required components listed'}`}>
-      <span class="req">
-        {head.map((m) => 'logo' in m && m.logo ? <img src={`/logos/${m.logo}.svg`} alt="" width="20" height="20" /> : <Icon name={'icon' in m && m.icon ? m.icon : 'server'} size={20} />)}
+    <Tip label={`To self-host: ${required.length ? `requires ${names(required)}` : 'no required components listed'}`} align={align}>
+      <span class="req inline-flex items-center gap-2">
+        {head.map((m) => 'logo' in m && m.logo
+          ? <img src={`/logos/${m.logo}.svg`} alt="" width="20" height="20" class="block size-5 object-contain" />
+          : <Icon name={'icon' in m && m.icon ? m.icon : 'server'} size={20} />)}
         {head.length === 0 && <Icon name="server" size={20} />}
-        {more > 0 && <span class="rmore">+{more}</span>}
+        {more > 0 && <span class="text-[12px] leading-[16px] font-bold text-[var(--ink-2)] tabular-nums">+{more}</span>}
       </span>
       <span slot="tip" class="rq">
         <b>Requirements</b>
@@ -48,9 +60,3 @@ const names = (cs: string[]) => marks(cs).map((m) => m.label).join(', ');
       </span>
     </Tip>
   )}
-
-<style>
-  .req { display: inline-flex; align-items: center; gap: 8px; }
-  .req img { width: 20px; height: 20px; object-fit: contain; display: block; }
-  .rmore { font-size: 0.75rem; font-weight: 700; color: var(--ink-2); }
-</style>
