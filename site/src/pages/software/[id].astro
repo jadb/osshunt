@@ -1,133 +1,1006 @@
 ---
-import Page from '../../layouts/Page.astro';
+import Arrow from '../../components/Arrow.astro';
 import FitMark from '../../components/FitMark.astro';
-import SelfHost from '../../components/SelfHost.astro';
-import TierBox from '../../components/TierBox.astro';
 import License from '../../components/License.astro';
 import Newsletter from '../../components/Newsletter.astro';
-import { softwarePaths, softwareData, LOGOS, usd } from '../../lib/compare';
+import ProductMark from '../../components/ProductMark.astro';
+import SelfHost from '../../components/SelfHost.astro';
+import SourceLinks from '../../components/SourceLinks.astro';
+import TierBox from '../../components/TierBox.astro';
+import Page from '../../layouts/Page.astro';
+import { softwareData, softwarePaths, usd } from '../../lib/compare';
+import { type Fit } from '../../lib/home';
+import { shortName } from '../../lib/names';
 
 export const getStaticPaths = softwarePaths;
+
+interface PricingTierRow {
+  role: 'entry' | 'popular' | 'business' | 'enterprise';
+  name: string | null;
+  status: 'published' | 'free' | 'quote' | 'not-offered' | 'unknown';
+  monthlyPrice: number | null;
+  annualPrice: number | null;
+  oneTimePrice: number | null;
+  usagePrice?: number | null;
+  usageUnit?: string | null;
+  currency: string;
+  unit: string;
+  scope: string;
+  notes: string;
+  sources: string[];
+}
+
+interface AssessmentItem {
+  claim: string;
+  basis: 'assessment';
+  sources: string[];
+}
+
+interface AltItem {
+  pair: string;
+  id: string;
+  name: string;
+  fit: Fit;
+  fitLabel: string;
+  license: string;
+  osi: boolean;
+  tier: string;
+  selfHost: boolean | null | undefined;
+  notes: string;
+  sources: string[];
+}
+
 const { id } = Astro.params;
 const { inc, open, restricted, categories, CHECKED } = await softwareData(id!);
-const org = inc.profile?.organization;
-const tiers = (inc.profile?.pricingTiers ?? []).filter((t) => t.name);
-const reasons = inc.profile?.productReasons ?? [];
-const moats = inc.profile?.moats ?? [];
-const price = (t: (typeof tiers)[number]) =>
-  t.status === 'free' ? 'Free' : t.monthlyPrice != null ? `${usd(t.monthlyPrice)} / ${t.unit} / mo` :
-  t.annualPrice != null ? `${usd(t.annualPrice)} / ${t.unit} / yr` : t.status === 'quote' ? 'Quote only' : 'Not established';
-const entry = inc.pricing.entryAmount != null ? `${usd(inc.pricing.entryAmount)} / ${inc.pricing.unit} / ${inc.pricing.period}` : inc.pricing.model === 'usage' ? 'Usage-based' : 'Not established';
-const logo = LOGOS[inc.id];
-const total = open.length + restricted.length;
----
-<Page title={`${inc.name} alternatives: open-source options and fit | OSSHunt`} description={`${total} mapped alternative${total === 1 ? '' : 's'} to ${inc.name}, each with fit, license, paid-feature tier and migration limits. Checked ${CHECKED}.`}>
-  <main id="main" class="wrap sw">
-    <nav class="crumbs" aria-label="Breadcrumb"><a href="/software/">Software</a><span>/</span><span aria-current="page">{inc.name}</span></nav>
 
-    <header class="head">
-      {logo && <span class="tile"><img src={`/logos/${logo}.svg`} alt="" width="52" height="52" /></span>}
-      <div>
-        <h1>{inc.name} alternatives</h1>
-        <p class="lede">{total} mapped open-source alternative{total === 1 ? '' : 's'}. Fit is not feature parity.</p>
+const org = inc.profile?.organization;
+const owner = org ? (org.parent ?? org.name) : null;
+const rawTiers = (inc.profile?.pricingTiers ?? []) as PricingTierRow[];
+const tiers = rawTiers.filter((t): t is PricingTierRow & { name: string } => Boolean(t.name));
+const reasons = (inc.profile?.productReasons ?? []) as AssessmentItem[];
+const moats = (inc.profile?.moats ?? []) as AssessmentItem[];
+const replaceItems = [...reasons, ...moats];
+const replaceSources = [...new Set(replaceItems.flatMap((item) => item.sources))];
+
+const ROLE_LABEL: Record<PricingTierRow['role'], string> = {
+  entry: 'Entry plan',
+  popular: 'Popular plan',
+  business: 'Business plan',
+  enterprise: 'Enterprise plan',
+};
+
+const PERIOD_SHORT: Record<string, string> = {
+  month: 'mo',
+  year: 'yr',
+  'one-time': 'one-time',
+  quote: 'quote',
+  free: 'free',
+};
+
+const formatMoneyPerMo = (amount: number, currency: string) => {
+  const formatted = amount.toLocaleString('en-US', {
+    minimumFractionDigits: amount % 1 ? 2 : 0,
+    maximumFractionDigits: 2,
+  });
+  return `${currency} ${formatted}`;
+};
+
+const annualDisplay = (t: PricingTierRow) => {
+  if (t.status === 'free') {
+    return { primary: 'Free', sub: 'No per-seat fee', italic: false, dash: false };
+  }
+  if (t.status === 'quote') {
+    return { primary: 'Quote', sub: 'No public price established', italic: true, dash: false };
+  }
+  if (t.annualPrice != null) {
+    const perMo = Math.round((t.annualPrice / 12) * 100) / 100;
+    return {
+      primary: `${formatMoneyPerMo(perMo, t.currency)} / ${t.unit} / mo`,
+      sub: `${usd(t.annualPrice)} / ${t.unit} / yr`,
+      italic: false,
+      dash: false,
+    };
+  }
+  if (t.oneTimePrice != null) {
+    return {
+      primary: `${usd(t.oneTimePrice)} / ${t.unit}`,
+      sub: 'One-time license',
+      italic: false,
+      dash: false,
+    };
+  }
+  if (t.usagePrice != null) {
+    return {
+      primary: `${usd(t.usagePrice)} / ${t.usageUnit ?? t.unit}`,
+      sub: 'Usage-based',
+      italic: false,
+      dash: false,
+    };
+  }
+  return { primary: '—', sub: 'No public price established', italic: true, dash: true };
+};
+
+const monthlyDisplay = (t: PricingTierRow) => {
+  if (t.status === 'free') {
+    return { primary: 'Free', sub: 'Free tier', italic: false, dash: false };
+  }
+  if (t.monthlyPrice != null) {
+    return {
+      primary: `${formatMoneyPerMo(t.monthlyPrice, t.currency)} / ${t.unit} / mo`,
+      sub: 'Month to month',
+      italic: false,
+      dash: false,
+    };
+  }
+  return { primary: '—', sub: 'Unavailable, not zero', italic: true, dash: true };
+};
+
+const mobileTierSummary = (t: PricingTierRow) => {
+  const ann = annualDisplay(t);
+  const mon = monthlyDisplay(t);
+  if (t.status === 'free') return { top: 'Free', bottom: null, italic: false, showDash: false };
+  if (t.status === 'quote') return { top: 'Quote', bottom: 'No public price established', italic: true, showDash: mon.dash };
+  if (!ann.dash && !mon.dash) {
+    return { top: `${ann.primary} annual`, bottom: `${mon.primary} monthly`, italic: false, showDash: false };
+  }
+  if (!ann.dash) {
+    return { top: `${ann.primary} annual`, bottom: mon.sub, italic: true, showDash: false };
+  }
+  if (!mon.dash) {
+    return { top: `${mon.primary} monthly`, bottom: ann.sub, italic: true, showDash: false };
+  }
+  return { top: 'Not established', bottom: 'No public price established', italic: true, showDash: false };
+};
+
+const entry = inc.pricing.entryAmount != null
+  ? `${usd(inc.pricing.entryAmount)} / ${inc.pricing.unit} / ${PERIOD_SHORT[inc.pricing.period] ?? inc.pricing.period}`
+  : inc.pricing.model === 'usage'
+    ? 'Usage-based'
+    : inc.pricing.period === 'quote'
+      ? 'Quote only'
+      : inc.pricing.model === 'free'
+        ? 'Free'
+        : 'Not established';
+
+const hasNumericEntry = inc.pricing.entryAmount != null;
+const primaryCat = categories[0];
+
+const allAlts: AltItem[] = [...open, ...restricted];
+const total = allAlts.length;
+const dropInCount = allAlts.filter((a) => a.fit === 'drop-in').length;
+const partialCount = allAlts.filter((a) => a.fit === 'partial').length;
+const diffCount = allAlts.filter((a) => a.fit === 'different-approach').length;
+
+const countWords = (n: number) => (n === 1 ? 'one' : n === 2 ? 'two' : n === 3 ? 'three' : String(n));
+const fitSummaryParts: string[] = [];
+if (dropInCount > 0) fitSummaryParts.push(`${countWords(dropInCount)} ${dropInCount === 1 ? 'is a drop-in' : 'are drop-ins'}`);
+if (partialCount > 0) fitSummaryParts.push(`${countWords(partialCount)} ${partialCount === 1 ? 'is a partial fit' : 'are partial fits'}`);
+if (diffCount > 0) fitSummaryParts.push(`${countWords(diffCount)} ${diffCount === 1 ? 'takes' : 'take'} a different approach`);
+
+const ledeIntro = total === 0
+  ? `No open-source or source-available alternative is mapped to ${inc.name} yet.`
+  : open.length > 0 && restricted.length > 0
+    ? `${open.length} open-source and ${restricted.length} source-available ${restricted.length === 1 ? 'alternative is' : 'alternatives are'} mapped to ${inc.name}.`
+    : open.length > 0
+      ? `${open.length} open-source ${open.length === 1 ? 'alternative is' : 'alternatives are'} mapped to ${inc.name}.`
+      : `${restricted.length} source-available ${restricted.length === 1 ? 'alternative is' : 'alternatives are'} mapped to ${inc.name}.`;
+
+const ledeFit = total === 0
+  ? 'Fit is not feature parity.'
+  : `${dropInCount === 0 ? 'None is a drop-in: ' : ''}${fitSummaryParts.join(dropInCount > 0 && fitSummaryParts.length > 1 ? '; ' : ' and ')}.`;
+
+const openTierACount = open.filter((a) => a.tier === 'A').length;
+const openSelfHostCount = open.filter((a) => a.selfHost === true).length;
+const openTiersPresent = ['A', 'B', 'C'].filter((tier) => open.some((a) => a.tier === tier));
+const legendTiers = openTiersPresent.length > 0 ? openTiersPresent : ['A', 'B', 'C'];
+
+const sourceLabel = (raw: string): string => {
+  try {
+    const u = new URL(raw);
+    const path = u.pathname === '/' ? '' : u.pathname.replace(/\/+$/, '');
+    return `${u.hostname.replace(/^www\./, '')}${path}`;
+  } catch {
+    return raw;
+  }
+};
+---
+<Page
+  title={`${inc.name} alternatives: open-source options and fit | OSSHunt`}
+  description={`${total} mapped alternative${total === 1 ? '' : 's'} to ${inc.name}, each with fit, license, paid-feature tier and migration limits. Checked ${CHECKED}.`}
+>
+  <main id="main" class="sw-main mx-auto w-full max-w-[1360px] px-4 pt-4 pb-0 sm:px-8 sm:pt-6 lg:px-10">
+    <nav aria-label="Breadcrumb" class="mb-5 sm:mb-8">
+      <ol class="m-0 flex list-none flex-wrap items-center gap-1.5 p-0 text-[12px] leading-[16px] font-semibold text-[var(--ink-2)] tabular-nums sm:gap-2 sm:text-[13px] sm:leading-[18px]">
+        <li>
+          <a
+            href="/software/"
+            class="focus-halo border-b border-[var(--ink)] text-[var(--ink)] no-underline hover:bg-[var(--band)]"
+          >
+            Software
+          </a>
+        </li>
+        {primaryCat && (
+          <>
+            <li aria-hidden="true" class="text-[var(--ink-2)]">/</li>
+            <li>
+              <a
+                href={`/categories/${primaryCat.id}/`}
+                class="focus-halo border-b border-[var(--ink)] text-[var(--ink)] no-underline hover:bg-[var(--band)]"
+              >
+                {primaryCat.name}
+              </a>
+            </li>
+          </>
+        )}
+        <li aria-hidden="true" class="text-[var(--ink-2)]">/</li>
+        <li>
+          <span aria-current="page" class="font-bold text-[var(--ink)]">
+            {inc.name}
+          </span>
+        </li>
+      </ol>
+    </nav>
+
+    <header class="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between lg:gap-12">
+      <div class="flex max-w-[720px] flex-col gap-3 sm:gap-5">
+        <div class="flex items-center gap-3 sm:gap-5">
+          <ProductMark id={inc.id} name={inc.name} kind="paid" tileSize={48} size={28} />
+          <h1 class="font-[var(--display)] text-[40px] leading-[44px] font-black tracking-[-0.005em] text-[var(--ink)] sm:text-[64px] sm:leading-[64px]">
+            {inc.name}
+          </h1>
+        </div>
+        <p class="m-0 text-[15px] leading-[22px] text-[var(--ink-2)] sm:text-[18px] sm:leading-[28px]">
+          {ledeIntro} {ledeFit}
+        </p>
+      </div>
+
+      <div class="flex flex-col gap-1 text-[13px] leading-[18px] tabular-nums lg:items-end lg:pb-1.5 lg:text-right">
+        <p class="m-0 font-bold text-[var(--ink)]">
+          {categories.length > 0 ? `${categories.map((c) => c.name).join(' · ')} · ` : ''}{inc.name}{owner && owner !== inc.name ? ` (${owner})` : org && org.name !== inc.name ? ` (${org.name})` : ''}
+        </p>
+        <p class="m-0 text-[var(--ink-2)]">
+          {hasNumericEntry ? `Paid from ${entry}` : entry} · Checked {CHECKED}
+        </p>
       </div>
     </header>
 
-    <div class="cols">
-      <div class="main-col">
-        <section aria-labelledby="alt-h">
-          <h2 id="alt-h">Open-source alternatives</h2>
-          {open.length === 0 && <p class="u">No fully open-source alternative is mapped yet.</p>}
-          <ul class="list">
-            {open.map((a) => (
-              <li>
-                <div class="entry">
-                  {LOGOS[a.id] && <span class="tile sm"><img src={`/logos/${LOGOS[a.id]}.svg`} alt="" width="32" height="32" /></span>}
-                  <h3><a href={`/compare/${a.pair}/`}>{a.name}</a></h3>
-                  <span class="icons"><FitMark fit={a.fit} size={22} /><TierBox tier={a.tier} /><License license={a.license} osi={a.osi} /><SelfHost on={a.selfHost} /></span>
-                </div>
-                <p>{a.notes}</p>
-              </li>
-            ))}
-          </ul>
+    <aside aria-label={`${inc.name} pricing and replacement context`} class="mt-6 sm:mt-10 lg:mt-12">
+      <div class="grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,733fr)_minmax(0,515fr)] lg:gap-8">
+        <section aria-labelledby="own-h" class="flex min-w-0 flex-col border-[3px] border-[var(--ink)] bg-[var(--paper)] tabular-nums">
+          <header class="flex flex-wrap items-center justify-between gap-3 border-b-[8px] border-[var(--ink)] px-3 py-2.5 sm:px-4 sm:py-3.5">
+            <h2
+              id="own-h"
+              class="font-[var(--display)] text-[18px] leading-[20px] font-black tracking-[0.02em] uppercase text-[var(--ink)] sm:text-[20px] sm:leading-[24px]"
+            >
+              {inc.name} today
+            </h2>
+            {inc.pricing.source && (
+              <a
+                href={inc.pricing.source}
+                rel="noopener noreferrer"
+                class="focus-halo inline-flex min-h-6 items-center gap-1.5 text-[12px] leading-[16px] font-semibold text-[var(--ink)] no-underline hover:bg-[var(--band)]"
+              >
+                <span class="border-b border-[var(--ink)] break-all">{sourceLabel(inc.pricing.source)}</span>
+                <Arrow role="outbound" size={12} class="shrink-0" />
+              </a>
+            )}
+          </header>
+
+          <dl class="m-0 divide-y divide-[var(--ink)] border-b border-[var(--ink)] text-[14px] leading-[20px]">
+            <div class="flex flex-wrap items-center justify-between gap-2 bg-[var(--band)] px-3 py-2.5 sm:px-4">
+              <dt class="font-black text-[var(--ink)]">Entry price</dt>
+              <dd class="m-0 font-black text-[var(--ink)]">{entry}</dd>
+            </div>
+            <div class="flex flex-wrap items-center justify-between gap-2 px-3 py-2 sm:px-4">
+              <dt class="font-bold text-[var(--ink)]">Pricing model</dt>
+              <dd class="m-0 text-right text-[var(--ink)]">
+                {inc.pricing.model}, billed {inc.pricing.billing}
+              </dd>
+            </div>
+            <div class="flex flex-wrap items-center justify-between gap-2 px-3 py-2 sm:px-4">
+              <dt class="font-bold text-[var(--ink)]">Owner</dt>
+              <dd class="m-0 text-right text-[var(--ink)]">
+                {owner ? owner : <span class="u">Not established</span>}
+              </dd>
+            </div>
+          </dl>
+
+          {tiers.length > 0 && (
+            <>
+              <div class="hidden sm:block">
+                <table class="w-full border-collapse text-[14px] leading-[20px] text-[var(--ink)] tabular-nums">
+                  <caption class="sr-only">Plans reviewed for {inc.name}</caption>
+                  <thead>
+                    <tr class="h-12 border-b border-[var(--ink)]">
+                      <th scope="col" class="px-4 py-2 text-left align-middle text-[12px] leading-[16px] font-bold tracking-[0.04em] uppercase text-[var(--ink-2)]">
+                        Plan
+                      </th>
+                      <th scope="col" class="px-4 py-2 text-right align-middle text-[12px] leading-[16px] font-bold tracking-[0.04em] uppercase text-[var(--ink-2)]">
+                        Billed annually
+                      </th>
+                      <th scope="col" class="px-4 py-2 text-right align-middle text-[12px] leading-[16px] font-bold tracking-[0.04em] uppercase text-[var(--ink-2)]">
+                        Billed monthly
+                      </th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {tiers.map((t) => {
+                      const ann = annualDisplay(t);
+                      const mon = monthlyDisplay(t);
+                      return (
+                        <tr class="min-h-[64px] border-b border-[var(--ink)] last:border-b-0">
+                          <th scope="row" class="px-4 py-3 text-left align-middle font-normal">
+                            <div class="font-[var(--display)] text-[22px] leading-[24px] font-black text-[var(--ink)]">
+                              {t.name}
+                            </div>
+                            <div class="mt-0.5 text-[12px] leading-[16px] text-[var(--ink-2)]">
+                              {ROLE_LABEL[t.role] ?? t.role}
+                            </div>
+                          </th>
+                          <td class="px-4 py-3 text-right align-middle">
+                            {ann.dash ? (
+                              <div class="flex h-6 items-center justify-end">
+                                <span class="inline-block h-[2px] w-[14px] bg-[var(--ink)]" aria-hidden="true" />
+                                <span class="sr-only">Unavailable</span>
+                              </div>
+                            ) : (
+                              <div class="text-[16px] leading-[24px] font-bold text-[var(--ink)]">
+                                {ann.primary}
+                              </div>
+                            )}
+                            <div class:list={['text-[12px] leading-[16px] text-[var(--ink-2)]', ann.italic && 'italic']}>
+                              {ann.sub}
+                            </div>
+                          </td>
+                          <td class="px-4 py-3 text-right align-middle">
+                            {mon.dash ? (
+                              <div class="flex h-6 items-center justify-end">
+                                <span class="inline-block h-[2px] w-[14px] bg-[var(--ink)]" aria-hidden="true" />
+                                <span class="sr-only">Unavailable</span>
+                              </div>
+                            ) : (
+                              <div class="text-[16px] leading-[24px] font-bold text-[var(--ink)]">
+                                {mon.primary}
+                              </div>
+                            )}
+                            <div class:list={['text-[12px] leading-[16px] text-[var(--ink-2)]', mon.italic && 'italic']}>
+                              {mon.sub}
+                            </div>
+                          </td>
+                        </tr>
+                      );
+                    })}
+                  </tbody>
+                </table>
+              </div>
+
+              <ul class="m-0 list-none divide-y divide-[var(--ink)] p-0 sm:hidden" aria-label={`Plans reviewed for ${inc.name}`}>
+                {tiers.map((t) => {
+                  const m = mobileTierSummary(t);
+                  return (
+                    <li class="flex items-center justify-between gap-3 px-3 py-2.5">
+                      <span class="font-[var(--display)] text-[18px] leading-[20px] font-black text-[var(--ink)]">
+                        {t.name}
+                      </span>
+                      <span class="flex flex-col items-end gap-0.5 text-right">
+                        <span class="inline-flex items-center gap-1.5 text-[14px] leading-[20px] font-bold text-[var(--ink)]">
+                          <span>{m.top}{m.showDash ? ' ·' : ''}</span>
+                          {m.showDash && <span class="inline-block h-[2px] w-3 bg-[var(--ink)]" aria-hidden="true" />}
+                        </span>
+                        {m.bottom && (
+                          <span class:list={['text-[12px] leading-[16px] text-[var(--ink-2)]', m.italic && 'italic']}>
+                            {m.bottom}
+                          </span>
+                        )}
+                      </span>
+                    </li>
+                  );
+                })}
+              </ul>
+            </>
+          )}
+
+          <footer class="mt-auto border-t-[3px] border-[var(--ink)] px-3 py-2.5 text-[12px] leading-[16px] text-[var(--ink-2)] sm:px-4">
+            Checked {CHECKED}. {inc.pricing.note}
+          </footer>
         </section>
 
-        {restricted.length > 0 && (
-          <section aria-labelledby="res-h">
-            <h2 id="res-h">Source-available</h2>
-            <p class="note">Kept apart: these are not open source by the OSI definition.</p>
-            <ul class="list">
-              {restricted.map((a) => (
-                <li>
-                  <div class="entry"><h3><a href={`/compare/${a.pair}/`}>{a.name}</a></h3><span class="icons"><FitMark fit={a.fit} size={22} /><TierBox tier={a.tier} /><License license={a.license} /><SelfHost on={a.selfHost} /></span></div>
-                  <p>{a.notes}</p>
+        <section aria-labelledby="why-h" class="flex min-w-0 flex-col border-[3px] border-[var(--ink)] bg-[var(--paper)]">
+          <header class="border-b-[8px] border-[var(--ink)] px-3 py-2.5 sm:px-4 sm:py-3.5">
+            <h2
+              id="why-h"
+              class="font-[var(--display)] text-[18px] leading-[20px] font-black tracking-[0.02em] uppercase text-[var(--ink)] sm:text-[20px] sm:leading-[24px]"
+            >
+              What you would need to replace
+            </h2>
+          </header>
+
+          {replaceItems.length > 0 ? (
+            <ul class="m-0 list-none divide-y divide-[var(--ink)] p-0">
+              {replaceItems.map((item) => (
+                <li class="flex items-start gap-2.5 px-3 py-3 text-[14px] leading-[20px] text-[var(--ink)] sm:gap-3 sm:px-4 sm:py-4 sm:text-[15px] sm:leading-[22px]">
+                  <span class="mt-[6px] size-2 shrink-0 bg-[var(--ink)]" aria-hidden="true" />
+                  <span>{item.claim}</span>
                 </li>
               ))}
             </ul>
-          </section>
+          ) : (
+            <p class="u m-0 px-3 py-4 text-[14px] leading-[20px] sm:px-4">
+              None established
+            </p>
+          )}
+
+          <footer class="mt-auto flex flex-wrap items-center gap-x-1.5 gap-y-1 border-t-[3px] border-[var(--ink)] px-3 py-2.5 text-[12px] leading-[16px] text-[var(--ink-2)] sm:px-4">
+            <span>Editorial assessment{replaceSources.length > 0 ? ' from' : ' — not measured outcomes.'}</span>
+            {replaceSources.map((src, idx) => (
+              <>
+                {idx > 0 && <span>{idx === replaceSources.length - 1 ? 'and' : ','}</span>}
+                <a
+                  href={src}
+                  rel="noopener noreferrer"
+                  class="focus-halo inline-flex items-center gap-1 font-semibold text-[var(--ink)] no-underline hover:bg-[var(--band)]"
+                >
+                  <span class="border-b border-[var(--ink)] break-all">{sourceLabel(src)}</span>
+                  <Arrow role="outbound" size={12} class="shrink-0" />
+                </a>
+              </>
+            ))}
+          </footer>
+        </section>
+      </div>
+
+      {categories.length > 0 && (
+        <div class="mt-4 flex flex-wrap items-center gap-2">
+          <span class="text-[12px] leading-[16px] font-bold tracking-[0.04em] uppercase text-[var(--ink-2)]">
+            {categories.length === 1 ? 'Category' : 'Categories'}:
+          </span>
+          {categories.map((c) => (
+            <a
+              href={`/categories/${c.id}/`}
+              class="focus-halo-bordered inline-flex min-h-11 items-center gap-2 border border-[var(--ink)] bg-[var(--paper)] px-3 text-[13px] leading-[18px] font-bold text-[var(--ink)] no-underline transition-colors hover:bg-[var(--band)]"
+            >
+              <span>{c.name}</span>
+              <Arrow role="nav" size={16} class="shrink-0" />
+            </a>
+          ))}
+        </div>
+      )}
+    </aside>
+
+    <section aria-labelledby="alt-h" class="mt-10 sm:mt-14 lg:mt-16" data-alt-section="open">
+      <div class="flex flex-col gap-3 border-b-[3px] border-[var(--ink)] pb-3 sm:flex-row sm:items-end sm:justify-between">
+        <h2
+          id="alt-h"
+          class="font-[var(--display)] text-[22px] leading-[26px] font-black tracking-[0.02em] uppercase text-[var(--ink)] sm:text-[28px] sm:leading-[32px]"
+        >
+          {open.length} open-source alternative{open.length === 1 ? '' : 's'} to {inc.name}
+        </h2>
+
+        {open.length > 1 && (openTierACount > 0 || openSelfHostCount > 0) && (
+          <div class="flex flex-wrap items-center gap-2" role="group" aria-label={`Filter ${inc.name} alternatives`} data-sw-filters>
+            <button
+              type="button"
+              data-sw-filter="all"
+              aria-pressed="true"
+              class="sw-filter-btn focus-halo-bordered inline-flex min-h-11 cursor-pointer items-center border border-[var(--ink)] bg-[var(--ink)] px-3.5 text-[13px] leading-[16px] font-bold text-[var(--paper)] tabular-nums hover:bg-[var(--band)] hover:text-[var(--ink)]"
+            >
+              All ({open.length})
+            </button>
+            {openTierACount > 0 && (
+              <button
+                type="button"
+                data-sw-filter="tier-a"
+                aria-pressed="false"
+                class="sw-filter-btn focus-halo-bordered inline-flex min-h-11 cursor-pointer items-center border border-[var(--ink)] bg-[var(--paper)] px-3.5 text-[13px] leading-[16px] font-bold text-[var(--ink)] tabular-nums hover:bg-[var(--band)]"
+              >
+                Tier A · No core limits ({openTierACount})
+              </button>
+            )}
+            {openSelfHostCount > 0 && (
+              <button
+                type="button"
+                data-sw-filter="self-host"
+                aria-pressed="false"
+                class="sw-filter-btn focus-halo-bordered inline-flex min-h-11 cursor-pointer items-center border border-[var(--ink)] bg-[var(--paper)] px-3.5 text-[13px] leading-[16px] font-bold text-[var(--ink)] tabular-nums hover:bg-[var(--band)]"
+              >
+                Self-host ({openSelfHostCount})
+              </button>
+            )}
+          </div>
         )}
       </div>
 
-      <aside class="side">
-        <section aria-labelledby="own-h">
-          <h2 id="own-h">{inc.name} today</h2>
-          <article class="facts">
-            <div class="facts-row fit"><span>Entry price</span><span>{entry}</span></div>
-            <div class="facts-row"><span>Pricing model</span><span>{inc.pricing.model}, billed {inc.pricing.billing}</span></div>
-            <div class="facts-row"><span>Owner</span>{org ? <span>{org.parent ?? org.name}</span> : <span class="u">Not established</span>}</div>
-            <p class="facts-foot">{inc.pricing.note} <a href={inc.pricing.source}>Source</a></p>
-          </article>
-          {tiers.length > 0 && (
-            <table class="tiers"><caption>Plans reviewed</caption><tbody>
-              {tiers.map((t) => <tr><th scope="row">{t.name}</th><td>{price(t)}</td></tr>)}
-            </tbody></table>
-          )}
-        </section>
+      {open.length === 0 ? (
+        <p class="u border-b-[3px] border-[var(--ink)] py-4 text-[14px] leading-[20px]">
+          No fully open-source alternative is mapped yet.
+        </p>
+      ) : (
+        <>
+          <div class="sw-table-wrap">
+            <table class="w-full table-fixed border-collapse bg-[var(--paper)] text-[14px] leading-[20px] text-[var(--ink)] tabular-nums">
+              <caption class="sr-only">
+                Open-source alternatives to {inc.name}
+              </caption>
+              <thead>
+                <tr class="border-b border-[var(--ink)]">
+                  <th scope="col" class="w-[30%] xl:w-[35%] py-2.5 pr-4 pl-0 text-left align-middle text-[12px] leading-[16px] font-bold tracking-[0.04em] uppercase text-[var(--ink-2)]">
+                    Alternative, migration note and source
+                  </th>
+                  <th scope="col" class="w-[18%] xl:w-[14%] px-2 py-2.5 text-left align-middle text-[12px] leading-[16px] font-bold tracking-[0.04em] uppercase text-[var(--ink-2)]">
+                    Fit for {inc.name}
+                  </th>
+                  <th scope="col" class="w-[17%] xl:w-[16%] px-2 py-2.5 text-left align-middle text-[12px] leading-[16px] font-bold tracking-[0.04em] uppercase text-[var(--ink-2)]">
+                    Paid-feature tier
+                  </th>
+                  <th scope="col" class="w-[16%] xl:w-[19%] px-2 py-2.5 text-left align-middle text-[12px] leading-[16px] font-bold tracking-[0.04em] uppercase text-[var(--ink-2)]">
+                    License
+                  </th>
+                  <th scope="col" class="w-[19%] xl:w-[16%] py-2.5 pr-0 pl-2 text-left align-middle text-[12px] leading-[16px] font-bold tracking-[0.04em] uppercase text-[var(--ink-2)]">
+                    Self-host
+                  </th>
+                </tr>
+              </thead>
+              <tbody>
+                {open.map((a) => (
+                  <tr
+                    class="border-b border-[var(--ink)] transition-colors hover:bg-[var(--band-soft)]"
+                    data-alt-row
+                    data-tier={a.tier}
+                    data-self-host={a.selfHost ? 'true' : 'false'}
+                  >
+                    <td class="py-5 pr-4 pl-0 align-top xl:pr-8">
+                      <div class="flex items-start gap-3">
+                        <ProductMark id={a.id} name={a.name} kind="oss" tileSize={28} size={18} class="mt-0.5" />
+                        <div class="min-w-0 flex-1">
+                          <h3 class="font-[var(--display)] text-[20px] leading-[24px] font-black text-[var(--ink)] xl:text-[22px] xl:leading-[28px]">
+                            <a
+                              href={`/compare/${a.pair}/`}
+                              class="focus-halo text-[var(--ink)] no-underline hover:underline hover:bg-transparent"
+                            >
+                              {a.name}
+                            </a>
+                          </h3>
+                          {a.notes && (
+                            <p class="mt-1.5 mb-0 text-[14px] leading-[20px] text-[var(--ink)]">
+                              {a.notes}
+                            </p>
+                          )}
+                          {a.sources.length > 0 && (
+                            <div class="mt-2">
+                              <SourceLinks sources={a.sources} name={a.name} />
+                            </div>
+                          )}
+                        </div>
+                      </div>
+                    </td>
+                    <td class="px-2 py-5 align-top">
+                      <div class="flex min-h-7 items-center">
+                        <FitMark fit={a.fit} size={16} align="left" />
+                      </div>
+                    </td>
+                    <td class="px-2 py-5 align-top">
+                      <div class="flex min-h-7 items-center">
+                        <TierBox tier={a.tier} align="left" />
+                      </div>
+                    </td>
+                    <td class="px-2 py-5 align-top">
+                      <div class="pt-1">
+                        <License license={a.license} osi={a.osi} variant="stacked" align="right" />
+                      </div>
+                    </td>
+                    <td class="py-5 pr-0 pl-2 align-top">
+                      <div class="flex items-start justify-between gap-2">
+                        <div class="flex min-h-7 items-center">
+                          <SelfHost on={a.selfHost} align="right" />
+                        </div>
+                        <a
+                          href={`/compare/${a.pair}/`}
+                          aria-label={`Compare ${inc.name} and ${a.name}`}
+                          class="focus-halo-bordered inline-flex size-11 shrink-0 items-center justify-center border border-[var(--ink)] bg-[var(--paper)] text-[var(--ink)] no-underline transition-colors hover:bg-[var(--band)]"
+                        >
+                          <Arrow role="nav" size={16} />
+                        </a>
+                      </div>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
 
-        {reasons.length > 0 && (
-          <section aria-labelledby="why-h">
-            <h2 id="why-h">What you would need to replace</h2>
-            <ul class="plain">{reasons.map((r) => <li>{r.claim}</li>)}</ul>
-            {moats.length > 0 && <ul class="plain">{moats.map((m) => <li>{m.claim}</li>)}</ul>}
-            <p class="note">Editorial assessments from the linked sources, not measured outcomes.</p>
-          </section>
-        )}
+            <div class="flex flex-wrap items-center gap-x-5 gap-y-2 border-b border-[var(--ink)] py-3.5 text-[13px] leading-[20px] text-[var(--ink-2)]">
+              <span>Tier grades paid-feature limits, not quality:</span>
+              {legendTiers.map((tier) => (
+                <TierBox tier={tier} align="left" />
+              ))}
+            </div>
 
-        {categories.length > 0 && <p class="note">Category: {categories.map((c, i) => <>{i ? ', ' : ''}<a href={`/categories/${c.id}/`}>{c.name}</a></>)}</p>}
-      </aside>
-    </div>
-    <Newsletter id="newsletter-software" />
+            <div class="flex flex-wrap items-center gap-1.5 border-b-[3px] border-[var(--ink)] py-2.5 text-[12px] leading-[16px]">
+              <span class="text-[var(--ink-2)]">Checked {CHECKED}.</span>
+              <strong class="font-bold text-[var(--ink)]">Fit is not feature parity.</strong>
+            </div>
+          </div>
+
+          <div class="sw-cards-grid mt-4">
+            {open.map((a) => (
+              <article
+                class="flex min-w-0 flex-col border-[3px] border-[var(--ink)] bg-[var(--paper)] text-[var(--ink)] tabular-nums"
+                data-alt-card
+                data-tier={a.tier}
+                data-self-host={a.selfHost ? 'true' : 'false'}
+              >
+                <header class="flex items-center gap-2.5 border-b-[8px] border-[var(--ink)] px-3 py-2.5 sm:px-4">
+                  <ProductMark id={a.id} name={a.name} kind="oss" tileSize={28} size={18} />
+                  <h3 class="min-w-0 flex-1 font-[var(--display)] text-[18px] leading-[20px] font-black text-[var(--ink)] sm:text-[20px] sm:leading-[24px]">
+                    <a
+                      href={`/compare/${a.pair}/`}
+                      class="focus-halo text-[var(--ink)] no-underline hover:underline hover:bg-transparent"
+                    >
+                      {a.name}
+                    </a>
+                  </h3>
+                </header>
+
+                <div class="flex flex-wrap items-center justify-between gap-2 border-b-[4px] border-[var(--ink)] bg-[var(--band)] px-3 py-2 sm:px-4">
+                  <span class="text-[14px] leading-[20px] font-black text-[var(--ink)]">
+                    Fit for {inc.name}
+                  </span>
+                  <FitMark fit={a.fit} size={16} strong align="right" />
+                </div>
+
+                <div class="divide-y divide-[var(--ink)] border-b border-[var(--ink)] text-[14px] leading-[20px]">
+                  <div class="flex flex-wrap items-center justify-between gap-2 px-3 py-2 sm:px-4">
+                    <span class="font-bold text-[var(--ink)]">Paid-feature tier</span>
+                    <span><TierBox tier={a.tier} align="right" /></span>
+                  </div>
+                  <div class="flex flex-wrap items-start justify-between gap-2 px-3 py-2 sm:px-4">
+                    <span class="font-bold text-[var(--ink)]">License</span>
+                    <span class="min-w-0 text-right"><License license={a.license} osi={a.osi} variant="inline" align="right" /></span>
+                  </div>
+                  <div class="flex flex-wrap items-center justify-between gap-2 px-3 py-2 sm:px-4">
+                    <span class="font-bold text-[var(--ink)]">Self-host</span>
+                    <span><SelfHost on={a.selfHost} align="right" /></span>
+                  </div>
+                </div>
+
+                <div class="flex flex-1 flex-col gap-2 px-3 py-2.5 sm:px-4">
+                  {a.notes && (
+                    <p class="m-0 text-[14px] leading-[20px] text-[var(--ink)]">
+                      {a.notes}
+                    </p>
+                  )}
+                  {a.sources.length > 0 && (
+                    <SourceLinks sources={a.sources} name={a.name} />
+                  )}
+                </div>
+
+                <div class="mt-auto border-t border-[var(--ink)] px-3 sm:px-4">
+                  <a
+                    href={`/compare/${a.pair}/`}
+                    class="focus-halo -mx-1 flex min-h-11 items-center justify-between gap-2 px-1 text-[14px] leading-[20px] font-bold text-[var(--ink)] no-underline hover:bg-[var(--band)]"
+                  >
+                    <span>Open {shortName(a.name)} facts</span>
+                    <Arrow role="nav" size={16} class="shrink-0" />
+                  </a>
+                </div>
+
+                <footer class="flex flex-wrap items-center gap-1.5 border-t border-[var(--ink)] px-3 py-2 text-[12px] leading-[16px] sm:px-4">
+                  <span class="text-[var(--ink-2)]">Checked {CHECKED}.</span>
+                  <strong class="font-bold text-[var(--ink)]">Fit is not feature parity.</strong>
+                </footer>
+              </article>
+            ))}
+          </div>
+        </>
+      )}
+    </section>
+
+    {restricted.length > 0 && (
+      <section aria-labelledby="res-h" class="mt-12">
+        <div class="flex flex-col gap-1 border-b-[3px] border-[var(--ink)] pb-2.5 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
+          <h2
+            id="res-h"
+            class="font-[var(--display)] text-[22px] leading-[26px] font-black tracking-[0.02em] uppercase text-[var(--ink)] sm:text-[26px] sm:leading-[30px]"
+          >
+            Source-available ({restricted.length})
+          </h2>
+          <p class="m-0 text-[13px] leading-[18px] text-[var(--ink-2)]">
+            Kept apart: these are not open source by the OSI definition.
+          </p>
+        </div>
+
+        <div class="sw-table-wrap">
+          <table class="w-full table-fixed border-collapse bg-[var(--paper)] text-[14px] leading-[20px] text-[var(--ink)] tabular-nums">
+            <caption class="sr-only">
+              Source-available alternatives to {inc.name}
+            </caption>
+            <thead>
+              <tr class="border-b border-[var(--ink)]">
+                <th scope="col" class="w-[30%] xl:w-[35%] py-2.5 pr-4 pl-0 text-left align-middle text-[12px] leading-[16px] font-bold tracking-[0.04em] uppercase text-[var(--ink-2)]">
+                  Alternative, migration note and source
+                </th>
+                <th scope="col" class="w-[18%] xl:w-[14%] px-2 py-2.5 text-left align-middle text-[12px] leading-[16px] font-bold tracking-[0.04em] uppercase text-[var(--ink-2)]">
+                  Fit for {inc.name}
+                </th>
+                <th scope="col" class="w-[17%] xl:w-[16%] px-2 py-2.5 text-left align-middle text-[12px] leading-[16px] font-bold tracking-[0.04em] uppercase text-[var(--ink-2)]">
+                  Paid-feature tier
+                </th>
+                <th scope="col" class="w-[16%] xl:w-[19%] px-2 py-2.5 text-left align-middle text-[12px] leading-[16px] font-bold tracking-[0.04em] uppercase text-[var(--ink-2)]">
+                  License
+                </th>
+                <th scope="col" class="w-[19%] xl:w-[16%] py-2.5 pr-0 pl-2 text-left align-middle text-[12px] leading-[16px] font-bold tracking-[0.04em] uppercase text-[var(--ink-2)]">
+                  Self-host
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+              {restricted.map((a) => (
+                <tr class="border-b border-[var(--ink)] transition-colors hover:bg-[var(--band-soft)]">
+                  <td class="py-5 pr-4 pl-0 align-top xl:pr-8">
+                    <div class="flex items-start gap-3">
+                      <ProductMark id={a.id} name={a.name} kind="oss" tileSize={28} size={18} class="mt-0.5" />
+                      <div class="min-w-0 flex-1">
+                        <h3 class="font-[var(--display)] text-[20px] leading-[24px] font-black text-[var(--ink)] xl:text-[22px] xl:leading-[28px]">
+                          <a
+                            href={`/compare/${a.pair}/`}
+                            class="focus-halo text-[var(--ink)] no-underline hover:underline hover:bg-transparent"
+                          >
+                            {a.name}
+                          </a>
+                        </h3>
+                        {a.notes && (
+                          <p class="mt-1.5 mb-0 text-[14px] leading-[20px] text-[var(--ink)]">
+                            {a.notes}
+                          </p>
+                        )}
+                        {a.sources.length > 0 && (
+                          <div class="mt-2">
+                            <SourceLinks sources={a.sources} name={a.name} />
+                          </div>
+                        )}
+                      </div>
+                    </div>
+                  </td>
+                  <td class="px-2 py-5 align-top">
+                    <div class="flex min-h-7 items-center">
+                      <FitMark fit={a.fit} size={16} align="left" />
+                    </div>
+                  </td>
+                  <td class="px-2 py-5 align-top">
+                    <div class="flex min-h-7 items-center">
+                      <TierBox tier={a.tier} align="left" />
+                    </div>
+                  </td>
+                  <td class="px-2 py-5 align-top">
+                    <div class="pt-1">
+                      <License license={a.license} osi={false} variant="stacked" align="right" />
+                    </div>
+                  </td>
+                  <td class="py-5 pr-0 pl-2 align-top">
+                    <div class="flex items-start justify-between gap-2">
+                      <div class="flex min-h-7 items-center">
+                        <SelfHost on={a.selfHost} align="right" />
+                      </div>
+                      <a
+                        href={`/compare/${a.pair}/`}
+                        aria-label={`Compare ${inc.name} and ${a.name}`}
+                        class="focus-halo-bordered inline-flex size-11 shrink-0 items-center justify-center border border-[var(--ink)] bg-[var(--paper)] text-[var(--ink)] no-underline transition-colors hover:bg-[var(--band)]"
+                      >
+                        <Arrow role="nav" size={16} />
+                      </a>
+                    </div>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+
+          <div class="flex flex-wrap items-center gap-x-5 gap-y-2 border-b border-[var(--ink)] py-3.5 text-[13px] leading-[20px] text-[var(--ink-2)]">
+            <span>Classification:</span>
+            <TierBox tier="S" align="left" />
+          </div>
+
+          <div class="flex flex-wrap items-center gap-1.5 border-b-[3px] border-[var(--ink)] py-2.5 text-[12px] leading-[16px]">
+            <span class="text-[var(--ink-2)]">Checked {CHECKED}.</span>
+            <strong class="font-bold text-[var(--ink)]">Fit is not feature parity.</strong>
+          </div>
+        </div>
+
+        <div class="sw-cards-grid mt-4">
+          {restricted.map((a) => (
+            <article class="flex min-w-0 flex-col border-[3px] border-[var(--ink)] bg-[var(--paper)] text-[var(--ink)] tabular-nums">
+              <header class="flex items-center gap-2.5 border-b-[8px] border-[var(--ink)] px-3 py-2.5 sm:px-4">
+                <ProductMark id={a.id} name={a.name} kind="oss" tileSize={28} size={18} />
+                <h3 class="min-w-0 flex-1 font-[var(--display)] text-[18px] leading-[20px] font-black text-[var(--ink)] sm:text-[20px] sm:leading-[24px]">
+                  <a
+                    href={`/compare/${a.pair}/`}
+                    class="focus-halo text-[var(--ink)] no-underline hover:underline hover:bg-transparent"
+                  >
+                    {a.name}
+                  </a>
+                </h3>
+              </header>
+
+              <div class="flex flex-wrap items-center justify-between gap-2 border-b-[4px] border-[var(--ink)] bg-[var(--band)] px-3 py-2 sm:px-4">
+                <span class="text-[14px] leading-[20px] font-black text-[var(--ink)]">
+                  Fit for {inc.name}
+                </span>
+                <FitMark fit={a.fit} size={16} strong align="right" />
+              </div>
+
+              <div class="divide-y divide-[var(--ink)] border-b border-[var(--ink)] text-[14px] leading-[20px]">
+                <div class="flex flex-wrap items-center justify-between gap-2 px-3 py-2 sm:px-4">
+                  <span class="font-bold text-[var(--ink)]">Paid-feature tier</span>
+                  <span><TierBox tier={a.tier} align="right" /></span>
+                </div>
+                <div class="flex flex-wrap items-start justify-between gap-2 px-3 py-2 sm:px-4">
+                  <span class="font-bold text-[var(--ink)]">License</span>
+                  <span class="min-w-0 text-right"><License license={a.license} osi={false} variant="inline" align="right" /></span>
+                </div>
+                <div class="flex flex-wrap items-center justify-between gap-2 px-3 py-2 sm:px-4">
+                  <span class="font-bold text-[var(--ink)]">Self-host</span>
+                  <span><SelfHost on={a.selfHost} align="right" /></span>
+                </div>
+              </div>
+
+              <div class="flex flex-1 flex-col gap-2 px-3 py-2.5 sm:px-4">
+                {a.notes && (
+                  <p class="m-0 text-[14px] leading-[20px] text-[var(--ink)]">
+                    {a.notes}
+                  </p>
+                )}
+                {a.sources.length > 0 && (
+                  <SourceLinks sources={a.sources} name={a.name} />
+                )}
+              </div>
+
+              <div class="mt-auto border-t border-[var(--ink)] px-3 sm:px-4">
+                <a
+                  href={`/compare/${a.pair}/`}
+                  class="focus-halo -mx-1 flex min-h-11 items-center justify-between gap-2 px-1 text-[14px] leading-[20px] font-bold text-[var(--ink)] no-underline hover:bg-[var(--band)]"
+                >
+                  <span>Open {shortName(a.name)} facts</span>
+                  <Arrow role="nav" size={16} class="shrink-0" />
+                </a>
+              </div>
+
+              <footer class="flex flex-wrap items-center gap-1.5 border-t border-[var(--ink)] px-3 py-2 text-[12px] leading-[16px] sm:px-4">
+                <span class="text-[var(--ink-2)]">Checked {CHECKED}.</span>
+                <strong class="font-bold text-[var(--ink)]">Fit is not feature parity.</strong>
+              </footer>
+            </article>
+          ))}
+        </div>
+      </section>
+    )}
+
+    <template data-skeleton-contract="software-comparison">
+      <div class="sw-skel-table border-t-[3px] border-[var(--ink)]" aria-hidden="true">
+        {open.map(() => (
+          <div class="sw-skel-row flex items-start border-b border-[var(--ink)] py-5">
+            <div class="flex w-[35%] shrink-0 items-start gap-3 pr-8">
+              <div class="sw-skel-block size-7 shrink-0" />
+              <div class="flex flex-1 flex-col gap-1.5">
+                <div class="flex h-7 items-center"><div class="sw-skel-block h-4 w-3/5" /></div>
+                <div class="flex h-5 items-center"><div class="sw-skel-block h-2.5 w-11/12" /></div>
+                <div class="flex h-5 items-center"><div class="sw-skel-block h-2.5 w-full" /></div>
+                <div class="flex h-5 items-center"><div class="sw-skel-block h-2.5 w-1/2" /></div>
+                <div class="flex h-4 items-center"><div class="sw-skel-block h-2.5 w-3/4" /></div>
+              </div>
+            </div>
+            <div class="flex h-7 w-[14%] shrink-0 items-center gap-2 px-2">
+              <div class="sw-skel-block size-4 shrink-0" />
+              <div class="sw-skel-block h-3 w-16" />
+            </div>
+            <div class="flex h-7 w-[16%] shrink-0 items-center gap-2 px-2">
+              <div class="sw-skel-block size-6 shrink-0" />
+              <div class="sw-skel-block h-3 w-16" />
+            </div>
+            <div class="flex w-[19%] shrink-0 flex-col gap-2 px-2 pt-2">
+              <div class="sw-skel-block h-3 w-4/5" />
+              <div class="sw-skel-block h-2.5 w-20" />
+            </div>
+            <div class="flex flex-1 items-start justify-between gap-2 pl-2">
+              <div class="flex h-7 items-center gap-2">
+                <div class="sw-skel-block size-4 shrink-0" />
+                <div class="sw-skel-block h-3 w-20" />
+              </div>
+              <div class="sw-skel-block size-11 shrink-0" />
+            </div>
+          </div>
+        ))}
+      </div>
+    </template>
+
+    <Newsletter
+      id="newsletter-software"
+      heading="Corrections and new mappings, once a week"
+      lede="When a price, license or edition changes, the record changes and subscribers hear about it."
+      source={`software:${inc.id}`}
+    />
   </main>
 </Page>
 
 <style>
-  .sw { padding-block: 48px clamp(32px, 5vw, 64px); }
-  .crumbs { display: flex; gap: 8px; flex-wrap: wrap; font-size: 0.875rem; font-weight: 600; margin-bottom: 18px; }
-  .crumbs span { color: var(--ink-2); }
-  .head { display: flex; align-items: center; gap: 18px; margin-bottom: 28px; }
-  .tile { width: 84px; height: 84px; display: grid; place-items: center; flex: none; }
-  .tile.sm { width: 48px; height: 48px; }
-  .tile img { width: 52px; height: 52px; object-fit: contain; }
-  .tile.sm img { width: 30px; height: 30px; }
-  h1 { font-size: clamp(2.25rem, 5vw, 4rem); line-height: 1; font-family: var(--display); font-weight: 900; }
-  .lede { margin: 8px 0 0; color: var(--ink-2); }
-  h2 { display: block; font-size: 1.0625rem; font-family: var(--display); font-weight: 900; text-transform: uppercase; letter-spacing: 0.02em; border-bottom: 3px solid var(--ink); padding-bottom: 6px; margin: 0 0 12px; }
-  .cols { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: clamp(24px, 4vw, 56px); align-items: start; }
-  .main-col > section + section, .side > section + section, .side > p { margin-top: 32px; }
-  .list { list-style: none; margin: 0; padding: 0; }
-  .list li { border-top: 1px solid var(--ink); padding: 24px 0; }
-  .list li:first-child { border-top: 0; }
-  .entry { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
-  .entry h3 { font-size: 1.375rem; font-family: var(--display); font-weight: 900; line-height: 1.15; flex: 1 1 auto; }
-  /* Every mark on the header line, right-aligned: fit first, then tier, license, self-host. */
-  .icons { display: inline-flex; align-items: center; gap: 16px; margin-left: auto; }
-  .meta { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin: 10px 0 6px; font-size: 0.875rem; color: var(--ink-2); }
-  .list p:last-child { margin: 0; }
-  .note { font-size: 0.8125rem; color: var(--ink-2); margin: 8px 0 0; max-width: 70ch; }
-  .tiers { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 0.875rem; }
-  .tiers caption { text-align: left; font-weight: 800; padding-bottom: 4px; }
-  .tiers th, .tiers td { text-align: left; padding: 6px 10px 6px 0; border-bottom: 1px solid var(--ink); }
-  .plain { margin: 0 0 8px; padding-left: 20px; }
-  .plain li { margin-bottom: 6px; }
-  @media (max-width: 900px) { .cols { grid-template-columns: minmax(0, 1fr); } }
+  [hidden] {
+    display: none !important;
+  }
+
+  .sw-table-wrap {
+    display: block;
+  }
+
+  .sw-cards-grid {
+    display: none;
+    gap: 16px;
+    transition: none;
+  }
+
+  @media (max-width: 899px) {
+    .sw-table-wrap {
+      display: none;
+    }
+
+    .sw-cards-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 639px) {
+    .sw-cards-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  .sw-skel-block {
+    background: var(--wash-grey);
+    border-radius: 0;
+    animation: none;
+    transition: none;
+  }
+
+  /* Exact 64px top and 64px bottom rule-to-rule clearances around Newsletter (BackToTop contributes 40px mt-10) */
+  .sw-main :global(.nl-outer) {
+    padding-inline: 0;
+    margin-top: 64px;
+    margin-bottom: 24px;
+  }
 </style>
+
+<script>
+  (() => {
+    const section = document.querySelector<HTMLElement>('[data-alt-section="open"]');
+    if (!section) return;
+    const buttons = [...section.querySelectorAll<HTMLButtonElement>('[data-sw-filter]')];
+    if (buttons.length === 0) return;
+
+    const rows = [...section.querySelectorAll<HTMLElement>('[data-alt-row]')];
+    const cards = [...section.querySelectorAll<HTMLElement>('[data-alt-card]')];
+
+    const applyFilter = (mode: string) => {
+      for (const btn of buttons) {
+        const active = btn.dataset.swFilter === mode;
+        btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+        btn.classList.toggle('bg-[var(--ink)]', active);
+        btn.classList.toggle('text-[var(--paper)]', active);
+        btn.classList.toggle('bg-[var(--paper)]', !active);
+        btn.classList.toggle('text-[var(--ink)]', !active);
+      }
+
+      const matches = (el: HTMLElement) => {
+        if (mode === 'tier-a') return el.dataset.tier === 'A';
+        if (mode === 'self-host') return el.dataset.selfHost === 'true';
+        return true;
+      };
+
+      for (const row of rows) row.hidden = !matches(row);
+      for (const card of cards) card.hidden = !matches(card);
+    };
+
+    for (const btn of buttons) {
+      btn.addEventListener('click', () => {
+        applyFilter(btn.dataset.swFilter ?? 'all');
+      });
+    }
+  })();
+</script>
