@@ -86,11 +86,32 @@ test('style is whitelisted; unknown or hostile values fall back to flat', () => 
   assert.equal(normalizeStyle(null), 'flat');
   assert.equal(normalizeStyle('social'), 'flat');
   assert.equal(normalizeStyle('"><script>'), 'flat');
-  assert.match(renderSvg({ label: 'OSSHunt', message: 'x', style: 'for-the-badge' }), /height="28"/);
-  assert.match(renderSvg({ label: 'OSSHunt', message: 'x', style: 'for-the-badge' }), />OSSHUNT</);
-  assert.match(renderSvg({ label: 'OSSHunt', message: 'x', style: 'plastic' }), /height="18"/);
-  assert.match(renderSvg({ label: 'OSSHunt', message: 'x', style: 'flat-square' }), /rx="0"/);
-  assert.match(renderSvg({ label: 'OSSHunt', message: 'x' }), /rx="3"/);
+  const flat = renderSvg({ label: 'OSSHunt', message: 'x' });
+  assert.match(flat, /rx="0"/);
+  assert.match(flat, /viewBox="0 0 \d+ 20"/);
+  assert.match(flat, /fill="#0d0d0d"/);
+  assert.match(flat, /fill="#ffd400"/);
+  assert.equal(flat.includes('<linearGradient'), false);
+  assert.equal(flat.includes('crispEdges'), false);
+
+  const flatSquare = renderSvg({ label: 'OSSHunt', message: 'x', style: 'flat-square' });
+  assert.match(flatSquare, /rx="0"/);
+  assert.match(flatSquare, /viewBox="0 0 \d+ 20"/);
+  assert.equal(flatSquare.includes('crispEdges'), false);
+
+  const plastic = renderSvg({ label: 'OSSHunt', message: 'x', style: 'plastic' });
+  assert.match(plastic, /height="18"/);
+  assert.match(plastic, /rx="4"/);
+  assert.match(plastic, /viewBox="0 0 \d+ 18"/);
+  assert.match(plastic, /<linearGradient/);
+  assert.equal(plastic.includes('crispEdges'), false);
+
+  const ftb = renderSvg({ label: 'OSSHunt', message: 'x', style: 'for-the-badge' });
+  assert.match(ftb, /height="28"/);
+  assert.match(ftb, /rx="0"/);
+  assert.match(ftb, /viewBox="0 0 \d+ 28"/);
+  assert.match(ftb, />OSSHUNT</);
+  assert.equal(ftb.includes('crispEdges'), false);
 });
 
 test('svg width grows with the message', () => {
