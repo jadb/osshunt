@@ -2,15 +2,16 @@
 import '../styles/global.css';
 import ConsentBanner from '../components/ConsentBanner.astro';
 import { consentForPage } from '../lib/aaarrr/consent';
-import { STACK } from '../lib/brand-stack';
+import { CONSENT_FALLBACK, STACK } from '../lib/brand-stack';
 interface Props { title: string; description: string }
 const { title, description } = Astro.props;
 
-// The brand's consent banner configuration comes from the stack when the site is built. A production build
-// without it would ship a site with no banner and no analytics, so it fails instead.
+// The brand's consent banner configuration comes from the stack when the site is built,
+// falling back to the verified static snapshot when offline.
 const consent = await consentForPage({
   apiUrl: STACK.apiUrl,
   cmsUrl: STACK.cmsUrl,
+  fallback: CONSENT_FALLBACK,
   locale: 'en',
   projectKey: STACK.projectKey,
   tenant: STACK.tenant,
@@ -26,6 +27,8 @@ if (!consent && import.meta.env.PROD) throw new Error(`consent configuration for
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="preload" href="/fonts/archivo-400.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/archivo-700.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/archivo-cond-900.woff2" as="font" type="font/woff2" crossorigin />
     {consent && (
       <script
         is:inline

@@ -10,6 +10,7 @@ import type { BannerConfig, EmbeddedConsent, UmamiSettings } from './consent-cor
 
 const TTL_MS = 60_000;
 const cache = new Map<string, { at: number; value: BannerConfig | null }>();
+const inflight = new Map<string, Promise<BannerConfig | null>>();
 
 /** The brand's banner configuration, or null when the CMS cannot give one. */
 export async function loadBannerConfig(
@@ -22,25 +23,37 @@ export async function loadBannerConfig(
     const key = `${cmsUrl}|${tenant}|${locale}`;
     const hit = cache.get(key);
     if (hit && now() - hit.at < TTL_MS) return hit.value;
+    const pending = inflight.get(key);
+    if (pending) return pending;
+
     const url = `${cmsUrl.replace(/\/$/, '')}/api/v1/consent/config?tenant=${encodeURIComponent(tenant)}&locale=${encodeURIComponent(locale)}`;
-    let value: BannerConfig | null = null;
-    try {
-        const res = await (options.fetch ?? fetch)(url, { signal: AbortSignal.timeout(options.timeoutMs ?? 3000) });
-        if (res.ok) {
-            const body = (await res.json()) as BannerConfig;
-            if (Array.isArray(body?.categories) && body?.notice?.textSha256 && body?.notice?.versionId) value = body;
+    const req = (async () => {
+        let value: BannerConfig | null = null;
+        try {
+            const res = await (options.fetch ?? fetch)(url, { signal: AbortSignal.timeout(options.timeoutMs ?? 3000) });
+            if (res.ok) {
+                const body = (await res.json()) as BannerConfig;
+                if (Array.isArray(body?.categories) && body?.notice?.textSha256 && body?.notice?.versionId) value = body;
+            }
+        } catch (error) {
+            console.warn(`[consent] banner configuration for ${tenant} unavailable:`, error);
         }
-    } catch (error) {
-        console.warn(`[consent] banner configuration for ${tenant} unavailable:`, error);
+        cache.set(key, { at: now(), value });
+        return value;
+    })();
+    inflight.set(key, req);
+    try {
+        return await req;
+    } finally {
+        inflight.delete(key);
     }
-    cache.set(key, { at: now(), value });
-    return value;
 }
 
 /** What the page embeds, or null (no banner, no analytics). */
 export async function consentForPage(input: {
     apiUrl?: string | null;
     cmsUrl?: string | null;
+    fallback?: BannerConfig | null;
     fetch?: typeof fetch;
     locale: string;
     projectKey?: string | null;
@@ -48,7 +61,7 @@ export async function consentForPage(input: {
     umami?: UmamiSettings | null;
 }): Promise<EmbeddedConsent | null> {
     if (!input.apiUrl || !input.cmsUrl || !input.projectKey || !input.tenant) return null;
-    const banner = await loadBannerConfig(input.cmsUrl, input.tenant, input.locale, { fetch: input.fetch });
+    const banner = (await loadBannerConfig(input.cmsUrl, input.tenant, input.locale, { fetch: input.fetch })) ?? input.fallback ?? null;
     return banner ? { apiUrl: input.apiUrl, banner, projectKey: input.projectKey, umami: input.umami ?? null } : null;
 }
 
@@ -60,4 +73,5 @@ export function embedJson(value: unknown): string {
 /** Test hook: forget cached configurations. */
 export function clearBannerCache(): void {
     cache.clear();
+    inflight.clear();
 }
