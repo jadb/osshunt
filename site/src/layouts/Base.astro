@@ -63,6 +63,9 @@ if (!consent && import.meta.env.PROD && Astro.props.consent === undefined) {
     scroll-padding-top: 72px;
     overflow-x: clip;
   }
+  html:not([data-consent-decided="true"]) {
+    scroll-padding-bottom: calc(var(--consent-banner-h, 160px) + 16px);
+  }
   @media (min-width: 640px) {
     html {
       scroll-padding-top: 88px;

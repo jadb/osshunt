@@ -65,10 +65,35 @@ export function ConsentManager({ consent }: ConsentManagerProps) {
   const [doNotSellSaved, setDoNotSellSaved] = useState(false);
   const [gpc, setGpc] = useState(false);
 
+  const bannerRef = useRef<HTMLElement | null>(null);
   const titleRef = useRef<HTMLHeadingElement | null>(null);
   const openerRef = useRef<HTMLElement | null>(null);
   const closeReasonRef = useRef<'save' | 'dismiss'>('dismiss');
   const prevOpenRef = useRef(false);
+
+  useEffect(() => {
+    if (decided) {
+      document.documentElement.style.removeProperty('--consent-banner-h');
+      return;
+    }
+    const el = bannerRef.current;
+    if (!el) return;
+
+    const updateHeight = () => {
+      const h = Math.ceil(el.getBoundingClientRect().height);
+      if (h > 0) {
+        document.documentElement.style.setProperty('--consent-banner-h', `${h}px`);
+      }
+    };
+
+    updateHeight();
+    if (typeof ResizeObserver === 'undefined') return;
+    const observer = new ResizeObserver(updateHeight);
+    observer.observe(el);
+    return () => {
+      observer.disconnect();
+    };
+  }, [decided]);
 
   const restoreFocusAfterClose = useCallback(() => {
     if (closeReasonRef.current === 'save') {
@@ -296,16 +321,17 @@ export function ConsentManager({ consent }: ConsentManagerProps) {
     <>
       {!decided && (
         <section
+          ref={bannerRef}
           data-consent-state-a
           aria-labelledby="consent-banner-heading"
           lang={banner.notice.language}
-          className="mx-auto mb-6 w-full max-w-[1360px] px-4 sm:px-8 lg:px-10"
+          className="fixed inset-x-0 bottom-0 z-40 border-t-[8px] border-[var(--ink)] bg-[var(--paper)] text-[var(--ink)]"
         >
-          <div className="flex flex-col gap-3 border-x-[3px] border-t-[8px] border-b-[3px] border-[var(--ink)] bg-[var(--paper)] p-4 text-[var(--ink)] sm:flex-row sm:items-center sm:justify-between sm:gap-6 sm:px-6 sm:py-4">
+          <div className="mx-auto flex w-full max-w-[1360px] flex-col gap-3 px-4 pt-4 pb-[max(1rem,env(safe-area-inset-bottom))] sm:flex-row sm:items-center sm:justify-between sm:gap-6 sm:px-8 lg:px-10">
             <div className="flex min-w-0 flex-col gap-1">
               <h2
                 id="consent-banner-heading"
-                className="font-[var(--display)] text-[20px] leading-[24px] font-black text-[var(--ink)] sm:sr-only"
+                className="font-display text-[20px] leading-[24px] font-black text-[var(--ink)] sm:sr-only"
               >
                 Privacy &amp; consent
               </h2>
@@ -368,7 +394,7 @@ export function ConsentManager({ consent }: ConsentManagerProps) {
             <DialogTitle
               ref={titleRef}
               tabIndex={-1}
-              className="focus-halo -mx-1 px-1 font-[var(--display)] text-[24px] leading-[28px] font-black text-[var(--ink)]"
+              className="focus-halo -mx-1 px-1 font-display text-[24px] leading-[28px] font-black text-[var(--ink)]"
             >
               Privacy &amp; consent
             </DialogTitle>
