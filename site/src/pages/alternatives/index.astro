@@ -1,20 +1,141 @@
 ---
+import Arrow from '../../components/Arrow.astro';
+import ProductMark from '../../components/ProductMark.astro';
+import TierBox from '../../components/TierBox.astro';
 import Page from '../../layouts/Page.astro';
 import { indexData } from '../../lib/compare';
+
 const { oss } = await indexData();
 const open = oss.filter((o) => 'ABC'.includes(o.tier));
 const rest = oss.filter((o) => !'ABC'.includes(o.tier));
+const openMappings = open.reduce((sum, o) => sum + o.n, 0);
+const restMappings = rest.reduce((sum, o) => sum + o.n, 0);
 ---
-<Page title="Open-source alternatives | OSSHunt" description={`${open.length} open-source alternatives and ${rest.length} source-available candidates, each mapped to the paid tools it replaces.`}>
-  <main id="main" class="wrap ix">
-    <h1>Alternatives</h1>
-    <p class="lede">{open.length} open-source projects. The number is how many paid tools each is mapped from.</p>
-    <ul>{open.map((p) => <li><a href={`/alternatives/${p.id}/`}>{p.name}<span>{p.n}</span></a></li>)}</ul>
-    <h2>Source-available</h2>
-    <p class="lede">Kept apart: not OSI open source.</p>
-    <ul>{rest.map((p) => <li><a href={`/alternatives/${p.id}/`}>{p.name}<span>{p.tier}</span></a></li>)}</ul>
+<Page
+  title="Open-source alternatives | OSSHunt"
+  description={`${open.length} open-source alternatives (tiers A–C) and ${rest.length} source-available candidates (tier S), each mapped to the paid tools it replaces.`}
+>
+  <main id="main" class="mx-auto w-full max-w-[1360px] px-4 pt-8 pb-16 sm:px-8 sm:pt-12 sm:pb-16 lg:px-10">
+    <header class="flex flex-col gap-5 border-b-[3px] border-[var(--ink)] pb-6 lg:flex-row lg:items-end lg:justify-between lg:gap-10">
+      <div class="max-w-[740px]">
+        <h1 class="font-[var(--display)] text-[clamp(2.25rem,5vw,4.5rem)] leading-[1.03] font-black tracking-[-0.005em] text-[var(--ink)]">
+          Alternatives
+        </h1>
+        <p class="mt-3 text-[16px] leading-[24px] text-[var(--ink-2)] sm:text-[18px] sm:leading-[26px]">
+          {oss.length} listed alternatives: {open.length} OSI-licensed open-source projects (tiers A–C) and {rest.length} source-available candidates (tier S), ordered A–Z with paid-tool mapping counts.
+        </p>
+      </div>
+
+      <nav aria-label="Jump to section" class="flex flex-wrap items-center gap-2">
+        <a
+          href="#osi-h"
+          class="focus-halo-bordered inline-flex min-h-11 items-center gap-2 border-[3px] border-[var(--ink)] border-b-[4px] border-b-[var(--band)] bg-[var(--paper)] px-3.5 text-[14px] leading-[20px] font-black text-[var(--ink)] no-underline transition-colors hover:bg-[var(--band)] tabular-nums"
+        >
+          <span>Open-source A–C ({open.length})</span>
+          <Arrow role="anchor" direction="down" size={14} class="shrink-0" />
+        </a>
+        <a
+          href="#sa-h"
+          class="focus-halo-bordered inline-flex min-h-11 items-center gap-2 border border-[var(--ink)] bg-[var(--paper)] px-3.5 text-[14px] leading-[20px] font-bold text-[var(--ink)] no-underline transition-colors hover:bg-[var(--band)] tabular-nums"
+        >
+          <span>Source-available S ({rest.length})</span>
+          <Arrow role="anchor" direction="down" size={14} class="shrink-0" />
+        </a>
+      </nav>
+    </header>
+
+    <section aria-labelledby="osi-h" class="mt-8">
+      <div class="flex flex-col gap-1 pb-3 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
+        <h2
+          id="osi-h"
+          class="scroll-mt-[88px] font-[var(--display)] text-[20px] leading-[24px] font-black tracking-[0.02em] uppercase text-[var(--ink)]"
+        >
+          Open-source (tiers A–C)
+        </h2>
+        <p class="m-0 text-[12px] leading-[16px] font-bold text-[var(--ink-2)] tabular-nums">
+          {open.length} projects · OSI-approved licenses · {openMappings} mappings
+        </p>
+      </div>
+
+      <ul class="m-0 grid list-none grid-cols-1 border-t-[3px] border-l border-[var(--ink)] p-0 sm:grid-cols-2 lg:grid-cols-3">
+        {open.map((p) => (
+          <li class="relative flex min-w-0 flex-col justify-between gap-3 border-r border-b border-[var(--ink)] bg-[var(--paper)] p-4 transition-colors hover:bg-[var(--band-soft)]">
+            <div class="flex items-start justify-between gap-3">
+              <div class="flex min-w-0 items-center gap-3">
+                <ProductMark id={p.id} name={p.name} kind="oss" tileSize={36} size={20} />
+                <h3 class="min-w-0 font-[var(--display)] text-[20px] leading-[24px] font-black text-[var(--ink)]">
+                  <a
+                    href={`/alternatives/${p.id}/`}
+                    class="focus-halo text-[var(--ink)] no-underline after:absolute after:inset-0 hover:underline hover:bg-transparent"
+                  >
+                    {p.name}
+                  </a>
+                </h3>
+              </div>
+              <Arrow role="nav" size={16} class="mt-1 shrink-0" />
+            </div>
+
+            <div class="relative z-10 flex items-center justify-between gap-2 pt-1">
+              <div class="flex min-w-0 flex-1 items-center gap-2">
+                <TierBox tier={p.tier} showLabel={false} align="left" />
+                <span class="min-w-0 truncate text-[12px] leading-[16px] text-[var(--ink-2)]" title={p.license}>
+                  {p.license}
+                </span>
+              </div>
+              <span class="shrink-0 border border-[var(--ink)] bg-[var(--paper-2)] px-2 py-0.5 text-[12px] leading-[16px] font-bold text-[var(--ink)] tabular-nums">
+                {p.n} {p.n === 1 ? 'mapping' : 'mappings'}
+              </span>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section aria-labelledby="sa-h" class="mt-12">
+      <div class="flex flex-col gap-1 pb-3 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
+        <h2
+          id="sa-h"
+          class="scroll-mt-[88px] font-[var(--display)] text-[20px] leading-[24px] font-black tracking-[0.02em] uppercase text-[var(--ink)]"
+        >
+          Source-available (tier S)
+        </h2>
+        <p class="m-0 text-[12px] leading-[16px] font-bold text-[var(--ink-2)] tabular-nums">
+          {rest.length} projects · Kept apart: not OSI open source · {restMappings} mappings
+        </p>
+      </div>
+
+      <ul class="m-0 grid list-none grid-cols-1 border-t-[3px] border-l border-[var(--ink)] p-0 sm:grid-cols-2 lg:grid-cols-3">
+        {rest.map((p) => (
+          <li class="relative flex min-w-0 flex-col justify-between gap-3 border-r border-b border-[var(--ink)] bg-[var(--paper)] p-4 transition-colors hover:bg-[var(--band-soft)]">
+            <div class="flex items-start justify-between gap-3">
+              <div class="flex min-w-0 items-center gap-3">
+                <ProductMark id={p.id} name={p.name} kind="oss" tileSize={36} size={20} />
+                <h3 class="min-w-0 font-[var(--display)] text-[20px] leading-[24px] font-black text-[var(--ink)]">
+                  <a
+                    href={`/alternatives/${p.id}/`}
+                    class="focus-halo text-[var(--ink)] no-underline after:absolute after:inset-0 hover:underline hover:bg-transparent"
+                  >
+                    {p.name}
+                  </a>
+                </h3>
+              </div>
+              <Arrow role="nav" size={16} class="mt-1 shrink-0" />
+            </div>
+
+            <div class="relative z-10 flex items-center justify-between gap-2 pt-1">
+              <div class="flex min-w-0 flex-1 items-center gap-2">
+                <TierBox tier={p.tier} showLabel={false} align="left" />
+                <span class="min-w-0 truncate text-[12px] leading-[16px] text-[var(--ink-2)]" title={p.license}>
+                  {p.license}
+                </span>
+              </div>
+              <span class="shrink-0 border border-[var(--ink)] bg-[var(--paper-2)] px-2 py-0.5 text-[12px] leading-[16px] font-bold text-[var(--ink)] tabular-nums">
+                {p.n} {p.n === 1 ? 'mapping' : 'mappings'}
+              </span>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </section>
   </main>
 </Page>
-<style is:global>
-  .ix h2 { display: block; font-size: 1.0625rem; font-family: var(--display); font-weight: 900; text-transform: uppercase; border-bottom: 3px solid var(--ink); padding-bottom: 6px; margin: 40px 0 6px; }
-</style>
