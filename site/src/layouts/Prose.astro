@@ -1,21 +1,81 @@
 ---
 import Page from './Page.astro';
-interface Props { title: string; description: string; updated: string }
+
+interface Props {
+  title: string;
+  description: string;
+  updated: string;
+}
+
 const { title, description, updated } = Astro.props;
 ---
 <Page title={`${title} | OSSHunt`} description={description}>
-  <main id="main" class="wrap prose">
-    <h1>{title}</h1>
-    <p class="upd">Last updated {updated}</p>
-    <slot />
+  <main id="main" class="mx-auto w-full max-w-[1360px] px-4 py-10 sm:px-8 sm:py-16 lg:px-10">
+    <article class="prose-shell max-w-[760px]">
+      <h1 class="font-[var(--display)] text-[36px] leading-[40px] font-black tracking-[-0.005em] text-[var(--ink)] sm:text-[64px] sm:leading-[66px]">
+        {title}
+      </h1>
+      <p class="mt-2.5 mb-7 text-[12px] leading-[16px] font-bold text-[var(--ink-2)] tabular-nums sm:text-[14px] sm:leading-[20px]">
+        Last updated <time datetime={updated}>{updated}</time>
+      </p>
+      <div class="prose-body">
+        <slot />
+      </div>
+    </article>
   </main>
 </Page>
 
 <style is:global>
-  .prose { padding-block: 48px 64px; max-width: 760px; }
-  .prose h1 { font-size: clamp(2.25rem, 5vw, 4rem); font-family: var(--display); font-weight: 900; line-height: 1; }
-  .prose .upd { color: var(--ink-2); font-size: 0.875rem; margin: 10px 0 28px; }
-  .prose h2 { display: block; font-size: 1.0625rem; font-family: var(--display); font-weight: 900; text-transform: uppercase; letter-spacing: 0.02em; border-bottom: 3px solid var(--ink); padding-bottom: 6px; margin: 32px 0 10px; }
-  .prose p, .prose li { max-width: 68ch; }
-  .prose li { margin-bottom: 6px; }
+  .prose-body h2 {
+    display: block;
+    margin: 32px 0 12px;
+    border-bottom: var(--rule-3) solid var(--ink);
+    padding-bottom: 6px;
+    font-family: var(--display);
+    font-size: 20px;
+    font-weight: 900;
+    line-height: 24px;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    color: var(--ink);
+  }
+  .prose-body p,
+  .prose-body li {
+    max-width: 68ch;
+    font-size: 16px;
+    line-height: 24px;
+    color: var(--ink);
+  }
+  .prose-body p {
+    margin: 12px 0;
+  }
+  .prose-body ul {
+    margin: 12px 0;
+    padding-left: 20px;
+    list-style: disc;
+  }
+  .prose-body ol {
+    margin: 12px 0;
+    padding-left: 20px;
+    list-style: decimal;
+  }
+  .prose-body li {
+    margin-bottom: 6px;
+  }
+  .prose-body code {
+    font-family: var(--mono);
+    font-size: 13px;
+    line-height: 22px;
+    background: var(--paper-2);
+    border: 1px solid var(--rule-muted);
+    padding: 1px 5px;
+  }
+  .prose-body a {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.2em;
+  }
+  .prose-body a:hover {
+    background: var(--band);
+  }
 </style>

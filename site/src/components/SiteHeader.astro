@@ -1,0 +1,321 @@
+---
+import { getCollection } from '../lib/content';
+import { CHECKED } from '../lib/home';
+
+const pathname = Astro.url.pathname;
+const [cats, prods] = await Promise.all([
+  getCollection('categories'),
+  getCollection('products'),
+]);
+const paidCount = prods.filter((p) => p.data.kind === 'paid').length;
+const ossCount = prods.filter((p) => p.data.kind === 'oss').length;
+const catsCount = cats.length;
+
+const navItems = [
+  { href: '/software/', label: 'Software', count: `${paidCount} tools`, active: pathname === '/software' || pathname.startsWith('/software/') },
+  { href: '/categories/', label: 'Categories', count: `${catsCount}`, active: pathname === '/categories' || pathname.startsWith('/categories/') },
+  { href: '/alternatives/', label: 'Alternatives', count: `${ossCount}`, active: pathname === '/alternatives' || pathname.startsWith('/alternatives/') },
+  { href: '/api/', label: 'API', count: '', active: pathname === '/api' || pathname.startsWith('/api/') },
+];
+
+const drawerSecondary = [
+  { href: '/methodology/', label: 'Methodology', active: pathname === '/methodology' || pathname.startsWith('/methodology/') },
+  { href: 'https://github.com/jadb/osshunt/issues', label: 'Submit correction', active: false, external: true },
+];
+---
+
+<header class="sticky top-0 z-30 border-b-[8px] border-[var(--ink)] bg-[var(--paper)]">
+  <div class="mx-auto flex h-[56px] w-full max-w-[1360px] items-center justify-between gap-4 px-4 sm:h-[72px] sm:px-8 lg:px-10">
+    <div class="flex h-full items-center gap-6 md:gap-12">
+      <a
+        href="/"
+        class="inline-flex min-h-11 shrink-0 items-center gap-2 px-1 -mx-1 no-underline hover:bg-transparent focus-halo sm:gap-[10px]"
+      >
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          width="28"
+          height="28"
+          viewBox="0 0 24 24"
+          class="size-6 shrink-0 sm:size-7"
+          aria-hidden="true"
+        >
+          <path d="M2 2h10v4H6v12h6v4H2z" fill="#0D0D0D" />
+          <path d="M10 8h6l5 4-5 4h-6z" fill="#FFD400" stroke="#0D0D0D" stroke-width="2" />
+          <rect x="12" y="11" width="2" height="2" fill="#0D0D0D" />
+        </svg>
+        <span class="font-[var(--display)] text-[24px] leading-none font-black tracking-[-0.005em] text-[var(--ink)] sm:text-[28px]">
+          OSSHunt
+        </span>
+      </a>
+
+      <nav aria-label="Primary" class="hidden h-full items-stretch gap-5 sm:flex md:gap-8">
+        {navItems.map((item) => (
+          <a
+            href={item.href}
+            aria-current={item.active ? 'page' : undefined}
+            class="group inline-flex h-full flex-col items-stretch justify-between px-1 -mx-1 no-underline hover:bg-transparent focus-halo"
+          >
+            <span class="h-1 shrink-0" aria-hidden="true" />
+            <span
+              class:list={[
+                'whitespace-nowrap px-1 -mx-1 text-[15px] leading-[20px] text-[var(--ink)] group-hover:bg-[var(--band)]',
+                item.active ? 'font-black' : 'font-semibold',
+              ]}
+            >
+              {item.label}
+            </span>
+            <span
+              class:list={[
+                'h-1 shrink-0',
+                item.active ? 'bg-[var(--band)]' : 'bg-transparent group-hover:bg-[var(--band)]',
+              ]}
+              aria-hidden="true"
+            />
+          </a>
+        ))}
+      </nav>
+    </div>
+
+    <div class="flex shrink-0 items-center gap-3">
+      <p class="m-0 hidden whitespace-nowrap border-b border-[var(--ink)] pb-[3px] text-[13px] leading-[16px] font-bold text-[var(--ink)] tabular-nums md:block">
+        Checked {CHECKED}
+      </p>
+
+      <button
+        type="button"
+        id="mobile-menu-open"
+        aria-expanded="false"
+        aria-controls="mobile-nav-drawer"
+        class="inline-flex h-11 min-w-11 cursor-pointer items-center gap-2 border border-[var(--ink)] bg-[var(--paper)] px-3 text-[14px] leading-[20px] font-bold text-[var(--ink)] hover:bg-[var(--band)] focus-halo sm:hidden"
+      >
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          width="16"
+          height="16"
+          viewBox="0 0 16 16"
+          class="size-4 shrink-0"
+          aria-hidden="true"
+        >
+          <path d="M2 4h12M2 8h12M2 12h12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" />
+        </svg>
+        <span>Menu</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div
+  id="mobile-nav-drawer"
+  role="dialog"
+  aria-modal="true"
+  aria-label="Site navigation"
+  hidden
+  class="fixed inset-0 z-50 flex flex-col overflow-y-auto bg-[var(--paper)] text-[var(--ink)] sm:hidden"
+>
+  <div class="flex h-[64px] shrink-0 items-center justify-between border-b-[8px] border-[var(--ink)] px-4">
+    <a
+      href="/"
+      class="inline-flex min-h-11 items-center gap-2 px-1 -mx-1 no-underline hover:bg-transparent focus-halo"
+    >
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        width="24"
+        height="24"
+        viewBox="0 0 24 24"
+        class="size-6 shrink-0"
+        aria-hidden="true"
+      >
+        <path d="M2 2h10v4H6v12h6v4H2z" fill="#0D0D0D" />
+        <path d="M10 8h6l5 4-5 4h-6z" fill="#FFD400" stroke="#0D0D0D" stroke-width="2" />
+        <rect x="12" y="11" width="2" height="2" fill="#0D0D0D" />
+      </svg>
+      <span class="font-[var(--display)] text-[24px] leading-none font-black tracking-[-0.005em] text-[var(--ink)]">
+        OSSHunt
+      </span>
+    </a>
+
+    <button
+      type="button"
+      id="mobile-menu-close"
+      class="inline-flex h-11 min-w-11 cursor-pointer items-center gap-2 border border-[var(--ink)] bg-[var(--ink)] px-3 text-[14px] leading-[20px] font-bold text-[var(--paper)] hover:bg-[var(--band)] hover:text-[var(--ink)] focus-halo"
+    >
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        width="16"
+        height="16"
+        viewBox="0 0 16 16"
+        class="size-4 shrink-0"
+        aria-hidden="true"
+      >
+        <path d="M3.5 3.5l9 9M12.5 3.5l-9 9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" />
+      </svg>
+      <span>Close</span>
+    </button>
+  </div>
+
+  <nav aria-label="Mobile navigation" class="flex flex-col">
+    {navItems.map((item) => (
+      <a
+        href={item.href}
+        aria-current={item.active ? 'page' : undefined}
+        class:list={[
+          'flex min-h-[56px] items-center justify-between gap-3 border-b border-[var(--ink)] px-4 no-underline focus-halo',
+          item.active
+            ? 'bg-[var(--ink)] text-[var(--paper)] hover:bg-[var(--ink)]'
+            : 'bg-[var(--paper)] text-[var(--ink)] hover:bg-[var(--band)] active:bg-[var(--band)]',
+        ]}
+      >
+        <span class:list={['text-[18px] leading-[24px]', item.active ? 'font-black' : 'font-bold']}>
+          {item.label}
+        </span>
+        <span class="flex shrink-0 items-center gap-2">
+          {item.active ? (
+            <span class="text-[12px] leading-[16px] font-bold text-[var(--paper)]">
+              {item.count ? `Current page · ${item.count}` : 'Current page'}
+            </span>
+          ) : (
+            <>
+              {item.count && (
+                <span class="text-[12px] leading-[16px] text-[var(--ink-2)] tabular-nums">
+                  {item.count}
+                </span>
+              )}
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="16"
+                height="16"
+                viewBox="0 0 16 16"
+                class="size-4 shrink-0"
+                aria-hidden="true"
+              >
+                <path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" />
+              </svg>
+            </>
+          )}
+        </span>
+      </a>
+    ))}
+
+    {drawerSecondary.map((item, idx) => (
+      <a
+        href={item.href}
+        aria-current={item.active ? 'page' : undefined}
+        class:list={[
+          'flex min-h-[56px] items-center justify-between gap-3 px-4 no-underline focus-halo',
+          idx === drawerSecondary.length - 1 ? 'border-b-[3px] border-[var(--ink)]' : 'border-b border-[var(--ink)]',
+          item.active
+            ? 'bg-[var(--ink)] text-[var(--paper)] hover:bg-[var(--ink)]'
+            : 'bg-[var(--paper)] text-[var(--ink)] hover:bg-[var(--band)] active:bg-[var(--band)]',
+        ]}
+      >
+        <span class:list={['text-[18px] leading-[24px]', item.active ? 'font-black' : 'font-bold']}>
+          {item.label}
+        </span>
+        <span class="flex shrink-0 items-center gap-2">
+          {item.active ? (
+            <span class="text-[12px] leading-[16px] font-bold text-[var(--paper)]">Current page</span>
+          ) : item.external ? (
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="16"
+              height="16"
+              viewBox="0 0 16 16"
+              class="size-4 shrink-0"
+              aria-hidden="true"
+            >
+              <path d="M4 12l8-8M5.5 4H12v6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" />
+            </svg>
+          ) : (
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="16"
+              height="16"
+              viewBox="0 0 16 16"
+              class="size-4 shrink-0"
+              aria-hidden="true"
+            >
+              <path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" />
+            </svg>
+          )}
+        </span>
+      </a>
+    ))}
+  </nav>
+
+  <div class="flex flex-wrap items-center justify-between gap-4 px-4 pt-[14px] pb-[20px]">
+    <span class="border-b border-[var(--ink)] text-[12px] leading-[16px] font-bold text-[var(--ink)] tabular-nums">
+      Checked {CHECKED}
+    </span>
+    <button
+      type="button"
+      data-consent-preferences
+      data-mobile-drawer-consent
+      class="inline-flex min-h-11 cursor-pointer items-center border-0 bg-transparent p-0 text-[12px] leading-[16px] font-bold text-[var(--ink)] hover:bg-transparent focus-halo"
+    >
+      <span class="border-b border-[var(--ink)]">Privacy &amp; consent</span>
+    </button>
+  </div>
+</div>
+
+<script>
+  (() => {
+    const openBtn = document.getElementById('mobile-menu-open');
+    const closeBtn = document.getElementById('mobile-menu-close');
+    const drawer = document.getElementById('mobile-nav-drawer');
+    if (!openBtn || !closeBtn || !drawer) return;
+
+    const focusableSelector = 'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])';
+    let lastFocused: HTMLElement | null = null;
+
+    const closeDrawer = (restoreFocus = true) => {
+      if (drawer.hidden) return;
+      drawer.hidden = true;
+      openBtn.setAttribute('aria-expanded', 'false');
+      document.body.style.overflow = '';
+      if (restoreFocus && lastFocused) lastFocused.focus();
+      lastFocused = null;
+    };
+
+    const openDrawer = () => {
+      lastFocused = document.activeElement instanceof HTMLElement ? document.activeElement : openBtn;
+      drawer.hidden = false;
+      openBtn.setAttribute('aria-expanded', 'true');
+      document.body.style.overflow = 'hidden';
+      closeBtn.focus();
+    };
+
+    openBtn.addEventListener('click', openDrawer);
+    closeBtn.addEventListener('click', () => closeDrawer(true));
+
+    drawer.querySelectorAll('[data-mobile-drawer-consent]').forEach((btn) => {
+      btn.addEventListener('click', () => closeDrawer(false));
+    });
+
+    drawer.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape') {
+        event.preventDefault();
+        closeDrawer(true);
+        return;
+      }
+      if (event.key !== 'Tab') return;
+      const nodes = [...drawer.querySelectorAll<HTMLElement>(focusableSelector)].filter(
+        (el) => !el.hasAttribute('hidden') && el.offsetParent !== null,
+      );
+      if (nodes.length === 0) return;
+      const first = nodes[0];
+      const last = nodes[nodes.length - 1];
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    });
+
+    const mq = window.matchMedia('(min-width: 640px)');
+    mq.addEventListener('change', (e) => {
+      if (e.matches) closeDrawer(false);
+    });
+  })();
+</script>
