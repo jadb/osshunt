@@ -1,14 +1,43 @@
 ---
+import Arrow from '../components/Arrow.astro';
 import Page from '../layouts/Page.astro';
 ---
 <Page title="Page not found | OSSHunt" description="This page does not exist.">
-  <main id="main" class="wrap nf">
-    <h1>Page not found</h1>
-    <p>Check the address, or start from the <a href="/">home page</a>, the <a href="/software/">software list</a> or the <a href="/categories/">categories</a>.</p>
+  <main id="main" class="mx-auto w-full max-w-[1360px] px-4 py-12 sm:px-8 sm:py-20 lg:px-10">
+    <div class="max-w-[680px]">
+      <p class="m-0 inline-flex items-center border-[3px] border-[var(--ink)] bg-[var(--band)] px-3 py-1 text-[12px] leading-[16px] font-black tracking-[0.04em] uppercase text-[var(--ink)] tabular-nums">
+        404 · Not found
+      </p>
+      <h1 class="mt-4 font-[var(--display)] text-[40px] leading-[42px] font-black tracking-[-0.005em] text-[var(--ink)] sm:text-[72px] sm:leading-[74px]">
+        Page not found
+      </h1>
+      <p class="mt-4 mb-0 max-w-[56ch] text-[16px] leading-[24px] text-[var(--ink-2)]">
+        Check the address, or start from one of the main directory indexes below.
+      </p>
+
+      <nav aria-label="Suggested pages" class="mt-7 flex flex-wrap gap-3">
+        <a
+          href="/"
+          class="focus-halo-bordered inline-flex min-h-11 items-center gap-2 border-[3px] border-[var(--ink)] bg-[var(--band)] px-4 py-2 text-[15px] leading-[20px] font-black text-[var(--ink)] no-underline transition-colors hover:bg-[var(--ink)] hover:text-[var(--band)]"
+        >
+          <span>Home</span>
+          <Arrow role="nav" size={16} />
+        </a>
+        <a
+          href="/software/"
+          class="focus-halo-bordered inline-flex min-h-11 items-center gap-2 border-[3px] border-[var(--ink)] bg-[var(--paper)] px-4 py-2 text-[15px] leading-[20px] font-bold text-[var(--ink)] no-underline transition-colors hover:bg-[var(--band)]"
+        >
+          <span>Software list</span>
+          <Arrow role="nav" size={16} />
+        </a>
+        <a
+          href="/categories/"
+          class="focus-halo-bordered inline-flex min-h-11 items-center gap-2 border-[3px] border-[var(--ink)] bg-[var(--paper)] px-4 py-2 text-[15px] leading-[20px] font-bold text-[var(--ink)] no-underline transition-colors hover:bg-[var(--band)]"
+        >
+          <span>Categories</span>
+          <Arrow role="nav" size={16} />
+        </a>
+      </nav>
+    </div>
   </main>
 </Page>
-<style>
-  .nf { padding-block: 48px 80px; }
-  h1 { font-size: clamp(2.5rem, 6vw, 5rem); font-family: var(--display); font-weight: 900; line-height: 1; margin-bottom: 18px; }
-  p { max-width: 56ch; font-size: 1.0625rem; }
-</style>

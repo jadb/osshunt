@@ -1,44 +1,111 @@
 ---
+import Arrow from '../../components/Arrow.astro';
+import Icon from '../../components/Icon.astro';
 import Page from '../../layouts/Page.astro';
+import { CHECKED } from '../../lib/home';
+
 const tiers = [
   ['A', 'No paid feature gates in the self-run edition', 'Paid hosting or support may still exist.'],
   ['B', 'Paid extras for admin, identity or audit', 'Everyday use works without paying.'],
   ['C', 'Daily-workflow features need a paid edition', 'Capacity, collaboration or essential integrations are gated. The code can still be open.'],
   ['S', 'Source-available license, not OSI', 'Kept outside default open-source recommendations.'],
   ['U', 'License or parity scope unresolved', 'Kept outside default recommendations until resolved.'],
-];
+] as const;
+
 const fits = [
-  ['Drop-in', 'Everyday workflows carry over with little rebuilding.'],
-  ['Partial', 'Core overlap exists; named gaps need replacing or rebuilding.'],
-  ['Different approach', 'Solves the same job differently; plan a redesign, not a copy.'],
-];
+  ['fit-drop', 'Drop-in', 'Everyday workflows carry over with little rebuilding.'],
+  ['fit-partial', 'Partial', 'Core overlap exists; named gaps need replacing or rebuilding.'],
+  ['fit-diff', 'Different approach', 'Solves the same job differently; plan a redesign, not a copy.'],
+] as const;
 ---
-<Page title="Method and legend | OSSHunt" description="How OSSHunt grades paid-feature tiers and fit, and what unknown means.">
-  <main id="main" class="wrap m">
-    <h1>Method and legend</h1>
-    <section id="tiers" aria-labelledby="t-h">
-      <h2 id="t-h">Paid-feature tier</h2>
-      <p>Describes what the self-run edition withholds. It is not a quality score and does not mean feature parity with the paid tool.</p>
-      <dl>{tiers.map(([k, t, d]) => <><dt><b class="tierbox">{k}</b>{t}</dt><dd>{d}</dd></>)}</dl>
-    </section>
-    <section id="fit" aria-labelledby="f-h">
-      <h2 id="f-h">Fit</h2>
-      <p>Judged per pair of products, never per project.</p>
-      <dl>{fits.map(([t, d]) => <><dt>{t}</dt><dd>{d}</dd></>)}</dl>
-    </section>
-    <section aria-labelledby="u-h">
-      <h2 id="u-h">Unknown</h2>
-      <p>Shown in italics as not established. It means unverified, not zero and not no. A dash in a price is unresolved, not free.</p>
-    </section>
-    <p class="note">Full criteria: <a href="https://github.com/jadb/osshunt/blob/main/docs/methodology.md">docs/methodology.md</a>.</p>
+<Page
+  title="Method and legend | OSSHunt"
+  description="How OSSHunt grades paid-feature tiers and fit, and what unknown means."
+>
+  <main id="main" class="mx-auto w-full max-w-[1360px] px-4 py-10 sm:px-8 sm:py-16 lg:px-10">
+    <article class="max-w-[760px]">
+      <h1 class="font-[var(--display)] text-[36px] leading-[40px] font-black tracking-[-0.005em] text-[var(--ink)] sm:text-[64px] sm:leading-[66px]">
+        Method and legend
+      </h1>
+      <p class="mt-2.5 mb-8 text-[12px] leading-[16px] font-bold text-[var(--ink-2)] tabular-nums sm:text-[14px] sm:leading-[20px]">
+        Checked <time datetime={CHECKED}>{CHECKED}</time> · Fit is not feature parity.
+      </p>
+
+      <section id="tiers" aria-labelledby="t-h" class="mt-8">
+        <h2
+          id="t-h"
+          class="border-b-[3px] border-[var(--ink)] pb-1.5 font-[var(--display)] text-[20px] leading-[24px] font-black tracking-[0.02em] uppercase text-[var(--ink)]"
+        >
+          Paid-feature tier
+        </h2>
+        <p class="mt-3 mb-4 text-[16px] leading-[24px] text-[var(--ink)]">
+          Describes what the self-run edition withholds. It is not a quality score and does not mean feature parity with the paid tool.
+        </p>
+        <dl class="m-0 border-t border-b border-[var(--ink)] divide-y divide-[var(--ink)]">
+          {tiers.map(([k, title, desc]) => (
+            <div class="py-3.5">
+              <dt class="flex items-center gap-3 text-[16px] leading-[22px] font-bold text-[var(--ink)]">
+                <b class="inline-flex size-6 shrink-0 items-center justify-center border-[3px] border-[var(--ink)] bg-[var(--paper)] text-[13px] leading-[14px] font-black text-[var(--ink)] tabular-nums">
+                  {k}
+                </b>
+                <span>{title}</span>
+              </dt>
+              <dd class="m-0 mt-1.5 pl-9 text-[14px] leading-[20px] text-[var(--ink-2)]">
+                {desc}
+              </dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+
+      <section id="fit" aria-labelledby="f-h" class="mt-10">
+        <h2
+          id="f-h"
+          class="border-b-[3px] border-[var(--ink)] pb-1.5 font-[var(--display)] text-[20px] leading-[24px] font-black tracking-[0.02em] uppercase text-[var(--ink)]"
+        >
+          Fit
+        </h2>
+        <p class="mt-3 mb-4 text-[16px] leading-[24px] text-[var(--ink)]">
+          Judged per pair of products, never per project.
+        </p>
+        <dl class="m-0 border-t border-b border-[var(--ink)] divide-y divide-[var(--ink)]">
+          {fits.map(([icon, title, desc]) => (
+            <div class="py-3.5">
+              <dt class="flex items-center gap-2.5 text-[16px] leading-[22px] font-bold text-[var(--ink)]">
+                <Icon name={icon} size={18} />
+                <span>{title}</span>
+              </dt>
+              <dd class="m-0 mt-1.5 pl-7 text-[14px] leading-[20px] text-[var(--ink-2)]">
+                {desc}
+              </dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+
+      <section aria-labelledby="u-h" class="mt-10">
+        <h2
+          id="u-h"
+          class="border-b-[3px] border-[var(--ink)] pb-1.5 font-[var(--display)] text-[20px] leading-[24px] font-black tracking-[0.02em] uppercase text-[var(--ink)]"
+        >
+          Unknown
+        </h2>
+        <p class="mt-3 mb-0 text-[16px] leading-[24px] text-[var(--ink)]">
+          Shown in <span class="u">italics as not established</span>. It means unverified, not zero and not no. A dash in a price is unresolved, not free.
+        </p>
+      </section>
+
+      <p class="mt-8 border-t border-[var(--ink)] pt-4 text-[14px] leading-[20px] text-[var(--ink-2)]">
+        Full criteria:{' '}
+        <a
+          href="https://github.com/jadb/osshunt/blob/main/docs/methodology.md"
+          rel="noopener noreferrer"
+          class="focus-halo inline-flex items-center gap-1.5 font-semibold text-[var(--ink)] underline decoration-2 underline-offset-[0.2em] hover:bg-[var(--band)]"
+        >
+          <span>docs/methodology.md</span>
+          <Arrow role="outbound" size={12} />
+        </a>.
+      </p>
+    </article>
   </main>
 </Page>
-
-<style>
-  .m { padding-block: 48px 64px; max-width: 900px; }
-  h1 { font-size: clamp(2.25rem, 5vw, 4rem); font-family: var(--display); font-weight: 900; line-height: 1; margin-bottom: 28px; }
-  h2 { display: block; font-size: 1.0625rem; font-family: var(--display); font-weight: 900; text-transform: uppercase; border-bottom: 3px solid var(--ink); padding-bottom: 6px; margin: 28px 0 10px; }
-  dt { display: flex; gap: 10px; align-items: center; font-weight: 800; margin-top: 14px; }
-  dd { margin: 4px 0 0 0; padding-left: 36px; color: var(--ink-2); }
-  .note { font-size: 0.875rem; margin-top: 28px; }
-</style>

@@ -1,4 +1,4 @@
-import { getCollection } from 'astro:content';
+import { getCollection } from '../lib/content';
 import { badgeIndex } from '../../../lib/badges.mjs';
 
 // Eligible alternatives and their badge text; read by the worker that serves /badge/*.
