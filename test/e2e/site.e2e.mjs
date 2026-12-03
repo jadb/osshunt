@@ -556,7 +556,7 @@ async function verifyHomeVisualsAndHeroLoop(browser, baseUrl) {
       assert.ok(item.hasSvgCheck, `Hero proof strip item missing checkmark SVG: ${item.text}`);
     }
 
-    // 3. Monochrome brightness(0) product marks.
+    // 3. Monochrome grayscale(1) contrast(1.5) product marks.
     const imgFilters = await page.evaluate(() => {
       const imgs = [...document.querySelectorAll('.pmark img, [data-hero-loop] img')];
       return imgs.map((img) => ({ src: img.getAttribute('src'), filter: getComputedStyle(img).filter }));
@@ -564,12 +564,48 @@ async function verifyHomeVisualsAndHeroLoop(browser, baseUrl) {
     assert.ok(imgFilters.length > 0, 'Expected product mark images on /');
     for (const entry of imgFilters) {
       assert.ok(
-        entry.filter.includes('brightness(0)'),
-        `Product mark ${entry.src} missing monochrome brightness(0): ${entry.filter}`,
+        entry.filter.includes('grayscale(1)') && entry.filter.includes('contrast(1.5)'),
+        `Product mark ${entry.src} missing grayscale(1) contrast(1.5): ${entry.filter}`,
       );
     }
 
-    // 4. SiteHeader single-highlight non-active hover (no double yellow).
+    // 4. SiteHeader has NO Checked stamp & single-highlight non-active hover (no double yellow);
+    //    SiteFooter/HeroLoop/Newsletter keep Checked, and SiteFooter sponsor logos have 0px border.
+    const headerFooterChecks = await page.evaluate(() => {
+      const header = document.querySelector('header');
+      const footer = document.querySelector('footer');
+      const heroLoop = document.querySelector('[data-hero-loop]');
+      const nl = document.querySelector('#newsletter-home');
+      const sponsorImgs = [
+        ...document.querySelectorAll('footer img[src="/logos/idea-crafters.jpg"], footer img[src="/logos/les-experts-ai.jpg"]'),
+      ].map((img) => {
+        const cs = getComputedStyle(img);
+        return {
+          src: img.getAttribute('src'),
+          borders: [cs.borderTopWidth, cs.borderRightWidth, cs.borderBottomWidth, cs.borderLeftWidth],
+        };
+      });
+      return {
+        headerHasChecked: header?.textContent?.includes('Checked') ?? false,
+        heroHasChecked: heroLoop?.textContent?.includes('Checked') ?? false,
+        nlHasChecked: nl?.textContent?.includes('Checked') ?? false,
+        footerHasChecked: footer?.textContent?.includes('Checked') ?? false,
+        sponsorImgs,
+      };
+    });
+    assert.equal(headerFooterChecks.headerHasChecked, false, 'SiteHeader must NOT render Checked date stamp');
+    assert.ok(headerFooterChecks.heroHasChecked, 'HeroLoop FactsLabel must retain Checked stamp');
+    assert.ok(headerFooterChecks.nlHasChecked, 'Newsletter must retain Checked stamp');
+    assert.ok(headerFooterChecks.footerHasChecked, 'SiteFooter must retain Checked stamp');
+    assert.equal(headerFooterChecks.sponsorImgs.length, 2, 'Expected 2 SiteFooter sponsor logos');
+    for (const sImg of headerFooterChecks.sponsorImgs) {
+      assert.deepEqual(
+        sImg.borders,
+        ['0px', '0px', '0px', '0px'],
+        `SiteFooter sponsor logo ${sImg.src} must have 0px border: ${JSON.stringify(sImg.borders)}`,
+      );
+    }
+
     const apiLink = page.locator('header nav[aria-label="Primary"] a[href="/api/"]');
     await apiLink.hover();
     const hoverColors = await apiLink.evaluate((a) => {
@@ -604,7 +640,9 @@ async function verifyHomeVisualsAndHeroLoop(browser, baseUrl) {
         const ctrl = [...document.querySelectorAll('[data-hero-loop] button')].find((b) =>
           /^(Pause|Resume)$/.test(b.textContent.trim()),
         );
+        const hl = document.querySelector('[data-hero-loop]');
         return {
+          hlH: hl.getBoundingClientRect().height,
           pauseTop: ctrl.getBoundingClientRect().top,
           statsTop: document.querySelector('[data-stats]').getBoundingClientRect().top,
         };
@@ -616,11 +654,17 @@ async function verifyHomeVisualsAndHeroLoop(browser, baseUrl) {
           const ctrl = [...document.querySelectorAll('[data-hero-loop] button')].find((b) =>
             /^(Pause|Resume)$/.test(b.textContent.trim()),
           );
+          const hl = document.querySelector('[data-hero-loop]');
           return {
+            hlH: hl.getBoundingClientRect().height,
             pauseTop: ctrl.getBoundingClientRect().top,
             statsTop: document.querySelector('[data-stats]').getBoundingClientRect().top,
           };
         });
+        assert.ok(
+          Math.abs(now.hlH - baseline.hlH) <= 0.5,
+          `HeroLoop @ ${width}px sample switch ${i + 1}: height shifted ${baseline.hlH} -> ${now.hlH}`,
+        );
         assert.ok(
           Math.abs(now.pauseTop - baseline.pauseTop) <= 0.5,
           `HeroLoop @ ${width}px sample switch ${i + 1}: control shifted vertically ${baseline.pauseTop} -> ${now.pauseTop}`,
