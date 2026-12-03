@@ -228,7 +228,7 @@ export function NewsletterForm({
     if (target === 'email') {
       emailRef.current?.focus();
     } else if (target === 'checkbox') {
-      checkboxRef.current?.focus();
+      focusWithMarker(checkboxRef.current);
     } else if (target === 'alert') {
       focusWithMarker(alertRef.current);
     } else if (target === 'status') {
@@ -734,7 +734,7 @@ export function NewsletterForm({
             )}
 
             <div className="col-span-full mt-2.5 sm:mt-3.5">
-              <div className="flex items-start gap-2.5">
+              <div className="flex items-start gap-2.5 sm:items-center">
                 <Checkbox
                   ref={checkboxRef}
                   id={topicId}
@@ -749,31 +749,29 @@ export function NewsletterForm({
                       setState('default');
                     }
                   }}
-                  className="mt-0.5 focus:relative focus:z-20 focus:outline-none focus:shadow-[0_0_0_3px_var(--paper),0_0_0_9px_var(--band)]"
+                  className="mt-0 focus-visible:relative focus-visible:z-20 focus-visible:outline-none focus-visible:shadow-[0_0_0_3px_var(--paper),0_0_0_9px_var(--band)] data-[programmatic-focus=true]:relative data-[programmatic-focus=true]:z-20 data-[programmatic-focus=true]:outline-none data-[programmatic-focus=true]:shadow-[0_0_0_3px_var(--paper),0_0_0_9px_var(--band)]"
                 />
-                <div className="flex min-w-0 flex-col gap-1">
-                  <label
-                    htmlFor={topicId}
-                    className="cursor-pointer text-[13px] leading-[20px] text-[var(--ink)] select-none sm:text-[14px]"
-                  >
-                    Send me the weekly OSSHunt newsletter. Unsubscribe in one click.
-                  </label>
-                  {permissionInvalid && (
-                    <div
-                      id={topicErrorId}
-                      role="status"
-                      className="flex items-start gap-2 text-[var(--error)]"
-                    >
-                      <span className="flex h-5 shrink-0 items-center">
-                        <AlertIcon />
-                      </span>
-                      <p className="m-0 text-[13px] leading-[20px] font-bold">
-                        Confirm email permission to receive the weekly newsletter.
-                      </p>
-                    </div>
-                  )}
-                </div>
+                <label
+                  htmlFor={topicId}
+                  className="min-w-0 flex-1 cursor-pointer text-[13px] leading-[20px] text-[var(--ink)] select-none sm:text-[14px]"
+                >
+                  Send me the weekly OSSHunt newsletter. Unsubscribe in one click.
+                </label>
               </div>
+              {permissionInvalid && (
+                <div
+                  id={topicErrorId}
+                  role="status"
+                  className="mt-1.5 flex items-start gap-2 pl-[30px] text-[var(--error)]"
+                >
+                  <span className="flex h-5 shrink-0 items-center">
+                    <AlertIcon />
+                  </span>
+                  <p className="m-0 text-[13px] leading-[20px] font-bold">
+                    Confirm email permission to receive the weekly newsletter.
+                  </p>
+                </div>
+              )}
             </div>
 
             <div className="sr" aria-hidden="true">
@@ -813,7 +811,7 @@ export function NewsletterForm({
                       id={alertId}
                       role="alert"
                       tabIndex={-1}
-                      className="flex w-full items-start gap-2 border-[3px] border-[var(--error)] bg-[var(--paper)] p-2 text-[var(--error)] focus:relative focus:z-20 focus:outline-none focus:shadow-[0_0_0_3px_var(--paper),0_0_0_9px_var(--band)]"
+                      className="flex w-full items-start gap-2 border-[3px] border-[var(--error)] bg-[var(--paper)] p-2 text-[var(--error)] focus:outline-none focus-visible:relative focus-visible:z-20 focus-visible:outline-none focus-visible:shadow-[0_0_0_3px_var(--paper),0_0_0_9px_var(--band)] data-[programmatic-focus=true]:relative data-[programmatic-focus=true]:z-20 data-[programmatic-focus=true]:outline-none data-[programmatic-focus=true]:shadow-[0_0_0_3px_var(--paper),0_0_0_9px_var(--band)]"
                     >
                       <span className="flex h-[18px] shrink-0 items-center">
                         <AlertIcon />
