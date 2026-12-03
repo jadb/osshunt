@@ -507,7 +507,7 @@ export function ConsentManager({ consent }: ConsentManagerProps) {
           <div className="flex flex-col-reverse gap-3 p-4 sm:flex-row sm:items-center sm:justify-between sm:px-5 sm:py-3.5">
             <div className="flex min-w-0 flex-col gap-1">
               <p className="m-0 text-[12px] leading-[16px] text-[var(--ink-2)]">
-                Reopen any time from Consent in the footer.
+                Reopen any time from Cookies in the footer.
               </p>
               {banner.policy.doNotSellLink && banner.texts.doNotSellLink && (
                 <div className="flex flex-col items-start gap-1">
