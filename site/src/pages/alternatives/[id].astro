@@ -147,26 +147,23 @@ const ledeCount =
           )}
           <SourceLinks url={alt.url} repo={alt.repo} name={alt.name} showLabels />
         </div>
-        <p class="m-0 text-[12px] leading-[16px] text-[var(--ink-2)] tabular-nums lg:text-right">
-          {categories.length > 0 && (
-            <>
-              {categories.map((c, idx) => (
-                <>
-                  {idx > 0 ? ', ' : ''}
-                  <a
-                    href={`/categories/${c.id}/`}
-                    class="focus-halo text-[var(--ink-2)] underline underline-offset-[0.2em] decoration-1 hover:bg-[var(--band)] hover:text-[var(--ink)]"
-                  >
-                    {c.name}
-                  </a>
-                </>
-              ))}
-              {' · '}
-            </>
-          )}
-          {org && `${org.parent ?? org.name} · `}
-          Checked {CHECKED}
-        </p>
+        {(categories.length > 0 || org) && (
+          <p class="m-0 text-[12px] leading-[16px] text-[var(--ink-2)] tabular-nums lg:text-right">
+            {categories.map((c, idx) => (
+              <>
+                {idx > 0 ? ', ' : ''}
+                <a
+                  href={`/categories/${c.id}/`}
+                  class="focus-halo text-[var(--ink-2)] underline underline-offset-[0.2em] decoration-1 hover:bg-[var(--band)] hover:text-[var(--ink)]"
+                >
+                  {c.name}
+                </a>
+              </>
+            ))}
+            {categories.length > 0 && org ? ' · ' : ''}
+            {org ? (org.parent ?? org.name) : ''}
+          </p>
+        )}
       </div>
     </header>
 
@@ -267,13 +264,10 @@ const ledeCount =
         </article>
 
         <article class="border-[3px] border-[var(--ink)] bg-[var(--paper)]">
-          <header class="flex flex-wrap items-center justify-between gap-2 border-b-[3px] border-[var(--ink)] px-4 py-3">
+          <header class="border-b-[3px] border-[var(--ink)] px-4 py-3">
             <h3 class="font-display text-[18px] leading-[22px] font-black tracking-[0.02em] uppercase text-[var(--ink)]">
               Verified sources ({verifiedSources.length})
             </h3>
-            <span class="text-[12px] leading-[16px] text-[var(--ink-2)] tabular-nums">
-              Checked {CHECKED}
-            </span>
           </header>
           <ul class="m-0 flex list-none flex-col divide-y divide-[var(--ink)] p-0">
             {verifiedSources.map((src) => (
@@ -366,9 +360,6 @@ const ledeCount =
                           <Arrow role="outbound" size={12} class="shrink-0" />
                         </a>
                       ))}
-                      <span class="text-[12px] leading-[16px] text-[var(--ink-2)]">
-                        Checked {CHECKED}
-                      </span>
                     </div>
                   </div>
                 </div>

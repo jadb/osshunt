@@ -261,7 +261,7 @@ const sourceLabel = (raw: string): string => {
           {categories.length > 0 ? `${categories.map((c) => c.name).join(' · ')} · ` : ''}{inc.name}{owner && owner !== inc.name ? ` (${owner})` : org && org.name !== inc.name ? ` (${org.name})` : ''}
         </p>
         <p class="m-0 text-[var(--ink-2)]">
-          {hasNumericEntry ? `Paid from ${entry}` : entry} · Checked {CHECKED}
+          {hasNumericEntry ? `Paid from ${entry}` : entry}
         </p>
       </div>
     </header>
