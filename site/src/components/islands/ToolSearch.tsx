@@ -232,7 +232,7 @@ export function PaidToolMark({
           width={size}
           height={size}
           loading="lazy"
-          className="block shrink-0 object-contain brightness-0"
+          className="block shrink-0 object-contain grayscale contrast-150"
           style={{ width: `${size}px`, height: `${size}px` }}
         />
       ) : (

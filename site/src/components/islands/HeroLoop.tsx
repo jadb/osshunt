@@ -317,7 +317,7 @@ function ProductMarkGlyph({
         width={24}
         height={24}
         loading="lazy"
-        className={cn('block shrink-0 object-contain brightness-0', markSizeClass)}
+        className={cn('block shrink-0 object-contain grayscale contrast-150', markSizeClass)}
       />
     );
   }
