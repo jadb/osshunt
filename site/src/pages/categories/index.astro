@@ -1,45 +1,488 @@
 ---
+import Arrow from '../../components/Arrow.astro';
 import Avatars from '../../components/Avatars.astro';
 import Page from '../../layouts/Page.astro';
-import { categoriesIndex, REACH_LABEL } from '../../lib/compare';
-const { groups } = await categoriesIndex();
+import { categoriesIndex } from '../../lib/compare';
+import { getCollection } from '../../lib/content';
+
+const [{ groups }, prods, maps] = await Promise.all([
+  categoriesIndex(),
+  getCollection('products'),
+  getCollection('alternatives'),
+]);
+
 const total = groups.reduce((n, g) => n + g.items.length, 0);
+const paidCount = prods.filter((p) => p.data.kind === 'paid').length;
+const ossCount = prods.filter((p) => p.data.kind === 'oss').length;
+const osiCount = prods.filter((p) => p.data.kind === 'oss' && ['A', 'B', 'C'].includes(p.data.tier)).length;
+const mapsCount = maps.length;
+
+const REACH_SHORT: Record<string, string> = {
+  universal: 'Universal',
+  broad: 'Broad',
+  functional: 'Functional',
+  specialist: 'Specialist',
+};
+
+const REACH_DESC: Record<string, string> = {
+  universal: 'Needs shared by nearly every organization',
+  broad: 'Common across industries and company sizes',
+  functional: 'Run by one team or business function',
+  specialist: 'Daily tools for specialist roles',
+};
 ---
-<Page title="Categories of paid software | OSSHunt" description={`${total} categories of business software, ordered by editorial audience reach.`}>
-  <main id="main" class="wrap cats">
-    <h1>Categories</h1>
-    <p class="lede">{total} categories, ordered by editorial audience reach. Audience position is an estimate, not a measured market size.</p>
-    {groups.map((g) => (
-      <details class="sec group" open>
-        <summary><h2 id={`r-${g.reach}`}>{REACH_LABEL[g.reach]}</h2></summary>
-        <ul>
-          {g.items.map((c) => (
-            <li>
-              <a href={`/categories/${c.id}/`}><b>{c.name}</b><span>{c.tools} tool{c.tools === 1 ? '' : 's'} · {c.maps} mapping{c.maps === 1 ? '' : 's'}</span><em>{c.description}</em>
-                <span class="flow"><Avatars items={c.toolList} />{c.altList.length > 0 && <svg class="arrow" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="square" aria-label="replaced by" role="img"><path d="M3 12h16M13 6l6 6-6 6" /></svg>}<Avatars items={c.altList} /></span>
-              </a>
-            </li>
+<Page
+  title="Categories of paid software | OSSHunt"
+  description={`${total} categories across 4 reach tiers · ${paidCount} paid tools · ${ossCount} alternatives, ordered by editorial audience reach.`}
+>
+  <main id="main" class="mx-auto w-full max-w-[1360px] px-4 pt-8 pb-16 sm:px-8 sm:pt-12 sm:pb-16 lg:px-10">
+    <header class="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between lg:gap-10">
+      <div class="max-w-[720px]">
+        <h1 class="font-[var(--display)] text-[clamp(2.25rem,5vw,4.5rem)] leading-[1.03] font-black tracking-[-0.005em] text-[var(--ink)]">
+          Categories
+        </h1>
+        <p class="mt-3 text-[16px] leading-[24px] text-[var(--ink-2)] sm:text-[18px] sm:leading-[26px]">
+          {total} categories across 4 reach tiers · {paidCount} paid tools · {ossCount} alternatives. Ordered by editorial audience reach, not a measured market size.
+        </p>
+      </div>
+      <p class="m-0 shrink-0 text-[13px] leading-[18px] font-semibold text-[var(--ink-2)] tabular-nums">
+        {osiCount} OSI-licensed (A–C) · {mapsCount} verified mappings
+      </p>
+    </header>
+
+    <section aria-label="Filter and reach jump navigation" class="mt-7 flex flex-col gap-4 lg:mt-9 lg:flex-row lg:items-center lg:justify-between lg:gap-6">
+      <div class="w-full lg:max-w-[440px]">
+        <div class="flex h-[52px] w-full items-center border-[3px] border-[var(--ink)] bg-[var(--paper)]">
+          <label for="cat-filter-input" class="sr-only">Filter {total} categories</label>
+          <span class="inline-flex shrink-0 items-center pl-3.5 text-[var(--ink)]" aria-hidden="true">
+            <svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="8.5" cy="8.5" r="5.5" />
+              <path d="M13 13l5 5" stroke-linecap="square" />
+            </svg>
+          </span>
+          <input
+            id="cat-filter-input"
+            type="search"
+            autocomplete="off"
+            placeholder={`Filter ${total} categories`}
+            class="h-full min-w-0 flex-1 border-0 bg-transparent px-3 text-[16px] leading-[24px] text-[var(--ink)] placeholder:text-[var(--ink-2)] focus:outline-none"
+          />
+          <button
+            type="button"
+            id="cat-filter-clear"
+            hidden
+            aria-label="Clear category filter"
+            class="focus-inset-clear inline-flex h-[46px] w-[44px] shrink-0 cursor-pointer items-center justify-center border-0 border-l border-[var(--ink)] bg-[var(--paper)] text-[var(--ink)] hover:bg-[var(--band)]"
+          >
+            <svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true">
+              <path d="M3.5 3.5l9 9M12.5 3.5l-9 9" />
+            </svg>
+          </button>
+        </div>
+        <div id="cat-filter-status-bar" hidden class="mt-2.5 flex flex-wrap items-center gap-3">
+          <p id="cat-filter-status" role="status" aria-live="polite" class="m-0 text-[13px] leading-[18px] font-bold text-[var(--ink)] tabular-nums"></p>
+          <button
+            type="button"
+            id="cat-filter-reset"
+            class="focus-halo-bordered inline-flex min-h-11 cursor-pointer items-center gap-2 border border-[var(--ink)] bg-[var(--paper)] px-3 text-[13px] leading-[18px] font-bold text-[var(--ink)] hover:bg-[var(--band)]"
+          >
+            <svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" aria-hidden="true">
+              <path d="M3.5 3.5l9 9M12.5 3.5l-9 9" />
+            </svg>
+            <span>Clear filter (restores groups)</span>
+          </button>
+        </div>
+      </div>
+
+      <nav aria-label="Jump to reach" class="flex flex-col gap-2 sm:flex-row sm:flex-wrap sm:items-center">
+        <span class="inline-flex shrink-0 items-center gap-1.5 pr-1 text-[13px] leading-[16px] font-bold text-[var(--ink)]">
+          <span>Jump to reach</span>
+          <Arrow role="anchor" direction="down" size={14} />
+        </span>
+        <div class="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap sm:items-center">
+          {groups.map((g) => (
+            <a
+              href={`#reach-${g.reach}`}
+              data-reach-jump={g.reach}
+              class:list={[
+                'reach-pill focus-halo-bordered inline-flex min-h-11 items-center justify-between gap-1.5 border bg-[var(--paper)] px-2.5 text-[13px] leading-[18px] text-[var(--ink)] no-underline transition-colors hover:bg-[var(--band)] sm:px-3.5 sm:text-[14px] sm:leading-[20px]',
+                g.reach === 'universal'
+                  ? 'border-[3px] border-[var(--ink)] border-b-[4px] border-b-[var(--band)] font-black'
+                  : 'border border-[var(--ink)] font-bold',
+              ]}
+            >
+              <span class="truncate tabular-nums">{REACH_SHORT[g.reach]} ({g.items.length})</span>
+              <Arrow role="anchor" direction="down" size={14} class="shrink-0" />
+            </a>
           ))}
-        </ul>
-      </details>
-    ))}
+        </div>
+      </nav>
+    </section>
+
+    <div class="mt-8 flex flex-col">
+      {groups.map((g) => {
+        const isOpenByDefault = g.reach === 'universal';
+        return (
+          <details
+            class="reach-group scroll-mt-[88px] border-t-[3px] border-[var(--ink)]"
+            data-reach={g.reach}
+            open={isOpenByDefault}
+          >
+            <summary class="reach-summary flex min-h-[72px] cursor-pointer list-none items-center justify-between gap-3 py-3 select-none focus-visible:relative focus-visible:z-20 focus-visible:outline-none focus-visible:shadow-[0_0_0_3px_var(--ink),0_0_0_6px_var(--paper),0_0_0_12px_var(--band)]">
+              <span class="flex min-w-0 flex-wrap items-center gap-x-3 gap-y-1">
+                <span class="reach-cue shrink-0 text-[14px] leading-[20px] font-bold text-[var(--ink)] tabular-nums" aria-hidden="true" />
+                <h2
+                  id={`reach-${g.reach}`}
+                  tabindex="-1"
+                  class="focus-halo scroll-mt-[88px] inline-block font-[var(--display)] text-[22px] leading-[26px] font-black tracking-[0.02em] uppercase text-[var(--ink)] sm:text-[28px] sm:leading-[32px]"
+                >
+                  {REACH_SHORT[g.reach]}
+                </h2>
+                <span
+                  class="text-[13px] leading-[18px] font-bold text-[var(--ink)] tabular-nums sm:text-[14px] sm:leading-[20px]"
+                  data-group-count={g.items.length}
+                >
+                  {g.items.length} categories
+                </span>
+                <span class="hidden text-[13px] leading-[20px] text-[var(--ink-2)] lg:inline">
+                  {REACH_DESC[g.reach]}
+                </span>
+              </span>
+              <span
+                class="reach-toggle-btn inline-flex min-h-11 shrink-0 items-center justify-center border border-[var(--ink)] bg-[var(--paper)] px-3.5 text-[14px] leading-[20px] font-bold text-[var(--ink)] tabular-nums transition-colors hover:bg-[var(--band)]"
+                data-toggle-label
+                data-count={g.items.length}
+              >
+                {isOpenByDefault ? `Hide ${g.items.length}` : `Show ${g.items.length}`}
+              </span>
+            </summary>
+
+            <div class="pb-7">
+              <p class="mb-3 text-[13px] leading-[18px] text-[var(--ink-2)] lg:hidden">
+                {REACH_DESC[g.reach]}
+              </p>
+              <ul class="m-0 grid list-none grid-cols-1 gap-4 p-0 md:grid-cols-2 lg:grid-cols-3" data-cat-grid>
+                {g.items.map((c) => {
+                  const remainingAlts = Math.max(0, c.altCount - 2);
+                  return (
+                    <li
+                      class="min-w-0"
+                      data-cat-item
+                      data-name={c.name}
+                      data-desc={c.description}
+                    >
+                      <a
+                        href={`/categories/${c.id}/`}
+                        class="cat-card focus-halo-bordered flex h-full flex-col border-[3px] border-[var(--ink)] bg-[var(--paper)] p-4 text-[var(--ink)] no-underline transition-colors hover:bg-[var(--band-soft)] sm:p-5"
+                      >
+                        <div class="flex items-start justify-between gap-2">
+                          <h3
+                            class="font-[var(--display)] text-[20px] leading-[24px] font-black text-[var(--ink)]"
+                            data-cat-name
+                          >
+                            {c.name}
+                          </h3>
+                          <Arrow role="nav" size={16} class="mt-1 shrink-0" />
+                        </div>
+                        <p class="mt-2 text-[13px] leading-[18px] text-[var(--ink-2)]" data-cat-desc>
+                          {c.description}
+                        </p>
+                        <p hidden class="mt-2 text-[12px] leading-[16px] font-bold text-[var(--ink)]" data-match-reason />
+                        <div class="mt-auto pt-4">
+                          <div class="text-[12px] leading-[16px] font-bold text-[var(--ink)] tabular-nums">
+                            {c.tools} paid · {c.altCount} OSS
+                          </div>
+                          <div class="mt-2 flex flex-wrap items-center gap-1.5">
+                            <Avatars items={c.toolList} kind="paid" max={2} size={18} tileSize={28} tips={false} />
+                            {c.altList.length > 0 && <Arrow role="map" size={16} />}
+                            <Avatars items={c.altList} kind="oss" max={2} size={18} tileSize={28} tips={false} />
+                            {remainingAlts > 0 && (
+                              <span class="sr-only">
+                                +{remainingAlts} remaining distinct public alternatives
+                              </span>
+                            )}
+                          </div>
+                        </div>
+                      </a>
+                    </li>
+                  );
+                })}
+              </ul>
+              <p hidden class="mt-2 text-[13px] leading-[18px] italic text-[var(--ink-2)]" data-group-empty>
+                No categories in this reach tier match your filter.
+              </p>
+            </div>
+          </details>
+        );
+      })}
+
+      <div class="border-t-[3px] border-[var(--ink)] pt-4">
+        <div class="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
+          <div class="flex flex-wrap items-center gap-x-4 gap-y-2 text-[12px] leading-[16px] text-[var(--ink-2)]">
+            <span class="inline-flex items-center gap-2">
+              <span class="inline-block size-4 shrink-0 border border-[var(--ink)] bg-[var(--paper)]" aria-hidden="true" />
+              <span>Paid tool</span>
+            </span>
+            <span class="inline-flex items-center gap-2">
+              <span class="inline-block size-4 shrink-0 border border-[var(--ink)] bg-[var(--wash-grey)]" aria-hidden="true" />
+              <span>Open-source alternative</span>
+            </span>
+            <span class="inline-flex items-center gap-2">
+              <span class="inline-flex size-4 shrink-0 items-center justify-center border border-[var(--ink)] bg-[var(--paper)] text-[var(--ink)]" aria-hidden="true">
+                <svg viewBox="0 0 8 8" width="8" height="8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square">
+                  <path d="M4 1v6M1 4h6" />
+                </svg>
+              </span>
+              <span>More paid tools</span>
+            </span>
+            <span class="inline-flex items-center gap-2">
+              <span class="inline-flex size-4 shrink-0 items-center justify-center border border-[var(--ink)] bg-[var(--ink)] text-[var(--paper)]" aria-hidden="true">
+                <svg viewBox="0 0 8 8" width="8" height="8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square">
+                  <path d="M4 1v6M1 4h6" />
+                </svg>
+              </span>
+              <span>More open-source alternatives</span>
+            </span>
+          </div>
+          <p class="m-0 text-[12px] leading-[16px] text-[var(--ink-2)]">
+            Logos identify tools; they are not endorsements.
+          </p>
+        </div>
+
+        <p class="mt-3 text-[12px] leading-[16px] text-[var(--ink-2)] tabular-nums">
+          {groups.map((g, i) => `${i ? ' + ' : ''}${REACH_SHORT[g.reach]} ${g.items.length}`).join('')} = {total} categories.
+        </p>
+      </div>
+    </div>
   </main>
 </Page>
 
 <style>
-  .cats { padding-block: 48px 64px; }
-  h1 { font-size: clamp(2.25rem, 5vw, 4rem); font-family: var(--display); font-weight: 900; line-height: 1; }
-  .lede { color: var(--ink-2); margin: 10px 0 8px; max-width: 70ch; }
-  .sec > summary { margin-top: 36px; padding-bottom: 6px; }
-  .sec > ul { border-top: 3px solid var(--ink); }
-  .sec > summary h2 { border: 0; margin: 0; padding: 0; }
-  h2 { display: block; font-size: 1.0625rem; font-family: var(--display); font-weight: 900; text-transform: uppercase; border-bottom: 3px solid var(--ink); padding-bottom: 6px; margin: 36px 0 0; }
-  ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); border-left: 1px solid var(--ink); }
-  li { border-right: 1px solid var(--ink); border-bottom: 1px solid var(--ink); }
-  li a { display: flex; flex-direction: column; gap: 2px; padding: 12px 14px; text-decoration: none; height: 100%; }
-  li b { font-size: 1.0625rem; }
-  li span { font-size: 0.8125rem; font-weight: 700; }
-  .flow { --av: 32px; --avp: 7px; --ov: 9px; --n: 3; --stack: calc(var(--av) * (var(--n) + 1) - var(--ov) * var(--n)); display: grid; grid-template-columns: var(--stack) 20px var(--stack); column-gap: 10px; align-items: center; margin-top: auto; padding-top: 12px; }
-  .flow .arrow { justify-self: center; }
-  li em { font-style: normal; font-size: 0.8125rem; color: var(--ink-2); }
+  [hidden] {
+    display: none !important;
+  }
+  .reach-summary::-webkit-details-marker {
+    display: none;
+  }
+  .reach-group > summary .reach-cue::before {
+    content: '[+]';
+  }
+  .reach-group[open] > summary .reach-cue::before {
+    content: '[-]';
+  }
+  .reach-summary:hover .reach-toggle-btn {
+    background: var(--band);
+  }
+  .cat-card :global(mark.cat-hit) {
+    background: transparent;
+    color: var(--ink);
+    font-weight: 900;
+    text-decoration: underline;
+    text-decoration-thickness: 3px;
+    text-underline-offset: 2px;
+  }
 </style>
+
+<script>
+  (() => {
+    const groups = [...document.querySelectorAll<HTMLDetailsElement>('details.reach-group[data-reach]')];
+    const pills = [...document.querySelectorAll<HTMLAnchorElement>('a[data-reach-jump]')];
+    const input = document.getElementById('cat-filter-input') as HTMLInputElement | null;
+    const clearBtn = document.getElementById('cat-filter-clear') as HTMLButtonElement | null;
+    const statusBar = document.getElementById('cat-filter-status-bar') as HTMLElement | null;
+    const statusText = document.getElementById('cat-filter-status') as HTMLElement | null;
+    const resetBtn = document.getElementById('cat-filter-reset') as HTMLButtonElement | null;
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    const totalCount = groups.reduce(
+      (sum, d) => sum + d.querySelectorAll('[data-cat-item]').length,
+      0,
+    );
+
+    let savedOpenState: Map<string, boolean> | null = null;
+
+    const syncGroupLabel = (details: HTMLDetailsElement) => {
+      const toggleLabel = details.querySelector<HTMLElement>('[data-toggle-label]');
+      if (!toggleLabel) return;
+      const count = toggleLabel.dataset.count ?? '';
+      toggleLabel.textContent = details.open ? `Hide ${count}` : `Show ${count}`;
+    };
+
+    const setActivePill = (activeReach: string) => {
+      for (const pill of pills) {
+        const isCurrent = pill.dataset.reachJump === activeReach;
+        pill.classList.toggle('border-[3px]', isCurrent);
+        pill.classList.toggle('border-b-[4px]', isCurrent);
+        pill.classList.toggle('border-b-[var(--band)]', isCurrent);
+        pill.classList.toggle('font-black', isCurrent);
+        pill.classList.toggle('border', !isCurrent);
+        pill.classList.toggle('font-bold', !isCurrent);
+        if (isCurrent) {
+          pill.setAttribute('aria-current', 'true');
+        } else {
+          pill.removeAttribute('aria-current');
+        }
+      }
+    };
+
+    for (const details of groups) {
+      syncGroupLabel(details);
+      details.addEventListener('toggle', () => {
+        syncGroupLabel(details);
+      });
+    }
+
+    const jumpToReach = (reach: string, focusHeading = true) => {
+      const targetGroup = groups.find((d) => d.dataset.reach === reach);
+      if (!targetGroup) return;
+      if (!targetGroup.open) {
+        targetGroup.open = true;
+      }
+      syncGroupLabel(targetGroup);
+      setActivePill(reach);
+
+      const heading = document.getElementById(`reach-${reach}`);
+      if (heading) {
+        heading.scrollIntoView({
+          behavior: prefersReducedMotion ? 'auto' : 'smooth',
+          block: 'start',
+        });
+        if (focusHeading) {
+          heading.focus({ preventScroll: true });
+        }
+      }
+    };
+
+    for (const pill of pills) {
+      pill.addEventListener('click', (event) => {
+        const reach = pill.dataset.reachJump;
+        if (!reach) return;
+        event.preventDefault();
+        jumpToReach(reach, true);
+        if (window.location.hash !== `#reach-${reach}`) {
+          history.replaceState(null, '', `#reach-${reach}`);
+        }
+      });
+    }
+
+    const escapeHtml = (text: string) =>
+      text
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
+
+    const highlight = (raw: string, query: string) => {
+      if (!query) return escapeHtml(raw);
+      const lower = raw.toLowerCase();
+      const idx = lower.indexOf(query);
+      if (idx === -1) return escapeHtml(raw);
+      const before = escapeHtml(raw.slice(0, idx));
+      const match = escapeHtml(raw.slice(idx, idx + query.length));
+      const after = escapeHtml(raw.slice(idx + query.length));
+      return `${before}<mark class="cat-hit">${match}</mark>${after}`;
+    };
+
+    const applyFilter = (rawValue: string) => {
+      const q = rawValue.trim().toLowerCase();
+      const hasQuery = q.length > 0;
+
+      if (clearBtn) clearBtn.hidden = !hasQuery;
+      if (statusBar) statusBar.hidden = !hasQuery;
+
+      if (hasQuery && !savedOpenState) {
+        savedOpenState = new Map(groups.map((d) => [d.dataset.reach ?? '', d.open]));
+      }
+
+      let matchedTotal = 0;
+
+      for (const details of groups) {
+        const items = [...details.querySelectorAll<HTMLLIElement>('[data-cat-item]')];
+        const countEl = details.querySelector<HTMLElement>('[data-group-count]');
+        const emptyEl = details.querySelector<HTMLElement>('[data-group-empty]');
+        const gridEl = details.querySelector<HTMLElement>('[data-cat-grid]');
+        const reach = details.dataset.reach ?? '';
+        let matchedInGroup = 0;
+
+        for (const item of items) {
+          const name = item.dataset.name ?? '';
+          const desc = item.dataset.desc ?? '';
+          const nameEl = item.querySelector<HTMLElement>('[data-cat-name]');
+          const descEl = item.querySelector<HTMLElement>('[data-cat-desc]');
+          const reasonEl = item.querySelector<HTMLElement>('[data-match-reason]');
+
+          if (!hasQuery) {
+            item.hidden = false;
+            if (nameEl) nameEl.textContent = name;
+            if (descEl) descEl.textContent = desc;
+            if (reasonEl) {
+              reasonEl.hidden = true;
+              reasonEl.textContent = '';
+            }
+            matchedInGroup += 1;
+            continue;
+          }
+
+          const inName = name.toLowerCase().includes(q);
+          const inDesc = desc.toLowerCase().includes(q);
+          const matches = inName || inDesc;
+          item.hidden = !matches;
+
+          if (matches) {
+            matchedInGroup += 1;
+            matchedTotal += 1;
+            if (nameEl) nameEl.innerHTML = highlight(name, q);
+            if (descEl) descEl.innerHTML = highlight(desc, q);
+            if (reasonEl) {
+              reasonEl.hidden = false;
+              reasonEl.textContent = inName ? 'Matched in the name' : 'Matched in the description';
+            }
+          } else {
+            if (nameEl) nameEl.textContent = name;
+            if (descEl) descEl.textContent = desc;
+            if (reasonEl) {
+              reasonEl.hidden = true;
+              reasonEl.textContent = '';
+            }
+          }
+        }
+
+        if (hasQuery) {
+          details.open = matchedInGroup > 0;
+          if (countEl) countEl.textContent = `${matchedInGroup} of ${items.length} match`;
+          if (emptyEl) emptyEl.hidden = matchedInGroup > 0;
+          if (gridEl) gridEl.hidden = matchedInGroup === 0;
+        } else {
+          if (savedOpenState && savedOpenState.has(reach)) {
+            details.open = savedOpenState.get(reach)!;
+          }
+          if (countEl) countEl.textContent = `${items.length} categories`;
+          if (emptyEl) emptyEl.hidden = true;
+          if (gridEl) gridEl.hidden = false;
+        }
+        syncGroupLabel(details);
+      }
+
+      if (!hasQuery) {
+        savedOpenState = null;
+      } else if (statusText) {
+        statusText.textContent = `${matchedTotal} of ${totalCount} categories match`;
+      }
+    };
+
+    const clearFilter = () => {
+      if (!input) return;
+      input.value = '';
+      applyFilter('');
+      input.focus();
+    };
+
+    input?.addEventListener('input', () => applyFilter(input.value));
+    clearBtn?.addEventListener('click', clearFilter);
+    resetBtn?.addEventListener('click', clearFilter);
+
+    const hashMatch = window.location.hash.match(/^#reach-(universal|broad|functional|specialist)$/);
+    if (hashMatch) {
+      jumpToReach(hashMatch[1], false);
+    }
+  })();
+</script>
