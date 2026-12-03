@@ -1596,7 +1596,78 @@ async function verifyConsentBannerAndUmami(browser, baseUrl) {
       activeIsFooterPrefs: document.activeElement === document.querySelector('footer [data-consent-preferences]'),
     }));
     assert.equal(afterWithdraw.umamiPresent, false, 'Umami must stay absent after consent withdrawal');
-    assert.ok(afterWithdraw.activeIsFooterPrefs, 'Withdrawal reload should restore focus to footer Privacy & consent');
+    assert.ok(afterWithdraw.activeIsFooterPrefs, 'Withdrawal reload should restore focus to footer Consent');
+
+    // Verify footer splits <a href="/privacy/">Privacy</a> and <button data-consent-preferences>Consent</button>.
+    const footerSplit = await page.evaluate(() => {
+      const privacyLink = document.querySelector('footer a[href="/privacy/"]');
+      const consentBtn = document.querySelector('footer button[data-consent-preferences]');
+      return {
+        privacyText: privacyLink?.textContent?.trim() ?? null,
+        consentText: consentBtn?.textContent?.trim() ?? null,
+      };
+    });
+    assert.equal(footerSplit.privacyText, 'Privacy', 'Footer must expose separate Privacy link');
+    assert.equal(footerSplit.consentText, 'Consent', 'Footer must expose separate Consent button');
+
+    // Footer Privacy navigates to /privacy/ (instead of opening consent modal).
+    await page.waitForLoadState('networkidle').catch(() => {});
+    await page.waitForTimeout(500);
+    await Promise.all([
+      page.waitForNavigation({ waitUntil: 'load' }),
+      page.locator('footer a[href="/privacy/"]').click(),
+    ]);
+    await waitForIslands(page);
+    await page.waitForLoadState('networkidle').catch(() => {});
+    await page.waitForTimeout(500);
+    assert.equal(new URL(page.url()).pathname, '/privacy/', 'Footer Privacy link must navigate to /privacy/');
+
+    // /privacy/ copy references "Consent" and its [data-consent-preferences] button opens State B modal.
+    const privacyBodyText = await page.locator('main').innerText();
+    assert.ok(
+      privacyBodyText.includes('withdraw at any time with "Consent" at the foot of every page'),
+      '/privacy/ copy must reference "Consent" at the foot of every page',
+    );
+    const privacyPagePrefsBtn = page.locator('main button[data-consent-preferences]');
+    assert.equal((await privacyPagePrefsBtn.innerText()).trim(), 'Consent preferences');
+    await privacyPagePrefsBtn.click();
+    await dialog.waitFor({ state: 'visible' });
+    await page.keyboard.press('Escape');
+    await dialog.waitFor({ state: 'hidden' });
+    const focusedPrivacyBtn = await privacyPagePrefsBtn.evaluate((el) => document.activeElement === el);
+    assert.ok(focusedPrivacyBtn, 'Closing State B from /privacy/ must return focus to Consent preferences button');
+
+    // Mobile drawer splits <a href="/privacy/">Privacy</a> and <button data-consent-preferences>Consent</button> and both work independently.
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto(`${baseUrl}/`, { waitUntil: 'load' });
+    await waitForIslands(page);
+    await page.waitForLoadState('networkidle').catch(() => {});
+    await page.waitForTimeout(500);
+    await page.locator('#mobile-menu-open').click();
+    const drawer = page.locator('#mobile-nav-drawer');
+    await drawer.waitFor({ state: 'visible' });
+    const drawerSplit = await drawer.evaluate((d) => ({
+      privacyText: d.querySelector('a[href="/privacy/"]')?.textContent?.trim() ?? null,
+      consentText: d.querySelector('button[data-consent-preferences]')?.textContent?.trim() ?? null,
+    }));
+    assert.equal(drawerSplit.privacyText, 'Privacy', 'Mobile drawer must expose separate Privacy link');
+    assert.equal(drawerSplit.consentText, 'Consent', 'Mobile drawer must expose separate Consent button');
+
+    await drawer.locator('button[data-consent-preferences]').click();
+    await dialog.waitFor({ state: 'visible' });
+    await page.keyboard.press('Escape');
+    await dialog.waitFor({ state: 'hidden' });
+
+    await page.locator('#mobile-menu-open').click();
+    await drawer.waitFor({ state: 'visible' });
+    await Promise.all([
+      page.waitForNavigation({ waitUntil: 'load' }),
+      drawer.locator('a[href="/privacy/"]').click(),
+    ]);
+    await waitForIslands(page);
+    await page.waitForLoadState('networkidle').catch(() => {});
+    await page.waitForTimeout(500);
+    assert.equal(new URL(page.url()).pathname, '/privacy/', 'Mobile drawer Privacy link must navigate to /privacy/');
 
     guards.assertClean('Consent State A/B & Umami gating');
   } finally {
