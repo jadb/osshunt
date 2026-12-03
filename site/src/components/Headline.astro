@@ -1,17 +1,65 @@
 ---
+import { HEADLINE_CONTROL, STACK } from '../lib/brand-stack';
+
 /**
- * The home headline test. The page renders the control in its own `<h1 data-headline>`;
+ * The home headline test. The page renders the control in `<h1 data-headline>`;
  * a visitor who accepted analytics gets the flag's value for them once the
- * stack's browser script has loaded it, and the text swaps once, in place.
+ * browser script has loaded it, and the text swaps once, in place.
  * The flag's value is the headline itself (the control variation carries
  * none and keeps the page text). A visitor without consent, a crawler or a
  * failed request keeps the control and is never counted.
  */
+interface Props {
+  id?: string;
+  experiment?: string;
+  control?: string;
+  class?: string;
+}
+
+const {
+  id = 'h1',
+  experiment = STACK.headlineExperiment,
+  control = HEADLINE_CONTROL,
+  class: cls,
+} = Astro.props;
 ---
+<h1
+  id={id}
+  class:list={[
+    'm-0 font-[var(--display)] font-black text-[clamp(2.25rem,5vw,4.5rem)] leading-[1.111] md:leading-[1.028] tracking-[-0.005em] text-[var(--ink)] text-balance',
+    cls,
+  ]}
+  data-headline
+  data-experiment={experiment}
+  data-control={control}
+>
+  {control}
+</h1>
+
+<style>
+  :global([data-headline]) {
+    font-family: var(--display);
+    font-weight: 900;
+    font-size: clamp(2.25rem, 5vw, 4.5rem);
+    line-height: 1.111;
+    letter-spacing: -0.005em;
+    color: var(--ink);
+    text-wrap: balance;
+  }
+
+  @media (min-width: 768px) {
+    :global([data-headline]) {
+      line-height: 1.028;
+    }
+  }
+</style>
+
 <script>
   import { followAssignment, headlineFor } from '../lib/aaarrr/variant';
-  const h1 = document.querySelector<HTMLElement>('[data-headline]');
-  if (h1?.dataset.experiment) {
+
+  const targets = document.querySelectorAll<HTMLElement>('[data-headline]');
+  for (const h1 of targets) {
+    if (!h1.dataset.experiment) continue;
     const control = h1.dataset.control ?? h1.textContent ?? '';
     followAssignment(() => window, h1.dataset.experiment, (value) => {
       const text = headlineFor(value, control);
