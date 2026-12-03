@@ -1,36 +1,175 @@
 ---
 /**
- * Consent banner and its "Privacy choices" control. Embeds the brand's banner
- * configuration (read from the stack at build time); the bundled script asks
- * the visitor, records each decision and loads Umami only after analytics
- * consent. Withdrawing is as easy as giving: the control reopens the choices
- * on every page.
+ * Consent banner and preferences dialog island.
+ * Embeds the consent configuration JSON, runs a synchronous pre-DOMContentLoaded
+ * bootstrap to initialize Google Consent Mode v2 defaults, parse `aaarrr_consent`,
+ * signal `window.aaarrrConsent` + `aaarrr:consent` before `aaarrr.js` runs, and
+ * mounts the `ConsentManager` React island (`client:idle`).
  */
 import type { EmbeddedConsent } from '../lib/aaarrr/consent-core';
 import { CONSENT_CONFIG_ID } from '../lib/aaarrr/consent-core';
 import { embedJson } from '../lib/aaarrr/consent';
+import ConsentManager from './islands/ConsentManager';
 
-interface Props { consent: EmbeddedConsent }
+interface Props {
+  consent: EmbeddedConsent;
+}
+
 const { consent } = Astro.props;
-const t = consent.banner.texts;
 ---
 <script type="application/json" id={CONSENT_CONFIG_ID} set:html={embedJson(consent)} />
-<nav class="consent-controls wrap" aria-label={t.preferencesTitle} lang={consent.banner.notice.language}>
-  <button type="button" data-consent-preferences>{t.preferencesLink}</button>
-  {consent.banner.policy.doNotSellLink && (
-    <Fragment>
-      <button type="button" data-consent-do-not-sell>{t.doNotSellLink}</button>
-      <p data-consent-do-not-sell-done role="status" hidden>{t.doNotSellDone}</p>
-    </Fragment>
-  )}
-</nav>
-<script>
-  import '../lib/aaarrr/consent-banner';
+<script is:inline>
+  (() => {
+    var configEl = document.getElementById('aaarrr-consent');
+    if (!configEl || !configEl.textContent) return;
+    var config;
+    try {
+      config = JSON.parse(configEl.textContent);
+    } catch {
+      return;
+    }
+    var banner = config && config.banner;
+    if (!banner || !banner.notice || !Array.isArray(banner.categories)) return;
+
+    window.dataLayer = window.dataLayer || [];
+    function defaultGtag() {
+      window.dataLayer.push(arguments);
+    }
+    window.gtag = window.gtag || defaultGtag;
+
+    var gpc = navigator.globalPrivacyControl === true;
+
+    function consentSignals(preferences) {
+      var p = preferences || {};
+      var ads =
+        !gpc &&
+        banner.categories.some(function (c) {
+          return Boolean(c.saleOrShare) && p[c.key] === true;
+        });
+      return {
+        ad_personalization: ads ? 'granted' : 'denied',
+        ad_storage: ads ? 'granted' : 'denied',
+        ad_user_data: ads ? 'granted' : 'denied',
+        analytics_storage: p.analytics === true ? 'granted' : 'denied',
+        functionality_storage: 'granted',
+        personalization_storage: p.personalization === true ? 'granted' : 'denied',
+        security_storage: 'granted',
+      };
+    }
+
+    function revisionOf(versionId) {
+      var h = 0;
+      for (var i = 0; i < versionId.length; i++) {
+        h = (Math.imul(31, h) + versionId.charCodeAt(i)) | 0;
+      }
+      return (h >>> 1) || 1;
+    }
+
+    function isValidUuid(value) {
+      return typeof value === 'string' && /^[0-9a-f]{32}$/i.test(value.replace(/-/g, ''));
+    }
+
+    function readCookie(name) {
+      var parts = document.cookie ? document.cookie.split(';') : [];
+      var prefix = name + '=';
+      for (var i = 0; i < parts.length; i++) {
+        var item = parts[i].trim();
+        if (item.indexOf(prefix) === 0) return item.slice(prefix.length);
+      }
+      return null;
+    }
+
+    var defaultSignals = consentSignals(null);
+    defaultSignals.wait_for_update = 500;
+    window.gtag('consent', 'default', defaultSignals);
+
+    var state = (window.aaarrrConsent = { decisions: 0 });
+    var expectedRevision = revisionOf(String(banner.notice.versionId || ''));
+    var rawCookie = readCookie('aaarrr_consent');
+    if (rawCookie) {
+      try {
+        var parsed = JSON.parse(decodeURIComponent(rawCookie));
+        if (
+          parsed &&
+          typeof parsed === 'object' &&
+          Array.isArray(parsed.categories) &&
+          parsed.revision === expectedRevision &&
+          isValidUuid(parsed.consentId)
+        ) {
+          var accepted = parsed.categories;
+          var prefs = {};
+          for (var i = 0; i < banner.categories.length; i++) {
+            var cat = banner.categories[i];
+            prefs[cat.key] = Boolean(
+              cat.required || (accepted.indexOf(cat.key) !== -1 && !(gpc && cat.saleOrShare)),
+            );
+          }
+          window.gtag('consent', 'update', consentSignals(prefs));
+          var analytics = prefs.analytics === true;
+          state.analytics = analytics;
+          window.dispatchEvent(new CustomEvent('aaarrr:consent', { detail: { analytics: analytics } }));
+          document.documentElement.dataset.consentDecided = 'true';
+          if (analytics && config.umami && !document.getElementById('aaarrr-umami')) {
+            var umamiScript = document.createElement('script');
+            umamiScript.id = 'aaarrr-umami';
+            umamiScript.defer = true;
+            umamiScript.src = config.umami.scriptUrl;
+            umamiScript.dataset.websiteId = config.umami.websiteId;
+            if (Array.isArray(config.umami.domains) && config.umami.domains.length) {
+              umamiScript.dataset.domains = config.umami.domains.join(',');
+            }
+            document.head.appendChild(umamiScript);
+          }
+        }
+      } catch {
+        // Ignore malformed cookie and fall back to first-visit prompt.
+      }
+    }
+
+    var restoreFocusFlag = false;
+    try {
+      restoreFocusFlag = sessionStorage.getItem('aaarrr_consent_focus_return') === '1';
+    } catch {
+      restoreFocusFlag = false;
+    }
+    if (restoreFocusFlag) {
+      var restoreFooterFocus = function () {
+        try {
+          sessionStorage.removeItem('aaarrr_consent_focus_return');
+        } catch {
+          // Storage unavailable
+        }
+        var btn = document.querySelector('footer [data-consent-preferences]');
+        if (btn && typeof btn.focus === 'function') btn.focus();
+      };
+      if (document.querySelector('footer [data-consent-preferences]')) {
+        restoreFooterFocus();
+      } else {
+        document.addEventListener('DOMContentLoaded', restoreFooterFocus, { once: true });
+      }
+    }
+
+    var onEarlyOpen = function (event) {
+      if (window.__aaarrrConsentHydrated) {
+        document.removeEventListener('click', onEarlyOpen);
+        return;
+      }
+      var target =
+        event.target && event.target.closest
+          ? event.target.closest('[data-consent-preferences]')
+          : null;
+      if (!target) return;
+      event.preventDefault();
+      window.__aaarrrConsentPendingOpen = target;
+    };
+    document.addEventListener('click', onEarlyOpen);
+  })();
 </script>
 
-<style>
-  .consent-controls { display: flex; flex-wrap: wrap; gap: 6px 24px; padding-block: 0 28px; font-size: 0.875rem; font-weight: 600; }
-  .consent-controls button { background: none; border: 0; padding: 4px 0; font: inherit; color: var(--ink); cursor: pointer; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.2em; }
-  .consent-controls button:hover { background: var(--band); }
-  .consent-controls p { margin: 0; flex-basis: 100%; }
+<ConsentManager client:idle consent={consent} />
+
+<style is:global>
+  html[data-consent-decided="true"] [data-consent-state-a] {
+    display: none;
+  }
 </style>
