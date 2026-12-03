@@ -16,6 +16,7 @@
     "history:backfill": "node scripts/backfill-history.mjs",
     "check": "node scripts/validate.mjs && node scripts/validate-profiles.mjs",
     "test": "node --test test/*.test.mjs && python3 -m unittest discover -s test -p '*_test.py'",
+    "test:e2e": "node test/e2e/site.e2e.mjs",
     "pricing:review": "node scripts/review-pricing.mjs",
     "pricing:backfill": "node scripts/backfill-pricing.mjs",
     "pricing:sample": "node scripts/sample-pricing.mjs",
