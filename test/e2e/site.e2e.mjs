@@ -586,10 +586,12 @@ async function verifyHomeVisualsAndHeroLoop(browser, baseUrl) {
         };
       });
       return {
-        headerHasChecked: header?.textContent?.includes('Checked') ?? false,
-        heroHasChecked: heroLoop?.textContent?.includes('Checked') ?? false,
-        nlHasChecked: nl?.textContent?.includes('Checked') ?? false,
-        footerHasChecked: footer?.textContent?.includes('Checked') ?? false,
+        headerHasChecked: /\bchecked\b/i.test(header?.innerText ?? ''),
+        heroHasChecked: /checked\s+\d{4}-\d{2}-\d{2}/i.test(
+          heroLoop?.querySelector('[data-slot="card-footer"]')?.textContent ?? '',
+        ),
+        nlHasChecked: /checked\s+\d{4}-\d{2}-\d{2}/i.test(nl?.innerText ?? ''),
+        footerHasChecked: /checked\s+\d{4}-\d{2}-\d{2}/i.test(footer?.innerText ?? ''),
         sponsorImgs,
       };
     });
@@ -643,8 +645,8 @@ async function verifyHomeVisualsAndHeroLoop(browser, baseUrl) {
         const hl = document.querySelector('[data-hero-loop]');
         return {
           hlH: hl.getBoundingClientRect().height,
-          pauseTop: ctrl.getBoundingClientRect().top,
-          statsTop: document.querySelector('[data-stats]').getBoundingClientRect().top,
+          pauseTop: ctrl.getBoundingClientRect().top + window.scrollY,
+          statsTop: document.querySelector('[data-stats]').getBoundingClientRect().top + window.scrollY,
         };
       });
 
@@ -657,8 +659,8 @@ async function verifyHomeVisualsAndHeroLoop(browser, baseUrl) {
           const hl = document.querySelector('[data-hero-loop]');
           return {
             hlH: hl.getBoundingClientRect().height,
-            pauseTop: ctrl.getBoundingClientRect().top,
-            statsTop: document.querySelector('[data-stats]').getBoundingClientRect().top,
+            pauseTop: ctrl.getBoundingClientRect().top + window.scrollY,
+            statsTop: document.querySelector('[data-stats]').getBoundingClientRect().top + window.scrollY,
           };
         });
         assert.ok(
@@ -838,6 +840,113 @@ async function verifyDetailTablesLabelsAndCategoryStrips(browser, baseUrl) {
       }
     }
 
+    // 5. /categories/: Option A Key: strip below Jump to reach (NO bottom legend), uniform 3-col grids,
+    //    #cat-filter-input type=text with 0px inner focus shadow + outer 3+3+6 wrapper halo on focus-visible,
+    //    and mouse-clicking summary/h2 leaves boxShadow: "none".
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto(`${baseUrl}/categories/`, { waitUntil: 'load' });
+    await waitForIslands(page);
+
+    const catLayout = await page.evaluate(() => {
+      const jump = document.querySelector('nav[aria-label="Jump to reach"]');
+      const keyStrip = document.querySelector('[aria-label="Mapping strip key"]');
+      const firstGroup = document.querySelector('details.reach-group');
+      const main = document.querySelector('main');
+      const lastMainChild = main?.lastElementChild;
+      const filterInput = document.querySelector('#cat-filter-input');
+      return {
+        keyBelowJump: Boolean(jump && keyStrip && keyStrip.getBoundingClientRect().top > jump.getBoundingClientRect().bottom),
+        keyAboveGroups: Boolean(keyStrip && firstGroup && keyStrip.getBoundingClientRect().bottom < firstGroup.getBoundingClientRect().top),
+        keyText: keyStrip?.textContent?.trim() ?? '',
+        hasBottomLegend: Boolean(
+          lastMainChild &&
+            lastMainChild.querySelector('[aria-label="Mapping strip key"]') === null &&
+            lastMainChild.textContent?.includes('More open-source alternatives'),
+        ),
+        inputType: filterInput?.getAttribute('type'),
+      };
+    });
+    assert.ok(catLayout.keyBelowJump && catLayout.keyAboveGroups, 'Key: strip must sit between Jump to reach and reach groups');
+    assert.ok(catLayout.keyText.startsWith('Key:'), `Expected Key: strip label, got: ${catLayout.keyText}`);
+    assert.equal(catLayout.hasBottomLegend, false, 'Bottom legend block must not be rendered on /categories/');
+    assert.equal(catLayout.inputType, 'text', '#cat-filter-input must be type="text"');
+
+    const isZeroShadow = (v) =>
+      v === 'none' ||
+      v
+        .split(/,(?![^(]*\))/)
+        .every((part) => /^rgba?\(0,\s*0,\s*0,\s*0\)\s+0px\s+0px\s+0px\s+0px$/.test(part.trim()));
+
+    // Open all 4 reach groups by mouse-clicking summary and check uniform 3-col grids + zero stuck focus halo.
+    const broadSummary = page.locator('details.reach-group[data-reach="broad"] > summary');
+    await broadSummary.click();
+    const clickHalo = await broadSummary.evaluate((s) => ({
+      summaryShadow: getComputedStyle(s).boxShadow,
+      h2Shadow: getComputedStyle(s.querySelector('h2')).boxShadow,
+    }));
+    assert.ok(isZeroShadow(clickHalo.summaryShadow), `Mouse-clicking summary left stuck boxShadow: ${clickHalo.summaryShadow}`);
+    assert.ok(isZeroShadow(clickHalo.h2Shadow), `Mouse-clicking summary left stuck h2 boxShadow: ${clickHalo.h2Shadow}`);
+
+    await page.locator('details.reach-group[data-reach="functional"] > summary').click();
+    await page.locator('details.reach-group[data-reach="specialist"] > summary').click();
+    const colCounts = await page.evaluate(() =>
+      [...document.querySelectorAll('details.reach-group [data-cat-grid]')].map(
+        (ul) => getComputedStyle(ul).gridTemplateColumns.split(' ').length,
+      ),
+    );
+    assert.deepEqual(colCounts, [3, 3, 3, 3], `Expected uniform 3-col grids across all 4 reach groups at 1440px, got ${JSON.stringify(colCounts)}`);
+
+    // Keyboard Tab into #cat-filter-input -> inner boxShadow zero, outer wrapper 3+3+6 yellow halo.
+    const filterInputLoc = page.locator('#cat-filter-input');
+    const firstJumpPill = page.locator('a[data-reach-jump]').first();
+    // Tab from the main header/last link into #cat-filter-input using Shift+Tab from firstJumpPill
+    await firstJumpPill.focus();
+    await page.keyboard.press('Shift+Tab');
+    const filterFocus = await filterInputLoc.evaluate((inp) => ({
+      isFocused: document.activeElement === inp,
+      innerShadow: getComputedStyle(inp).boxShadow,
+      wrapperShadow: getComputedStyle(inp.parentElement).boxShadow,
+    }));
+    assert.ok(filterFocus.isFocused, 'Expected Shift+Tab from Jump to reach pill to land on #cat-filter-input');
+    assert.ok(isZeroShadow(filterFocus.innerShadow), `#cat-filter-input inner focus shadow must be 0px/none, got ${filterFocus.innerShadow}`);
+    assert.ok(filterFocus.wrapperShadow.includes('rgb(255, 212, 0)'), `Expected outer 3+3+6 yellow halo on wrapper, got ${filterFocus.wrapperShadow}`);
+
+    // 6. /categories/team-chat/: software heading links have single-signal hover (no underline) and clear ProductMark + 8px rule.
+    await page.goto(`${baseUrl}/categories/team-chat/`, { waitUntil: 'load' });
+    const teamsHeadingLink = page.locator('article h3 a', { hasText: 'Microsoft Teams' }).first();
+    await teamsHeadingLink.hover();
+    const teamHeadingCheck = await teamsHeadingLink.evaluate((a) => {
+      const article = a.closest('article');
+      const mark = article.querySelector('.pmark');
+      const aRect = a.getBoundingClientRect();
+      const artRect = article.getBoundingClientRect();
+      const markRect = mark.getBoundingClientRect();
+      return {
+        textDecorationLine: getComputedStyle(a).textDecorationLine,
+        bg: getComputedStyle(a).backgroundColor,
+        clearsMark: aRect.left >= markRect.right - 1,
+        clearsTopRule: aRect.top >= artRect.top + 8,
+      };
+    });
+    assert.equal(teamHeadingCheck.textDecorationLine, 'none', `Category software heading link should have no underline on hover: ${teamHeadingCheck.textDecorationLine}`);
+    assert.equal(teamHeadingCheck.bg, 'rgb(255, 212, 0)', 'Category software heading link should highlight yellow on hover');
+    assert.ok(teamHeadingCheck.clearsMark, 'Category software heading link overlaps ProductMark');
+    assert.ok(teamHeadingCheck.clearsTopRule, 'Category software heading link overlaps 8px top rule');
+
+    // 7. /software/: #all-software A-Z grid renders OSS logo Avatars squares and 0 "{n} OSS" pills.
+    await page.goto(`${baseUrl}/software/`, { waitUntil: 'load' });
+    const swAzChecks = await page.evaluate(() => {
+      const links = [...document.querySelectorAll('#all-software ul li a')];
+      const withAvatars = links.filter((a) => a.querySelectorAll('.avatars .pmark').length > 0).length;
+      const ossPills = [...document.querySelectorAll('#all-software ul li a span')].filter((s) =>
+        /^\d+\s+OSS$/i.test(s.textContent.trim()),
+      ).length;
+      return { total: links.length, withAvatars, ossPills };
+    });
+    assert.ok(swAzChecks.total > 100, `Expected >100 A-Z rows on /software/, got ${swAzChecks.total}`);
+    assert.equal(swAzChecks.ossPills, 0, `/software/ A-Z grid must have 0 "{n} OSS" pills, found ${swAzChecks.ossPills}`);
+    assert.equal(swAzChecks.withAvatars, swAzChecks.total, `Every /software/ A-Z row should render OSS Avatars squares (${swAzChecks.withAvatars}/${swAzChecks.total})`);
+
     guards.assertClean('Detail tables, labels & category strips');
   } finally {
     await ctx.close();
@@ -925,6 +1034,8 @@ async function verifyToolSearchAndPrivacy(browser, baseUrl) {
       }
     };
 
+    await page.waitForLoadState('networkidle').catch(() => {});
+    await page.waitForTimeout(400);
     networkLog.length = 0;
     await page.goto(`${baseUrl}/software/#q=micro`, { waitUntil: 'load' });
     await waitForIslands(page);
@@ -962,10 +1073,13 @@ async function verifyToolSearchAndPrivacy(browser, baseUrl) {
     // Now accept analytics consent and repeat /software/#q=micro to verify post-consent zero leakage in aaarrr.js/Umami/Referer!
     await page.locator('[data-consent-state-a] button:has-text("Accept analytics")').click();
     await page.waitForTimeout(150);
+    await page.waitForLoadState('networkidle').catch(() => {});
+    await page.waitForTimeout(400);
     networkLog.length = 0;
     await page.goto(`${baseUrl}/software/#q=micro`, { waitUntil: 'load' });
     await waitForIslands(page);
-    await page.waitForTimeout(200);
+    await page.waitForLoadState('networkidle').catch(() => {});
+    await page.waitForTimeout(400);
     assertZeroQueryLeakage('post-consent #q=micro');
 
     guards.assertClean('ToolSearch & privacy proofs');
@@ -1056,8 +1170,29 @@ async function verifyNewsletterStates(browser, baseUrl) {
     const checkbox = nl.locator('button[role="checkbox"]');
     const submitBtn = nl.locator('button[type="submit"]');
 
-    // 1. Default
+    // 1. Default & checkbox/label alignment + focus-visible-only halo
     assert.equal(await nl.getAttribute('data-newsletter-state'), 'default');
+    const desktopCbAlign = await nl.evaluate(() => {
+      const cb = document.querySelector('#newsletter-software button[role="checkbox"]');
+      const lbl = document.querySelector(`label[for="${cb.id}"]`);
+      const cbRect = cb.getBoundingClientRect();
+      const lblRect = lbl.getBoundingClientRect();
+      return {
+        topDiff: Math.abs(cbRect.top - lblRect.top),
+      };
+    });
+    assert.ok(desktopCbAlign.topDiff <= 1, `Desktop Newsletter checkbox/label topDiff=${desktopCbAlign.topDiff} > 1`);
+
+    // Mouse-clicking checkbox must not leave a stuck focus halo.
+    await checkbox.click();
+    const cbShadowAfterMouse = await checkbox.evaluate((el) => getComputedStyle(el).boxShadow);
+    const cbZeroShadow =
+      cbShadowAfterMouse === 'none' ||
+      cbShadowAfterMouse
+        .split(/,(?![^(]*\))/)
+        .every((part) => /^rgba?\(0,\s*0,\s*0,\s*0\)\s+0px\s+0px\s+0px\s+0px$/.test(part.trim()));
+    assert.ok(cbZeroShadow, `Mouse-clicking Newsletter checkbox left stuck halo: ${cbShadowAfterMouse}`);
+    await checkbox.click(); // uncheck back to default
 
     // 2. Address format error
     await emailInput.fill('not-an-email');
@@ -1219,6 +1354,13 @@ async function verifyNewsletterStates(browser, baseUrl) {
     const checkbox = nl.locator('button[role="checkbox"]');
     const submitBtn = nl.locator('button[type="submit"]');
 
+    const mobileCbAlign = await nl.evaluate(() => {
+      const cb = document.querySelector('#newsletter-software button[role="checkbox"]');
+      const lbl = document.querySelector(`label[for="${cb.id}"]`);
+      return { topDiff: Math.abs(cb.getBoundingClientRect().top - lbl.getBoundingClientRect().top) };
+    });
+    assert.ok(mobileCbAlign.topDiff <= 1, `320px Newsletter checkbox/label topDiff=${mobileCbAlign.topDiff} > 1`);
+
     await emailInput.fill('compact@example.com');
     await checkbox.click();
     await page320.waitForSelector('[data-mock-turnstile]');
@@ -1331,6 +1473,8 @@ async function verifyConsentBannerAndUmami(browser, baseUrl) {
     assert.ok(afterAccept.activeIsFooterPrefs, 'Save preferences should move focus to footer Privacy & consent');
 
     // Reload: State A stays hidden and Umami loads cleanly.
+    await page.waitForLoadState('networkidle').catch(() => {});
+    await page.waitForTimeout(500);
     await page.reload({ waitUntil: 'load' });
     await waitForIslands(page);
     const persisted = await page.evaluate(() => ({
@@ -1348,11 +1492,14 @@ async function verifyConsentBannerAndUmami(browser, baseUrl) {
     await dialog.waitFor({ state: 'visible' });
     assert.equal(await dialog.getByRole('button', { name: 'On', exact: true }).getAttribute('aria-pressed'), 'true');
     await dialog.getByRole('button', { name: 'Off', exact: true }).click();
+    await page.waitForLoadState('networkidle').catch(() => {});
+    await page.waitForTimeout(500);
     await Promise.all([
       page.waitForNavigation({ waitUntil: 'load' }),
       dialog.getByRole('button', { name: 'Save preferences', exact: true }).click(),
     ]);
     await waitForIslands(page);
+    await page.waitForLoadState('networkidle').catch(() => {});
     const afterWithdraw = await page.evaluate(() => ({
       umamiPresent: Boolean(document.getElementById('aaarrr-umami')),
       activeIsFooterPrefs: document.activeElement === document.querySelector('footer [data-consent-preferences]'),
@@ -1651,7 +1798,10 @@ async function main() {
       activeServer = null;
       await s.stop();
     }
-    await browser.close().catch(() => {});
+    await Promise.race([
+      browser.close().catch(() => {}),
+      new Promise((r) => setTimeout(r, 3000)),
+    ]);
   };
 
   process.on('SIGINT', async () => {
@@ -1734,9 +1884,7 @@ async function main() {
 
   const failed = results.filter((r) => !r.ok);
   console.log(`\nE2E Summary: ${results.length - failed.length}/${results.length} passed`);
-  if (failed.length > 0) {
-    process.exitCode = 1;
-  }
+  process.exit(failed.length > 0 ? 1 : 0);
 }
 
 main().catch((err) => {
