@@ -173,7 +173,7 @@ const sourceHost = (raw: string): string => {
     <section aria-label="Side-by-side facts" class="cmp-sheets mb-10">
       <div class="min-w-0">
         <div class="mb-3 flex min-w-0 items-center gap-4">
-          <ProductMark id={inc.id} name={inc.name} kind="paid" logo={LOGOS[inc.id]} tileSize={56} size={32} />
+          <ProductMark id={inc.id} name={inc.name} kind="paid" logo={LOGOS[inc.id]} tileSize={56} size={32} loading="eager" />
           <div class="min-w-0 flex-1">
             <p class="m-0 font-display text-[24px] leading-[26px] font-black text-[var(--ink)]">
               <a
@@ -249,7 +249,7 @@ const sourceHost = (raw: string): string => {
 
       <div class="min-w-0">
         <div class="mb-3 flex min-w-0 flex-wrap items-center gap-4">
-          <ProductMark id={alt.id} name={alt.name} kind="oss" logo={LOGOS[alt.id]} tileSize={56} size={32} />
+          <ProductMark id={alt.id} name={alt.name} kind="oss" logo={LOGOS[alt.id]} tileSize={56} size={32} loading="eager" />
           <div class="min-w-0 flex-1">
             <p class="m-0 font-display text-[24px] leading-[26px] font-black text-[var(--ink)]">
               <a

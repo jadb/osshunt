@@ -10,6 +10,7 @@ interface Props {
   tileSize?: number;
   logo?: string;
   active?: boolean;
+  loading?: 'eager' | 'lazy';
   class?: string;
 }
 
@@ -21,6 +22,7 @@ const {
   tileSize,
   logo,
   active = false,
+  loading = 'lazy',
   class: cls,
 } = Astro.props;
 
@@ -235,7 +237,8 @@ const monoFontSize = boxSize >= 64 ? '18px' : boxSize >= 44 ? '14px' : '12px';
       alt=""
       width={markSize}
       height={markSize}
-      loading="lazy"
+      loading={loading}
+      decoding="async"
       class="block shrink-0 object-contain grayscale contrast-150"
       style={`width:${markSize}px;height:${markSize}px;`}
     />

@@ -49,7 +49,7 @@ for (const r of oneOf) groups.set(r.group ?? 'other', [...(groups.get(r.group ??
             aria-label={`Required: ${m.label}`}
           >
             {'logo' in m && m.logo
-              ? <img src={`/logos/${m.logo}.svg`} alt="" width="28" height="28" />
+              ? <img src={`/logos/${m.logo}.svg`} alt="" width="28" height="28" loading="lazy" decoding="async" class="grayscale contrast-150" />
               : 'icon' in m && m.icon
                 ? <Icon name={m.icon} size={28} />
                 : <span class="txt">{m.label}</span>}
@@ -70,7 +70,7 @@ for (const r of oneOf) groups.set(r.group ?? 'other', [...(groups.get(r.group ??
               aria-label={`One of (${g}): ${m.label}`}
             >
               {'logo' in m && m.logo
-                ? <img src={`/logos/${m.logo}.svg`} alt="" width="28" height="28" />
+                ? <img src={`/logos/${m.logo}.svg`} alt="" width="28" height="28" loading="lazy" decoding="async" class="grayscale contrast-150" />
                 : 'icon' in m && m.icon
                   ? <Icon name={m.icon} size={28} />
                   : <span class="txt">{m.label}</span>}

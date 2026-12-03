@@ -316,7 +316,8 @@ function ProductMarkGlyph({
         alt=""
         width={24}
         height={24}
-        loading="lazy"
+        loading="eager"
+        decoding="async"
         className={cn('block shrink-0 object-contain grayscale contrast-150', markSizeClass)}
       />
     );
@@ -738,13 +739,18 @@ export default function HeroLoop({ scenes, checked, className }: HeroLoopProps) 
                       markSizeClass="size-6"
                     />
                     <div className="flex min-w-0 flex-col gap-0.5">
-                      <a
-                        href={`/software/${scene.id}/`}
-                        tabIndex={isActive ? undefined : -1}
-                        className="focus-halo inline-block w-fit px-1 -mx-1 font-display text-[18px] leading-[20px] font-black text-[var(--ink)] no-underline hover:bg-[var(--band)] sm:text-[24px] sm:leading-[24px]"
-                      >
-                        {scene.name}
-                      </a>
+                      {isActive ? (
+                        <a
+                          href={`/software/${scene.id}/`}
+                          className="focus-halo inline-block w-fit px-1 -mx-1 font-display text-[18px] leading-[20px] font-black text-[var(--ink)] no-underline hover:bg-[var(--band)] sm:text-[24px] sm:leading-[24px]"
+                        >
+                          {scene.name}
+                        </a>
+                      ) : (
+                        <span className="inline-block w-fit px-1 -mx-1 font-display text-[18px] leading-[20px] font-black text-[var(--ink)] sm:text-[24px] sm:leading-[24px]">
+                          {scene.name}
+                        </span>
+                      )}
                       <span className="text-[12px] leading-[16px] text-[var(--ink-2)] sm:text-[13px] sm:leading-[16px]">
                         {scene.priceLabel || scene.price}
                       </span>
@@ -760,26 +766,26 @@ export default function HeroLoop({ scenes, checked, className }: HeroLoopProps) 
                     </div>
                     <div
                       className="flex flex-wrap items-center gap-1"
-                      role="group"
-                      aria-label={`Open-source alternatives for ${scene.name}`}
+                      role={isActive ? 'group' : undefined}
+                      aria-label={isActive ? `Open-source alternatives for ${scene.name}` : undefined}
                     >
                       {alts.map((tileAlt, tileIdx) => {
                         const tileActive = isActive && tileIdx === altIndex;
-                        return (
+                        const tileCls = cn(
+                          'focus-halo-bordered inline-flex size-11 cursor-pointer items-center justify-center bg-[var(--wash-grey)] p-0 transition-colors hover:bg-[var(--band)]',
+                          tileActive
+                            ? 'border-[3px] border-[var(--ink)]'
+                            : 'border border-[var(--ink)]'
+                        );
+                        return isActive ? (
                           <button
                             key={tileAlt.id}
                             type="button"
-                            tabIndex={isActive ? undefined : -1}
                             aria-pressed={tileActive}
                             aria-label={`Show ${tileAlt.name} alternative for ${scene.name}`}
                             title={tileAlt.name}
                             onClick={() => selectScene(si, tileIdx, { pause: true, announce: true })}
-                            className={cn(
-                              'focus-halo-bordered inline-flex size-11 cursor-pointer items-center justify-center bg-[var(--wash-grey)] p-0 transition-colors hover:bg-[var(--band)]',
-                              tileActive
-                                ? 'border-[3px] border-[var(--ink)]'
-                                : 'border border-[var(--ink)]'
-                            )}
+                            className={tileCls}
                           >
                             <ProductMarkGlyph
                               id={tileAlt.id}
@@ -789,6 +795,16 @@ export default function HeroLoop({ scenes, checked, className }: HeroLoopProps) 
                               markSizeClass="size-6"
                             />
                           </button>
+                        ) : (
+                          <span key={tileAlt.id} className={tileCls}>
+                            <ProductMarkGlyph
+                              id={tileAlt.id}
+                              name={tileAlt.name}
+                              kind="oss"
+                              logo={tileAlt.logo}
+                              markSizeClass="size-6"
+                            />
+                          </span>
                         );
                       })}
                     </div>
@@ -806,15 +822,22 @@ export default function HeroLoop({ scenes, checked, className }: HeroLoopProps) 
                       className="size-7 sm:size-11"
                       markSizeClass="size-[18px] sm:size-6"
                     />
-                    <h3 className="min-w-0 flex-1 font-display text-[18px] leading-[20px] font-black text-[var(--ink)] sm:text-[28px] sm:leading-[30px]">
-                      <a
-                        href={`/alternatives/${alt.id}/`}
-                        tabIndex={isActive ? undefined : -1}
-                        className="focus-halo inline-block px-1 -mx-1 break-words no-underline hover:bg-[var(--band)]"
-                      >
-                        {alt.name}
-                      </a>
-                    </h3>
+                    {isActive ? (
+                      <h3 className="min-w-0 flex-1 font-display text-[18px] leading-[20px] font-black text-[var(--ink)] sm:text-[28px] sm:leading-[30px]">
+                        <a
+                          href={`/alternatives/${alt.id}/`}
+                          className="focus-halo inline-block px-1 -mx-1 break-words no-underline hover:bg-[var(--band)]"
+                        >
+                          {alt.name}
+                        </a>
+                      </h3>
+                    ) : (
+                      <div className="min-w-0 flex-1 font-display text-[18px] leading-[20px] font-black text-[var(--ink)] sm:text-[28px] sm:leading-[30px]">
+                        <span className="inline-block px-1 -mx-1 break-words">
+                          {alt.name}
+                        </span>
+                      </div>
+                    )}
                   </CardHeader>
 
                   {/* Row 1: Signal Band Fit row */}
@@ -923,17 +946,25 @@ export default function HeroLoop({ scenes, checked, className }: HeroLoopProps) 
                       <span className="shrink-0 font-bold text-[var(--ink)]">Source</span>
                       <span className="ml-auto min-w-0 text-right">
                         {alt.sourceUrl ? (
-                          <a
-                            href={alt.sourceUrl}
-                            rel="noopener noreferrer"
-                            tabIndex={isActive ? undefined : -1}
-                            className="focus-halo inline-flex max-w-full items-center justify-end gap-1.5 text-[var(--ink)] no-underline hover:bg-[var(--band)]"
-                          >
-                            <span className="min-w-0 border-b border-[var(--ink)] text-right break-words [overflow-wrap:anywhere]">
-                              {shortUrl(alt.sourceUrl)}
+                          isActive ? (
+                            <a
+                              href={alt.sourceUrl}
+                              rel="noopener noreferrer"
+                              className="focus-halo inline-flex max-w-full items-center justify-end gap-1.5 text-[var(--ink)] no-underline hover:bg-[var(--band)]"
+                            >
+                              <span className="min-w-0 border-b border-[var(--ink)] text-right break-words [overflow-wrap:anywhere]">
+                                {shortUrl(alt.sourceUrl)}
+                              </span>
+                              <OutboundArrowGlyph />
+                            </a>
+                          ) : (
+                            <span className="inline-flex max-w-full items-center justify-end gap-1.5 text-[var(--ink)]">
+                              <span className="min-w-0 border-b border-[var(--ink)] text-right break-words [overflow-wrap:anywhere]">
+                                {shortUrl(alt.sourceUrl)}
+                              </span>
+                              <OutboundArrowGlyph />
                             </span>
-                            <OutboundArrowGlyph />
-                          </a>
+                          )
                         ) : (
                           <span className="italic text-[var(--ink-2)]">None established</span>
                         )}

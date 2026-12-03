@@ -1,7 +1,6 @@
 ---
 import Base from './Base.astro';
 import SiteHeader from '../components/SiteHeader.astro';
-import BackToTop from '../components/BackToTop.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import ConsentBanner from '../components/ConsentBanner.astro';
 import { consentForPage } from '../lib/aaarrr/consent';
@@ -28,10 +27,9 @@ if (!consent && import.meta.env.PROD) {
 ---
 <Base title={title} description={description} consent={consent}>
   <SiteHeader />
-  <div class="flex-1">
+  <div class="flex-1 flow-root">
     <slot />
   </div>
-  <BackToTop />
   {consent && <ConsentBanner consent={consent} />}
   <SiteFooter />
 </Base>

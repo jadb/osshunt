@@ -246,7 +246,7 @@ const sourceLabel = (raw: string): string => {
     <header class="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between lg:gap-12">
       <div class="flex max-w-[720px] flex-col gap-3 sm:gap-5">
         <div class="flex items-center gap-3 sm:gap-5">
-          <ProductMark id={inc.id} name={inc.name} kind="paid" tileSize={48} size={28} />
+          <ProductMark id={inc.id} name={inc.name} kind="paid" tileSize={48} size={28} loading="eager" />
           <h1 class="font-display text-[40px] leading-[44px] font-black tracking-[-0.005em] text-[var(--ink)] sm:text-[64px] sm:leading-[64px]">
             {inc.name}
           </h1>
@@ -961,11 +961,11 @@ const sourceLabel = (raw: string): string => {
     transition: none;
   }
 
-  /* Exact 64px top and 64px bottom rule-to-rule clearances around Newsletter (BackToTop contributes 40px mt-10) */
+  /* Exact 64px top and 64px bottom rule-to-rule clearances around Newsletter */
   .sw-main :global(.nl-outer) {
     padding-inline: 0;
     margin-top: 64px;
-    margin-bottom: 24px;
+    margin-bottom: 64px;
   }
 </style>
 

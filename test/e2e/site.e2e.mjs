@@ -702,7 +702,7 @@ async function verifyDetailTablesLabelsAndCategoryStrips(browser, baseUrl) {
       const metrics = await page.evaluate(() => {
         const nl = document.querySelector('#newsletter-software');
         const nlCard = nl.querySelector('[data-newsletter-state]');
-        const backToTop = document.querySelector('[data-back-to-top]');
+        const footer = document.querySelector('body > footer');
         const openSection = document.querySelector('[data-alt-section="open"]');
         const tableWrap = openSection.querySelector('.sw-table-wrap');
         const cardsGrid = openSection.querySelector('.sw-cards-grid');
@@ -711,7 +711,7 @@ async function verifyDetailTablesLabelsAndCategoryStrips(browser, baseUrl) {
 
         const nlRect = nl.getBoundingClientRect();
         const prevRect = prevAnchor.getBoundingClientRect();
-        const bttRect = backToTop.getBoundingClientRect();
+        const footerRect = footer.getBoundingClientRect();
 
         // Directory stamp overrun check
         const stamp = [...nlCard.querySelectorAll('span')].find((s) =>
@@ -740,7 +740,7 @@ async function verifyDetailTablesLabelsAndCategoryStrips(browser, baseUrl) {
 
         return {
           topClearance: Math.round(nlRect.top - prevRect.bottom),
-          bottomClearance: Math.round(bttRect.top - nlRect.bottom),
+          bottomClearance: Math.round(footerRect.top - nlRect.bottom),
           stampOverrunRight: stampRect.right - (cardRect.right - parseFloat(cardStyle.paddingRight)),
           stampOverrunBottom: stampRect.bottom - (cardRect.bottom - parseFloat(cardStyle.paddingBottom)),
           firstPadLeft,

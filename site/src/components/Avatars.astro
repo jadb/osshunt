@@ -11,6 +11,7 @@ interface Props {
   href?: (id: string) => string;
   fold?: number;
   tips?: boolean;
+  loading?: 'eager' | 'lazy';
   class?: string;
 }
 
@@ -23,6 +24,7 @@ const {
   href,
   fold,
   tips = true,
+  loading = 'lazy',
   class: cls,
 } = Astro.props;
 
@@ -71,7 +73,7 @@ const isCompact = tileSize <= 24;
           href={href?.(item.id)}
           aria-label={href ? item.name : undefined}
         >
-          <ProductMark id={item.id} name={item.name} kind={resolvedKind} size={size} tileSize={tileSize} />
+          <ProductMark id={item.id} name={item.name} kind={resolvedKind} size={size} tileSize={tileSize} loading={loading} />
         </Wrap>
       );
       return fold === undefined

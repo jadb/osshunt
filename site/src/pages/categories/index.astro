@@ -106,7 +106,6 @@ const REACH_DESC: Record<string, string> = {
             id="cat-filter-status"
             role="status"
             aria-live="polite"
-            tabindex="-1"
             class="focus-halo m-0 px-1 -mx-1 text-[13px] leading-[18px] font-bold text-[var(--ink)] tabular-nums"
           ></p>
           <button
@@ -192,7 +191,6 @@ const REACH_DESC: Record<string, string> = {
                 <span class="reach-cue shrink-0 text-[14px] leading-[20px] font-bold text-[var(--ink)] tabular-nums" aria-hidden="true" />
                 <h2
                   id={`reach-${g.reach}`}
-                  tabindex="-1"
                   class="focus-halo scroll-mt-[88px] inline-block font-display text-[22px] leading-[26px] font-black tracking-[0.02em] uppercase text-[var(--ink)] sm:text-[28px] sm:leading-[32px]"
                 >
                   {REACH_SHORT[g.reach]}
@@ -381,9 +379,12 @@ const REACH_DESC: Record<string, string> = {
 
     const focusProgrammatically = (el: HTMLElement | null, options?: FocusOptions) => {
       if (!el) return;
+      const addedTabIndex = !el.hasAttribute('tabindex');
+      if (addedTabIndex) el.setAttribute('tabindex', '-1');
       el.dataset.programmaticFocus = 'true';
       const clear = () => {
         delete el.dataset.programmaticFocus;
+        if (addedTabIndex) el.removeAttribute('tabindex');
         el.removeEventListener('blur', clear);
         el.removeEventListener('pointerdown', clear);
       };

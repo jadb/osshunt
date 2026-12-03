@@ -59,11 +59,11 @@ const restMappings = rest.reduce((sum, o) => sum + o.n, 0);
       </div>
 
       <ul class="m-0 grid list-none grid-cols-1 border-t-[3px] border-l border-[var(--ink)] p-0 sm:grid-cols-2 lg:grid-cols-3">
-        {open.map((p) => (
+        {open.map((p, idx) => (
           <li class="relative flex min-w-0 flex-col justify-between gap-3 border-r border-b border-[var(--ink)] bg-[var(--paper)] p-4 transition-colors hover:bg-[var(--band-soft)]">
             <div class="flex items-start justify-between gap-3">
               <div class="flex min-w-0 items-center gap-4">
-                <ProductMark id={p.id} name={p.name} kind="oss" tileSize={36} size={20} />
+                <ProductMark id={p.id} name={p.name} kind="oss" tileSize={36} size={20} loading={idx < 15 ? 'eager' : 'lazy'} />
                 <h3 class="min-w-0 font-display text-[20px] leading-[24px] font-black text-[var(--ink)]">
                   <a
                     href={`/alternatives/${p.id}/`}
@@ -84,7 +84,7 @@ const restMappings = rest.reduce((sum, o) => sum + o.n, 0);
                 </span>
               </div>
               <span class="flex shrink-0 flex-nowrap items-center">
-                <Avatars items={p.paidList} kind="paid" max={2} size={15} tileSize={24} tips={false} />
+                <Avatars items={p.paidList} kind="paid" max={2} size={15} tileSize={24} tips={false} loading={idx < 15 ? 'eager' : 'lazy'} />
                 <span class="sr-only">
                   Replaces {p.n} paid {p.n === 1 ? 'tool' : 'tools'}
                 </span>
@@ -134,7 +134,7 @@ const restMappings = rest.reduce((sum, o) => sum + o.n, 0);
                 </span>
               </div>
               <span class="flex shrink-0 flex-nowrap items-center">
-                <Avatars items={p.paidList} kind="paid" max={2} size={15} tileSize={24} tips={false} />
+                <Avatars items={p.paidList} kind="paid" max={2} size={15} tileSize={24} tips={false} loading="lazy" />
                 <span class="sr-only">
                   Replaces {p.n} paid {p.n === 1 ? 'tool' : 'tools'}
                 </span>
