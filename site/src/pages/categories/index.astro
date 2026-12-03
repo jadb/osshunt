@@ -52,36 +52,63 @@ const REACH_DESC: Record<string, string> = {
 
     <section aria-label="Filter and reach jump navigation" class="mt-7 flex flex-col gap-4 lg:mt-9 lg:flex-row lg:items-center lg:justify-between lg:gap-6">
       <div class="w-full lg:max-w-[440px]">
-        <div class="relative flex h-[52px] w-full items-center border-[3px] border-[var(--ink)] bg-[var(--paper)] has-[#cat-filter-input:focus-visible]:z-20 has-[#cat-filter-input:focus-visible]:shadow-[0_0_0_3px_var(--paper),0_0_0_9px_var(--band)]">
-          <label for="cat-filter-input" class="sr-only">Filter {total} categories</label>
-          <span class="inline-flex shrink-0 items-center pl-3.5 text-[var(--ink)]" aria-hidden="true">
-            <svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
-              <circle cx="8.5" cy="8.5" r="5.5" />
-              <path d="M13 13l5 5" stroke-linecap="square" />
-            </svg>
-          </span>
-          <input
-            id="cat-filter-input"
-            type="text"
-            inputmode="search"
-            autocomplete="off"
-            placeholder={`Filter ${total} categories`}
-            class="h-full min-w-0 flex-1 border-0 bg-transparent px-3 text-[16px] leading-[24px] text-[var(--ink)] placeholder:text-[var(--ink-2)] outline-none focus:shadow-none focus:outline-none focus-visible:shadow-none focus-visible:outline-none"
-          />
-          <button
-            type="button"
-            id="cat-filter-clear"
-            hidden
-            aria-label="Clear category filter"
-            class="focus-inset-clear inline-flex h-[46px] w-[44px] shrink-0 cursor-pointer items-center justify-center border-0 border-l border-[var(--ink)] bg-[var(--paper)] text-[var(--ink)] hover:bg-[var(--band)] focus-visible:shadow-none focus-visible:outline-none"
+        <div id="cat-combobox" class="relative w-full">
+          <div
+            id="cat-filter-box"
+            class="relative flex h-[52px] w-full items-center border-[3px] border-[var(--ink)] bg-[var(--paper)] has-[#cat-filter-input:focus-visible]:z-20 has-[#cat-filter-input:focus-visible]:shadow-[0_0_0_3px_var(--paper),0_0_0_9px_var(--band)]"
           >
-            <svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true">
-              <path d="M3.5 3.5l9 9M12.5 3.5l-9 9" />
-            </svg>
-          </button>
+            <label for="cat-filter-input" class="sr-only">Filter {total} categories</label>
+            <span class="inline-flex shrink-0 items-center pl-3.5 text-[var(--ink)]" aria-hidden="true">
+              <svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="8.5" cy="8.5" r="5.5" />
+                <path d="M13 13l5 5" stroke-linecap="square" />
+              </svg>
+            </span>
+            <input
+              id="cat-filter-input"
+              type="text"
+              inputmode="search"
+              enterkeyhint="search"
+              autocomplete="off"
+              autocorrect="off"
+              autocapitalize="none"
+              spellcheck="false"
+              role="combobox"
+              aria-expanded="false"
+              aria-controls="cat-filter-listbox"
+              aria-autocomplete="list"
+              placeholder={`Filter ${total} categories`}
+              class="h-full min-w-0 flex-1 border-0 bg-transparent px-3 text-[16px] leading-[24px] text-[var(--ink)] placeholder:text-[var(--ink-2)] outline-none focus:shadow-none focus:outline-none focus-visible:shadow-none focus-visible:outline-none"
+            />
+            <button
+              type="button"
+              id="cat-filter-clear"
+              hidden
+              aria-label="Clear category filter"
+              class="focus-inset-clear inline-flex h-[46px] w-[44px] shrink-0 cursor-pointer items-center justify-center border-0 bg-[var(--paper)] text-[var(--ink)] hover:bg-[var(--paper-2)] focus-visible:shadow-none focus-visible:outline-none"
+            >
+              <svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true">
+                <path d="M3.5 3.5l9 9M12.5 3.5l-9 9" />
+              </svg>
+            </button>
+          </div>
+
+          <ul
+            id="cat-filter-listbox"
+            role="listbox"
+            aria-label="Category search suggestions"
+            hidden
+            class="absolute inset-x-0 top-full -mt-[3px] z-30 m-0 list-none border-[3px] border-[var(--ink)] bg-[var(--paper)] p-0"
+          />
         </div>
-        <div id="cat-filter-status-bar" hidden class="mt-2.5 flex flex-wrap items-center gap-3">
-          <p id="cat-filter-status" role="status" aria-live="polite" class="m-0 text-[13px] leading-[18px] font-bold text-[var(--ink)] tabular-nums"></p>
+        <div id="cat-filter-status-bar" hidden class="mt-4 flex flex-wrap items-center gap-3">
+          <p
+            id="cat-filter-status"
+            role="status"
+            aria-live="polite"
+            tabindex="-1"
+            class="focus-halo m-0 px-1 -mx-1 text-[13px] leading-[18px] font-bold text-[var(--ink)] tabular-nums"
+          ></p>
           <button
             type="button"
             id="cat-filter-reset"
@@ -203,8 +230,12 @@ const REACH_DESC: Record<string, string> = {
                     <li
                       class="min-w-0"
                       data-cat-item
+                      data-id={c.id}
                       data-name={c.name}
                       data-desc={c.description}
+                      data-reach={REACH_SHORT[g.reach]}
+                      data-tools={String(c.tools)}
+                      data-alts={String(c.altCount)}
                     >
                       <a
                         href={`/categories/${c.id}/`}
@@ -286,19 +317,36 @@ const REACH_DESC: Record<string, string> = {
   (() => {
     const groups = [...document.querySelectorAll<HTMLDetailsElement>('details.reach-group[data-reach]')];
     const pills = [...document.querySelectorAll<HTMLAnchorElement>('a[data-reach-jump]')];
+    const combobox = document.getElementById('cat-combobox') as HTMLElement | null;
+    const filterBox = document.getElementById('cat-filter-box') as HTMLElement | null;
     const input = document.getElementById('cat-filter-input') as HTMLInputElement | null;
+    const listbox = document.getElementById('cat-filter-listbox') as HTMLUListElement | null;
     const clearBtn = document.getElementById('cat-filter-clear') as HTMLButtonElement | null;
     const statusBar = document.getElementById('cat-filter-status-bar') as HTMLElement | null;
     const statusText = document.getElementById('cat-filter-status') as HTMLElement | null;
     const resetBtn = document.getElementById('cat-filter-reset') as HTMLButtonElement | null;
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    const totalCount = groups.reduce(
-      (sum, d) => sum + d.querySelectorAll('[data-cat-item]').length,
-      0,
-    );
+    const allCats = [...document.querySelectorAll<HTMLLIElement>('[data-cat-item]')].map((el, index) => ({
+      index,
+      id: el.dataset.id ?? '',
+      name: el.dataset.name ?? '',
+      desc: el.dataset.desc ?? '',
+      reach: el.dataset.reach ?? '',
+      tools: el.dataset.tools ?? '0',
+      alts: el.dataset.alts ?? '0',
+    }));
+
+    const totalCount = allCats.length;
+    const CLIP_HALO_CLASS = 'has-[#cat-filter-input:focus-visible]:[clip-path:inset(-12px_-12px_0px_-12px)]';
 
     let savedOpenState: Map<string, boolean> | null = null;
+    let isListboxOpen = false;
+    let activeIndex = -1;
+    let currentMatches: typeof allCats = [];
+
+    const NAV_ARROW_SVG =
+      '<svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" class="inline-block shrink-0" aria-hidden="true"><path d="M1.5 8h11M8.5 3.5 13 8l-4.5 4.5" /></svg>';
 
     const syncGroupLabel = (details: HTMLDetailsElement) => {
       const toggleLabel = details.querySelector<HTMLElement>('[data-toggle-label]');
@@ -394,6 +442,103 @@ const REACH_DESC: Record<string, string> = {
       return `${before}<mark class="cat-hit">${match}</mark>${after}`;
     };
 
+    const optionCountFor = () => {
+      const q = (input?.value ?? '').trim();
+      if (!q) return 0;
+      return currentMatches.length > 0 ? Math.min(3, currentMatches.length) + 1 : 1;
+    };
+
+    const syncListboxVisuals = () => {
+      if (!input || !listbox || !filterBox) return;
+      const q = input.value.trim();
+      const show = isListboxOpen && q.length > 0;
+      listbox.hidden = !show;
+      input.setAttribute('aria-expanded', String(show));
+      filterBox.classList.toggle(CLIP_HALO_CLASS, show);
+
+      if (!show || activeIndex < 0) {
+        input.removeAttribute('aria-activedescendant');
+      } else {
+        input.setAttribute('aria-activedescendant', `cat-filter-opt-${activeIndex}`);
+      }
+    };
+
+    const renderListbox = () => {
+      if (!input || !listbox) return;
+      const rawTrimmed = input.value.trim();
+      if (!isListboxOpen || !rawTrimmed) {
+        listbox.innerHTML = '';
+        syncListboxVisuals();
+        return;
+      }
+
+      const top = currentMatches.slice(0, 3);
+      const parts: string[] = [];
+
+      if (top.length > 0) {
+        top.forEach((cat, i) => {
+          const active = activeIndex === i;
+          const rowClass = active
+            ? 'box-border flex min-h-[48px] cursor-pointer items-center justify-between gap-3 border-b-[3px] border-b-[var(--ink)] bg-[var(--band)] px-[12px] py-[6px]'
+            : 'box-border flex min-h-[48px] cursor-pointer items-center justify-between gap-3 border-b border-b-[var(--ink)] bg-[var(--paper)] px-[12px] py-[6px] hover:bg-[var(--band)]';
+          const subColor = active ? 'text-[var(--ink)]' : 'text-[var(--ink-2)]';
+          parts.push(
+            `<li id="cat-filter-opt-${i}" role="option" aria-selected="${active}" data-opt-index="${i}" data-cat-href="/categories/${encodeURIComponent(cat.id)}/" class="${rowClass}">` +
+              `<span class="flex min-w-0 flex-1 flex-col">` +
+                `<span class="truncate text-[15px] leading-[20px] font-bold text-[var(--ink)]">${escapeHtml(cat.name)}</span>` +
+                `<span class="truncate text-[12px] leading-[16px] tabular-nums ${subColor}">${escapeHtml(cat.reach)} · ${escapeHtml(cat.tools)} paid · ${escapeHtml(cat.alts)} OSS</span>` +
+              `</span>` +
+              NAV_ARROW_SVG +
+            `</li>`,
+          );
+        });
+
+        const showAllIdx = top.length;
+        const showAllActive = activeIndex === showAllIdx;
+        const showAllClass = showAllActive
+          ? 'box-border flex min-h-[48px] cursor-pointer items-center justify-between gap-[12px] border-t-[2px] border-t-[var(--ink)] bg-[var(--band)] px-[12px] py-[6px] text-[14px] leading-[20px] font-black text-[var(--ink)] tabular-nums'
+          : 'box-border flex min-h-[48px] cursor-pointer items-center justify-between gap-[12px] bg-[var(--paper)] px-[12px] py-[6px] text-[14px] leading-[20px] font-bold text-[var(--ink)] tabular-nums hover:bg-[var(--band)]';
+        const matchWord = currentMatches.length === 1 ? 'matching category' : 'matching categories';
+        parts.push(
+          `<li id="cat-filter-opt-${showAllIdx}" role="option" aria-selected="${showAllActive}" data-opt-index="${showAllIdx}" data-opt-action="show-all" class="${showAllClass}">` +
+            `<span class="truncate">Show all ${currentMatches.length} ${matchWord}</span>` +
+            NAV_ARROW_SVG +
+          `</li>`,
+        );
+      } else {
+        const clearActive = activeIndex === 0;
+        const clearClass = clearActive
+          ? 'box-border flex min-h-[48px] cursor-pointer items-center justify-between gap-[8px] border-b-[3px] border-b-[var(--ink)] bg-[var(--band)] px-[12px] py-[6px] text-[14px] leading-[20px] font-black text-[var(--ink)]'
+          : 'box-border flex min-h-[48px] cursor-pointer items-center justify-between gap-[8px] bg-[var(--paper)] px-[12px] py-[6px] text-[14px] leading-[20px] font-bold text-[var(--ink)] hover:bg-[var(--band)]';
+        parts.push(
+          `<li role="presentation" class="box-border flex min-h-[36px] items-center border-b border-b-[var(--ink)] bg-[var(--wash-grey)] px-[12px] py-[6px] text-[14px] leading-[20px] text-[var(--ink)]">` +
+            `No categories match &ldquo;${escapeHtml(rawTrimmed)}&rdquo;.` +
+          `</li>`,
+          `<li id="cat-filter-opt-0" role="option" aria-selected="${clearActive}" data-opt-index="0" data-opt-action="clear" class="${clearClass}">` +
+            `<span>Clear filter</span>` +
+            NAV_ARROW_SVG +
+          `</li>`,
+        );
+      }
+
+      listbox.innerHTML = parts.join('');
+      syncListboxVisuals();
+    };
+
+    const closeListbox = () => {
+      if (!isListboxOpen && activeIndex === -1) return;
+      isListboxOpen = false;
+      activeIndex = -1;
+      renderListbox();
+    };
+
+    const showAllMatches = () => {
+      closeListbox();
+      if (statusText && statusBar && !statusBar.hidden) {
+        focusProgrammatically(statusText);
+      }
+    };
+
     const applyFilter = (rawValue: string) => {
       const q = rawValue.trim().toLowerCase();
       const hasQuery = q.length > 0;
@@ -406,6 +551,7 @@ const REACH_DESC: Record<string, string> = {
       }
 
       let matchedTotal = 0;
+      const rankedMatches: { cat: (typeof allCats)[number]; rank: number }[] = [];
 
       for (const details of groups) {
         const items = [...details.querySelectorAll<HTMLLIElement>('[data-cat-item]')];
@@ -416,6 +562,7 @@ const REACH_DESC: Record<string, string> = {
         let matchedInGroup = 0;
 
         for (const item of items) {
+          const id = item.dataset.id ?? '';
           const name = item.dataset.name ?? '';
           const desc = item.dataset.desc ?? '';
           const nameEl = item.querySelector<HTMLElement>('[data-cat-name]');
@@ -434,7 +581,8 @@ const REACH_DESC: Record<string, string> = {
             continue;
           }
 
-          const inName = name.toLowerCase().includes(q);
+          const lowerName = name.toLowerCase();
+          const inName = lowerName.includes(q);
           const inDesc = desc.toLowerCase().includes(q);
           const matches = inName || inDesc;
           item.hidden = !matches;
@@ -442,6 +590,11 @@ const REACH_DESC: Record<string, string> = {
           if (matches) {
             matchedInGroup += 1;
             matchedTotal += 1;
+            const cat = allCats.find((c) => c.id === id);
+            if (cat) {
+              const rank = lowerName.startsWith(q) ? 0 : inName ? 1 : 2;
+              rankedMatches.push({ cat, rank });
+            }
             if (nameEl) nameEl.innerHTML = highlight(name, q);
             if (descEl) descEl.innerHTML = highlight(desc, q);
             if (reasonEl) {
@@ -476,19 +629,142 @@ const REACH_DESC: Record<string, string> = {
 
       if (!hasQuery) {
         savedOpenState = null;
-      } else if (statusText) {
-        statusText.textContent = `${matchedTotal} of ${totalCount} categories match`;
+        currentMatches = [];
+      } else {
+        rankedMatches.sort((a, b) => a.rank - b.rank || a.cat.index - b.cat.index);
+        currentMatches = rankedMatches.map((entry) => entry.cat);
+        if (statusText) {
+          statusText.textContent = `${matchedTotal} of ${totalCount} categories match`;
+        }
       }
     };
 
     const clearFilter = () => {
       if (!input) return;
       input.value = '';
+      isListboxOpen = false;
+      activeIndex = -1;
       applyFilter('');
+      renderListbox();
       input.focus();
     };
 
-    input?.addEventListener('input', () => applyFilter(input.value));
+    const activateOption = (idx: number) => {
+      const opt = listbox?.querySelector<HTMLLIElement>(`[data-opt-index="${idx}"]`);
+      if (!opt) return;
+      const href = opt.dataset.catHref;
+      if (href) {
+        closeListbox();
+        window.location.assign(href);
+        return;
+      }
+      const action = opt.dataset.optAction;
+      if (action === 'show-all') {
+        showAllMatches();
+      } else if (action === 'clear') {
+        clearFilter();
+      }
+    };
+
+    input?.addEventListener('input', () => {
+      applyFilter(input.value);
+      const hasText = input.value.trim().length > 0;
+      isListboxOpen = hasText;
+      activeIndex = -1;
+      renderListbox();
+    });
+
+    input?.addEventListener('keydown', (event) => {
+      const trimmed = input.value.trim();
+      const count = optionCountFor();
+
+      if (event.key === 'ArrowDown') {
+        if (!trimmed) return;
+        event.preventDefault();
+        if (!isListboxOpen) {
+          isListboxOpen = true;
+          activeIndex = 0;
+        } else if (count > 0) {
+          activeIndex = (activeIndex + 1) % count;
+        }
+        renderListbox();
+        return;
+      }
+
+      if (event.key === 'ArrowUp') {
+        if (!trimmed) return;
+        event.preventDefault();
+        if (!isListboxOpen) {
+          isListboxOpen = true;
+          activeIndex = Math.max(0, count - 1);
+        } else if (count > 0) {
+          activeIndex = activeIndex <= 0 ? count - 1 : activeIndex - 1;
+        }
+        renderListbox();
+        return;
+      }
+
+      if (event.key === 'Escape') {
+        if (isListboxOpen) {
+          event.preventDefault();
+          closeListbox();
+        }
+        return;
+      }
+
+      if (event.key === 'Tab') {
+        if (isListboxOpen) {
+          closeListbox();
+        }
+        return;
+      }
+
+      if (event.key === 'Enter') {
+        event.preventDefault();
+        if (isListboxOpen && activeIndex >= 0) {
+          activateOption(activeIndex);
+        } else {
+          showAllMatches();
+        }
+      }
+    });
+
+    listbox?.addEventListener('mousedown', (event) => {
+      event.preventDefault();
+    });
+
+    listbox?.addEventListener('mousemove', (event) => {
+      const li = (event.target as HTMLElement | null)?.closest<HTMLLIElement>('[data-opt-index]');
+      if (!li) return;
+      const idx = Number(li.dataset.optIndex);
+      if (Number.isInteger(idx) && idx !== activeIndex) {
+        activeIndex = idx;
+        renderListbox();
+      }
+    });
+
+    listbox?.addEventListener('click', (event) => {
+      const li = (event.target as HTMLElement | null)?.closest<HTMLLIElement>('[data-opt-index]');
+      if (!li) return;
+      const idx = Number(li.dataset.optIndex);
+      if (Number.isInteger(idx)) {
+        activateOption(idx);
+      }
+    });
+
+    document.addEventListener('pointerdown', (event) => {
+      if (combobox && !combobox.contains(event.target as Node)) {
+        closeListbox();
+      }
+    });
+
+    combobox?.addEventListener('focusout', (event) => {
+      const next = event.relatedTarget as Node | null;
+      if (!combobox.contains(next)) {
+        closeListbox();
+      }
+    });
+
     clearBtn?.addEventListener('click', clearFilter);
     resetBtn?.addEventListener('click', clearFilter);
 
