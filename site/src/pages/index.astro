@@ -133,31 +133,27 @@ const REACH: Record<string, string> = {
 
       <div class="stats-band border-t-[3px] border-b-[3px] border-[var(--ink)] bg-[var(--paper)] min-[901px]:border-b" data-stats>
         <ul
-          class="stats mx-auto grid w-full max-w-[1360px] list-none grid-cols-2 px-4 py-0 sm:px-8 lg:px-10 min-[901px]:grid-cols-4"
+          class="stats mx-auto grid w-full max-w-[1360px] list-none grid-cols-2 px-4 py-0 sm:px-8 lg:px-10 min-[901px]:grid-cols-4 min-[901px]:py-5"
           aria-label="OSSHunt in numbers"
         >
-          <li class="stat" style="--i:0">
-            <b class="num" data-to={d.counts.cats}>{d.counts.cats}</b>
+          <li class="stat">
+            <b class="num font-display font-black">{d.counts.cats}</b>
             <span class="lab">categories</span>
-            <i class="bar" aria-hidden="true"></i>
           </li>
-          <li class="stat" style="--i:1">
-            <b class="num" data-to={d.counts.paid}>{d.counts.paid}</b>
-            <span class="lab">tools</span>
-            <i class="bar" aria-hidden="true"></i>
+          <li class="stat">
+            <b class="num font-display font-black">{d.counts.paid}</b>
+            <span class="lab">paid tools tracked</span>
           </li>
-          <li class="stat" style="--i:2">
-            <b class="num" data-to={d.counts.oss}>{d.counts.oss}</b>
+          <li class="stat">
+            <b class="num font-display font-black">{d.counts.oss}</b>
             <span class="lab-stack">
-              <span class="lab">solutions</span>
+              <span class="lab">alternatives listed</span>
               <span class="sublab">{d.counts.osi} OSI-licensed A to C</span>
             </span>
-            <i class="bar" aria-hidden="true"></i>
           </li>
-          <li class="stat" style="--i:3">
-            <b class="num" data-to={d.counts.maps}>{d.counts.maps}</b>
-            <span class="lab">alternatives</span>
-            <i class="bar" aria-hidden="true"></i>
+          <li class="stat">
+            <b class="num font-display font-black">{d.counts.maps}</b>
+            <span class="lab">verified mappings</span>
           </li>
         </ul>
       </div>
@@ -168,7 +164,7 @@ const REACH: Record<string, string> = {
     <section class="mx-auto w-full max-w-[1360px] px-4 sm:px-8 lg:px-10" aria-labelledby="price-h">
       <h2
         id="price-h"
-        class="mb-3 font-[var(--display)] text-[20px] leading-[24px] font-black tracking-[0.02em] text-[var(--ink)] uppercase"
+        class="mb-3 font-display text-[20px] leading-[24px] font-black tracking-[0.02em] text-[var(--ink)] uppercase"
       >
         Entry prices, highest-reach categories first
       </h2>
@@ -211,7 +207,7 @@ const REACH: Record<string, string> = {
       <div class="mb-4 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
         <h2
           id="cat-h"
-          class="font-[var(--display)] text-[20px] leading-[24px] font-black tracking-[0.02em] text-[var(--ink)] uppercase"
+          class="font-display text-[20px] leading-[24px] font-black tracking-[0.02em] text-[var(--ink)] uppercase"
         >
           Browse by category
         </h2>
@@ -232,7 +228,7 @@ const REACH: Record<string, string> = {
               <summary class="reach-summary flex min-h-[72px] cursor-pointer list-none items-center justify-between gap-3 py-3 select-none focus-visible:relative focus-visible:z-20 focus-visible:outline-none focus-visible:shadow-[0_0_0_3px_var(--ink),0_0_0_6px_var(--paper),0_0_0_12px_var(--band)]">
                 <span class="flex min-w-0 flex-wrap items-center gap-x-3 gap-y-1">
                   <span class="reach-cue shrink-0 text-[14px] leading-[20px] font-bold text-[var(--ink)] tabular-nums" aria-hidden="true" />
-                  <h3 class="font-[var(--display)] text-[20px] leading-[24px] font-black tracking-[0.02em] text-[var(--ink)] uppercase sm:text-[24px] sm:leading-[28px]">
+                  <h3 class="font-display text-[20px] leading-[24px] font-black tracking-[0.02em] text-[var(--ink)] uppercase sm:text-[24px] sm:leading-[28px]">
                     {REACH[g.reach]}
                   </h3>
                   <span class="text-[13px] leading-[18px] font-bold text-[var(--ink-2)] tabular-nums">
@@ -259,7 +255,7 @@ const REACH: Record<string, string> = {
                           class="focus-halo-bordered flex h-full flex-col border-[3px] border-[var(--ink)] bg-[var(--paper)] p-4 text-[var(--ink)] no-underline transition-colors hover:bg-[var(--band-soft)]"
                         >
                           <div class="flex items-start justify-between gap-2">
-                            <span class="font-[var(--display)] text-[20px] leading-[24px] font-black text-[var(--ink)]">
+                            <span class="font-display text-[20px] leading-[24px] font-black text-[var(--ink)]">
                               {c.name}
                             </span>
                             <Arrow role="nav" size={16} class="mt-1 shrink-0" />
@@ -379,23 +375,14 @@ const REACH: Record<string, string> = {
     font-weight: 400;
     color: var(--ink-2);
   }
-  .bar {
-    display: block;
-    height: 4px;
-    width: 48px;
-    margin-top: 6px;
-    background: var(--band);
-    transform-origin: left;
-  }
 
   @media (min-width: 901px) {
     .stat {
       flex-direction: row;
-      flex-wrap: wrap;
+      flex-wrap: nowrap;
       align-items: baseline;
       column-gap: 12px;
-      row-gap: 6px;
-      padding: 24px 20px;
+      padding: 4px 20px;
       border-top: 0 !important;
       border-left: var(--rule-1) solid var(--ink);
     }
@@ -412,46 +399,16 @@ const REACH: Record<string, string> = {
     .num {
       font-size: 44px;
       line-height: 44px;
+      flex: none;
     }
     .lab {
       font-size: 15px;
       line-height: 20px;
     }
-    .bar {
-      flex-basis: 100%;
-      width: 56px;
-      margin-top: 4px;
-    }
-  }
-
-  /* Armed by script only when reduced-motion is off */
-  [data-stats].armed .stat {
-    opacity: 0;
-    transform: translateY(12px);
-  }
-  [data-stats].armed .bar {
-    transform: scaleX(0);
-  }
-  [data-stats].in .stat {
-    opacity: 1;
-    transform: none;
-    transition: opacity 0.45s ease-out calc(var(--i) * 100ms), transform 0.45s ease-out calc(var(--i) * 100ms);
-  }
-  [data-stats].in .bar {
-    transform: none;
-    transition: transform 0.55s ease-out calc(var(--i) * 100ms + 200ms);
   }
 
   @media (prefers-reduced-motion: reduce) {
     .chip :global(.chip-pmark > *) {
-      transition: none;
-    }
-    [data-stats].armed .stat,
-    [data-stats].in .stat,
-    [data-stats].armed .bar,
-    [data-stats].in .bar {
-      opacity: 1;
-      transform: none;
       transition: none;
     }
   }
@@ -594,40 +551,7 @@ const REACH: Record<string, string> = {
       });
     }
 
-    // 2. Stats band reduced-motion-safe count-up
-    const band = document.querySelector<HTMLElement>('[data-stats]');
-    if (band && !matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
-      band.classList.add('armed');
-      const nums = [...band.querySelectorAll<HTMLElement>('.num')];
-      const run = () => {
-        band.classList.add('in');
-        nums.forEach((el, i) => {
-          const to = Number(el.dataset.to);
-          const delay = i * 100;
-          const dur = 900;
-          const t0 = performance.now() + delay;
-          el.textContent = '0';
-          const tick = (now: number) => {
-            const t = Math.min(1, Math.max(0, (now - t0) / dur));
-            el.textContent = String(Math.round(to * (1 - Math.pow(1 - t, 3))));
-            if (t < 1) requestAnimationFrame(tick);
-          };
-          requestAnimationFrame(tick);
-        });
-      };
-      const io = new IntersectionObserver(
-        (entries) => {
-          if (entries.some((e) => e.isIntersecting)) {
-            io.disconnect();
-            run();
-          }
-        },
-        { threshold: 0.35 },
-      );
-      io.observe(band);
-    }
-
-    // 3. Sync reach collapsible Hide/Show labels
+    // 2. Sync reach collapsible Hide/Show labels
     const reachGroups = [...document.querySelectorAll<HTMLDetailsElement>('details.reach-group[data-reach]')];
     for (const details of reachGroups) {
       const label = details.querySelector<HTMLElement>('[data-toggle-label]');

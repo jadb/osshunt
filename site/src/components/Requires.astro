@@ -16,10 +16,12 @@ for (const r of reqs.filter((r) => r.necessity === 'one-of')) {
   groups.set(r.group ?? 'other', [...(groups.get(r.group ?? 'other') ?? []), r.component]);
 }
 const picks = [...required, ...[...groups.values()].map((g) => g[0])];
-const shown = marks(picks).filter((m) => ('logo' in m && m.logo) || ('icon' in m && m.icon));
+const shown = marks(picks);
 const MAX = 4;
 const head = shown.slice(0, MAX);
 const more = shown.length - head.length;
+const leadIcon = head.find((m) => 'icon' in m && m.icon);
+const iconName = leadIcon && 'icon' in leadIcon && leadIcon.icon ? leadIcon.icon : 'server';
 
 // Rows: OS first (the required components), then DB and FS, then any other group by its own name.
 const labelOf = (g: string) => (/data(base|-?store)/i.test(g) ? 'DB' : /(file|storage)/i.test(g) ? 'FS' : g.replace(/-/g, ' ').toUpperCase());
@@ -38,11 +40,9 @@ const names = (cs: string[]) => marks(cs).map((m) => m.label).join(', ');
   ? <span class="u text-[14px] leading-[22px]">Not established</span>
   : (
     <Tip label={`To self-host: ${required.length ? `requires ${names(required)}` : 'no required components listed'}`} align={align}>
-      <span class="req inline-flex items-center gap-2">
-        {head.map((m) => 'logo' in m && m.logo
-          ? <img src={`/logos/${m.logo}.svg`} alt="" width="20" height="20" class="block size-5 object-contain" />
-          : <Icon name={'icon' in m && m.icon ? m.icon : 'server'} size={20} />)}
-        {head.length === 0 && <Icon name="server" size={20} />}
+      <span class="req inline-flex flex-wrap items-center justify-end gap-1.5 text-[14px] leading-[22px] text-[var(--ink)]">
+        <Icon name={iconName} size={16} />
+        <span>{head.length > 0 ? head.map((m) => m.label).join(', ') : 'Server'}</span>
         {more > 0 && <span class="text-[12px] leading-[16px] font-bold text-[var(--ink-2)] tabular-nums">+{more}</span>}
       </span>
       <span slot="tip" class="rq">
@@ -50,11 +50,12 @@ const names = (cs: string[]) => marks(cs).map((m) => m.label).join(', ');
         {rows.map((r) => (
           <span class="tg">
             <span class="tl">{r.label}</span>
-            <span class="vals">{r.items.map((m) => ('logo' in m && m.logo)
-              ? <span class="v" role="img" aria-label={m.label}><img src={`/logos/${m.logo}.svg`} alt="" width="20" height="20" /></span>
-              : ('icon' in m && m.icon)
-                ? <span class="v" role="img" aria-label={m.label}><Icon name={m.icon} size={20} /></span>
-                : <span class="vt">{m.label}</span>)}</span>
+            <span class="vals">{r.items.map((m) => (
+              <span class="vt inline-flex items-center gap-1">
+                {'icon' in m && m.icon && <Icon name={m.icon} size={14} />}
+                <span>{m.label}</span>
+              </span>
+            ))}</span>
           </span>
         ))}
       </span>

@@ -162,7 +162,7 @@ export default function SoftwareFilter({
             <h2
               ref={headingRef}
               tabIndex={-1}
-              className="focus-halo inline-block px-1.5 py-0.5 font-[var(--display)] text-[22px] leading-[28px] font-black tracking-tight text-[var(--ink)]"
+              className="focus-halo inline-block px-1.5 py-0.5 font-display text-[22px] leading-[28px] font-black tracking-tight text-[var(--ink)]"
             >
               Results for &ldquo;{activeQuery}&rdquo;
             </h2>

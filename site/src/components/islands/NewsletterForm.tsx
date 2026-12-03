@@ -566,7 +566,7 @@ export function NewsletterForm({
       <div className="flex flex-col gap-2 lg:gap-3 lg:pt-4">
         <h2
           id={headingId}
-          className="font-[var(--display)] text-[20px] leading-[24px] font-black text-[var(--ink)] [text-wrap:balance] lg:text-[32px] lg:leading-[34px]"
+          className="font-display text-[20px] leading-[24px] font-black text-[var(--ink)] [text-wrap:balance] lg:text-[32px] lg:leading-[34px]"
         >
           {heading}
         </h2>
@@ -592,7 +592,7 @@ export function NewsletterForm({
           >
             <div className="flex items-center gap-2.5">
               <CheckSquareIcon />
-              <p className="m-0 font-[var(--display)] text-[22px] leading-[26px] font-black text-[var(--ink)]">
+              <p className="m-0 font-display text-[22px] leading-[26px] font-black text-[var(--ink)]">
                 Check your inbox
               </p>
             </div>

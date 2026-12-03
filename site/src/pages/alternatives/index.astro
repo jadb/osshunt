@@ -18,7 +18,7 @@ const restMappings = rest.reduce((sum, o) => sum + o.n, 0);
   <main id="main" class="mx-auto w-full max-w-[1360px] px-4 pt-8 pb-16 sm:px-8 sm:pt-12 sm:pb-16 lg:px-10">
     <header class="flex flex-col gap-5 border-b-[3px] border-[var(--ink)] pb-6 lg:flex-row lg:items-end lg:justify-between lg:gap-10">
       <div class="max-w-[740px]">
-        <h1 class="font-[var(--display)] text-[clamp(2.25rem,5vw,4.5rem)] leading-[1.03] font-black tracking-[-0.005em] text-[var(--ink)]">
+        <h1 class="font-display text-[clamp(2.25rem,5vw,4.5rem)] leading-[1.03] font-black tracking-[-0.005em] text-[var(--ink)]">
           Alternatives
         </h1>
         <p class="mt-3 text-[16px] leading-[24px] text-[var(--ink-2)] sm:text-[18px] sm:leading-[26px]">
@@ -48,7 +48,7 @@ const restMappings = rest.reduce((sum, o) => sum + o.n, 0);
       <div class="flex flex-col gap-1 pb-3 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
         <h2
           id="osi-h"
-          class="scroll-mt-[88px] font-[var(--display)] text-[20px] leading-[24px] font-black tracking-[0.02em] uppercase text-[var(--ink)]"
+          class="scroll-mt-[88px] font-display text-[20px] leading-[24px] font-black tracking-[0.02em] uppercase text-[var(--ink)]"
         >
           Open-source (tiers A–C)
         </h2>
@@ -63,7 +63,7 @@ const restMappings = rest.reduce((sum, o) => sum + o.n, 0);
             <div class="flex items-start justify-between gap-3">
               <div class="flex min-w-0 items-center gap-3">
                 <ProductMark id={p.id} name={p.name} kind="oss" tileSize={36} size={20} />
-                <h3 class="min-w-0 font-[var(--display)] text-[20px] leading-[24px] font-black text-[var(--ink)]">
+                <h3 class="min-w-0 font-display text-[20px] leading-[24px] font-black text-[var(--ink)]">
                   <a
                     href={`/alternatives/${p.id}/`}
                     class="focus-halo text-[var(--ink)] no-underline after:absolute after:inset-0 hover:underline hover:bg-transparent"
@@ -95,7 +95,7 @@ const restMappings = rest.reduce((sum, o) => sum + o.n, 0);
       <div class="flex flex-col gap-1 pb-3 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
         <h2
           id="sa-h"
-          class="scroll-mt-[88px] font-[var(--display)] text-[20px] leading-[24px] font-black tracking-[0.02em] uppercase text-[var(--ink)]"
+          class="scroll-mt-[88px] font-display text-[20px] leading-[24px] font-black tracking-[0.02em] uppercase text-[var(--ink)]"
         >
           Source-available (tier S)
         </h2>
@@ -110,7 +110,7 @@ const restMappings = rest.reduce((sum, o) => sum + o.n, 0);
             <div class="flex items-start justify-between gap-3">
               <div class="flex min-w-0 items-center gap-3">
                 <ProductMark id={p.id} name={p.name} kind="oss" tileSize={36} size={20} />
-                <h3 class="min-w-0 font-[var(--display)] text-[20px] leading-[24px] font-black text-[var(--ink)]">
+                <h3 class="min-w-0 font-display text-[20px] leading-[24px] font-black text-[var(--ink)]">
                   <a
                     href={`/alternatives/${p.id}/`}
                     class="focus-halo text-[var(--ink)] no-underline after:absolute after:inset-0 hover:underline hover:bg-transparent"

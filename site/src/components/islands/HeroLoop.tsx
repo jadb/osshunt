@@ -2,16 +2,9 @@ import * as React from 'react';
 import { Button } from '@/components/ui/button';
 import { Card, CardFooter, CardHeader } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
-import { marks } from '@/lib/stack';
 import { cn } from '@/lib/utils';
 
 export type HeroFit = 'drop-in' | 'partial' | 'different-approach';
-
-export interface HeroRequirement {
-  component: string;
-  necessity: string;
-  group: string | null;
-}
 
 export interface HeroAlt {
   id: string;
@@ -23,10 +16,12 @@ export interface HeroAlt {
   osi: boolean;
   tier: string;
   selfHost: boolean | null | undefined;
-  reqs?: HeroRequirement[];
   url?: string;
   repo?: string;
   limits: number;
+  limitsSummary?: string | null;
+  outsideSponsor?: string | null;
+  sourceUrl?: string | null;
 }
 
 export interface HeroScene {
@@ -35,6 +30,7 @@ export interface HeroScene {
   name: string;
   logo?: string;
   price: string;
+  priceLabel?: string;
   total: number;
   pages: HeroAlt[][];
 }
@@ -228,14 +224,15 @@ const TIER_SHORT: Record<string, string> = {
   U: 'Unresolved',
 };
 
-const ICON_PATHS: Record<string, string> = {
-  server: 'M3 4h18v6H3zM3 14h18v6H3zM7 7h.01M7 17h.01',
-  mail: 'M3 5h18v14H3zM3 6l9 7 9-7',
-  bucket: 'M4 6c0-1.7 3.6-3 8-3s8 1.3 8 3-3.6 3-8 3-8-1.3-8-3zM4 6l2 14h12l2-14',
-  disk: 'M3 7h18v10H3zM7 12h.01M11 12h6',
-  network: 'M9 3h6v5H9zM3 16h6v5H3zM15 16h6v5h-6zM12 8v4M6 16v-4h12v4',
-  box: 'M3 7l9-4 9 4v10l-9 4-9-4zM3 7l9 4 9-4M12 11v10',
-};
+function shortUrl(raw: string): string {
+  try {
+    const u = new URL(raw);
+    const path = u.pathname === '/' ? '' : u.pathname.replace(/\/+$/, '');
+    return `${u.hostname.replace(/^www\./, '')}${path}`;
+  } catch {
+    return raw.replace(/^https?:\/\/(www\.)?/, '').replace(/\/+$/, '');
+  }
+}
 
 function monogram(raw: string): string {
   const words = raw
@@ -478,61 +475,21 @@ function NavArrowGlyph() {
   );
 }
 
-function SelfHostNeedsValue({ reqs }: { reqs?: HeroRequirement[] }) {
-  if (!reqs || reqs.length === 0) {
-    return <span className="italic text-[var(--ink-2)]">Not established</span>;
-  }
-
-  const required = reqs.filter((r) => r.necessity === 'required').map((r) => r.component);
-  const groups = new Map<string, string[]>();
-  for (const r of reqs.filter((x) => x.necessity === 'one-of')) {
-    const key = r.group ?? 'other';
-    groups.set(key, [...(groups.get(key) ?? []), r.component]);
-  }
-  const picks = [...required, ...[...groups.values()].map((g) => g[0])];
-  const shown = marks(picks).filter((m) => ('logo' in m && m.logo) || ('icon' in m && m.icon));
-  const head = shown.slice(0, 4);
-  const more = shown.length - head.length;
-
+function OutboundArrowGlyph() {
   return (
-    <span className="inline-flex flex-wrap items-center justify-end gap-2">
-      {head.map((m) =>
-        'logo' in m && m.logo ? (
-          <img
-            key={m.key}
-            src={`/logos/${m.logo}.svg`}
-            alt={m.label}
-            title={m.label}
-            width={20}
-            height={20}
-            className="block size-5 shrink-0 object-contain"
-          />
-        ) : (
-          <svg
-            key={m.key}
-            viewBox="0 0 24 24"
-            width={20}
-            height={20}
-            fill="none"
-            stroke="currentColor"
-            strokeWidth={2}
-            strokeLinecap="square"
-            strokeLinejoin="miter"
-            className="inline-block size-5 shrink-0 text-[var(--ink)]"
-            role="img"
-            aria-label={m.label}
-          >
-            <path d={ICON_PATHS[('icon' in m && m.icon) || 'server'] ?? ICON_PATHS.box} />
-          </svg>
-        )
-      )}
-      {head.length === 0 && <SmallServerGlyph />}
-      {more > 0 && (
-        <span className="text-[12px] leading-[16px] font-bold text-[var(--ink-2)] tabular-nums">
-          +{more}
-        </span>
-      )}
-    </span>
+    <svg
+      viewBox="0 0 16 16"
+      width={12}
+      height={12}
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={2.2}
+      strokeLinecap="square"
+      className="inline-block shrink-0"
+      aria-hidden="true"
+    >
+      <path d="M4 12 12 4M5.5 4H12v6.5" />
+    </svg>
   );
 }
 
@@ -782,12 +739,12 @@ export default function HeroLoop({ scenes, checked, className }: HeroLoopProps) 
                       <a
                         href={`/software/${scene.id}/`}
                         tabIndex={isActive ? undefined : -1}
-                        className="focus-halo inline-block w-fit font-[var(--display)] text-[18px] leading-[20px] font-black text-[var(--ink)] no-underline hover:underline hover:bg-transparent sm:text-[24px] sm:leading-[24px]"
+                        className="focus-halo inline-block w-fit font-display text-[18px] leading-[20px] font-black text-[var(--ink)] no-underline hover:underline hover:bg-transparent sm:text-[24px] sm:leading-[24px]"
                       >
                         {scene.name}
                       </a>
                       <span className="text-[12px] leading-[16px] text-[var(--ink-2)] sm:text-[13px] sm:leading-[16px]">
-                        Entry price {scene.price}
+                        {scene.priceLabel || scene.price}
                       </span>
                     </div>
                   </div>
@@ -836,7 +793,7 @@ export default function HeroLoop({ scenes, checked, className }: HeroLoopProps) 
                   </div>
                 </div>
 
-                {/* 6-row Facts Label Card */}
+                {/* 7-row Facts Label Card */}
                 <Card className="flex flex-1 flex-col gap-0 border-[3px] border-[var(--ink)] bg-[var(--paper)] p-0 text-[14px] leading-[20px] text-[var(--ink)] sm:leading-[22px]">
                   <CardHeader className="flex flex-row items-center gap-2.5 border-b-[8px] border-[var(--ink)] px-3 py-2.5 sm:gap-3 sm:px-4">
                     <ProductTile
@@ -847,7 +804,7 @@ export default function HeroLoop({ scenes, checked, className }: HeroLoopProps) 
                       className="size-7 sm:size-11"
                       markSizeClass="size-[18px] sm:size-6"
                     />
-                    <h3 className="min-w-0 flex-1 font-[var(--display)] text-[18px] leading-[20px] font-black text-[var(--ink)] sm:text-[28px] sm:leading-[30px]">
+                    <h3 className="min-w-0 flex-1 font-display text-[18px] leading-[20px] font-black text-[var(--ink)] sm:text-[28px] sm:leading-[30px]">
                       <a
                         href={`/alternatives/${alt.id}/`}
                         tabIndex={isActive ? undefined : -1}
@@ -869,8 +826,8 @@ export default function HeroLoop({ scenes, checked, className }: HeroLoopProps) 
                     </span>
                   </div>
 
-                  {/* Rows 2-6 */}
-                  <div className="flex flex-1 flex-col">
+                  {/* Rows 2-7 (natural height rows; CardFooter uses mt-auto for 0px shared-cell height locking) */}
+                  <div className="flex flex-col">
                     {/* Row 2: License */}
                     <div className="flex flex-wrap items-start justify-between gap-x-3 gap-y-1 border-b border-[var(--ink)] px-3 py-2 sm:px-4 sm:py-2.5">
                       <span className="shrink-0 font-bold text-[var(--ink)]">License</span>
@@ -918,20 +875,48 @@ export default function HeroLoop({ scenes, checked, className }: HeroLoopProps) 
                       </span>
                     </div>
 
-                    {/* Row 5: Self-host needs */}
-                    <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 border-b border-[var(--ink)] px-3 py-2 sm:px-4 sm:py-2.5">
-                      <span className="shrink-0 font-bold text-[var(--ink)]">Self-host needs</span>
-                      <span className="ml-auto min-w-0 text-right">
-                        <SelfHostNeedsValue reqs={alt.reqs} />
+                    {/* Row 5: Paid-feature limits */}
+                    <div className="flex flex-wrap items-start justify-between gap-x-3 gap-y-1 border-b border-[var(--ink)] px-3 py-2 sm:px-4 sm:py-2.5">
+                      <span className="shrink-0 font-bold text-[var(--ink)]">Paid-feature limits</span>
+                      <span className="ml-auto min-w-0 break-words text-right text-[var(--ink)]">
+                        {alt.limitsSummary ? (
+                          alt.limitsSummary
+                        ) : alt.limits > 0 ? (
+                          <span>{alt.limits} noted</span>
+                        ) : (
+                          <span className="italic text-[var(--ink-2)]">None established</span>
+                        )}
                       </span>
                     </div>
 
-                    {/* Row 6: Paid-feature limits */}
+                    {/* Row 6: Outside sponsor */}
+                    <div className="flex flex-wrap items-start justify-between gap-x-3 gap-y-1 border-b border-[var(--ink)] px-3 py-2 sm:px-4 sm:py-2.5">
+                      <span className="shrink-0 font-bold text-[var(--ink)]">Outside sponsor</span>
+                      <span className="ml-auto min-w-0 break-words text-right text-[var(--ink)]">
+                        {alt.outsideSponsor ? (
+                          alt.outsideSponsor
+                        ) : (
+                          <span className="italic text-[var(--ink-2)]">None established</span>
+                        )}
+                      </span>
+                    </div>
+
+                    {/* Row 7: Source */}
                     <div className="flex flex-wrap items-start justify-between gap-x-3 gap-y-1 px-3 py-2 sm:px-4 sm:py-2.5">
-                      <span className="shrink-0 font-bold text-[var(--ink)]">Paid-feature limits</span>
+                      <span className="shrink-0 font-bold text-[var(--ink)]">Source</span>
                       <span className="ml-auto min-w-0 text-right">
-                        {alt.limits > 0 ? (
-                          <span>{alt.limits} noted</span>
+                        {alt.sourceUrl ? (
+                          <a
+                            href={alt.sourceUrl}
+                            rel="noopener noreferrer"
+                            tabIndex={isActive ? undefined : -1}
+                            className="focus-halo inline-flex max-w-full items-center justify-end gap-1.5 text-[var(--ink)] no-underline hover:bg-[var(--band)]"
+                          >
+                            <span className="min-w-0 border-b border-[var(--ink)] text-right break-words [overflow-wrap:anywhere]">
+                              {shortUrl(alt.sourceUrl)}
+                            </span>
+                            <OutboundArrowGlyph />
+                          </a>
                         ) : (
                           <span className="italic text-[var(--ink-2)]">None established</span>
                         )}
@@ -953,8 +938,8 @@ export default function HeroLoop({ scenes, checked, className }: HeroLoopProps) 
 
       {/* Controls below the locked grid cell (0px shift across all samples & widths) */}
       <div className="flex flex-col gap-2">
-        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-          <div className="flex items-center justify-between gap-2 sm:justify-start sm:gap-3">
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
+          <div className="order-1 flex w-full items-center justify-between gap-2 sm:w-auto sm:justify-start sm:gap-2.5">
             <Button
               ref={pauseBtnRef}
               type="button"
@@ -962,7 +947,7 @@ export default function HeroLoop({ scenes, checked, className }: HeroLoopProps) 
               size="sm"
               aria-pressed={paused}
               onClick={handleTogglePause}
-              className="min-h-11 min-w-[116px] justify-center gap-2 px-3.5 text-[14px] leading-[20px] font-bold"
+              className="min-h-11 min-w-[100px] justify-center gap-2 px-3 text-[14px] leading-[20px] font-bold"
             >
               {paused ? (
                 <svg viewBox="0 0 12 12" className="size-3 shrink-0" aria-hidden="true">
@@ -981,13 +966,20 @@ export default function HeroLoop({ scenes, checked, className }: HeroLoopProps) 
               variant="quiet"
               size="sm"
               onClick={handleNext}
-              className="min-h-11 min-w-[88px] justify-center px-3.5 text-[14px] leading-[20px] font-bold"
+              className="min-h-11 min-w-[76px] justify-center px-3 text-[14px] leading-[20px] font-bold"
             >
               Next
             </Button>
           </div>
 
-          <div className="border-t border-[var(--ink)] pt-1 sm:border-t-0 sm:pt-0">
+          <p
+            className="order-3 m-0 w-full text-[12px] leading-[16px] font-bold text-[var(--ink)] tabular-nums sm:order-2 sm:mr-auto sm:w-auto sm:text-[13px] sm:leading-[18px]"
+            data-hero-status
+          >
+            Sample {sceneIndex + 1} of {scenes.length} · {activeScene.name}
+          </p>
+
+          <div className="order-2 w-full border-t border-[var(--ink)] pt-1 sm:order-3 sm:w-auto sm:border-t-0 sm:pt-0">
             <a
               href={`/software/${activeScene.id}/`}
               className="focus-halo inline-flex min-h-11 items-center gap-2 py-2 text-[14px] leading-[20px] font-bold text-[var(--ink)] no-underline hover:bg-[var(--band)]"
@@ -1000,18 +992,13 @@ export default function HeroLoop({ scenes, checked, className }: HeroLoopProps) 
           </div>
         </div>
 
-        <div className="flex flex-col gap-0.5 text-[12px] leading-[16px]">
-          <p className="m-0 font-bold text-[var(--ink)] tabular-nums" data-hero-status>
-            Sample {sceneIndex + 1} of {scenes.length} · {activeScene.name}
-          </p>
-          <p className="m-0 text-[var(--ink-2)]">
-            {!paused
-              ? 'Auto-advances every 6s · hover pauses · click, key or focus stops until Resume'
-              : reducedMotion
-                ? 'Paused from load · reduced motion starts paused · Next steps in place'
-                : 'Paused · interaction stops until Resume · Next steps in place'}
-          </p>
-        </div>
+        <p className="m-0 text-[12px] leading-[16px] text-[var(--ink-2)]">
+          {!paused
+            ? 'Auto-advances every 6s · hover pauses · click, key or focus stops until Resume'
+            : reducedMotion
+              ? 'Paused from load · reduced motion starts paused · Next steps in place'
+              : 'Paused · interaction stops until Resume · Next steps in place'}
+        </p>
       </div>
 
       {/* Single polite live-region update on manual step/selection/toggle */}

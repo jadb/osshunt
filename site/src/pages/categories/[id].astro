@@ -109,7 +109,7 @@ const sourceLabel = (raw: string): string => {
         </span>
       </div>
 
-      <h1 class="font-[var(--display)] text-[clamp(2.25rem,5vw,4.25rem)] leading-[1.03] font-black tracking-[-0.005em] text-[var(--ink)]">
+      <h1 class="font-display text-[clamp(2.25rem,5vw,4.25rem)] leading-[1.03] font-black tracking-[-0.005em] text-[var(--ink)]">
         {cat.name}
       </h1>
       <p class="mt-3 max-w-[70ch] text-[16px] leading-[24px] text-[var(--ink-2)] sm:text-[18px] sm:leading-[26px]">
@@ -121,7 +121,7 @@ const sourceLabel = (raw: string): string => {
       <div class="flex flex-col gap-1 border-b-[3px] border-[var(--ink)] pb-2 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
         <h2
           id="tools-h"
-          class="font-[var(--display)] text-[20px] leading-[24px] font-black tracking-[0.02em] uppercase text-[var(--ink)]"
+          class="font-display text-[20px] leading-[24px] font-black tracking-[0.02em] uppercase text-[var(--ink)]"
         >
           Paid tools and their alternatives
         </h2>
@@ -141,7 +141,7 @@ const sourceLabel = (raw: string): string => {
               <div class="flex min-w-0 items-center gap-3">
                 <ProductMark id={t.id} name={t.name} kind="paid" tileSize={44} size={24} />
                 <div class="min-w-0">
-                  <h3 class="font-[var(--display)] text-[24px] leading-[28px] font-black text-[var(--ink)] sm:text-[28px] sm:leading-[32px]">
+                  <h3 class="font-display text-[24px] leading-[28px] font-black text-[var(--ink)] sm:text-[28px] sm:leading-[32px]">
                     <a
                       href={`/software/${t.id}/`}
                       class="focus-halo inline-flex min-h-11 items-center gap-2 text-[var(--ink)] no-underline hover:underline hover:bg-transparent"
@@ -201,7 +201,7 @@ const sourceLabel = (raw: string): string => {
                               <div class="min-w-0 flex-1">
                                 <a
                                   href={`/compare/${a.pair}/`}
-                                  class="focus-halo font-[var(--display)] text-[20px] leading-[24px] font-black text-[var(--ink)] no-underline hover:underline hover:bg-transparent"
+                                  class="focus-halo font-display text-[20px] leading-[24px] font-black text-[var(--ink)] no-underline hover:underline hover:bg-transparent"
                                 >
                                   {a.name}
                                 </a>
@@ -251,7 +251,7 @@ const sourceLabel = (raw: string): string => {
                     <article class="flex min-w-0 flex-col border-[3px] border-[var(--ink)] bg-[var(--paper)] text-[var(--ink)] tabular-nums">
                       <header class="flex items-center gap-3 border-b-[8px] border-[var(--ink)] px-4 py-3">
                         <ProductMark id={a.id} name={a.name} kind="oss" tileSize={36} size={20} />
-                        <h4 class="min-w-0 flex-1 font-[var(--display)] text-[20px] leading-[24px] font-black text-[var(--ink)]">
+                        <h4 class="min-w-0 flex-1 font-display text-[20px] leading-[24px] font-black text-[var(--ink)]">
                           <a
                             href={`/compare/${a.pair}/`}
                             class="focus-halo text-[var(--ink)] no-underline hover:underline hover:bg-transparent"
@@ -314,7 +314,7 @@ const sourceLabel = (raw: string): string => {
     <section aria-labelledby="aud-h" class="mt-12 max-w-[80ch] border-t-[3px] border-[var(--ink)] pt-6">
       <h2
         id="aud-h"
-        class="font-[var(--display)] text-[20px] leading-[24px] font-black tracking-[0.02em] uppercase text-[var(--ink)]"
+        class="font-display text-[20px] leading-[24px] font-black tracking-[0.02em] uppercase text-[var(--ink)]"
       >
         Why this category sits where it does
       </h2>
@@ -340,7 +340,7 @@ const sourceLabel = (raw: string): string => {
                   class="focus-halo inline-flex max-w-full items-center gap-1.5 text-[12px] leading-[16px] font-semibold text-[var(--ink)] no-underline hover:bg-[var(--band)]"
                   data-source-index={i}
                 >
-                  <span class="border-b border-[var(--ink)] break-all">{sourceLabel(u)}</span>
+                  <span class="min-w-0 border-b border-[var(--ink)] break-words [overflow-wrap:anywhere]">{sourceLabel(u)}</span>
                   <Arrow role="outbound" size={12} class="shrink-0" />
                 </a>
               </li>

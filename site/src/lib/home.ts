@@ -49,22 +49,25 @@ export function categoryAltList(
 
 // Samples shown in the hero; chip is the short label. Every mapped alternative becomes a sheet, two per page.
 const SCENES = [
-  { id: 'slack', chip: 'Slack', lead: ['mattermost', 'zulip'] },
-  { id: 'microsoft-teams', chip: 'Teams', lead: ['mattermost', 'zulip'] },
-  { id: 'notion', chip: 'Notion', lead: [] },
-  { id: 'firebase', chip: 'Firebase', lead: ['appwrite', 'supabase'] },
-  { id: '1password', chip: '1Password', lead: [] },
-  { id: 'figma', chip: 'Figma', lead: ['penpot'] },
-  { id: 'postman', chip: 'Postman', lead: ['hoppscotch'] },
-  { id: 'datadog', chip: 'Datadog', lead: ['grafana'] },
-  { id: 'zoom', chip: 'Zoom', lead: [] },
-  { id: 'asana', chip: 'Asana', lead: [] },
-  { id: 'trello', chip: 'Trello', lead: [] },
-  { id: 'dropbox', chip: 'Dropbox', lead: [] },
-  { id: 'hubspot', chip: 'HubSpot', lead: [] },
-  { id: 'shopify', chip: 'Shopify', lead: ['medusa'] },
+  { id: 'slack', chip: 'Slack' },
+  { id: 'microsoft-teams', chip: 'Teams' },
+  { id: 'notion', chip: 'Notion' },
+  { id: 'firebase', chip: 'Firebase' },
+  { id: '1password', chip: '1Password' },
+  { id: 'figma', chip: 'Figma' },
+  { id: 'postman', chip: 'Postman' },
+  { id: 'datadog', chip: 'Datadog' },
+  { id: 'zoom', chip: 'Zoom' },
+  { id: 'dropbox', chip: 'Dropbox' },
+  { id: 'hubspot', chip: 'HubSpot' },
+  { id: 'shopify', chip: 'Shopify' },
 ] as const;
 const PAGE = 2;
+
+const PERIOD_SHORT: Record<string, string> = {
+  month: 'mo',
+  year: 'yr',
+};
 
 const money = (p: { entryAmount: number | null; currency: string; unit: string; period: string; model: string }) => {
   if (p.entryAmount == null) {
@@ -73,6 +76,98 @@ const money = (p: { entryAmount: number | null; currency: string; unit: string; 
   const unit = p.unit === 'seat' ? 'seat' : p.unit;
   return `${p.currency} ${p.entryAmount.toLocaleString('en-US', { minimumFractionDigits: p.entryAmount % 1 ? 2 : 0 })} / ${unit} / ${p.period === 'year' ? 'yr' : p.period}`;
 };
+
+function matchingPricingTier(inc: any) {
+  const tiers: any[] = inc.profile?.pricingTiers ?? [];
+  const amt = inc.pricing?.entryAmount;
+  if (amt != null) {
+    const match = tiers.find(
+      (t) =>
+        t?.name &&
+        ((t.annualPrice != null && Math.abs(t.annualPrice / 12 - amt) < 0.02) ||
+          (t.monthlyPrice != null && Math.abs(t.monthlyPrice - amt) < 0.02)),
+    );
+    if (match) return match;
+  }
+  return tiers.find((t) => Boolean(t?.name)) ?? null;
+}
+
+export function formatPriceLabel(inc: any): string {
+  const p = inc.pricing;
+  if (!p || p.entryAmount == null) return money(p);
+  const tier = matchingPricingTier(inc);
+  const tierName = tier?.name as string | undefined;
+  const amt = p.entryAmount.toLocaleString('en-US', {
+    minimumFractionDigits: p.entryAmount % 1 ? 2 : 0,
+  });
+  const unit = tier?.unit && tier.unit.length <= 14 ? tier.unit : p.unit;
+  const period = PERIOD_SHORT[p.period] ?? p.period;
+  const billing = p.billing && p.billing !== 'quote' ? ` · ${p.billing}` : '';
+  const core = `${p.currency} ${amt} / ${unit} / ${period}${billing}`;
+  return tierName ? `${tierName} · ${core}` : core;
+}
+
+export function summarizeLimits(a: any): string | null {
+  const rawList: string[] = Array.isArray(a)
+    ? a
+    : Array.isArray(a?.locked) && a.locked.length > 0
+      ? a.locked
+      : Array.isArray(a?.profile?.alternativeDetails?.paidTierLimits)
+        ? a.profile.alternativeDetails.paidTierLimits
+        : [];
+  if (rawList.length === 0) return null;
+
+  const parts: string[] = [];
+  for (const raw of rawList) {
+    let s = String(raw).split(';')[0].trim().replace(/\.$/, '');
+    s = s
+      .replace(/\s+(?:excluded|removed) from [^,;]+$/i, '')
+      .replace(/\s+requires? (?:an? )?(?:Pro|Professional|Premium|Enterprise|paid|commercial)[^,;]*$/i, '')
+      .replace(
+        /^(?:Premium Enterprise self-hosted edition|Business license gates|Enterprise self-host adds|ESS Pro adds|Current commercial self-hosted server free tier is limited to|Community documented for up to|Commercial hosted Enhanced offering advertises|Official enterprise page says|Community on-premises edition has)\s*:?\s*/i,
+        '',
+      );
+    s = s.replace(/\s+and\s+/i, ', ').replace(/\bGroup calling\b/i, 'Group calls');
+    for (const seg of s.split(',')) {
+      const clean = seg.trim();
+      if (clean) parts.push(clean);
+    }
+  }
+
+  const out: string[] = [];
+  let len = 0;
+  for (let p of parts) {
+    if (out.length === 0) {
+      p = p.charAt(0).toUpperCase() + p.slice(1);
+    } else if (!/^[A-Z0-9]{2,}/.test(p)) {
+      p = p.charAt(0).toLowerCase() + p.slice(1);
+    }
+    const nextLen = len + (out.length ? 2 : 0) + p.length;
+    if (out.length >= 1 && (nextLen > 60 || out.length >= 3)) break;
+    out.push(p);
+    len = nextLen;
+  }
+
+  let res = out.join(', ');
+  if (res.length > 62) res = `${res.slice(0, 59).replace(/[,\s]+$/, '')}…`;
+  return res || null;
+}
+
+export function outsideSponsorOf(a: any, maxNames = 2): string | null {
+  const direct = a?.outsideSponsor ?? a?.profile?.alternativeDetails?.outsideSponsors?.[0]?.name ?? null;
+  if (direct) return direct;
+  const s = a?.profile?.alternativeDetails?.sponsorship;
+  if (!s || s.status !== 'identified') return null;
+  const names: string[] = (s.organizations ?? [])
+    .filter((o: any) => o.relationship !== 'business-steward')
+    .map((o: any) => o.name)
+    .filter(Boolean);
+  if (names.length === 0) return null;
+  if (maxNames > 0 && names.length > maxNames) {
+    return `${names.slice(0, maxNames).join(', ')} +${names.length - maxNames}`;
+  }
+  return names.join(', ');
+}
 
 export async function homeData() {
   const [cats, prods, maps] = await Promise.all([
@@ -89,18 +184,41 @@ export async function homeData() {
   const scenes = SCENES.map((s) => {
     const inc = P.get(s.id)!;
     if (inc.kind !== 'paid') throw new Error(`${s.id} is not a paid incumbent`);
-    const alts = maps.filter((m) => m.data.from === s.id).map((m) => {
-      const a = P.get(m.data.to)!;
-      if (a.kind !== 'oss') throw new Error(`${m.data.to} is not an alternative`);
-      return { id: a.id, logo: LOGOS[a.id], name: a.name, short: shortName(a.name), fit: m.data.fit as Fit, license: a.license, osi: a.osi,
-        tier: a.tier, selfHost: a.selfHostable, reqs: a.profile?.alternativeDetails?.selfHosting?.requirements?.map((r: any) => ({ component: r.component, necessity: r.necessity, group: r.group ?? null })), url: a.url, repo: a.repo, limits: a.locked.length };
-    }).sort((x, y) => {
-      const lx = (s.lead as readonly string[]).indexOf(x.id), ly = (s.lead as readonly string[]).indexOf(y.id);
-      if ((lx >= 0) !== (ly >= 0)) return lx >= 0 ? -1 : 1;
-      return (lx >= 0 ? lx - ly : 0) || byFit(x, y);
-    });
+    const alts = maps
+      .filter((m) => m.data.from === s.id)
+      .map((m) => {
+        const a = P.get(m.data.to)!;
+        if (a.kind !== 'oss') throw new Error(`${m.data.to} is not an alternative`);
+        return {
+          id: a.id,
+          logo: LOGOS[a.id],
+          name: a.name,
+          short: shortName(a.name),
+          fit: m.data.fit as Fit,
+          license: a.license,
+          osi: a.osi,
+          tier: a.tier,
+          selfHost: a.selfHostable,
+          url: a.url,
+          repo: a.repo,
+          limits: a.locked.length,
+          limitsSummary: summarizeLimits(a),
+          outsideSponsor: outsideSponsorOf(a, 2),
+          sourceUrl: a.sources?.features || a.sources?.hosting || a.sources?.license || a.url || null,
+        };
+      })
+      .sort(byFit);
     const pages = Array.from({ length: Math.ceil(alts.length / PAGE) }, (_, i) => alts.slice(i * PAGE, (i + 1) * PAGE));
-    return { id: s.id, chip: s.chip, name: inc.name, logo: LOGOS[s.id], price: money(inc.pricing), total: alts.length, pages };
+    return {
+      id: s.id,
+      chip: s.chip,
+      name: inc.name,
+      logo: LOGOS[s.id],
+      price: money(inc.pricing),
+      priceLabel: formatPriceLabel(inc),
+      total: alts.length,
+      pages,
+    };
   });
 
   const rankOf = (p: (typeof paid)[number]) => Math.min(...p.categories.map((c: string) => rank.get(c) ?? 999));

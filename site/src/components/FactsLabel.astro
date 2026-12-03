@@ -52,7 +52,7 @@ const sourceLabel = (raw: string) => {
     <header class="facts-head flex items-center gap-3 border-b-[8px] border-[var(--ink)] px-4 py-2.5">
       <ProductMark id={a.id ?? ''} name={a.name} kind="oss" logo={a.logo} tileSize={44} size={24} />
       <div class="min-w-0 flex-1">
-        <h3 class="font-[var(--display)] text-[22px] leading-[26px] font-black text-[var(--ink)] sm:text-[28px] sm:leading-[30px]">
+        <h3 class="font-display text-[22px] leading-[26px] font-black text-[var(--ink)] sm:text-[28px] sm:leading-[30px]">
           {a.id
             ? <a href={`/alternatives/${a.id}/`} class="focus-halo no-underline hover:underline hover:bg-transparent" data-fx>{a.name}</a>
             : <span data-fx>{a.name}</span>}
@@ -122,7 +122,7 @@ const sourceLabel = (raw: string) => {
             rel="noopener noreferrer"
             class="focus-halo inline-flex max-w-full items-center gap-1.5 text-[14px] leading-[21px] text-[var(--ink)] no-underline hover:bg-[var(--band)]"
           >
-            <span class="border-b border-[var(--ink)] break-all">{sourceLabel(a.source)}</span>
+            <span class="min-w-0 border-b border-[var(--ink)] break-words [overflow-wrap:anywhere]">{sourceLabel(a.source)}</span>
             <Arrow role="outbound" size={12} />
           </a>
         </span>

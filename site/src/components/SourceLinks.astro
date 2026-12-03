@@ -98,7 +98,7 @@ const domainLabel = (raw: string) => {
           rel="noopener noreferrer"
           class="focus-halo inline-flex max-w-full items-center gap-1.5 text-[12px] leading-[16px] font-semibold text-[var(--ink)] no-underline hover:bg-[var(--band)]"
         >
-          <span class="border-b border-[var(--ink)] break-all">{domainLabel(src)}</span>
+          <span class="min-w-0 border-b border-[var(--ink)] break-words [overflow-wrap:anywhere]">{domainLabel(src)}</span>
           <Arrow role="outbound" size={12} />
         </a>
       </li>

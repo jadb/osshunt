@@ -13,7 +13,7 @@ const DOCS = 'https://github.com/jadb/osshunt/blob/main/docs/api.md';
   <main id="main" class="pt-10 pb-16 sm:pt-16">
     <div class="mx-auto w-full max-w-[1360px] px-4 sm:px-8 lg:px-10">
       <div class="max-w-[760px]">
-        <h1 class="font-[var(--display)] text-[36px] leading-[40px] font-black tracking-[-0.005em] text-[var(--ink)] sm:text-[64px] sm:leading-[66px]">
+        <h1 class="font-display text-[36px] leading-[40px] font-black tracking-[-0.005em] text-[var(--ink)] sm:text-[64px] sm:leading-[66px]">
           API and agents
         </h1>
         <p class="mt-4 mb-5 max-w-[68ch] text-[16px] leading-[24px] text-[var(--ink)]">
@@ -22,7 +22,7 @@ const DOCS = 'https://github.com/jadb/osshunt/blob/main/docs/api.md';
         <ul class="m-0 mb-8 list-disc pl-5 text-[16px] leading-[24px] text-[var(--ink)]">
           <li class="mb-2">
             <strong class="font-bold">REST</strong> at{' '}
-            <code class="border border-[var(--rule-muted)] bg-[var(--paper-2)] px-1.5 py-0.5 font-[var(--mono)] text-[13px] leading-[22px]">{API}</code>, described by{' '}
+            <code class="border border-[var(--rule-muted)] bg-[var(--paper-2)] px-1.5 py-0.5 font-mono text-[13px] leading-[22px]">{API}</code>, described by{' '}
             <a
               href={`${API}/openapi.json`}
               rel="noopener noreferrer"
@@ -34,17 +34,17 @@ const DOCS = 'https://github.com/jadb/osshunt/blob/main/docs/api.md';
           </li>
           <li class="mb-2">
             <strong class="font-bold">MCP</strong> for AI agents at{' '}
-            <code class="border border-[var(--rule-muted)] bg-[var(--paper-2)] px-1.5 py-0.5 font-[var(--mono)] text-[13px] leading-[22px]">{API}/mcp</code> (streamable HTTP).
+            <code class="border border-[var(--rule-muted)] bg-[var(--paper-2)] px-1.5 py-0.5 font-mono text-[13px] leading-[22px]">{API}/mcp</code> (streamable HTTP).
           </li>
           <li>
             <strong class="font-bold">CLI</strong>:{' '}
-            <code class="border border-[var(--rule-muted)] bg-[var(--paper-2)] px-1.5 py-0.5 font-[var(--mono)] text-[13px] leading-[22px] break-all">go install github.com/jadb/osshunt/cmd/osshunt@latest</code>; it also serves MCP over stdio.
+            <code class="border border-[var(--rule-muted)] bg-[var(--paper-2)] px-1.5 py-0.5 font-mono text-[13px] leading-[22px] break-all">go install github.com/jadb/osshunt/cmd/osshunt@latest</code>; it also serves MCP over stdio.
           </li>
         </ul>
 
         <h2
           id="key"
-          class="border-b-[3px] border-[var(--ink)] pb-1.5 font-[var(--display)] text-[20px] leading-[24px] font-black tracking-[0.02em] uppercase text-[var(--ink)]"
+          class="border-b-[3px] border-[var(--ink)] pb-1.5 font-display text-[20px] leading-[24px] font-black tracking-[0.02em] uppercase text-[var(--ink)]"
         >
           Get an API key
         </h2>
@@ -98,26 +98,26 @@ const DOCS = 'https://github.com/jadb/osshunt/blob/main/docs/api.md';
 
     <div class="mx-auto w-full max-w-[1360px] px-4 sm:px-8 lg:px-10">
       <div class="max-w-[760px]">
-        <h2 class="border-b-[3px] border-[var(--ink)] pb-1.5 font-[var(--display)] text-[20px] leading-[24px] font-black tracking-[0.02em] uppercase text-[var(--ink)]">
+        <h2 class="border-b-[3px] border-[var(--ink)] pb-1.5 font-display text-[20px] leading-[24px] font-black tracking-[0.02em] uppercase text-[var(--ink)]">
           Use the key
         </h2>
         <p class="mt-3 mb-3 max-w-[68ch] text-[16px] leading-[24px] text-[var(--ink)]">
           Send it as a header on every request:{' '}
-          <code class="border border-[var(--rule-muted)] bg-[var(--paper-2)] px-1.5 py-0.5 font-[var(--mono)] text-[13px] leading-[22px]">Authorization: Bearer osh_…</code>{' '}
-          (or <code class="border border-[var(--rule-muted)] bg-[var(--paper-2)] px-1.5 py-0.5 font-[var(--mono)] text-[13px] leading-[22px]">X-API-Key</code>).
+          <code class="border border-[var(--rule-muted)] bg-[var(--paper-2)] px-1.5 py-0.5 font-mono text-[13px] leading-[22px]">Authorization: Bearer osh_…</code>{' '}
+          (or <code class="border border-[var(--rule-muted)] bg-[var(--paper-2)] px-1.5 py-0.5 font-mono text-[13px] leading-[22px]">X-API-Key</code>).
         </p>
-        <pre class="my-4 overflow-x-auto border-[3px] border-[var(--ink)] bg-[var(--paper-2)] p-3.5 font-[var(--mono)] text-[13px] leading-[22px] text-[var(--ink)]">{`curl -H "Authorization: Bearer $OSSHUNT_API_KEY" \\\n  "${API}/v1/commands/alternative/list?for=docsend"`}</pre>
+        <pre class="my-4 overflow-x-auto border-[3px] border-[var(--ink)] bg-[var(--paper-2)] p-3.5 font-mono text-[13px] leading-[22px] text-[var(--ink)]">{`curl -H "Authorization: Bearer $OSSHUNT_API_KEY" \\\n  "${API}/v1/commands/alternative/list?for=docsend"`}</pre>
         <p class="mt-4 mb-3 max-w-[68ch] text-[16px] leading-[24px] text-[var(--ink)]">
-          CLI: set <code class="border border-[var(--rule-muted)] bg-[var(--paper-2)] px-1.5 py-0.5 font-[var(--mono)] text-[13px] leading-[22px]">OSSHUNT_API_KEY</code>, or put the key in a file and run{' '}
-          <code class="border border-[var(--rule-muted)] bg-[var(--paper-2)] px-1.5 py-0.5 font-[var(--mono)] text-[13px] leading-[22px]">osshunt config set api-key &lt; keyfile</code>. Then, for example,{' '}
-          <code class="border border-[var(--rule-muted)] bg-[var(--paper-2)] px-1.5 py-0.5 font-[var(--mono)] text-[13px] leading-[22px]">osshunt alternative list --for docsend</code>.
+          CLI: set <code class="border border-[var(--rule-muted)] bg-[var(--paper-2)] px-1.5 py-0.5 font-mono text-[13px] leading-[22px]">OSSHUNT_API_KEY</code>, or put the key in a file and run{' '}
+          <code class="border border-[var(--rule-muted)] bg-[var(--paper-2)] px-1.5 py-0.5 font-mono text-[13px] leading-[22px]">osshunt config set api-key &lt; keyfile</code>. Then, for example,{' '}
+          <code class="border border-[var(--rule-muted)] bg-[var(--paper-2)] px-1.5 py-0.5 font-mono text-[13px] leading-[22px]">osshunt alternative list --for docsend</code>.
         </p>
         <p class="mt-4 mb-2 max-w-[68ch] text-[16px] leading-[24px] text-[var(--ink)]">
           MCP host config:
         </p>
-        <pre class="my-4 overflow-x-auto border-[3px] border-[var(--ink)] bg-[var(--paper-2)] p-3.5 font-[var(--mono)] text-[13px] leading-[22px] text-[var(--ink)]">{`{ "mcpServers": { "osshunt": { "type": "http", "url": "${API}/mcp",\n  "headers": { "Authorization": "Bearer osh_…" } } } }`}</pre>
+        <pre class="my-4 overflow-x-auto border-[3px] border-[var(--ink)] bg-[var(--paper-2)] p-3.5 font-mono text-[13px] leading-[22px] text-[var(--ink)]">{`{ "mcpServers": { "osshunt": { "type": "http", "url": "${API}/mcp",\n  "headers": { "Authorization": "Bearer osh_…" } } } }`}</pre>
 
-        <h2 class="mt-9 border-b-[3px] border-[var(--ink)] pb-1.5 font-[var(--display)] text-[20px] leading-[24px] font-black tracking-[0.02em] uppercase text-[var(--ink)]">
+        <h2 class="mt-9 border-b-[3px] border-[var(--ink)] pb-1.5 font-display text-[20px] leading-[24px] font-black tracking-[0.02em] uppercase text-[var(--ink)]">
           Limits
         </h2>
         <ul class="mt-3 mb-4 list-disc pl-5 text-[16px] leading-[24px] text-[var(--ink)]">

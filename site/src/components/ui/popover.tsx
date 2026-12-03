@@ -60,7 +60,7 @@ function PopoverTitle({ className, ...props }: React.ComponentProps<'h2'>) {
     <div
       data-slot="popover-title"
       className={cn(
-        'font-[var(--display)] text-[17px] leading-[20px] font-black text-[var(--ink)]',
+        'font-display text-[17px] leading-[20px] font-black text-[var(--ink)]',
         className
       )}
       {...props}

@@ -109,7 +109,7 @@ function SheetTitle({
     <SheetPrimitive.Title
       data-slot="sheet-title"
       className={cn(
-        'font-[var(--display)] text-[24px] leading-[28px] font-black text-[var(--ink)] tabular-nums outline-none',
+        'font-display text-[24px] leading-[28px] font-black text-[var(--ink)] tabular-nums outline-none',
         'focus-visible:outline-none focus-visible:shadow-[0_0_0_3px_var(--ink),0_0_0_6px_var(--paper),0_0_0_12px_var(--band)]',
         className
       )}

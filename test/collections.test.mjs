@@ -216,14 +216,21 @@ test('live catalog sorting, set-deduplicated +N counts, and dynamic totals match
     osi: osiCount,
   });
 
-  // Hero scenes: 14 scenes, Vaultwarden leads 1Password, Mattermost leads Slack
-  assert.equal(h.scenes.length, 14);
+  // Hero scenes: 12 curated samples, unified byFit sort without lead overrides
+  assert.equal(h.scenes.length, 12);
   const onePassword = h.scenes[4];
   assert.equal(onePassword.id, '1password');
   assert.equal(onePassword.pages[0][0].id, 'vaultwarden');
   assert.equal(onePassword.pages[0][1].id, 'bitwarden');
   assert.equal(h.scenes[0].id, 'slack');
-  assert.equal(h.scenes[0].pages[0][0].id, 'mattermost');
+  assert.equal(h.scenes[0].priceLabel, 'Pro · USD 7.25 / user / mo · annual');
+  assert.deepEqual(
+    h.scenes[0].pages.flat().map((a) => a.id),
+    ['mattermost', 'rocket-chat', 'zulip', 'element'],
+  );
+  assert.equal(h.scenes[0].pages[0][0].limitsSummary, 'Group calls, guest accounts, SSO');
+  assert.equal(h.scenes[0].pages[0][0].outsideSponsor, null);
+  assert.equal(h.scenes[0].pages[0][0].sourceUrl, 'https://docs.mattermost.com/product-overview/plans');
 
   // Search entries include category name and ossCount for paid tools
   const slackSearch = h.search.find((s) => s.id === 'slack' && s.k === 'software');

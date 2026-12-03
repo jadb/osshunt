@@ -152,7 +152,7 @@ export default function BadgeEmbedTabs({
       <div className="flex min-w-0 flex-col">
         <pre
           className={cn(
-            'm-0 max-w-full overflow-x-auto px-3 py-4 font-[var(--mono)] text-[13px] leading-[22px] text-[var(--ink)] tabular-nums sm:px-5 sm:py-5',
+            'm-0 max-w-full overflow-x-auto px-3 py-4 font-mono text-[13px] leading-[22px] text-[var(--ink)] tabular-nums sm:px-5 sm:py-5',
             key === 'shields' ? 'whitespace-pre' : 'whitespace-pre-wrap break-all'
           )}
         >
@@ -317,10 +317,10 @@ export default function BadgeEmbedTabs({
 
       <p className="mt-3 text-[12px] leading-[16px] text-[var(--ink-2)] sm:col-span-2 sm:mt-0 sm:border-t sm:border-[var(--ink)] sm:bg-[var(--paper)] sm:px-5 sm:py-2.5">
         Markdown, HTML and reST link to{' '}
-        <span className="font-[var(--mono)]">/alternatives/{id}/</span>. Shields.io copies the
-        image-only endpoint URL (<span className="font-[var(--mono)]">&amp;style={shieldsStyle}</span>
+        <span className="font-mono">/alternatives/{id}/</span>. Shields.io copies the
+        image-only endpoint URL (<span className="font-mono">&amp;style={shieldsStyle}</span>
         ); wrap it in a link to{' '}
-        <span className="font-[var(--mono)] break-all">{profileUrl}</span> · cached 24 h.
+        <span className="font-mono break-all">{profileUrl}</span> · cached 24 h.
       </p>
     </Tabs>
   );

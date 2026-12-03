@@ -405,13 +405,6 @@ details.group > summary > * { margin: 0; }
 .ic.no { color: var(--ink-3); background: repeating-linear-gradient(135deg, transparent 0 7px, var(--hatch-grey) 7px 8px); }
 .facts-foot { margin: 6px 0 0; font-size: 0.75rem; color: var(--ink-2); }
 .fitmark svg { flex: none; }
-.slinks { display: inline-flex; gap: 10px; align-items: center; }
-.slinks a { display: grid; place-items: center; width: 24px; height: 24px; color: var(--ink); text-decoration: none; transition: color 0.15s ease-out; }
-.slinks a:hover { color: var(--band); background: none; }
-.slinks .mk { width: 20px; height: 20px; background-color: currentColor; -webkit-mask: var(--m) center / contain no-repeat; mask: var(--m) center / contain no-repeat; }
-.facts-head .slinks { margin-left: auto; }
-.head > .slinks { margin-left: auto; }
-.who .slinks { margin-left: auto; }
 .facts-head h3 a { text-decoration: none; }
 .facts-head h3 a:hover { text-decoration: underline; background: none; }
 .facts-head + .facts-row.fit { border-top: 4px solid var(--ink); }

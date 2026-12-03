@@ -1,8 +1,8 @@
 import { getCollection } from './content';
-import { byFit, categoryAltList, CHECKED, FIT_LABEL, type Fit } from './home';
+import { byFit, categoryAltList, CHECKED, FIT_LABEL, outsideSponsorOf, summarizeLimits, type Fit } from './home';
 
 export { LOGOS } from './logos';
-export { byFit, categoryAltList };
+export { byFit, categoryAltList, summarizeLimits };
 
 export const usd = (n: number | null | undefined) =>
   n == null ? null : `USD ${n.toLocaleString('en-US', { minimumFractionDigits: n % 1 ? 2 : 0 })}`;
@@ -14,15 +14,7 @@ const reqsOf = (a: any) =>
     group: (r.group ?? null) as string | null,
   })) ?? [];
 
-const sponsorOf = (a: any): string | null => {
-  const s = a?.profile?.alternativeDetails?.sponsorship;
-  if (!s) return null;
-  if (s.status === 'identified' || s.status === 'business-fallback') {
-    const names = (s.organizations ?? []).map((o: any) => o.name).filter(Boolean);
-    return names.length ? names.join(', ') : null;
-  }
-  return null;
-};
+const sponsorOf = (a: any): string | null => outsideSponsorOf(a, 0);
 
 export async function comparePaths() {
   const maps = await getCollection('alternatives');

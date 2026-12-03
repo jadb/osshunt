@@ -500,7 +500,7 @@ export default function ToolSearch({
               aria-controls={listboxId}
               aria-autocomplete="list"
               aria-activedescendant={showListbox && activeIndex >= 0 ? optionId(activeIndex) : undefined}
-              className="h-full w-full min-w-0 border-0 bg-transparent p-0 font-[var(--sans)] text-[16px] leading-[24px] font-normal text-[var(--ink)] tabular-nums caret-[var(--ink)] outline-none placeholder:text-[var(--ink-2)] placeholder:opacity-100 focus:outline-none focus-visible:shadow-none focus-visible:outline-none sm:text-[20px] sm:leading-[24px]"
+              className="h-full w-full min-w-0 border-0 bg-transparent p-0 font-sans text-[16px] leading-[24px] font-normal text-[var(--ink)] tabular-nums caret-[var(--ink)] outline-none placeholder:text-[var(--ink-2)] placeholder:opacity-100 focus:outline-none focus-visible:shadow-none focus-visible:outline-none sm:text-[20px] sm:leading-[24px]"
             />
           </div>
 
@@ -521,7 +521,7 @@ export default function ToolSearch({
 
           <button
             type="submit"
-            className="focus-inset-find flex h-[50px] w-[88px] shrink-0 cursor-pointer items-center justify-center border-0 border-l-[3px] border-[var(--ink)] bg-[var(--band)] p-0 font-[var(--sans)] text-[16px] leading-[24px] font-black text-[var(--ink)] hover:bg-[var(--ink)] hover:text-[var(--band)] focus-visible:outline-none sm:h-[66px] sm:w-[132px] sm:text-[20px] sm:leading-[24px]"
+            className="focus-inset-find flex h-[50px] w-[88px] shrink-0 cursor-pointer items-center justify-center border-0 border-l-[3px] border-[var(--ink)] bg-[var(--band)] p-0 font-sans text-[16px] leading-[24px] font-black text-[var(--ink)] hover:bg-[var(--ink)] hover:text-[var(--band)] focus-visible:outline-none sm:h-[66px] sm:w-[132px] sm:text-[20px] sm:leading-[24px]"
           >
             Find
           </button>

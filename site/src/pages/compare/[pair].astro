@@ -120,9 +120,9 @@ const sourceHost = (raw: string): string => {
     </nav>
 
     <header class="mb-6">
-      <h1 class="font-[var(--display)] text-[clamp(2.25rem,5vw,4.25rem)] leading-[1.03] font-black tracking-[-0.005em] text-[var(--ink)]">
+      <h1 class="font-display text-[clamp(2.25rem,5vw,4.25rem)] leading-[1.03] font-black tracking-[-0.005em] text-[var(--ink)]">
         {inc.name}{' '}
-        <span class="align-[0.18em] font-[var(--sans)] text-[0.5em] font-normal text-[var(--ink-2)]">
+        <span class="align-[0.18em] font-sans text-[0.5em] font-normal text-[var(--ink-2)]">
           vs
         </span>{' '}
         {alt.name}
@@ -144,7 +144,7 @@ const sourceHost = (raw: string): string => {
     <section aria-labelledby="mig-h" class="mb-9 max-w-[80ch]">
       <h2
         id="mig-h"
-        class="border-b-[3px] border-[var(--ink)] pb-1.5 font-[var(--display)] text-[20px] leading-[24px] font-black tracking-[0.02em] uppercase text-[var(--ink)]"
+        class="border-b-[3px] border-[var(--ink)] pb-1.5 font-display text-[20px] leading-[24px] font-black tracking-[0.02em] uppercase text-[var(--ink)]"
       >
         Migration notes
       </h2>
@@ -175,7 +175,7 @@ const sourceHost = (raw: string): string => {
         <div class="mb-3 flex min-w-0 items-center gap-3">
           <ProductMark id={inc.id} name={inc.name} kind="paid" logo={LOGOS[inc.id]} tileSize={56} size={32} />
           <div class="min-w-0 flex-1">
-            <p class="m-0 font-[var(--display)] text-[24px] leading-[26px] font-black text-[var(--ink)]">
+            <p class="m-0 font-display text-[24px] leading-[26px] font-black text-[var(--ink)]">
               <a
                 href={`/software/${inc.id}/`}
                 class="focus-halo text-[var(--ink)] no-underline hover:underline hover:bg-transparent"
@@ -251,7 +251,7 @@ const sourceHost = (raw: string): string => {
         <div class="mb-3 flex min-w-0 flex-wrap items-center gap-3">
           <ProductMark id={alt.id} name={alt.name} kind="oss" logo={LOGOS[alt.id]} tileSize={56} size={32} />
           <div class="min-w-0 flex-1">
-            <p class="m-0 font-[var(--display)] text-[24px] leading-[26px] font-black text-[var(--ink)]">
+            <p class="m-0 font-display text-[24px] leading-[26px] font-black text-[var(--ink)]">
               <a
                 href={`/alternatives/${alt.id}/`}
                 class="focus-halo text-[var(--ink)] no-underline hover:underline hover:bg-transparent"
@@ -313,7 +313,7 @@ const sourceHost = (raw: string): string => {
       <section aria-labelledby="give-h" class="min-w-0">
         <h2
           id="give-h"
-          class="border-b-[3px] border-[var(--ink)] pb-1.5 font-[var(--display)] text-[20px] leading-[24px] font-black tracking-[0.02em] uppercase text-[var(--ink)]"
+          class="border-b-[3px] border-[var(--ink)] pb-1.5 font-display text-[20px] leading-[24px] font-black tracking-[0.02em] uppercase text-[var(--ink)]"
         >
           What you may give up
         </h2>
@@ -350,7 +350,7 @@ const sourceHost = (raw: string): string => {
       <section aria-labelledby="run-h" class="min-w-0">
         <h2
           id="run-h"
-          class="mb-3 border-b-[3px] border-[var(--ink)] pb-1.5 font-[var(--display)] text-[20px] leading-[24px] font-black tracking-[0.02em] uppercase text-[var(--ink)]"
+          class="mb-3 border-b-[3px] border-[var(--ink)] pb-1.5 font-display text-[20px] leading-[24px] font-black tracking-[0.02em] uppercase text-[var(--ink)]"
         >
           What running it takes
         </h2>
