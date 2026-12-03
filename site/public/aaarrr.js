@@ -207,7 +207,7 @@
             const location = window.location;
             return {
                 id: Identity.getAnonymousId(),
-                url: location.href,
+                url: `${location.origin}${location.pathname}${location.search}`,
                 path: location.pathname,
                 host: location.host,
                 query: location.search || '',
