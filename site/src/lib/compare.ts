@@ -119,12 +119,36 @@ export async function softwareData(id: string) {
 
 export async function indexData() {
   const [prods, maps] = await Promise.all([getCollection('products'), getCollection('alternatives')]);
+  const P = new Map(prods.map((p) => [p.data.id, p.data]));
   const from = new Map<string, number>(); const to = new Map<string, number>();
-  for (const m of maps) { from.set(m.data.from, (from.get(m.data.from) ?? 0) + 1); to.set(m.data.to, (to.get(m.data.to) ?? 0) + 1); }
+  const paidByOss = new Map<string, Map<string, { id: string; name: string; fit: Fit; tier: string }>>();
+  for (const m of maps) {
+    from.set(m.data.from, (from.get(m.data.from) ?? 0) + 1);
+    to.set(m.data.to, (to.get(m.data.to) ?? 0) + 1);
+    const inc = P.get(m.data.from);
+    if (!inc || inc.kind !== 'paid') continue;
+    let distinct = paidByOss.get(m.data.to);
+    if (!distinct) {
+      distinct = new Map();
+      paidByOss.set(m.data.to, distinct);
+    }
+    const candidate = { id: inc.id, name: inc.name, fit: m.data.fit as Fit, tier: 'A' };
+    const prev = distinct.get(inc.id);
+    if (!prev || byFit(candidate, prev) < 0) {
+      distinct.set(inc.id, candidate);
+    }
+  }
   const sort = (a: { name: string }, b: { name: string }) => a.name.localeCompare(b.name, 'en');
   return {
     paid: prods.map((p) => p.data).filter((p) => p.kind === 'paid').map((p) => ({ id: p.id, name: p.name, n: from.get(p.id) ?? 0 })).sort(sort),
-    oss: prods.map((p) => p.data).filter((p) => p.kind === 'oss').map((p) => ({ id: p.id, name: p.name, tier: p.tier, license: p.license, n: to.get(p.id) ?? 0 })).sort(sort),
+    oss: prods.map((p) => p.data).filter((p) => p.kind === 'oss').map((p) => ({
+      id: p.id,
+      name: p.name,
+      tier: p.tier,
+      license: p.license,
+      n: to.get(p.id) ?? 0,
+      paidList: [...(paidByOss.get(p.id)?.values() ?? [])].sort(byFit).map(({ id, name }) => ({ id, name })),
+    })).sort(sort),
   };
 }
 

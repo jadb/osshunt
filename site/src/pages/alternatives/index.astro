@@ -1,5 +1,6 @@
 ---
 import Arrow from '../../components/Arrow.astro';
+import Avatars from '../../components/Avatars.astro';
 import ProductMark from '../../components/ProductMark.astro';
 import TierBox from '../../components/TierBox.astro';
 import Page from '../../layouts/Page.astro';
@@ -82,8 +83,11 @@ const restMappings = rest.reduce((sum, o) => sum + o.n, 0);
                   {p.license}
                 </span>
               </div>
-              <span class="shrink-0 border border-[var(--ink)] bg-[var(--paper-2)] px-2 py-0.5 text-[12px] leading-[16px] font-bold text-[var(--ink)] tabular-nums">
-                {p.n} {p.n === 1 ? 'mapping' : 'mappings'}
+              <span class="flex shrink-0 flex-nowrap items-center">
+                <Avatars items={p.paidList} kind="paid" max={2} size={15} tileSize={24} tips={false} />
+                <span class="sr-only">
+                  Replaces {p.n} paid {p.n === 1 ? 'tool' : 'tools'}
+                </span>
               </span>
             </div>
           </li>
@@ -129,8 +133,11 @@ const restMappings = rest.reduce((sum, o) => sum + o.n, 0);
                   {p.license}
                 </span>
               </div>
-              <span class="shrink-0 border border-[var(--ink)] bg-[var(--paper-2)] px-2 py-0.5 text-[12px] leading-[16px] font-bold text-[var(--ink)] tabular-nums">
-                {p.n} {p.n === 1 ? 'mapping' : 'mappings'}
+              <span class="flex shrink-0 flex-nowrap items-center">
+                <Avatars items={p.paidList} kind="paid" max={2} size={15} tileSize={24} tips={false} />
+                <span class="sr-only">
+                  Replaces {p.n} paid {p.n === 1 ? 'tool' : 'tools'}
+                </span>
               </span>
             </div>
           </li>
