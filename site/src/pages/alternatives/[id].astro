@@ -318,13 +318,13 @@ const ledeCount =
           <ul class="m-0 flex list-none flex-col gap-6 p-0">
             {sortedReplaces.map((r) => (
               <li class="min-w-0 border-[3px] border-[var(--ink)] bg-[var(--paper)] tabular-nums">
-                <header class="flex flex-wrap items-center justify-between gap-3 border-b-[8px] border-[var(--ink)] px-4 py-3">
-                  <div class="flex min-w-0 items-center gap-3">
+                <header class="flex flex-wrap items-center justify-between gap-3 border-b-[8px] border-[var(--ink)] px-4 py-3.5">
+                  <div class="flex min-w-0 items-center gap-4">
                     <ProductMark id={r.id} name={r.name} kind="paid" tileSize={44} size={24} />
                     <h3 class="min-w-0 font-display text-[22px] leading-[26px] font-black text-[var(--ink)] sm:text-[26px] sm:leading-[28px]">
                       <a
                         href={`/software/${r.id}/`}
-                        class="focus-halo text-[var(--ink)] no-underline hover:underline hover:bg-transparent"
+                        class="focus-halo inline-block px-1 -mx-1 text-[var(--ink)] no-underline hover:bg-[var(--band)]"
                       >
                         {r.name}
                       </a>

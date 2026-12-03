@@ -51,12 +51,12 @@ const sourceLabel = (raw: string) => {
 ---
 <article class:list={['facts border-[3px] border-[var(--ink)] bg-[var(--paper)] p-0 text-[14px] leading-[22px] text-[var(--ink)] tabular-nums', a.class]}>
   {!a.hideHead && (
-    <header class="facts-head flex items-center gap-3 border-b-[8px] border-[var(--ink)] px-4 py-2.5">
+    <header class="facts-head flex items-center gap-4 border-b-[8px] border-[var(--ink)] px-4 py-3">
       <ProductMark id={a.id ?? ''} name={a.name} kind="oss" logo={a.logo} tileSize={44} size={24} />
       <div class="min-w-0 flex-1">
         <h3 class="font-display text-[22px] leading-[26px] font-black text-[var(--ink)] sm:text-[28px] sm:leading-[30px]">
           {a.id
-            ? <a href={`/alternatives/${a.id}/`} class="focus-halo no-underline hover:underline hover:bg-transparent" data-fx>{a.name}</a>
+            ? <a href={`/alternatives/${a.id}/`} class="focus-halo inline-block px-1 -mx-1 no-underline hover:bg-[var(--band)]" data-fx>{a.name}</a>
             : <span data-fx>{a.name}</span>}
         </h3>
         {a.subtitle && (
@@ -149,9 +149,9 @@ const sourceLabel = (raw: string) => {
   .facts-head {
     display: flex;
     align-items: center;
-    gap: 12px;
+    gap: 16px;
     border-bottom: 8px solid var(--ink);
-    padding: 10px 16px;
+    padding: 12px 16px;
   }
   .facts-head :global(.slinks) {
     margin-left: auto;

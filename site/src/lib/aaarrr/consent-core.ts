@@ -1,9 +1,7 @@
 /**
- * Consent banner logic without the DOM: what the page embeds, how the
- * vanilla-cookieconsent configuration is built from the brand's consent
- * configuration, what a decision posts to the API, and which Google
- * Consent Mode v2 signals follow from a choice. The browser part lives in
- * `consent-banner.ts`.
+ * Consent banner logic without the DOM: what the page embeds, what a decision
+ * posts to the API, and which Google Consent Mode v2 signals follow from a
+ * choice. The browser part lives in `consent-banner.ts`.
  */
 
 /** Element id of the embedded configuration (`<script type="application/json">`). */
@@ -69,11 +67,6 @@ export interface EmbeddedConsent {
 /** The analytics category: Umami runs only while it is accepted. */
 export const ANALYTICS = 'analytics';
 
-/** HTML-escaped text (the library renders texts as HTML; brand texts are plain text). */
-export function escapeHtml(value: string | undefined): string {
-    return (value ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
-}
-
 /** A stable 31-bit number for a notice version: a new version asks again. */
 export function revisionOf(versionId: string): number {
     let h = 0;
@@ -90,70 +83,6 @@ export function cookieDays(policy: BannerPolicy, acceptType: 'all' | 'custom' | 
 /** Categories the visitor may turn on: under Global Privacy Control, none that sells or shares. */
 export function offeredCategories(banner: BannerConfig, gpc: boolean): BannerCategory[] {
     return banner.categories.filter((c) => !(gpc && c.saleOrShare));
-}
-
-/** vanilla-cookieconsent configuration for the brand's banner (callbacks added by the caller). */
-export function cookieConsentConfig(banner: BannerConfig, gpc: boolean): Record<string, unknown> {
-    const t = banner.texts;
-    const offered = offeredCategories(banner, gpc);
-    const categories: Record<string, { enabled: boolean; readOnly: boolean }> = {};
-    // Opt-in: every optional category starts off whatever its configured default.
-    for (const c of offered) categories[c.key] = { enabled: c.required, readOnly: c.required };
-    const sections = [
-        ...(gpc ? [{ description: escapeHtml(t.gpcHonored) }] : []),
-        ...offered.map((c) => ({
-            description: [escapeHtml(c.description), (c.vendors ?? []).map(escapeHtml).join(', ')].filter(Boolean).join('<br>'),
-            linkedCategory: c.key,
-            title: escapeHtml(c.required ? `${c.label} (${t.alwaysOn})` : c.label),
-        })),
-    ];
-    const language = banner.notice.language;
-    return {
-        autoShow: true,
-        categories,
-        cookie: {
-            expiresAfterDays: (acceptType: 'all' | 'custom' | 'necessary') => cookieDays(banner.policy, acceptType),
-            name: CONSENT_COOKIE,
-            sameSite: 'Lax',
-            secure: true,
-        },
-        disablePageInteraction: false,
-        guiOptions: {
-            consentModal: { equalWeightButtons: true, flipButtons: false, layout: 'box', position: 'bottom right' },
-            preferencesModal: { equalWeightButtons: true, flipButtons: false, layout: 'box' },
-        },
-        // Automated browsers and accessibility tools see the banner like people do.
-        hideFromBots: false,
-        language: {
-            default: language,
-            translations: {
-                [language]: {
-                    consentModal: {
-                        acceptAllBtn: escapeHtml(t.acceptAll),
-                        acceptNecessaryBtn: escapeHtml(t.rejectAll),
-                        description: escapeHtml(t.description),
-                        label: escapeHtml(t.title),
-                        showPreferencesBtn: escapeHtml(t.customize),
-                        title: escapeHtml(t.title),
-                    },
-                    preferencesModal: {
-                        acceptAllBtn: escapeHtml(t.acceptAll),
-                        acceptNecessaryBtn: escapeHtml(t.rejectAll),
-                        closeIconLabel: escapeHtml(t.close),
-                        savePreferencesBtn: escapeHtml(t.save),
-                        sections,
-                        title: escapeHtml(t.preferencesTitle),
-                    },
-                },
-            },
-        },
-        // Umami is injected by the banner itself. A brand's own scripts are tagged
-        // `<script type="text/plain" data-category="<key>">` and run only once that
-        // category is allowed (built-in or custom).
-        manageScriptTags: true,
-        mode: 'opt-in',
-        revision: revisionOf(banner.notice.versionId),
-    };
 }
 
 /**

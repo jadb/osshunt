@@ -728,7 +728,7 @@ export default function HeroLoop({ scenes, checked, className }: HeroLoopProps) 
               >
                 {/* Incumbent bar + OSS alternative switcher tiles */}
                 <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-                  <div className="flex min-w-0 items-center gap-3">
+                  <div className="flex min-w-0 items-center gap-4">
                     <ProductTile
                       id={scene.id}
                       name={scene.name}
@@ -741,7 +741,7 @@ export default function HeroLoop({ scenes, checked, className }: HeroLoopProps) 
                       <a
                         href={`/software/${scene.id}/`}
                         tabIndex={isActive ? undefined : -1}
-                        className="focus-halo inline-block w-fit font-display text-[18px] leading-[20px] font-black text-[var(--ink)] no-underline hover:underline hover:bg-transparent sm:text-[24px] sm:leading-[24px]"
+                        className="focus-halo inline-block w-fit px-1 -mx-1 font-display text-[18px] leading-[20px] font-black text-[var(--ink)] no-underline hover:bg-[var(--band)] sm:text-[24px] sm:leading-[24px]"
                       >
                         {scene.name}
                       </a>
@@ -797,7 +797,7 @@ export default function HeroLoop({ scenes, checked, className }: HeroLoopProps) 
 
                 {/* 7-row Facts Label Card */}
                 <Card className="flex flex-1 flex-col gap-0 border-[3px] border-[var(--ink)] bg-[var(--paper)] p-0 text-[14px] leading-[20px] text-[var(--ink)] sm:leading-[22px]">
-                  <CardHeader className="flex flex-row items-center gap-2.5 border-b-[8px] border-[var(--ink)] px-3 py-2.5 sm:gap-3 sm:px-4">
+                  <CardHeader className="flex flex-row items-center gap-4 border-b-[8px] border-[var(--ink)] px-3 py-3 sm:px-4">
                     <ProductTile
                       id={alt.id}
                       name={alt.name}
@@ -810,7 +810,7 @@ export default function HeroLoop({ scenes, checked, className }: HeroLoopProps) 
                       <a
                         href={`/alternatives/${alt.id}/`}
                         tabIndex={isActive ? undefined : -1}
-                        className="focus-halo break-words no-underline hover:underline hover:bg-transparent"
+                        className="focus-halo inline-block px-1 -mx-1 break-words no-underline hover:bg-[var(--band)]"
                       >
                         {alt.name}
                       </a>
@@ -955,8 +955,8 @@ export default function HeroLoop({ scenes, checked, className }: HeroLoopProps) 
 
       {/* Controls below the locked grid cell (0px shift across all samples & widths) */}
       <div className="flex flex-col gap-2">
-        <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
-          <div className="order-1 flex w-full items-center justify-between gap-2 sm:w-auto sm:justify-start sm:gap-2.5">
+        <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2 sm:flex-nowrap min-[901px]:flex-wrap min-[1200px]:flex-nowrap">
+          <div className="flex w-full items-center justify-between gap-2 sm:w-auto sm:justify-start">
             <Button
               ref={pauseBtnRef}
               type="button"
@@ -964,7 +964,7 @@ export default function HeroLoop({ scenes, checked, className }: HeroLoopProps) 
               size="sm"
               aria-pressed={paused}
               onClick={handleTogglePause}
-              className="min-h-11 min-w-[100px] justify-center gap-2 px-3 text-[14px] leading-[20px] font-bold"
+              className="min-h-11 min-w-[96px] justify-center gap-2 px-3 text-[14px] leading-[20px] font-bold"
             >
               {paused ? (
                 <svg viewBox="0 0 12 12" className="size-3 shrink-0" aria-hidden="true">
@@ -983,23 +983,16 @@ export default function HeroLoop({ scenes, checked, className }: HeroLoopProps) 
               variant="quiet"
               size="sm"
               onClick={handleNext}
-              className="min-h-11 min-w-[76px] justify-center px-3 text-[14px] leading-[20px] font-bold"
+              className="min-h-11 min-w-[68px] justify-center px-3 text-[14px] leading-[20px] font-bold"
             >
               Next
             </Button>
           </div>
 
-          <p
-            className="order-3 m-0 w-full text-[12px] leading-[16px] font-bold text-[var(--ink)] tabular-nums sm:order-2 sm:mr-auto sm:w-auto sm:text-[13px] sm:leading-[18px]"
-            data-hero-status
-          >
-            Sample {sceneIndex + 1} of {scenes.length} · {activeScene.name}
-          </p>
-
-          <div className="order-2 w-full border-t border-[var(--ink)] pt-1 sm:order-3 sm:w-auto sm:border-t-0 sm:pt-0">
+          <div className="w-full border-t border-[var(--ink)] pt-1 sm:w-auto sm:border-t-0 sm:pt-0 min-[901px]:w-full min-[901px]:border-t min-[901px]:pt-1 min-[1200px]:w-auto min-[1200px]:border-t-0 min-[1200px]:pt-0">
             <a
               href={`/software/${activeScene.id}/`}
-              className="focus-halo inline-flex min-h-11 items-center gap-2 py-2 text-[14px] leading-[20px] font-bold text-[var(--ink)] no-underline hover:bg-[var(--band)]"
+              className="focus-halo inline-flex min-h-11 items-center gap-2 py-2 text-[14px] leading-[20px] font-bold whitespace-nowrap text-[var(--ink)] no-underline hover:bg-[var(--band)]"
             >
               <span className="border-b border-[var(--ink)] pb-[1px]">
                 Full {activeScene.name} comparison
@@ -1009,7 +1002,14 @@ export default function HeroLoop({ scenes, checked, className }: HeroLoopProps) 
           </div>
         </div>
 
-        <p className="m-0 text-[12px] leading-[16px] text-[var(--ink-2)]">
+        <p
+          className="m-0 text-[12px] leading-[16px] font-bold text-[var(--ink)] tabular-nums sm:text-[13px] sm:leading-[18px]"
+          data-hero-status
+        >
+          Sample {sceneIndex + 1} of {scenes.length} · {activeScene.name}
+        </p>
+
+        <p className="m-0 min-h-8 text-[12px] leading-[16px] text-[var(--ink-2)] sm:min-h-4 min-[901px]:min-h-8 min-[1200px]:min-h-4">
           {!paused
             ? 'Auto-advances every 6s · hover pauses · click, key or focus stops until Resume'
             : reducedMotion

@@ -61,12 +61,12 @@ const restMappings = rest.reduce((sum, o) => sum + o.n, 0);
         {open.map((p) => (
           <li class="relative flex min-w-0 flex-col justify-between gap-3 border-r border-b border-[var(--ink)] bg-[var(--paper)] p-4 transition-colors hover:bg-[var(--band-soft)]">
             <div class="flex items-start justify-between gap-3">
-              <div class="flex min-w-0 items-center gap-3">
+              <div class="flex min-w-0 items-center gap-4">
                 <ProductMark id={p.id} name={p.name} kind="oss" tileSize={36} size={20} />
                 <h3 class="min-w-0 font-display text-[20px] leading-[24px] font-black text-[var(--ink)]">
                   <a
                     href={`/alternatives/${p.id}/`}
-                    class="focus-halo text-[var(--ink)] no-underline after:absolute after:inset-0 hover:underline hover:bg-transparent"
+                    class="focus-halo inline-block px-1 -mx-1 text-[var(--ink)] no-underline after:absolute after:inset-0 hover:bg-[var(--band)]"
                   >
                     {p.name}
                   </a>
@@ -108,12 +108,12 @@ const restMappings = rest.reduce((sum, o) => sum + o.n, 0);
         {rest.map((p) => (
           <li class="relative flex min-w-0 flex-col justify-between gap-3 border-r border-b border-[var(--ink)] bg-[var(--paper)] p-4 transition-colors hover:bg-[var(--band-soft)]">
             <div class="flex items-start justify-between gap-3">
-              <div class="flex min-w-0 items-center gap-3">
+              <div class="flex min-w-0 items-center gap-4">
                 <ProductMark id={p.id} name={p.name} kind="oss" tileSize={36} size={20} />
                 <h3 class="min-w-0 font-display text-[20px] leading-[24px] font-black text-[var(--ink)]">
                   <a
                     href={`/alternatives/${p.id}/`}
-                    class="focus-halo text-[var(--ink)] no-underline after:absolute after:inset-0 hover:underline hover:bg-transparent"
+                    class="focus-halo inline-block px-1 -mx-1 text-[var(--ink)] no-underline after:absolute after:inset-0 hover:bg-[var(--band)]"
                   >
                     {p.name}
                   </a>

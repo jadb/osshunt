@@ -50,9 +50,22 @@ function CheckMark() {
   );
 }
 
+function focusProgrammatically(target: HTMLElement | null): void {
+  if (!target) return;
+  target.dataset.programmaticFocus = 'true';
+  const clear = () => {
+    delete target.dataset.programmaticFocus;
+    target.removeEventListener('blur', clear);
+    target.removeEventListener('pointerdown', clear);
+  };
+  target.addEventListener('blur', clear, { once: true });
+  target.addEventListener('pointerdown', clear, { once: true });
+  target.focus();
+}
+
 function focusFooterPreferences(): void {
   const target = document.querySelector<HTMLElement>('footer [data-consent-preferences]');
-  target?.focus();
+  focusProgrammatically(target);
 }
 
 export function ConsentManager({ consent }: ConsentManagerProps) {
@@ -382,7 +395,7 @@ export function ConsentManager({ consent }: ConsentManagerProps) {
           lang={banner.notice.language}
           onOpenAutoFocus={(event) => {
             event.preventDefault();
-            titleRef.current?.focus();
+            focusProgrammatically(titleRef.current);
           }}
           onCloseAutoFocus={(event) => {
             event.preventDefault();

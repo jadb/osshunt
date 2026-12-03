@@ -212,15 +212,27 @@ export function NewsletterForm({
 
   React.useEffect(() => {
     if (!focusRequest) return;
+    const focusWithMarker = (el: HTMLElement | null) => {
+      if (!el) return;
+      el.dataset.programmaticFocus = 'true';
+      const clear = () => {
+        delete el.dataset.programmaticFocus;
+        el.removeEventListener('blur', clear);
+        el.removeEventListener('pointerdown', clear);
+      };
+      el.addEventListener('blur', clear, { once: true });
+      el.addEventListener('pointerdown', clear, { once: true });
+      el.focus();
+    };
     const { target } = focusRequest;
     if (target === 'email') {
       emailRef.current?.focus();
     } else if (target === 'checkbox') {
       checkboxRef.current?.focus();
     } else if (target === 'alert') {
-      alertRef.current?.focus();
+      focusWithMarker(alertRef.current);
     } else if (target === 'status') {
-      statusRef.current?.focus();
+      focusWithMarker(statusRef.current);
     } else if (target === 'challenge') {
       const wrap = challengeWrapRef.current;
       if (wrap) {
@@ -686,7 +698,7 @@ export function NewsletterForm({
                 id={alertId}
                 role="alert"
                 tabIndex={-1}
-                className="col-span-full mt-2 flex items-start gap-2 border-[2px] border-[var(--error)] bg-[var(--paper)] px-2.5 py-2 text-[var(--error)] focus:relative focus:z-20 focus:border-[3px] focus:outline-none focus:shadow-[0_0_0_3px_var(--paper),0_0_0_9px_var(--band)]"
+                className="col-span-full mt-2 flex items-start gap-2 border-[2px] border-[var(--error)] bg-[var(--paper)] px-2.5 py-2 text-[var(--error)] focus:outline-none focus-visible:relative focus-visible:z-20 focus-visible:border-[3px] focus-visible:outline-none focus-visible:shadow-[0_0_0_3px_var(--paper),0_0_0_9px_var(--band)] data-[programmatic-focus=true]:relative data-[programmatic-focus=true]:z-20 data-[programmatic-focus=true]:border-[3px] data-[programmatic-focus=true]:outline-none data-[programmatic-focus=true]:shadow-[0_0_0_3px_var(--paper),0_0_0_9px_var(--band)]"
               >
                 <span className="flex h-5 shrink-0 items-center">
                   <AlertIcon />

@@ -52,7 +52,7 @@ const REACH_DESC: Record<string, string> = {
 
     <section aria-label="Filter and reach jump navigation" class="mt-7 flex flex-col gap-4 lg:mt-9 lg:flex-row lg:items-center lg:justify-between lg:gap-6">
       <div class="w-full lg:max-w-[440px]">
-        <div class="flex h-[52px] w-full items-center border-[3px] border-[var(--ink)] bg-[var(--paper)]">
+        <div class="relative flex h-[52px] w-full items-center border-[3px] border-[var(--ink)] bg-[var(--paper)] has-[#cat-filter-input:focus-visible]:z-20 has-[#cat-filter-input:focus-visible]:shadow-[0_0_0_3px_var(--paper),0_0_0_9px_var(--band)]">
           <label for="cat-filter-input" class="sr-only">Filter {total} categories</label>
           <span class="inline-flex shrink-0 items-center pl-3.5 text-[var(--ink)]" aria-hidden="true">
             <svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
@@ -62,17 +62,18 @@ const REACH_DESC: Record<string, string> = {
           </span>
           <input
             id="cat-filter-input"
-            type="search"
+            type="text"
+            inputmode="search"
             autocomplete="off"
             placeholder={`Filter ${total} categories`}
-            class="h-full min-w-0 flex-1 border-0 bg-transparent px-3 text-[16px] leading-[24px] text-[var(--ink)] placeholder:text-[var(--ink-2)] focus:outline-none"
+            class="h-full min-w-0 flex-1 border-0 bg-transparent px-3 text-[16px] leading-[24px] text-[var(--ink)] placeholder:text-[var(--ink-2)] outline-none focus:shadow-none focus:outline-none focus-visible:shadow-none focus-visible:outline-none"
           />
           <button
             type="button"
             id="cat-filter-clear"
             hidden
             aria-label="Clear category filter"
-            class="focus-inset-clear inline-flex h-[46px] w-[44px] shrink-0 cursor-pointer items-center justify-center border-0 border-l border-[var(--ink)] bg-[var(--paper)] text-[var(--ink)] hover:bg-[var(--band)]"
+            class="focus-inset-clear inline-flex h-[46px] w-[44px] shrink-0 cursor-pointer items-center justify-center border-0 border-l border-[var(--ink)] bg-[var(--paper)] text-[var(--ink)] hover:bg-[var(--band)] focus-visible:shadow-none focus-visible:outline-none"
           >
             <svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true">
               <path d="M3.5 3.5l9 9M12.5 3.5l-9 9" />
@@ -119,12 +120,43 @@ const REACH_DESC: Record<string, string> = {
       </nav>
     </section>
 
-    <div class="mt-8 flex flex-col">
+    <div
+      aria-label="Mapping strip key"
+      class="mt-6 flex flex-wrap items-center gap-x-4 gap-y-2 border-y border-[var(--ink)] bg-[var(--paper-2)] px-3 py-2.5 text-[12px] leading-[16px] text-[var(--ink-2)] sm:px-4"
+    >
+      <span class="font-bold tracking-[0.04em] uppercase text-[var(--ink)]">Key:</span>
+      <span class="inline-flex items-center gap-2">
+        <span class="inline-block size-4 shrink-0 border border-[var(--ink)] bg-[var(--paper)]" aria-hidden="true" />
+        <span>Paid tool</span>
+      </span>
+      <span class="inline-flex items-center gap-2">
+        <span class="inline-block size-4 shrink-0 border border-[var(--ink)] bg-[var(--wash-grey)]" aria-hidden="true" />
+        <span>Open-source alternative</span>
+      </span>
+      <span class="inline-flex items-center gap-2">
+        <span class="inline-flex size-4 shrink-0 items-center justify-center border border-[var(--ink)] bg-[var(--paper)] text-[var(--ink)]" aria-hidden="true">
+          <svg viewBox="0 0 8 8" width="8" height="8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square">
+            <path d="M4 1v6M1 4h6" />
+          </svg>
+        </span>
+        <span>More paid tools</span>
+      </span>
+      <span class="inline-flex items-center gap-2">
+        <span class="inline-flex size-4 shrink-0 items-center justify-center border border-[var(--ink)] bg-[var(--ink)] text-[var(--paper)]" aria-hidden="true">
+          <svg viewBox="0 0 8 8" width="8" height="8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square">
+            <path d="M4 1v6M1 4h6" />
+          </svg>
+        </span>
+        <span>More open-source alternatives</span>
+      </span>
+    </div>
+
+    <div class="mt-6 flex flex-col">
       {groups.map((g) => {
         const isOpenByDefault = g.reach === 'universal';
         return (
           <details
-            class="reach-group scroll-mt-[88px] border-t-[3px] border-[var(--ink)]"
+            class="reach-group scroll-mt-[88px] border-t-[3px] border-[var(--ink)] last:border-b-[3px]"
             data-reach={g.reach}
             open={isOpenByDefault}
           >
@@ -162,12 +194,7 @@ const REACH_DESC: Record<string, string> = {
                 {REACH_DESC[g.reach]}
               </p>
               <ul
-                class:list={[
-                  'm-0 grid list-none grid-cols-1 gap-4 p-0',
-                  g.reach === 'universal'
-                    ? 'sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5'
-                    : 'md:grid-cols-2 lg:grid-cols-3',
-                ]}
+                class="m-0 grid list-none grid-cols-1 gap-4 p-0 md:grid-cols-2 lg:grid-cols-3"
                 data-cat-grid
               >
                 {g.items.map((c) => {
@@ -181,7 +208,7 @@ const REACH_DESC: Record<string, string> = {
                     >
                       <a
                         href={`/categories/${c.id}/`}
-                        class="cat-card focus-halo-bordered flex h-full flex-col border-[3px] border-[var(--ink)] bg-[var(--paper)] p-4 text-[var(--ink)] no-underline transition-colors hover:bg-[var(--band-soft)] sm:p-5 xl:p-4"
+                        class="cat-card focus-halo-bordered flex h-full flex-col border-[3px] border-[var(--ink)] bg-[var(--paper)] p-4 text-[var(--ink)] no-underline transition-colors hover:bg-[var(--band-soft)] sm:p-5"
                       >
                         <div class="flex items-start justify-between gap-2">
                           <h3
@@ -225,44 +252,6 @@ const REACH_DESC: Record<string, string> = {
           </details>
         );
       })}
-
-      <div class="border-t-[3px] border-[var(--ink)] pt-4">
-        <div class="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
-          <div class="flex flex-wrap items-center gap-x-4 gap-y-2 text-[12px] leading-[16px] text-[var(--ink-2)]">
-            <span class="inline-flex items-center gap-2">
-              <span class="inline-block size-4 shrink-0 border border-[var(--ink)] bg-[var(--paper)]" aria-hidden="true" />
-              <span>Paid tool</span>
-            </span>
-            <span class="inline-flex items-center gap-2">
-              <span class="inline-block size-4 shrink-0 border border-[var(--ink)] bg-[var(--wash-grey)]" aria-hidden="true" />
-              <span>Open-source alternative</span>
-            </span>
-            <span class="inline-flex items-center gap-2">
-              <span class="inline-flex size-4 shrink-0 items-center justify-center border border-[var(--ink)] bg-[var(--paper)] text-[var(--ink)]" aria-hidden="true">
-                <svg viewBox="0 0 8 8" width="8" height="8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square">
-                  <path d="M4 1v6M1 4h6" />
-                </svg>
-              </span>
-              <span>More paid tools</span>
-            </span>
-            <span class="inline-flex items-center gap-2">
-              <span class="inline-flex size-4 shrink-0 items-center justify-center border border-[var(--ink)] bg-[var(--ink)] text-[var(--paper)]" aria-hidden="true">
-                <svg viewBox="0 0 8 8" width="8" height="8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square">
-                  <path d="M4 1v6M1 4h6" />
-                </svg>
-              </span>
-              <span>More open-source alternatives</span>
-            </span>
-          </div>
-          <p class="m-0 text-[12px] leading-[16px] text-[var(--ink-2)]">
-            Logos identify tools; they are not endorsements.
-          </p>
-        </div>
-
-        <p class="mt-3 text-[12px] leading-[16px] text-[var(--ink-2)] tabular-nums">
-          {groups.map((g, i) => `${i ? ' + ' : ''}${REACH_SHORT[g.reach]} ${g.items.length}`).join('')} = {total} categories.
-        </p>
-      </div>
     </div>
   </main>
 </Page>
@@ -342,6 +331,19 @@ const REACH_DESC: Record<string, string> = {
       });
     }
 
+    const focusProgrammatically = (el: HTMLElement | null, options?: FocusOptions) => {
+      if (!el) return;
+      el.dataset.programmaticFocus = 'true';
+      const clear = () => {
+        delete el.dataset.programmaticFocus;
+        el.removeEventListener('blur', clear);
+        el.removeEventListener('pointerdown', clear);
+      };
+      el.addEventListener('blur', clear, { once: true });
+      el.addEventListener('pointerdown', clear, { once: true });
+      el.focus(options);
+    };
+
     const jumpToReach = (reach: string, focusHeading = true) => {
       const targetGroup = groups.find((d) => d.dataset.reach === reach);
       if (!targetGroup) return;
@@ -358,7 +360,7 @@ const REACH_DESC: Record<string, string> = {
           block: 'start',
         });
         if (focusHeading) {
-          heading.focus({ preventScroll: true });
+          focusProgrammatically(heading, { preventScroll: true });
         }
       }
     };

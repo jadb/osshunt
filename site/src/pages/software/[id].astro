@@ -551,13 +551,13 @@ const sourceLabel = (raw: string): string => {
                     data-self-host={a.selfHost ? 'true' : 'false'}
                   >
                     <td class="py-5 pr-4 pl-4 align-top xl:pr-8">
-                      <div class="flex items-start gap-3">
+                      <div class="flex items-start gap-4">
                         <ProductMark id={a.id} name={a.name} kind="oss" tileSize={28} size={18} class="mt-0.5" />
                         <div class="min-w-0 flex-1">
                           <h3 class="font-display text-[20px] leading-[24px] font-black text-[var(--ink)] xl:text-[22px] xl:leading-[28px]">
                             <a
                               href={`/compare/${a.pair}/`}
-                              class="focus-halo text-[var(--ink)] no-underline hover:underline hover:bg-transparent"
+                              class="focus-halo inline-block px-1 -mx-1 text-[var(--ink)] no-underline hover:bg-[var(--band)]"
                             >
                               {a.name}
                             </a>
@@ -630,12 +630,12 @@ const sourceLabel = (raw: string): string => {
                 data-tier={a.tier}
                 data-self-host={a.selfHost ? 'true' : 'false'}
               >
-                <header class="flex items-center gap-2.5 border-b-[8px] border-[var(--ink)] px-3 py-2.5 sm:px-4">
+                <header class="flex items-center gap-4 border-b-[8px] border-[var(--ink)] px-3.5 py-3.5 sm:px-4">
                   <ProductMark id={a.id} name={a.name} kind="oss" tileSize={28} size={18} />
                   <h3 class="min-w-0 flex-1 font-display text-[18px] leading-[20px] font-black text-[var(--ink)] sm:text-[20px] sm:leading-[24px]">
                     <a
                       href={`/compare/${a.pair}/`}
-                      class="focus-halo text-[var(--ink)] no-underline hover:underline hover:bg-transparent"
+                      class="focus-halo inline-block px-1 -mx-1 text-[var(--ink)] no-underline hover:bg-[var(--band)]"
                     >
                       {a.name}
                     </a>
@@ -738,13 +738,13 @@ const sourceLabel = (raw: string): string => {
               {restricted.map((a) => (
                 <tr class="border-b border-[var(--ink)] transition-colors hover:bg-[var(--band-soft)]">
                   <td class="py-5 pr-4 pl-4 align-top xl:pr-8">
-                    <div class="flex items-start gap-3">
+                    <div class="flex items-start gap-4">
                       <ProductMark id={a.id} name={a.name} kind="oss" tileSize={28} size={18} class="mt-0.5" />
                       <div class="min-w-0 flex-1">
                         <h3 class="font-display text-[20px] leading-[24px] font-black text-[var(--ink)] xl:text-[22px] xl:leading-[28px]">
                           <a
                             href={`/compare/${a.pair}/`}
-                            class="focus-halo text-[var(--ink)] no-underline hover:underline hover:bg-transparent"
+                            class="focus-halo inline-block px-1 -mx-1 text-[var(--ink)] no-underline hover:bg-[var(--band)]"
                           >
                             {a.name}
                           </a>
@@ -810,12 +810,12 @@ const sourceLabel = (raw: string): string => {
         <div class="sw-cards-grid mt-4">
           {restricted.map((a) => (
             <article class="flex min-w-0 flex-col border-[3px] border-[var(--ink)] bg-[var(--paper)] text-[var(--ink)] tabular-nums">
-              <header class="flex items-center gap-2.5 border-b-[8px] border-[var(--ink)] px-3 py-2.5 sm:px-4">
+              <header class="flex items-center gap-4 border-b-[8px] border-[var(--ink)] px-3.5 py-3.5 sm:px-4">
                 <ProductMark id={a.id} name={a.name} kind="oss" tileSize={28} size={18} />
                 <h3 class="min-w-0 flex-1 font-display text-[18px] leading-[20px] font-black text-[var(--ink)] sm:text-[20px] sm:leading-[24px]">
                   <a
                     href={`/compare/${a.pair}/`}
-                    class="focus-halo text-[var(--ink)] no-underline hover:underline hover:bg-transparent"
+                    class="focus-halo inline-block px-1 -mx-1 text-[var(--ink)] no-underline hover:bg-[var(--band)]"
                   >
                     {a.name}
                   </a>

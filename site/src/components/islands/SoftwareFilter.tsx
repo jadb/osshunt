@@ -102,7 +102,17 @@ export default function SoftwareFilter({
     if (activeQuery && shouldFocusHeadingRef.current) {
       shouldFocusHeadingRef.current = false;
       requestAnimationFrame(() => {
-        headingRef.current?.focus();
+        const el = headingRef.current;
+        if (!el) return;
+        el.dataset.programmaticFocus = 'true';
+        const clear = () => {
+          delete el.dataset.programmaticFocus;
+          el.removeEventListener('blur', clear);
+          el.removeEventListener('pointerdown', clear);
+        };
+        el.addEventListener('blur', clear, { once: true });
+        el.addEventListener('pointerdown', clear, { once: true });
+        el.focus();
       });
     }
   }, [activeQuery]);

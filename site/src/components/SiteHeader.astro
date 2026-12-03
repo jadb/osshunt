@@ -1,6 +1,5 @@
 ---
 import { getCollection } from '../lib/content';
-import { CHECKED } from '../lib/home';
 
 const pathname = Astro.url.pathname;
 const [cats, prods] = await Promise.all([
@@ -76,11 +75,7 @@ const drawerSecondary = [
       </nav>
     </div>
 
-    <div class="flex shrink-0 items-center gap-3">
-      <p class="m-0 hidden whitespace-nowrap border-b border-[var(--ink)] pb-[3px] text-[13px] leading-[16px] font-bold text-[var(--ink)] tabular-nums md:block">
-        Checked {CHECKED}
-      </p>
-
+    <div class="flex shrink-0 items-center gap-3 sm:hidden">
       <button
         type="button"
         id="mobile-menu-open"
@@ -242,10 +237,7 @@ const drawerSecondary = [
     ))}
   </nav>
 
-  <div class="flex flex-wrap items-center justify-between gap-4 px-4 pt-[14px] pb-[20px]">
-    <span class="border-b border-[var(--ink)] text-[12px] leading-[16px] font-bold text-[var(--ink)] tabular-nums">
-      Checked {CHECKED}
-    </span>
+  <div class="flex items-center px-4 pt-[14px] pb-[20px]">
     <button
       type="button"
       data-consent-preferences

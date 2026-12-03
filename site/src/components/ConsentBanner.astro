@@ -140,7 +140,17 @@ const { consent } = Astro.props;
           // Storage unavailable
         }
         var btn = document.querySelector('footer [data-consent-preferences]');
-        if (btn && typeof btn.focus === 'function') btn.focus();
+        if (btn && typeof btn.focus === 'function') {
+          btn.dataset.programmaticFocus = 'true';
+          var clearFocus = function () {
+            delete btn.dataset.programmaticFocus;
+            btn.removeEventListener('blur', clearFocus);
+            btn.removeEventListener('pointerdown', clearFocus);
+          };
+          btn.addEventListener('blur', clearFocus, { once: true });
+          btn.addEventListener('pointerdown', clearFocus, { once: true });
+          btn.focus();
+        }
       };
       if (document.querySelector('footer [data-consent-preferences]')) {
         restoreFooterFocus();

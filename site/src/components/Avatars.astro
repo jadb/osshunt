@@ -81,19 +81,16 @@ const isCompact = tileSize <= 24;
     {more > 0 && (
       fold === undefined ? (
         <span
-          class:list={[
-            'av-more inline-flex shrink-0 items-center justify-center border border-[var(--ink)] font-bold tabular-nums',
-            isCompact ? 'px-1' : 'px-1',
-          ]}
-          style={`min-width:${tileSize}px;height:${tileSize}px;background:${countBg};color:${countColor};font-size:${isCompact ? 11 : 12}px;line-height:16px;`}
+          class="av-more inline-flex shrink-0 items-center justify-center border border-[var(--ink)] px-1 text-[12px] leading-[16px] font-bold tabular-nums"
+          style={`min-width:${tileSize}px;height:${tileSize}px;background:${countBg};color:${countColor};`}
           aria-hidden="true"
         >+{more}</span>
       ) : (
         <span class="lw on" data-bubble>
           <span
-            class="av-more more inline-flex shrink-0 items-center justify-center border border-[var(--ink)] px-1 font-bold tabular-nums"
+            class="av-more more inline-flex shrink-0 items-center justify-center border border-[var(--ink)] px-1 text-[12px] leading-[16px] font-bold tabular-nums"
             data-n={more}
-            style={`min-width:${tileSize}px;height:${tileSize}px;background:${countBg};color:${countColor};font-size:${isCompact ? 11 : 12}px;line-height:16px;`}
+            style={`min-width:${tileSize}px;height:${tileSize}px;background:${countBg};color:${countColor};`}
             aria-hidden="true"
           >+{more}</span>
         </span>
@@ -114,7 +111,6 @@ const isCompact = tileSize <= 24;
       min-width: 22px !important;
       height: 22px !important;
       padding-inline: 2px;
-      font-size: 11px !important;
     }
   }
   .lw {

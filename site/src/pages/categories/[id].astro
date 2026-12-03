@@ -140,15 +140,15 @@ const sourceLabel = (raw: string): string => {
 
       <div class="mt-6 flex flex-col gap-10">
         {enrichedTools.map((t) => (
-          <article class="min-w-0 border-t-[8px] border-[var(--ink)] pt-4">
+          <article class="min-w-0 border-t-[8px] border-[var(--ink)] pt-5">
             <header class="flex flex-col gap-3 pb-4 sm:flex-row sm:items-center sm:justify-between">
-              <div class="flex min-w-0 items-center gap-3">
+              <div class="flex min-w-0 items-center gap-4">
                 <ProductMark id={t.id} name={t.name} kind="paid" tileSize={44} size={24} />
                 <div class="min-w-0">
                   <h3 class="font-display text-[24px] leading-[28px] font-black text-[var(--ink)] sm:text-[28px] sm:leading-[32px]">
                     <a
                       href={`/software/${t.id}/`}
-                      class="focus-halo inline-flex min-h-11 items-center gap-2 text-[var(--ink)] no-underline hover:underline hover:bg-transparent"
+                      class="focus-halo inline-flex min-h-11 items-center gap-2 px-1 -mx-1 text-[var(--ink)] no-underline hover:bg-[var(--band)]"
                     >
                       <span>{t.name}</span>
                       <Arrow role="nav" size={16} class="shrink-0" />
@@ -200,12 +200,12 @@ const sourceLabel = (raw: string): string => {
                       {t.alts.map((a: EnrichedAlt) => (
                         <tr class="border-b border-[var(--ink)] last:border-b-0 hover:bg-[var(--band-soft)]">
                           <td class="px-3 py-4 pl-4 align-top">
-                            <div class="flex items-start gap-3 pr-2">
+                            <div class="flex items-start gap-4 pr-2">
                               <ProductMark id={a.id} name={a.name} kind="oss" tileSize={28} size={18} class="mt-0.5" />
                               <div class="min-w-0 flex-1">
                                 <a
                                   href={`/compare/${a.pair}/`}
-                                  class="focus-halo font-display text-[20px] leading-[24px] font-black text-[var(--ink)] no-underline hover:underline hover:bg-transparent"
+                                  class="focus-halo inline-block px-1 -mx-1 font-display text-[20px] leading-[24px] font-black text-[var(--ink)] no-underline hover:bg-[var(--band)]"
                                 >
                                   {a.name}
                                 </a>
@@ -253,12 +253,12 @@ const sourceLabel = (raw: string): string => {
                 <div class="cat-cards-grid">
                   {t.alts.map((a: EnrichedAlt) => (
                     <article class="flex min-w-0 flex-col border-[3px] border-[var(--ink)] bg-[var(--paper)] text-[var(--ink)] tabular-nums">
-                      <header class="flex items-center gap-3 border-b-[8px] border-[var(--ink)] px-4 py-3">
+                      <header class="flex items-center gap-4 border-b-[8px] border-[var(--ink)] px-4 py-3.5">
                         <ProductMark id={a.id} name={a.name} kind="oss" tileSize={36} size={20} />
                         <h4 class="min-w-0 flex-1 font-display text-[20px] leading-[24px] font-black text-[var(--ink)]">
                           <a
                             href={`/compare/${a.pair}/`}
-                            class="focus-halo text-[var(--ink)] no-underline hover:underline hover:bg-transparent"
+                            class="focus-halo inline-block px-1 -mx-1 text-[var(--ink)] no-underline hover:bg-[var(--band)]"
                           >
                             {a.name}
                           </a>
