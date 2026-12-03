@@ -1,11 +1,46 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { existsSync, readFileSync } from 'node:fs';
 import { mkdtemp, writeFile, rm } from 'node:fs/promises';
+import { registerHooks } from 'node:module';
 import { tmpdir } from 'node:os';
-import { join } from 'node:path';
+import { dirname, join, resolve as pathResolve } from 'node:path';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 import { applyOverrides, mergePatch, snapshotLoader } from '../lib/loaders.mjs';
 import { validateCollections } from '../lib/validate.mjs';
 import { runLoader } from '../lib/run-loader.mjs';
+
+const ROOT_URL = new URL('../', import.meta.url).href;
+registerHooks({
+  resolve(specifier, context, nextResolve) {
+    if (specifier === 'astro:content') return { shortCircuit: true, url: 'virtual:astro-content' };
+    if (specifier.startsWith('.') && context.parentURL?.endsWith('.ts') && !/\.\w+$/.test(specifier)) {
+      const tsPath = pathResolve(dirname(fileURLToPath(context.parentURL)), `${specifier}.ts`);
+      if (existsSync(tsPath)) return { shortCircuit: true, url: pathToFileURL(tsPath).href };
+    }
+    return nextResolve(specifier, context);
+  },
+  load(url, _context, nextLoad) {
+    if (url === 'virtual:astro-content') {
+      return {
+        shortCircuit: true,
+        format: 'module',
+        source: `
+          import { readFileSync } from 'node:fs';
+          export async function getCollection(name) {
+            const raw = JSON.parse(readFileSync(new URL('data/collections/' + name + '.json', ${JSON.stringify(ROOT_URL)}), 'utf8'));
+            return raw.map((d) => ({ id: d.id, data: d }));
+          }
+        `,
+      };
+    }
+    return nextLoad(url, _context);
+  },
+});
+
+const content = await import('../site/src/lib/content.ts');
+const home = await import('../site/src/lib/home.ts');
+const compare = await import('../site/src/lib/compare.ts');
 
 const fixture = () => ({
   categories: [{ id: 'chat', name: 'Chat', description: 'Team communication', parent: null, audience: 'Teams',
@@ -94,4 +129,148 @@ for (const [name, mutate, expected] of [
   ['category parent cycle', d => d.categories[0].parent = 'chat', /parent/],
 ]) test(`rejects ${name}`, () => {
   const data = fixture(); mutate(data); assert.throws(() => validateCollections(data), expected);
+});
+
+test('HELD_BACK filters tier U products and their mappings', async () => {
+  assert.deepEqual(content.HELD_BACK, ['U']);
+  const rawProds = JSON.parse(readFileSync(new URL('../data/collections/products.json', import.meta.url), 'utf8'));
+  const rawMaps = JSON.parse(readFileSync(new URL('../data/collections/alternatives.json', import.meta.url), 'utf8'));
+  const heldIds = new Set(rawProds.filter((p) => p.kind === 'oss' && p.tier === 'U').map((p) => p.id));
+  assert.ok(heldIds.size > 0);
+  const prods = await content.getCollection('products');
+  const maps = await content.getCollection('alternatives');
+  assert.equal(prods.some((p) => heldIds.has(p.data.id)), false);
+  assert.equal(maps.some((m) => heldIds.has(m.data.to)), false);
+  assert.equal(prods.length, rawProds.length - heldIds.size);
+  assert.equal(maps.length, rawMaps.filter((m) => !heldIds.has(m.to)).length);
+});
+
+test('badges.astro imports filtered getCollection from ../lib/content', () => {
+  const src = readFileSync(new URL('../site/src/pages/badges.astro', import.meta.url), 'utf8');
+  assert.match(src, /from ['"]\.\.\/lib\/content['"]/);
+  assert.equal(src.includes("from 'astro:content'"), false);
+});
+
+test('byFit sorts by fit -> tier (A, B, C, S) -> A-Z', () => {
+  const items = [
+    { fit: 'different-approach', tier: 'A', name: 'Alpha' },
+    { fit: 'partial', tier: 'C', name: 'Bitwarden' },
+    { fit: 'partial', tier: 'A', name: 'Vaultwarden' },
+    { fit: 'drop-in', tier: 'S', name: 'Zeta' },
+    { fit: 'drop-in', tier: 'B', name: 'Beta' },
+    { fit: 'partial', tier: 'C', name: 'Aaron' },
+  ];
+  assert.deepEqual(
+    [...items].sort(compare.byFit).map((x) => `${x.fit}:${x.tier}:${x.name}`),
+    [
+      'drop-in:B:Beta',
+      'drop-in:S:Zeta',
+      'partial:A:Vaultwarden',
+      'partial:C:Aaron',
+      'partial:C:Bitwarden',
+      'different-approach:A:Alpha',
+    ],
+  );
+});
+
+test('categoryAltList filters to category-native OSI alts, deduplicates, and sorts by best fit -> tier -> A-Z', () => {
+  const P = new Map([
+    ['paid-1', { id: 'paid-1', kind: 'paid', categories: ['chat', 'office'] }],
+    ['paid-2', { id: 'paid-2', kind: 'paid', categories: ['chat'] }],
+    ['oss-non-native', { id: 'oss-non-native', name: 'OfficeOnly', kind: 'oss', categories: ['office'], tier: 'A', osi: true }],
+    ['oss-tier-s', { id: 'oss-tier-s', name: 'SourceAvail', kind: 'oss', categories: ['chat'], tier: 'S', osi: false }],
+    ['oss-non-osi', { id: 'oss-non-osi', name: 'NonOsi', kind: 'oss', categories: ['chat'], tier: 'A', osi: false }],
+    ['oss-c-drop', { id: 'oss-c-drop', name: 'Charly', kind: 'oss', categories: ['chat'], tier: 'C', osi: true }],
+    ['oss-a-part', { id: 'oss-a-part', name: 'Able', kind: 'oss', categories: ['chat'], tier: 'A', osi: true }],
+  ]);
+  const maps = [
+    { data: { from: 'paid-1', to: 'oss-non-native', fit: 'drop-in' } },
+    { data: { from: 'paid-1', to: 'oss-tier-s', fit: 'drop-in' } },
+    { data: { from: 'paid-1', to: 'oss-non-osi', fit: 'drop-in' } },
+    { data: { from: 'paid-1', to: 'oss-c-drop', fit: 'different-approach' } },
+    { data: { from: 'paid-2', to: 'oss-c-drop', fit: 'drop-in' } },
+    { data: { from: 'paid-1', to: 'oss-a-part', fit: 'partial' } },
+    { data: { from: 'paid-2', to: 'oss-a-part', fit: 'partial' } },
+  ];
+  const alts = compare.categoryAltList('chat', new Set(['paid-1', 'paid-2']), maps, P);
+  assert.deepEqual(alts.map((a) => a.id), ['oss-c-drop', 'oss-a-part']);
+  assert.equal(alts[0].fit, 'drop-in');
+});
+
+test('live catalog sorting, set-deduplicated +N counts, and dynamic totals match spec', async () => {
+  const [cats, prods, maps] = await Promise.all([
+    content.getCollection('categories'),
+    content.getCollection('products'),
+    content.getCollection('alternatives'),
+  ]);
+  const paid = prods.filter((p) => p.data.kind === 'paid');
+  const oss = prods.filter((p) => p.data.kind === 'oss');
+  const osiCount = oss.filter((p) => ['A', 'B', 'C'].includes(p.data.tier)).length;
+
+  const h = await home.homeData();
+  assert.deepEqual(h.counts, {
+    paid: paid.length,
+    oss: oss.length,
+    maps: maps.length,
+    cats: cats.length,
+    osi: osiCount,
+  });
+
+  // Hero scenes: 14 scenes, Vaultwarden leads 1Password, Mattermost leads Slack
+  assert.equal(h.scenes.length, 14);
+  const onePassword = h.scenes[4];
+  assert.equal(onePassword.id, '1password');
+  assert.equal(onePassword.pages[0][0].id, 'vaultwarden');
+  assert.equal(onePassword.pages[0][1].id, 'bitwarden');
+  assert.equal(h.scenes[0].id, 'slack');
+  assert.equal(h.scenes[0].pages[0][0].id, 'mattermost');
+
+  // Search entries include category name and ossCount for paid tools
+  const slackSearch = h.search.find((s) => s.id === 'slack' && s.k === 'software');
+  assert.equal(slackSearch?.cat, 'Team chat');
+  assert.equal(slackSearch?.ossCount, 4);
+
+  // Category-native OSI altList & set-deduplicated +N (+2 for Team chat = 4 distinct - 2)
+  const ci = await compare.categoriesIndex();
+  const findCat = (groups, id) => groups.flatMap((g) => g.items).find((c) => c.id === id);
+  const ciChat = findCat(ci.groups, 'team-chat');
+  const homeChat = findCat(h.groups, 'team-chat');
+  assert.equal(ciChat.tools, 2);
+  assert.equal(ciChat.maps, 8);
+  assert.equal(ciChat.altList.length, 4);
+  assert.equal(Math.max(0, ciChat.altList.length - 2), 2);
+  assert.deepEqual(
+    ciChat.altList.map((a) => a.id),
+    ['mattermost', 'rocket-chat', 'zulip', 'element'],
+  );
+  assert.deepEqual(homeChat.altList.map((a) => a.id), ciChat.altList.map((a) => a.id));
+
+  // Cross-category mappings & tier S exclusions
+  const ciEmail = findCat(ci.groups, 'email-hosting');
+  assert.deepEqual(ciEmail.altList.map((a) => a.id), ['mailcow', 'stalwart']);
+  const ciAuto = findCat(ci.groups, 'automation');
+  assert.equal(ciAuto.altList.some((a) => a.id === 'n8n'), false);
+
+  // softwareData, categoryData, compareData unified sort + metadata fields
+  const sw = await compare.softwareData('1password');
+  assert.deepEqual(sw.open.map((a) => a.id), ['vaultwarden', 'bitwarden', 'passbolt']);
+  assert.ok(Array.isArray(sw.open[0].reqs));
+  assert.ok(Array.isArray(sw.open[0].sources));
+  assert.ok('outsideSponsor' in sw.open[0]);
+  assert.ok(sw.pricing && sw.categories.length > 0 && sw.CHECKED);
+
+  const cd = await compare.categoryData('passwords');
+  const cd1p = cd.tools.find((t) => t.id === '1password');
+  assert.deepEqual(cd1p.alts.map((a) => a.id), ['vaultwarden', 'bitwarden', 'passbolt']);
+
+  const cmp = await compare.compareData('1password--bitwarden');
+  assert.deepEqual(cmp.siblings.map((s) => s.id), [
+    '1password--vaultwarden',
+    '1password--bitwarden',
+    '1password--passbolt',
+  ]);
+  assert.ok(Array.isArray(cmp.reqs) && Array.isArray(cmp.sources) && cmp.pricing && cmp.categories.length > 0 && cmp.CHECKED);
+
+  const altD = await compare.alternativeData('vaultwarden');
+  assert.ok(Array.isArray(altD.reqs) && altD.sources && altD.categories.length > 0 && altD.CHECKED);
 });
