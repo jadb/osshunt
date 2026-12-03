@@ -199,6 +199,8 @@ export async function homeData() {
           osi: a.osi,
           tier: a.tier,
           selfHost: a.selfHostable,
+          selfHostMode: (a.profile?.alternativeDetails?.selfHosting?.mode ?? null) as string | null,
+          hostedOffer: (a.hostedOffer ?? null) as boolean | null,
           url: a.url,
           repo: a.repo,
           limits: a.locked.length,

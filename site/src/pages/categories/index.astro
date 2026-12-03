@@ -181,7 +181,7 @@ const REACH_DESC: Record<string, string> = {
                     >
                       <a
                         href={`/categories/${c.id}/`}
-                        class="cat-card focus-halo-bordered flex h-full flex-col border-[3px] border-[var(--ink)] bg-[var(--paper)] p-4 text-[var(--ink)] no-underline transition-colors hover:bg-[var(--band-soft)] sm:p-5"
+                        class="cat-card focus-halo-bordered flex h-full flex-col border-[3px] border-[var(--ink)] bg-[var(--paper)] p-4 text-[var(--ink)] no-underline transition-colors hover:bg-[var(--band-soft)] sm:p-5 xl:p-4"
                       >
                         <div class="flex items-start justify-between gap-2">
                           <h3
@@ -200,10 +200,12 @@ const REACH_DESC: Record<string, string> = {
                           <div class="text-[12px] leading-[16px] font-bold text-[var(--ink)] tabular-nums">
                             {c.tools} paid · {c.altCount} OSS
                           </div>
-                          <div class="mt-2 flex flex-wrap items-center gap-1.5">
-                            <Avatars items={c.toolList} kind="paid" max={2} size={18} tileSize={28} tips={false} />
-                            {c.altList.length > 0 && <Arrow role="map" size={16} />}
-                            <Avatars items={c.altList} kind="oss" max={2} size={18} tileSize={28} tips={false} />
+                          <div class="mt-2 flex min-w-0 flex-nowrap items-center" data-cat-strip>
+                            <Avatars items={c.toolList} kind="paid" max={2} size={15} tileSize={24} tips={false} />
+                            {c.altList.length > 0 && (
+                              <Arrow role="map" size={16} compact class="mx-1.5 shrink-0 max-[359px]:mx-1" />
+                            )}
+                            <Avatars items={c.altList} kind="oss" max={2} size={15} tileSize={24} tips={false} />
                             {remainingAlts > 0 && (
                               <span class="sr-only">
                                 +{remainingAlts} remaining distinct public alternatives

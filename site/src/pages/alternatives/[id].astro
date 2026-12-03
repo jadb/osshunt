@@ -19,7 +19,7 @@ import {
 export const getStaticPaths = alternativePaths;
 
 const { id } = Astro.params;
-const { alt, replaces, reqs, sources, sponsor, categories, CHECKED } = await alternativeData(id!);
+const { alt, replaces, reqs, sources, sponsor, selfHostMode, hostedOffer, categories, CHECKED } = await alternativeData(id!);
 const host = alt.profile?.alternativeDetails?.selfHosting;
 const org = alt.profile?.organization;
 const badge = badgeTools(alt, replaces);
@@ -188,6 +188,8 @@ const ledeCount =
             osi={alt.osi}
             tier={alt.tier}
             selfHost={alt.selfHostable}
+            selfHostMode={selfHostMode}
+            hostedOffer={hostedOffer}
             reqs={reqs}
             limits={alt.locked.length}
             limitsText={summarizeLimits(alt) ?? undefined}

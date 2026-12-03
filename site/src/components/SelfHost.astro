@@ -4,20 +4,38 @@ import Icon from './Icon.astro';
 
 // Server capability indicator:
 // - true: crisp 16px Ink server icon + "Yes · Server"
-// - false: 28px Hatch Grey absent tile + muted server icon + "No · Cloud-only" in Ink
+// - false: 28px Hatch Grey absent tile + muted server icon + mode-aware label ("No · Desktop", "No · Library", "No · Cloud-only", or "No")
 // - null/undefined: explicit italic "Not established"
 interface Props {
   on: boolean | null | undefined;
+  mode?: string | null;
+  hostedOffer?: boolean | null;
   align?: 'left' | 'right';
   showLabel?: boolean;
 }
 
-const { on, align = 'right', showLabel = true } = Astro.props;
+const { on, mode = null, hostedOffer = null, align = 'right', showLabel = true } = Astro.props;
+
+const noLabel =
+  mode === 'desktop'
+    ? 'No · Desktop'
+    : mode === 'library'
+      ? 'No · Library'
+      : hostedOffer === true && !mode
+        ? 'No · Cloud-only'
+        : 'No';
+
+const noTipDesc =
+  mode === 'desktop'
+    ? 'Desktop application — runs locally on your machine.'
+    : mode === 'library'
+      ? 'Software library — embedded in your own application.'
+      : 'Not offered as software you run yourself.';
 ---
 {on == null ? (
   <span class="u text-[14px] leading-[22px]">Not established</span>
 ) : (
-  <Tip label={`Self-hostable: ${on ? 'yes' : 'no'}`} align={align} class="selfhost inline-flex items-center gap-2">
+  <Tip label={`Self-hostable: ${on ? 'yes' : noLabel}`} align={align} class="selfhost inline-flex items-center gap-2">
     {on ? (
       <span class="inline-flex items-center gap-2">
         <Icon name="server" size={16} />
@@ -34,14 +52,14 @@ const { on, align = 'right', showLabel = true } = Astro.props;
           <path d="M10.5 10.75h1.5M10.5 17.25h1.5" fill="none" stroke="var(--ink-3)" stroke-width="1.5" />
         </svg>
         {showLabel && (
-          <span class="text-[14px] leading-[22px] font-normal text-[var(--ink)] whitespace-nowrap">No · Cloud-only</span>
+          <span class="text-[14px] leading-[22px] font-normal text-[var(--ink)] whitespace-nowrap">{noLabel}</span>
         )}
       </span>
     )}
     <span slot="tip">
       <b>Self-hostable: {on ? 'yes' : 'no'}</b>
       <span class="tdesc">
-        {on ? 'You can run it on your own server.' : 'Not offered as software you run yourself.'}
+        {on ? 'You can run it on your own server.' : noTipDesc}
       </span>
     </span>
   </Tip>

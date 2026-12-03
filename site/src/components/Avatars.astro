@@ -45,10 +45,15 @@ const more = fold === undefined ? Math.max(0, items.length - head.length) : Math
 const Wrap = href ? 'a' : 'span';
 const countBg = resolvedKind === 'oss' ? 'var(--ink)' : 'var(--paper)';
 const countColor = resolvedKind === 'oss' ? 'var(--paper)' : 'var(--ink)';
+const isCompact = tileSize <= 24;
 ---
 {items.length > 0 && (
   <span
-    class:list={['avatars inline-flex items-center gap-1', cls]}
+    class:list={[
+      'avatars inline-flex items-center',
+      isCompact ? 'av-compact gap-[3px] max-[359px]:gap-[2px]' : 'gap-1',
+      cls,
+    ]}
     data-avatars={fold !== undefined ? '' : undefined}
     role={href ? undefined : 'img'}
     aria-label={href ? undefined : items.map((i) => i.name).join(', ')}
@@ -76,16 +81,19 @@ const countColor = resolvedKind === 'oss' ? 'var(--paper)' : 'var(--ink)';
     {more > 0 && (
       fold === undefined ? (
         <span
-          class="av-more inline-flex shrink-0 items-center justify-center border border-[var(--ink)] font-bold tabular-nums"
-          style={`width:${tileSize}px;height:${tileSize}px;background:${countBg};color:${countColor};font-size:12px;line-height:16px;`}
+          class:list={[
+            'av-more inline-flex shrink-0 items-center justify-center border border-[var(--ink)] font-bold tabular-nums',
+            isCompact ? 'px-1' : 'px-1',
+          ]}
+          style={`min-width:${tileSize}px;height:${tileSize}px;background:${countBg};color:${countColor};font-size:${isCompact ? 11 : 12}px;line-height:16px;`}
           aria-hidden="true"
         >+{more}</span>
       ) : (
         <span class="lw on" data-bubble>
           <span
-            class="av-more more inline-flex shrink-0 items-center justify-center border border-[var(--ink)] font-bold tabular-nums"
+            class="av-more more inline-flex shrink-0 items-center justify-center border border-[var(--ink)] px-1 font-bold tabular-nums"
             data-n={more}
-            style={`width:${tileSize}px;height:${tileSize}px;background:${countBg};color:${countColor};font-size:12px;line-height:16px;`}
+            style={`min-width:${tileSize}px;height:${tileSize}px;background:${countBg};color:${countColor};font-size:${isCompact ? 11 : 12}px;line-height:16px;`}
             aria-hidden="true"
           >+{more}</span>
         </span>
@@ -97,6 +105,18 @@ const countColor = resolvedKind === 'oss' ? 'var(--paper)' : 'var(--ink)';
 <style>
   .av-tile:hover { background: none; }
   a.av-tile { cursor: pointer; }
+  @media (max-width: 359px) {
+    .av-compact :global(.pmark) {
+      width: 22px !important;
+      height: 22px !important;
+    }
+    .av-compact .av-more {
+      min-width: 22px !important;
+      height: 22px !important;
+      padding-inline: 2px;
+      font-size: 11px !important;
+    }
+  }
   .lw {
     display: inline-flex;
     flex: none;

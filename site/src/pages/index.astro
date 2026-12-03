@@ -111,17 +111,23 @@ const REACH: Record<string, string> = {
           </div>
 
           <div class="mt-6 hidden border-t border-[var(--ink)] pt-3.5 min-[901px]:block">
-            <ul class="m-0 flex list-none flex-wrap items-center gap-x-7 gap-y-2 p-0 text-[13px] leading-[20px] font-semibold text-[var(--ink-2)]">
+            <ul class="m-0 flex w-full list-none flex-wrap items-center justify-between gap-x-4 gap-y-2 p-0 text-[13px] leading-[20px] font-semibold text-[var(--ink-2)]">
               <li class="inline-flex items-center gap-2">
-                <span class="size-1.5 shrink-0 bg-[var(--ink)]" aria-hidden="true" />
+                <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" class="size-3.5 shrink-0 text-[var(--ink)]" aria-hidden="true">
+                  <path d="M3 8.5 6.5 12 13 4.5" />
+                </svg>
                 <span>Limits graded A to C</span>
               </li>
               <li class="inline-flex items-center gap-2">
-                <span class="size-1.5 shrink-0 bg-[var(--ink)]" aria-hidden="true" />
+                <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" class="size-3.5 shrink-0 text-[var(--ink)]" aria-hidden="true">
+                  <path d="M3 8.5 6.5 12 13 4.5" />
+                </svg>
                 <span>Source-available listed separately</span>
               </li>
               <li class="inline-flex items-center gap-2">
-                <span class="size-1.5 shrink-0 bg-[var(--ink)]" aria-hidden="true" />
+                <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" class="size-3.5 shrink-0 text-[var(--ink)]" aria-hidden="true">
+                  <path d="M3 8.5 6.5 12 13 4.5" />
+                </svg>
                 <span>Every claim dated</span>
               </li>
             </ul>
@@ -170,7 +176,7 @@ const REACH: Record<string, string> = {
       </h2>
       <ul class="prices m-0 list-none border-[3px] border-[var(--ink)] bg-[var(--paper)] p-0">
         {d.prices.map((p) => (
-          <li class="relative grid min-h-[56px] items-center gap-x-4 gap-y-1 border-t border-[var(--ink)] px-3 py-2.5 transition-colors first:border-t-0 hover:bg-[var(--band)] sm:px-4">
+          <li class="relative grid min-h-[56px] items-center gap-x-4 gap-y-1 border-t border-[var(--ink)] px-4 py-2.5 transition-colors first:border-t-0 hover:bg-[var(--band)]">
             <span class="pn flex min-w-0 items-center gap-3 font-extrabold text-[var(--ink)]">
               <ProductMark id={p.id} name={p.name} kind="paid" size={18} tileSize={28} />
               <a
@@ -264,10 +270,12 @@ const REACH: Record<string, string> = {
                             <div class="text-[12px] leading-[16px] font-bold text-[var(--ink-2)] tabular-nums">
                               {c.paid} paid · {c.altList.length} OSS
                             </div>
-                            <div class="mt-2 flex flex-wrap items-center gap-1.5">
-                              <Avatars items={c.toolList} kind="paid" max={2} size={18} tileSize={28} tips={false} />
-                              {c.altList.length > 0 && <Arrow role="map" size={16} />}
-                              <Avatars items={c.altList} kind="oss" max={2} size={18} tileSize={28} tips={false} />
+                            <div class="mt-2 flex min-w-0 flex-nowrap items-center" data-cat-strip>
+                              <Avatars items={c.toolList} kind="paid" max={2} size={15} tileSize={24} tips={false} />
+                              {c.altList.length > 0 && (
+                                <Arrow role="map" size={16} compact class="mx-1.5 shrink-0 max-[359px]:mx-1" />
+                              )}
+                              <Avatars items={c.altList} kind="oss" max={2} size={15} tileSize={24} tips={false} />
                               {remainingAlts > 0 && (
                                 <span class="sr-only">
                                   +{remainingAlts} remaining distinct public alternatives
@@ -321,13 +329,11 @@ const REACH: Record<string, string> = {
     height: 100% !important;
   }
   .chip :global(.chip-pmark > *) {
-    filter: grayscale(1);
-    opacity: 0.72;
-    transition: filter 0.18s ease-out, opacity 0.18s ease-out;
+    opacity: 0.65;
+    transition: opacity 0.18s ease-out;
   }
   .chip:hover :global(.chip-pmark > *),
   .chip[data-on] :global(.chip-pmark > *) {
-    filter: none;
     opacity: 1;
   }
 

@@ -34,6 +34,8 @@ interface EnrichedAlt {
   license: string;
   osi: boolean;
   selfHost: boolean | null | undefined;
+  selfHostMode: string | null;
+  hostedOffer: boolean | null;
   notes: string;
 }
 
@@ -53,6 +55,8 @@ const enrichedTools = tools.map((t) => ({
       license: (prod?.license as string | undefined) ?? '',
       osi: Boolean(prod?.osi),
       selfHost: prod?.selfHostable as boolean | null | undefined,
+      selfHostMode: (a.selfHostMode ?? prod?.profile?.alternativeDetails?.selfHosting?.mode ?? null) as string | null,
+      hostedOffer: (a.hostedOffer ?? prod?.hostedOffer ?? null) as boolean | null,
       notes: (mapping?.migrationNotes as string | undefined) ?? '',
     };
   }),
@@ -175,19 +179,19 @@ const sourceLabel = (raw: string): string => {
                     </caption>
                     <thead>
                       <tr class="border-b border-[var(--ink)]">
-                        <th scope="col" class="w-[34%] px-2 py-2.5 pl-0 text-left align-middle text-[12px] leading-[16px] font-bold tracking-[0.04em] uppercase text-[var(--ink-2)]">
+                        <th scope="col" class="w-[34%] px-3 py-2.5 pl-4 text-left align-middle text-[12px] leading-[16px] font-bold tracking-[0.04em] uppercase text-[var(--ink-2)]">
                           Alternative &amp; migration note
                         </th>
-                        <th scope="col" class="w-[15%] px-2 py-2.5 text-left align-middle text-[12px] leading-[16px] font-bold tracking-[0.04em] uppercase text-[var(--ink-2)]">
+                        <th scope="col" class="w-[15%] px-3 py-2.5 text-left align-middle text-[12px] leading-[16px] font-bold tracking-[0.04em] uppercase text-[var(--ink-2)]">
                           Fit for {t.name}
                         </th>
-                        <th scope="col" class="w-[17%] px-2 py-2.5 text-left align-middle text-[12px] leading-[16px] font-bold tracking-[0.04em] uppercase text-[var(--ink-2)]">
+                        <th scope="col" class="w-[17%] px-3 py-2.5 text-left align-middle text-[12px] leading-[16px] font-bold tracking-[0.04em] uppercase text-[var(--ink-2)]">
                           Paid-feature tier
                         </th>
-                        <th scope="col" class="w-[16%] px-2 py-2.5 text-left align-middle text-[12px] leading-[16px] font-bold tracking-[0.04em] uppercase text-[var(--ink-2)]">
+                        <th scope="col" class="w-[16%] px-3 py-2.5 text-left align-middle text-[12px] leading-[16px] font-bold tracking-[0.04em] uppercase text-[var(--ink-2)]">
                           License
                         </th>
-                        <th scope="col" class="w-[18%] px-2 py-2.5 pr-0 text-left align-middle text-[12px] leading-[16px] font-bold tracking-[0.04em] uppercase text-[var(--ink-2)]">
+                        <th scope="col" class="w-[18%] px-3 py-2.5 pr-4 text-left align-middle text-[12px] leading-[16px] font-bold tracking-[0.04em] uppercase text-[var(--ink-2)]">
                           Self-host
                         </th>
                       </tr>
@@ -195,7 +199,7 @@ const sourceLabel = (raw: string): string => {
                     <tbody>
                       {t.alts.map((a: EnrichedAlt) => (
                         <tr class="border-b border-[var(--ink)] last:border-b-0 hover:bg-[var(--band-soft)]">
-                          <td class="px-2 py-4 pl-0 align-top">
+                          <td class="px-3 py-4 pl-4 align-top">
                             <div class="flex items-start gap-3 pr-2">
                               <ProductMark id={a.id} name={a.name} kind="oss" tileSize={28} size={18} class="mt-0.5" />
                               <div class="min-w-0 flex-1">
@@ -213,24 +217,24 @@ const sourceLabel = (raw: string): string => {
                               </div>
                             </div>
                           </td>
-                          <td class="px-2 py-4 align-top">
+                          <td class="px-3 py-4 align-top">
                             <div class="pt-0.5">
                               <FitMark fit={a.fitKey} size={16} align="left" />
                             </div>
                           </td>
-                          <td class="px-2 py-4 align-top">
+                          <td class="px-3 py-4 align-top">
                             <div class="pt-0.5">
                               <TierBox tier={a.tier} align="left" />
                             </div>
                           </td>
-                          <td class="px-2 py-4 align-top">
+                          <td class="px-3 py-4 align-top">
                             <div class="pt-0.5">
                               <License license={a.license} osi={a.osi} variant="stacked" align="right" />
                             </div>
                           </td>
-                          <td class="px-2 py-4 pr-0 align-top">
+                          <td class="px-3 py-4 pr-4 align-top">
                             <div class="flex items-start justify-between gap-2 pt-0.5">
-                              <SelfHost on={a.selfHost} align="right" />
+                              <SelfHost on={a.selfHost} mode={a.selfHostMode} hostedOffer={a.hostedOffer} align="right" />
                               <a
                                 href={`/compare/${a.pair}/`}
                                 aria-label={`Compare ${t.name} and ${a.name}`}
@@ -279,7 +283,7 @@ const sourceLabel = (raw: string): string => {
                         </div>
                         <div class="flex flex-wrap items-center justify-between gap-2 px-4 py-2.5">
                           <span class="font-bold text-[var(--ink)]">Self-host</span>
-                          <span><SelfHost on={a.selfHost} align="right" /></span>
+                          <span><SelfHost on={a.selfHost} mode={a.selfHostMode} hostedOffer={a.hostedOffer} align="right" /></span>
                         </div>
                       </div>
 

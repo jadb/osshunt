@@ -9,6 +9,7 @@ interface Props {
   direction?: 'down' | 'up' | 'right';
   size?: number;
   slot?: boolean;
+  compact?: boolean;
   class?: string;
   label?: string;
 }
@@ -18,6 +19,7 @@ const {
   direction = 'down',
   size,
   slot = role === 'map',
+  compact = false,
   class: cls,
   label,
 } = Astro.props;
@@ -30,7 +32,7 @@ const a11y = decorative
   : { role: 'img' as const, 'aria-label': label };
 ---
 {role === 'map' ? (
-  slot ? (
+  slot && !compact ? (
     <span class:list={['inline-flex h-7 w-7 shrink-0 items-center justify-center', cls]} aria-hidden="true">
       <svg viewBox="0 0 16 16" width={px} height={px} fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
         <path d="M2 5v6M2 8h11M9 4l4 4-4 4" />

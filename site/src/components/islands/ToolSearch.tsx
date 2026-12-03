@@ -232,7 +232,7 @@ export function PaidToolMark({
           width={size}
           height={size}
           loading="lazy"
-          className="block shrink-0 object-contain"
+          className="block shrink-0 object-contain brightness-0"
           style={{ width: `${size}px`, height: `${size}px` }}
         />
       ) : (
@@ -464,6 +464,7 @@ export default function ToolSearch({
           className={cn(
             'relative flex h-[56px] w-full items-stretch border-[3px] border-[var(--ink)] bg-[var(--paper)] sm:h-[72px]',
             'has-[[data-search-input]:focus-visible]:z-20 has-[[data-search-input]:focus-visible]:shadow-[0_0_0_3px_var(--paper),0_0_0_9px_var(--band)]',
+            showListbox && 'has-[[data-search-input]:focus-visible]:[clip-path:inset(-12px_-12px_0px_-12px)]',
           )}
         >
           <div className="flex min-w-0 flex-1 items-center gap-[10px] px-[12px] sm:gap-[14px] sm:px-[20px]">
@@ -536,7 +537,7 @@ export default function ToolSearch({
             id={listboxId}
             role="listbox"
             aria-label="Paid tool search suggestions"
-            className="absolute top-full right-[-3px] left-[-3px] z-40 m-0 list-none border-[3px] border-t-0 border-[var(--ink)] bg-[var(--paper)] p-0"
+            className="absolute inset-x-0 top-full z-40 m-0 list-none border-[3px] border-t-0 border-[var(--ink)] bg-[var(--paper)] p-0"
           >
             {matches.length > 0 ? (
               <>

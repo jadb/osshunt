@@ -16,6 +16,8 @@ export interface HeroAlt {
   osi: boolean;
   tier: string;
   selfHost: boolean | null | undefined;
+  selfHostMode?: string | null;
+  hostedOffer?: boolean | null;
   url?: string;
   repo?: string;
   limits: number;
@@ -315,7 +317,7 @@ function ProductMarkGlyph({
         width={24}
         height={24}
         loading="lazy"
-        className={cn('block shrink-0 object-contain', markSizeClass)}
+        className={cn('block shrink-0 object-contain brightness-0', markSizeClass)}
       />
     );
   }
@@ -865,8 +867,23 @@ export default function HeroLoop({ scenes, checked, className }: HeroLoopProps) 
                         ) : alt.selfHost === false ? (
                           <>
                             <HatchNoGlyph />
-                            <span className="text-[14px] leading-[20px] text-[var(--ink)] whitespace-nowrap">
-                              No · Cloud-only
+                            <span
+                              className="text-[14px] leading-[20px] text-[var(--ink)] whitespace-nowrap"
+                              title={
+                                alt.selfHostMode === 'desktop'
+                                  ? 'Desktop application — runs locally on your machine.'
+                                  : alt.selfHostMode === 'library'
+                                    ? 'Software library — embedded in your own application.'
+                                    : undefined
+                              }
+                            >
+                              {alt.selfHostMode === 'desktop'
+                                ? 'No · Desktop'
+                                : alt.selfHostMode === 'library'
+                                  ? 'No · Library'
+                                  : alt.hostedOffer === true && !alt.selfHostMode
+                                    ? 'No · Cloud-only'
+                                    : 'No'}
                             </span>
                           </>
                         ) : (

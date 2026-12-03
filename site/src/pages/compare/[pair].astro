@@ -37,7 +37,7 @@ interface SelfHostRequirement {
 export const getStaticPaths = comparePaths;
 
 const { pair } = Astro.params;
-const { map, inc, alt, siblings, fitLabel, reqs, outsideSponsor, CHECKED } = await compareData(pair!);
+const { map, inc, alt, siblings, fitLabel, reqs, outsideSponsor, selfHostMode, hostedOffer, CHECKED } = await compareData(pair!);
 
 const named = (ts: PricingTier[]): PricingTier[] => ts.filter((t) => Boolean(t.name));
 const incTiers = named((inc.profile?.pricingTiers ?? []) as PricingTier[]);
@@ -274,6 +274,8 @@ const sourceHost = (raw: string): string => {
           osi={alt.osi}
           tier={alt.tier}
           selfHost={alt.selfHostable}
+          selfHostMode={selfHostMode}
+          hostedOffer={hostedOffer}
           reqs={altReqs}
           limits={lockedFeatures.length}
           incumbent={inc.name}

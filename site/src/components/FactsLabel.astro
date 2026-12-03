@@ -18,6 +18,8 @@ interface Props {
   osi: boolean;
   tier: string;
   selfHost: boolean | null | undefined;
+  selfHostMode?: string | null;
+  hostedOffer?: boolean | null;
   reqs?: { component: string; necessity: string; group: string | null }[];
   limits: number;
   limitsText?: string;
@@ -85,7 +87,7 @@ const sourceLabel = (raw: string) => {
     </div>
     <div class="facts-row">
       <span class="facts-k">Self-host</span>
-      <span class="facts-v"><SelfHost on={a.selfHost} /></span>
+      <span class="facts-v"><SelfHost on={a.selfHost} mode={a.selfHostMode} hostedOffer={a.hostedOffer} /></span>
     </div>
     {hasReqs && (
       <div class="facts-row">

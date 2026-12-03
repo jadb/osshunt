@@ -38,9 +38,12 @@ export async function compareData(pair: string) {
   const reverse = maps.filter((m) => m.data.to === map.to)
     .map((m) => ({ id: m.data.id, name: P.get(m.data.from)!.name, fit: FIT_LABEL[m.data.fit as Fit] }));
   const sponsor = sponsorOf(alt);
+  const selfHostMode = (alt.profile?.alternativeDetails?.selfHosting?.mode ?? null) as string | null;
+  const hostedOffer = (alt.hostedOffer ?? null) as boolean | null;
   return {
     map, inc, alt, siblings, reverse, fitLabel: FIT_LABEL[map.fit as Fit],
     reqs: reqsOf(alt), sources: map.sources, sponsor, outsideSponsor: sponsor, pricing: inc.pricing,
+    selfHostMode, hostedOffer,
     categories: cats.filter((c) => inc.categories.includes(c.data.id)).map((c) => ({ id: c.data.id, name: c.data.name })),
     CHECKED,
   };
@@ -63,8 +66,11 @@ export async function alternativeData(id: string) {
       notes: m.data.migrationNotes, sources: m.data.sources, pricing: inc.pricing, categories: inc.categories };
   });
   const sponsor = sponsorOf(alt);
+  const selfHostMode = (alt.profile?.alternativeDetails?.selfHosting?.mode ?? null) as string | null;
+  const hostedOffer = (alt.hostedOffer ?? null) as boolean | null;
   return {
     alt, replaces, reqs: reqsOf(alt), sources: alt.sources, sponsor, outsideSponsor: sponsor,
+    selfHostMode, hostedOffer,
     categories: cats.filter((c) => alt.categories.includes(c.data.id)).map((c) => ({ id: c.data.id, name: c.data.name })),
     CHECKED,
   };
@@ -94,7 +100,10 @@ export async function softwareData(id: string) {
     const sponsor = sponsorOf(a);
     return {
       pair: m.data.id, id: a.id, name: a.name, fit: m.data.fit as Fit, fitLabel: FIT_LABEL[m.data.fit as Fit],
-      license: a.license, osi: a.osi, tier: a.tier, selfHost: a.selfHostable, notes: m.data.migrationNotes,
+      license: a.license, osi: a.osi, tier: a.tier, selfHost: a.selfHostable,
+      selfHostMode: (a.profile?.alternativeDetails?.selfHosting?.mode ?? null) as string | null,
+      hostedOffer: (a.hostedOffer ?? null) as boolean | null,
+      notes: m.data.migrationNotes,
       reqs: reqsOf(a), sources: m.data.sources, sponsor, outsideSponsor: sponsor,
     };
   });
@@ -148,10 +157,12 @@ export async function categoryData(id: string) {
             fitKey: m.data.fit as Fit,
             fit: FIT_LABEL[m.data.fit as Fit],
             tier: (a as any).tier as string,
+            selfHostMode: ((a as any).profile?.alternativeDetails?.selfHosting?.mode ?? null) as string | null,
+            hostedOffer: ((a as any).hostedOffer ?? null) as boolean | null,
           };
         })
         .sort((x, y) => byFit({ fit: x.fitKey, tier: x.tier, name: x.name }, { fit: y.fitKey, tier: y.tier, name: y.name }))
-        .map(({ pair, id: altId, name, fit, tier }) => ({ pair, id: altId, name, fit, tier })),
+        .map(({ pair, id: altId, name, fit, tier, selfHostMode, hostedOffer }) => ({ pair, id: altId, name, fit, tier, selfHostMode, hostedOffer })),
     }));
   return { cat, tools, CHECKED };
 }
