@@ -1,23 +1,30 @@
 ---
 import '../styles/global.css';
-import ConsentBanner from '../components/ConsentBanner.astro';
+import type { EmbeddedConsent } from '../lib/aaarrr/consent-core';
 import { consentForPage } from '../lib/aaarrr/consent';
 import { CONSENT_FALLBACK, STACK } from '../lib/brand-stack';
-interface Props { title: string; description: string }
-const { title, description } = Astro.props;
 
-// The brand's consent banner configuration comes from the stack when the site is built,
-// falling back to the verified static snapshot when offline.
-const consent = await consentForPage({
-  apiUrl: STACK.apiUrl,
-  cmsUrl: STACK.cmsUrl,
-  fallback: CONSENT_FALLBACK,
-  locale: 'en',
-  projectKey: STACK.projectKey,
-  tenant: STACK.tenant,
-  umami: STACK.umami,
-});
-if (!consent && import.meta.env.PROD) throw new Error(`consent configuration for ${STACK.tenant} unavailable from ${STACK.cmsUrl}`);
+interface Props {
+  title: string;
+  description: string;
+  consent?: EmbeddedConsent | null;
+}
+
+const { title, description } = Astro.props;
+const consent = Astro.props.consent !== undefined
+  ? Astro.props.consent
+  : await consentForPage({
+      apiUrl: STACK.apiUrl,
+      cmsUrl: STACK.cmsUrl,
+      fallback: CONSENT_FALLBACK,
+      locale: 'en',
+      projectKey: STACK.projectKey,
+      tenant: STACK.tenant,
+      umami: STACK.umami,
+    });
+if (!consent && import.meta.env.PROD && Astro.props.consent === undefined) {
+  throw new Error(`consent configuration for ${STACK.tenant} unavailable from ${STACK.cmsUrl}`);
+}
 ---
 <!doctype html>
 <html lang="en">
@@ -32,6 +39,7 @@ if (!consent && import.meta.env.PROD) throw new Error(`consent configuration for
     {consent && (
       <script
         is:inline
+        defer
         src="/aaarrr.js"
         data-api-url={consent.apiUrl}
         data-api-key={consent.projectKey}
@@ -39,9 +47,25 @@ if (!consent && import.meta.env.PROD) throw new Error(`consent configuration for
       ></script>
     )}
   </head>
-  <body>
-    <a class="skip" href="#main">Skip to content</a>
+  <body id="top" class="flex min-h-screen flex-col overflow-x-clip bg-[var(--paper)] text-[var(--ink)]">
+    <a
+      href="#main"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-4 focus:z-50 focus:inline-flex focus:min-h-11 focus:items-center focus:border-[3px] focus:border-[var(--ink)] focus:bg-[var(--band)] focus:px-4 focus:py-2 focus:text-[14px] focus:font-bold focus:text-[var(--ink)] focus:no-underline focus:shadow-[0_0_0_3px_var(--paper),0_0_0_9px_var(--band)] sm:focus:left-8"
+    >
+      Skip to content
+    </a>
     <slot />
-    {consent && <ConsentBanner consent={consent} />}
   </body>
 </html>
+
+<style is:global>
+  html {
+    scroll-padding-top: 72px;
+    overflow-x: clip;
+  }
+  @media (min-width: 640px) {
+    html {
+      scroll-padding-top: 88px;
+    }
+  }
+</style>
