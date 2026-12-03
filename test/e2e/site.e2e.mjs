@@ -911,6 +911,77 @@ async function verifyDetailTablesLabelsAndCategoryStrips(browser, baseUrl) {
     assert.ok(isZeroShadow(filterFocus.innerShadow), `#cat-filter-input inner focus shadow must be 0px/none, got ${filterFocus.innerShadow}`);
     assert.ok(filterFocus.wrapperShadow.includes('rgb(255, 212, 0)'), `Expected outer 3+3+6 yellow halo on wrapper, got ${filterFocus.wrapperShadow}`);
 
+    // Combobox autocomplete on /categories/: "chat" opens flush inset-x-0 listbox, 3 matches + Show all,
+    // clipped bottom halo while open, border-l=0 on Clear, mt-4 (16px) status bar, ArrowDown/Escape/0-match Clear filter/Enter nav.
+    await filterInputLoc.fill('chat');
+    const catListbox = page.locator('#cat-filter-listbox');
+    await catListbox.waitFor({ state: 'visible' });
+    const catComboMetrics = await page.evaluate(() => {
+      const box = document.querySelector('#cat-filter-box');
+      const ul = document.querySelector('#cat-filter-listbox');
+      const inp = document.querySelector('#cat-filter-input');
+      const clr = document.querySelector('#cat-filter-clear');
+      const statusBar = document.querySelector('#cat-filter-status-bar');
+      const bRect = box.getBoundingClientRect();
+      const uRect = ul.getBoundingClientRect();
+      const opts = [...ul.querySelectorAll('[role="option"]')];
+      return {
+        role: inp.getAttribute('role'),
+        expanded: inp.getAttribute('aria-expanded'),
+        leftDiff: Math.round(Math.abs(uRect.left - bRect.left)),
+        rightDiff: Math.round(Math.abs(uRect.right - bRect.right)),
+        clipPath: getComputedStyle(box).clipPath,
+        optionCount: opts.length,
+        lastOptionText: opts[opts.length - 1]?.textContent?.trim() ?? '',
+        clearBorderLeft: parseFloat(getComputedStyle(clr).borderLeftWidth),
+        statusMarginTop: parseFloat(getComputedStyle(statusBar).marginTop),
+      };
+    });
+    assert.equal(catComboMetrics.role, 'combobox');
+    assert.equal(catComboMetrics.expanded, 'true');
+    assert.equal(catComboMetrics.leftDiff, 0, `/categories/ listbox leftDiff=${catComboMetrics.leftDiff}`);
+    assert.equal(catComboMetrics.rightDiff, 0, `/categories/ listbox rightDiff=${catComboMetrics.rightDiff}`);
+    assert.ok(catComboMetrics.clipPath.includes('inset('), `Expected clipped bottom halo on #cat-filter-box when open, got ${catComboMetrics.clipPath}`);
+    assert.equal(catComboMetrics.optionCount, 3, `Expected 2 matches + Show all (3 options) for "chat", got ${catComboMetrics.optionCount}`);
+    assert.equal(catComboMetrics.lastOptionText, 'Show all 2 matching categories', `Unexpected Show all text for "chat": ${catComboMetrics.lastOptionText}`);
+    assert.equal(catComboMetrics.clearBorderLeft, 0, `#cat-filter-clear border-left expected 0px, got ${catComboMetrics.clearBorderLeft}`);
+    assert.equal(catComboMetrics.statusMarginTop, 16, `#cat-filter-status-bar marginTop expected 16px (mt-4), got ${catComboMetrics.statusMarginTop}`);
+
+    // Broad query "team" caps visible matches at 3 + "Show all N matching categories" (4 options)
+    await filterInputLoc.fill('team');
+    await catListbox.waitFor({ state: 'visible' });
+    const teamOpts = await catListbox.locator('[role="option"]').allTextContents();
+    assert.equal(teamOpts.length, 4, `Expected 3 ranked matches + Show all (4 options) for "team", got ${teamOpts.length}`);
+    assert.match(teamOpts[3].trim(), /^Show all \d+ matching categories$/);
+
+    // ArrowDown -> Escape closes listbox
+    await filterInputLoc.fill('chat');
+    await catListbox.waitFor({ state: 'visible' });
+    await filterInputLoc.press('ArrowDown');
+    assert.equal(await filterInputLoc.getAttribute('aria-activedescendant'), 'cat-filter-opt-0');
+    await filterInputLoc.press('Escape');
+    assert.equal(await catListbox.isVisible(), false, 'Escape should close /categories/ listbox');
+    assert.equal(await filterInputLoc.getAttribute('aria-expanded'), 'false');
+
+    // 0-match "xyzzy" -> "Clear filter" option resets input & closes listbox
+    await filterInputLoc.fill('xyzzy');
+    await catListbox.waitFor({ state: 'visible' });
+    const zeroOpts = await catListbox.locator('[role="option"]').allTextContents();
+    assert.deepEqual(zeroOpts.map((t) => t.trim()), ['Clear filter']);
+    await catListbox.locator('[role="option"]').first().click();
+    assert.equal(await filterInputLoc.inputValue(), '', 'Clear filter option should reset #cat-filter-input');
+    assert.equal(await catListbox.isVisible(), false, 'Clear filter option should close listbox');
+
+    // Re-type "chat", ArrowDown + Enter navigates to top matching category page
+    await filterInputLoc.fill('chat');
+    await catListbox.waitFor({ state: 'visible' });
+    await filterInputLoc.press('ArrowDown');
+    await Promise.all([
+      page.waitForNavigation({ waitUntil: 'load' }),
+      filterInputLoc.press('Enter'),
+    ]);
+    assert.match(new URL(page.url()).pathname, /^\/categories\/[a-z0-9-]+\/$/);
+
     // 6. /categories/team-chat/: software heading links have single-signal hover (no underline) and clear ProductMark + 8px rule.
     await page.goto(`${baseUrl}/categories/team-chat/`, { waitUntil: 'load' });
     const teamsHeadingLink = page.locator('article h3 a', { hasText: 'Microsoft Teams' }).first();
@@ -1069,6 +1140,15 @@ async function verifyToolSearchAndPrivacy(browser, baseUrl) {
     assert.equal(new URL(page.url()).hash, '', 'Clear should remove #q hash and reset to /software/');
     const dirVisible = await page.evaluate(() => !document.querySelector('[data-software-directory]')?.hidden);
     assert.ok(dirVisible, 'Full software directory should reappear after Clear');
+
+    // Typing "micro" in /software/ ToolSearch opens [role="listbox"]
+    const swSearchInput = page.locator('[data-search-input]').first();
+    await swSearchInput.fill('micro');
+    const swListbox = page.locator('[role="listbox"]').first();
+    await swListbox.waitFor({ state: 'visible' });
+    assert.equal(await swListbox.locator('[role="option"]').count(), 4, '/software/ ToolSearch "micro" should open 4 listbox options');
+    await swSearchInput.press('Escape');
+    await page.locator('button[aria-label="Clear search"]').click();
 
     // Now accept analytics consent and repeat /software/#q=micro to verify post-consent zero leakage in aaarrr.js/Umami/Referer!
     await page.locator('[data-consent-state-a] button:has-text("Accept analytics")').click();
@@ -1426,6 +1506,8 @@ async function verifyConsentBannerAndUmami(browser, baseUrl) {
         headerZ: Number(hStyle.zIndex),
         rectBottom: Math.round(bRect.bottom),
         innerHeight: window.innerHeight,
+        bodyPaddingBottom: getComputedStyle(document.body).paddingBottom,
+        scrollHeightBefore: document.documentElement.scrollHeight,
         umamiPresent: Boolean(document.getElementById('aaarrr-umami')),
       };
     });
@@ -1434,6 +1516,7 @@ async function verifyConsentBannerAndUmami(browser, baseUrl) {
     assert.equal(aMetrics.bannerZ, 40);
     assert.ok(aMetrics.bannerZ > aMetrics.headerZ, `Banner z (${aMetrics.bannerZ}) must exceed header z (${aMetrics.headerZ})`);
     assert.ok(aMetrics.rectBottom <= aMetrics.innerHeight + 1, 'State A banner must sit inside initial viewport bottom');
+    assert.equal(aMetrics.bodyPaddingBottom, '0px', `Consent State A must add 0px body padding-bottom, got ${aMetrics.bodyPaddingBottom}`);
     assert.equal(aMetrics.umamiPresent, false, 'Umami script must NOT load before consent acceptance');
 
     // 2. Open State B from Preferences -> focus trap -> Esc returns focus to Preferences button.
@@ -1465,10 +1548,18 @@ async function verifyConsentBannerAndUmami(browser, baseUrl) {
 
     const afterAccept = await page.evaluate(() => ({
       decided: document.documentElement.dataset.consentDecided,
+      bodyPaddingBottom: getComputedStyle(document.body).paddingBottom,
+      scrollHeightAfter: document.documentElement.scrollHeight,
       umamiPresent: Boolean(document.getElementById('aaarrr-umami')),
       activeIsFooterPrefs: document.activeElement === document.querySelector('footer [data-consent-preferences]'),
     }));
     assert.equal(afterAccept.decided, 'true');
+    assert.equal(afterAccept.bodyPaddingBottom, '0px');
+    assert.equal(
+      afterAccept.scrollHeightAfter,
+      aMetrics.scrollHeightBefore,
+      `Consent State A decision changed documentElement.scrollHeight (${aMetrics.scrollHeightBefore} -> ${afterAccept.scrollHeightAfter})`,
+    );
     assert.equal(afterAccept.umamiPresent, true, 'Umami script must load after accepting analytics');
     assert.ok(afterAccept.activeIsFooterPrefs, 'Save preferences should move focus to footer Privacy & consent');
 
