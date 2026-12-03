@@ -1,50 +1,102 @@
 ---
-import { badgeMessage, snippets } from '../../../lib/badges.mjs';
-interface Props { id: string; name: string; tools: string[] }
-const { id, name, tools } = Astro.props;
-const message = badgeMessage(tools);
+import { badgeMessage, renderSvg, snippets, SITE } from '../../../lib/badges.mjs';
+import Arrow from './Arrow.astro';
+import BadgeEmbedTabs from './islands/BadgeEmbedTabs';
+
+interface Props {
+  id: string;
+  name: string;
+  tools?: string[];
+  message?: string;
+}
+
+const { id, name, tools = [], message: messageProp } = Astro.props;
+const message = messageProp ?? badgeMessage(tools);
 const s = snippets({ id, message });
-const formats = [
-  ['Markdown', s.markdown],
-  ['HTML', s.html],
-  ['reStructuredText', s.rst],
-] as const;
-const list = tools.length === 1 ? tools[0] : `${tools.slice(0, -1).join(', ')} and ${tools.at(-1)}`;
+const svg = renderSvg({ message });
+const badgeDataUri = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
+const widthMatch = /width="(\d+)"/.exec(svg);
+const badgeWidth = widthMatch ? Number(widthMatch[1]) : 270;
+const previewWidth = Math.round(badgeWidth * 1.4);
+const endpointUrl = `${SITE}/badge/${id}.json`;
 ---
-<section class="badge-mark" aria-labelledby="badge-h">
-  <h2 id="badge-h">Selected by OSSHunt</h2>
-  <p>{name} is listed as an open-source alternative to {list}, with partial fit or better. Maintainers can show this in a README; the badge links back to this page.</p>
-  <p class="preview"><img src={`/badge/${id}.svg`} alt={s.alt} height="20" /></p>
-  {formats.map(([label, code], i) => (
-    <div class="snip">
-      <div class="snip-head"><span id={`snip-${i}`}>{label}</span><button type="button" class="copy" data-copy={code} aria-describedby={`snip-${i}`} hidden>Copy</button></div>
-      <pre><code>{code}</code></pre>
+
+<section class="badge-mark mt-10 md:mt-[72px]" aria-labelledby="badge-h">
+  <div class="flex flex-col gap-3 md:flex-row md:items-end md:justify-between md:border-b-[3px] md:border-[var(--ink)] md:pb-3">
+    <h2
+      id="badge-h"
+      class="border-b-[3px] border-[var(--ink)] pb-2.5 font-[var(--display)] text-[22px] leading-[26px] font-black uppercase tracking-[0.02em] text-[var(--ink)] md:border-b-0 md:pb-0 md:text-[28px] md:leading-[32px]"
+    >
+      Selected by OSSHunt
+    </h2>
+    <p class="m-0 text-[12px] leading-[16px] text-[var(--ink-2)]">
+      Badge eligibility: OSI-approved core (tiers A to C), repository is neither archived nor disabled, and at least one drop-in or partial fit.
+    </p>
+  </div>
+
+  <div class="mt-3 md:mt-6 border border-[var(--ink)] bg-[var(--paper)] flex flex-col md:flex-row">
+    <div class="flex flex-col justify-between gap-2 md:gap-3 border-b md:border-b-0 md:border-r border-[var(--ink)] px-3 py-2.5 md:px-5 md:py-4 md:w-[360px] md:shrink-0">
+      <p class="m-0 text-[12px] leading-[16px] font-bold text-[var(--ink)]">
+        README badge · 20px
+      </p>
+      <div class="max-w-full overflow-x-auto" data-badge-src={`/badge/${id}.svg`}>
+        <img
+          src={badgeDataUri}
+          alt={s.alt}
+          width={badgeWidth}
+          height={20}
+          class="block h-[20px] w-auto max-w-none shrink-0"
+        />
+      </div>
     </div>
-  ))}
-  <p class="note">Shields users: <code>{`https://img.shields.io/endpoint?url=${encodeURIComponent(`https://osshunt.com/badge/${id}.json`)}`}</code>. Styles: add <code>?style=flat-square</code>, <code>plastic</code> or <code>for-the-badge</code>. <a href="/badges/">What the badge means and how to remove it</a>.</p>
+
+    <div class="flex min-w-0 flex-1 flex-col justify-between gap-2 md:gap-3 px-3 py-2.5 md:px-5 md:py-4">
+      <p class="m-0 text-[12px] leading-[16px] font-bold text-[var(--ink)]">
+        Preview · 28px <span class="font-normal text-[var(--ink-2)] md:hidden">(scroll to see all)</span>
+      </p>
+      <div class="max-w-full overflow-x-auto border border-[var(--ink)] p-2 md:border-0 md:p-0">
+        <img
+          src={badgeDataUri}
+          alt=""
+          aria-hidden="true"
+          width={previewWidth}
+          height={28}
+          class="block h-[28px] w-auto max-w-none shrink-0"
+        />
+      </div>
+    </div>
+  </div>
+
+  <div class="mt-3 md:mt-6 flex flex-col gap-6 lg:grid lg:grid-cols-[400px_minmax(0,1fr)] lg:gap-12">
+    <div class="flex flex-col justify-between gap-4">
+      <p class="m-0 text-[14px] leading-[22px] text-[var(--ink)]">
+        {name} may show this badge in its README. It states the fit and names the paid tools this listing is mapped against, as text only, and links back to this page.
+      </p>
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <p class="m-0 text-[12px] leading-[16px] text-[var(--ink-2)]">
+          Delete the README line to remove it.
+        </p>
+        <a
+          href="/badges/"
+          class="focus-halo inline-flex min-h-11 items-center gap-2 text-[14px] leading-[20px] font-bold text-[var(--ink)] underline decoration-1 underline-offset-4 hover:bg-[var(--band)]"
+        >
+          <span>Badge rules</span>
+          <Arrow role="nav" size={16} />
+        </a>
+      </div>
+    </div>
+
+    <div class="min-w-0">
+      <BadgeEmbedTabs
+        client:visible
+        id={id}
+        name={name}
+        markdown={s.markdown}
+        html={s.html}
+        rst={s.rst}
+        endpointUrl={endpointUrl}
+        profileUrl={s.profile}
+      />
+    </div>
+  </div>
 </section>
-
-<script>
-  for (const b of document.querySelectorAll<HTMLButtonElement>('.badge-mark .copy')) {
-    if (!navigator.clipboard) continue;
-    b.hidden = false;
-    b.addEventListener('click', async () => {
-      try { await navigator.clipboard.writeText(b.dataset.copy ?? ''); b.textContent = 'Copied'; }
-      catch { b.textContent = 'Select and copy'; }
-      setTimeout(() => { b.textContent = 'Copy'; }, 2000);
-    });
-  }
-</script>
-
-<style>
-  .badge-mark { margin-top: clamp(32px, 5vw, 56px); border-top: var(--rule-8) solid var(--ink); padding-top: 18px; }
-  .badge-mark h2 { display: block; font-size: 1.0625rem; font-family: var(--display); font-weight: 900; text-transform: uppercase; letter-spacing: 0.02em; border-bottom: 3px solid var(--ink); padding-bottom: 6px; margin: 0 0 12px; }
-  .badge-mark > p { max-width: 70ch; }
-  .preview img { display: block; height: 20px; width: auto; }
-  .snip { border: 1px solid var(--ink); margin-top: 12px; }
-  .snip-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; border-bottom: 1px solid var(--ink); padding: 4px 4px 4px 10px; font-size: 0.8125rem; font-weight: 700; }
-  .copy { font: inherit; font-weight: 700; background: var(--paper); color: var(--ink); border: 1px solid var(--ink); border-radius: 0; padding: 4px 10px; cursor: pointer; }
-  .copy:hover, .copy:focus-visible { background: var(--band); }
-  .snip pre { margin: 0; padding: 10px; font-size: 0.8125rem; line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere; }
-  .note { font-size: 0.8125rem; color: var(--ink-2); margin: 12px 0 0; overflow-wrap: anywhere; }
-</style>
