@@ -30,6 +30,7 @@ const ROUTES = [
   '/categories/team-chat/',
   '/compare/slack--mattermost/',
   '/badges/',
+  '/calculator/',
   '/privacy/',
   '/methodology/',
   '/api/',
@@ -351,7 +352,7 @@ async function runCleanCrawlAndGeometry(browser, baseUrl, modeLabel) {
   const guards = attachErrorGuards(page, baseUrl);
 
   try {
-    // Visit all 14 routes across all 8 viewports: verify zero errors, favicon, 0px overflow.
+    // Visit all 15 routes across all 8 viewports: verify zero errors, favicon, 0px overflow.
     for (const routePath of ROUTES) {
       await page.goto(`${baseUrl}${routePath}`, { waitUntil: 'load' });
       await waitForIslands(page);
@@ -393,7 +394,7 @@ async function runCleanCrawlAndGeometry(browser, baseUrl, modeLabel) {
     const optionCount = await listbox.locator('[role="option"]').count();
     assert.equal(optionCount, 4, `${modeLabel}: expected 4 listbox options for "micro", got ${optionCount}`);
 
-    guards.assertClean(`${modeLabel} 14-route crawl + live search`);
+    guards.assertClean(`${modeLabel} 15-route crawl + live search`);
   } finally {
     await ctx.close();
   }
@@ -1982,6 +1983,153 @@ async function captureScreenshots(browser, baseUrl, outDir) {
   }
 }
 
+async function verifyCalculator(browser, baseUrl) {
+  const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+  await installExternalMocks(ctx);
+  const page = await ctx.newPage();
+  const guards = attachErrorGuards(page, baseUrl);
+  const total = () => page.locator('[data-calculator] [data-total]').first().innerText();
+
+  try {
+    // Defaults: six picks, 50 seats, 12 tiles on 4 columns, partial-fit count computed from the data.
+    await page.goto(`${baseUrl}/calculator/`, { waitUntil: 'load' });
+    await waitForIslands(page);
+    assert.match(await total(), /^\$51,240\s*\/year$/, 'default total');
+    assert.equal(await page.locator('[data-tile]').count(), 12, 'desktop shows 12 tiles per page');
+    assert.equal(await page.locator('[data-tile][aria-pressed="true"]').count(), 6, 'six default picks');
+    assert.equal(await page.locator('[data-row]').count(), 6, 'six swap rows');
+    const cols = await page.locator('[data-grid] > div').evaluate((el) => getComputedStyle(el).gridTemplateColumns.split(' ').length);
+    assert.equal(cols, 4, 'desktop grid has 4 columns');
+    assert.match(await page.locator('[data-page-count]').innerText(), /^1 \/ \d+$/);
+    assert.match(await page.locator('[data-caveat]').innerText(), /Not free, just unlicensed\..*Six partial fits, not feature parity\./);
+
+    // Toggling a tile updates the total, the swap list and the selected count.
+    await page.locator('[data-tile="docusign"]').click();
+    assert.equal(await page.locator('[data-tile="docusign"]').getAttribute('aria-pressed'), 'false');
+    assert.match(await total(), /^\$44,640\s*\/year$/, 'total after dropping Docusign');
+    assert.equal(await page.locator('[data-row]').count(), 5);
+    assert.match(await page.locator('[data-count]').innerText(), /^5 selected$/);
+    assert.match(page.url(), /[?&]seats=50/, 'URL written');
+    assert.ok(!page.url().includes('docusign'), 'URL drops the unselected tool');
+    await page.locator('[data-tile="docusign"]').click();
+    assert.match(await total(), /^\$51,240/);
+
+    // Seats stepper.
+    await page.getByRole('button', { name: 'More seats' }).click();
+    assert.equal(await page.locator('[data-seats]').inputValue(), '51');
+    assert.match(await total(), /^\$52,\d{3}/);
+    await page.getByRole('button', { name: 'Fewer seats' }).click();
+    assert.match(await total(), /^\$51,240/);
+
+    // Search "doc": 4 matches, non-matches leave the layout, hidden selection is noted, Esc clears.
+    await page.locator('[data-q]').fill('doc');
+    await page.locator('[data-matches]').waitFor();
+    assert.equal(await page.locator('[data-matches]').innerText(), '4 matches');
+    await page.waitForFunction(() => document.querySelectorAll('[data-tile]').length === 4, null, { timeout: 2000 });
+    assert.match(await page.locator('[data-hidden-note]').innerText(), /^5 of your selected tools are hidden by this search\. They stay in the swap list\. Esc clears\.$/);
+    assert.equal(await page.locator('[data-row]').count(), 6, 'selection stays in the swap list while hidden');
+    assert.equal(await page.locator('[data-page-count]').innerText(), '1 / 1');
+    assert.equal(await page.getByRole('button', { name: 'Next page' }).isDisabled(), true, 'one page disables the arrows');
+    await page.keyboard.press('Escape');
+    await page.waitForFunction(() => document.querySelectorAll('[data-tile]').length === 12, null, { timeout: 2000 });
+    assert.equal(await page.locator('[data-q]').inputValue(), '');
+
+    // "/" focuses search; slider pages with the keyboard and the arrows.
+    await page.locator('[data-q]').blur();
+    await page.keyboard.press('/');
+    assert.equal(await page.evaluate(() => document.activeElement?.hasAttribute('data-q')), true, '"/" focuses search');
+    await page.locator('[data-q]').blur();
+    const firstTile = await page.locator('[data-tile]').first().getAttribute('data-tile');
+    await page.locator('[data-slider]').focus();
+    await page.keyboard.press('ArrowRight');
+    assert.match(await page.locator('[data-page-count]').innerText(), /^2 \//);
+    await page.waitForFunction((id) => document.querySelector('[data-tile]')?.getAttribute('data-tile') !== id, firstTile, { timeout: 2000 });
+    assert.equal(await page.locator('[data-slider]').getAttribute('aria-valuenow'), '2');
+    await page.getByRole('button', { name: 'Previous page' }).click();
+    assert.match(await page.locator('[data-page-count]').innerText(), /^1 \//);
+
+    // Live region announces the total.
+    await page.waitForFunction(() => /\$51,240 per year/.test(document.querySelector('[data-live]')?.textContent ?? ''));
+
+    // URL params prefill.
+    await page.goto(`${baseUrl}/calculator/?tools=docusign&seats=10`, { waitUntil: 'load' });
+    await waitForIslands(page);
+    await page.waitForFunction(() => /\$1,320/.test(document.querySelector('[data-calculator] [data-total]')?.textContent ?? ''));
+    assert.equal(await page.locator('[data-tile][aria-pressed="true"]').count(), 1);
+    assert.equal(await page.locator('[data-seats]').inputValue(), '10');
+    assert.equal(await page.locator('[data-cta]').getAttribute('href'), '/compare/docusign--documenso/', 'single pick compares its pair');
+    await page.goto(`${baseUrl}/calculator/?tools=bogus,slack&seats=abc`, { waitUntil: 'load' });
+    await waitForIslands(page);
+    await page.waitForFunction(() => document.querySelectorAll('[data-row]').length === 1);
+    assert.equal(await page.locator('[data-seats]').inputValue(), '50', 'invalid seats fall back to the default');
+
+    // Home: the calculator replaces Entry prices on desktop and deep-links into the full page.
+    await page.goto(`${baseUrl}/`, { waitUntil: 'load' });
+    await waitForIslands(page);
+    assert.equal(await page.getByText('Entry prices, highest-reach categories first').count(), 0);
+    assert.equal(await page.getByText('A price is not a cost comparison').count(), 0);
+    await page.locator('#calculator').scrollIntoViewIfNeeded();
+    await page.waitForSelector('#calculator [data-calculator] [data-tile]');
+    await page.waitForFunction(() => document.querySelector('#calculator astro-island[client="visible"]:not([ssr])'));
+    await page.locator('#calculator [data-tile="docusign"]').click();
+    const deep = await page.locator('#calculator [data-open-full]').getAttribute('href');
+    assert.equal(deep, '/calculator/?tools=slack,zoom,salesforce,1password,zendesk&seats=50');
+
+    // Software page links into the calculator.
+    await page.goto(`${baseUrl}/software/slack/`, { waitUntil: 'load' });
+    assert.equal(await page.locator('[data-add-to-calculator]').getAttribute('href'), '/calculator/?tools=slack');
+
+    // Tablet: two columns, 9 tiles on 3 columns.
+    await page.setViewportSize({ width: 768, height: 1100 });
+    await page.goto(`${baseUrl}/calculator/`, { waitUntil: 'load' });
+    await waitForIslands(page);
+    await page.waitForFunction(() => document.querySelectorAll('[data-tile]').length === 9);
+    const tabletCols = await page.locator('[data-grid] > div').evaluate((el) => getComputedStyle(el).gridTemplateColumns.split(' ').length);
+    assert.equal(tabletCols, 3);
+
+    // Mobile: pinned summary bar hides once the swap list is in view; tap targets are at least 44px.
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto(`${baseUrl}/calculator/`, { waitUntil: 'load' });
+    await waitForIslands(page);
+    await page.evaluate(() => window.scrollTo(0, 100));
+    await page.locator('[data-bar]').waitFor({ state: 'visible' });
+    assert.match(await page.locator('[data-bar]').innerText(), /\$51,240[\s\S]*6 tools · 50 seats · licence spend[\s\S]*Swap list/);
+    for (const sel of ['[data-tile]', '[data-bar-go]', '[data-slider]', 'button[aria-label="Next page"]', 'button[aria-label="More seats"]']) {
+      const box = await page.locator(sel).first().boundingBox();
+      assert.ok(box && box.width >= 44 && box.height >= 44, `${sel} is at least 44px (${box?.width}x${box?.height})`);
+    }
+    await page.locator('[data-bar-go]').dispatchEvent('click');
+    await page.locator('[data-bar]').waitFor({ state: 'hidden' });
+
+    // Mobile home: teaser instead of the calculator; its button carries picks and seats.
+    await page.goto(`${baseUrl}/`, { waitUntil: 'load' });
+    await page.locator('[data-teaser]').scrollIntoViewIfNeeded();
+    await page.waitForFunction(() => document.querySelector('#calculator astro-island[client="visible"]:not([ssr]) [data-teaser]'));
+    assert.equal(await page.locator('#calculator [data-calculator]').isVisible(), false, 'no full calculator on mobile');
+    assert.equal(await page.locator('[data-chip-tool]').count(), 5);
+    assert.equal(await page.locator('[data-chip-tool][aria-pressed="true"]').count(), 3);
+    assert.match(await page.locator('[data-teaser-total]').innerText(), /^\$5,569\s*\/year$/);
+    assert.equal(await page.locator('[data-teaser-cta]').getAttribute('href'), '/calculator/?tools=slack,zoom,salesforce&seats=10');
+    await page.locator('[data-teaser-cta]').click();
+    await page.waitForURL(/\/calculator\/\?tools=slack,zoom,salesforce&seats=10/);
+    await waitForIslands(page);
+    await page.waitForFunction(() => document.querySelectorAll('[data-row]').length === 3);
+    assert.equal(await page.locator('[data-seats]').inputValue(), '10');
+
+    // Reduced motion: no fade, instant reflow.
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto(`${baseUrl}/calculator/`, { waitUntil: 'load' });
+    await waitForIslands(page);
+    await page.locator('[data-q]').fill('doc');
+    await page.waitForFunction(() => document.querySelectorAll('[data-tile]').length === 4, null, { timeout: 400 });
+
+    guards.assertClean('calculator');
+  } finally {
+    await ctx.close();
+  }
+}
+
 async function main() {
   const { chromium } = await import(pathToFileURL(PLAYWRIGHT_CORE_PATH).href);
   const browser = await chromium.launch({
@@ -2017,7 +2165,7 @@ async function main() {
     activeServer = await startAstroServer('preview');
     const previewUrl = activeServer.baseUrl;
 
-    await record('astro preview: 14 routes x 8 viewports + live ToolSearch', () =>
+    await record('astro preview: 15 routes x 8 viewports + live ToolSearch', () =>
       runCleanCrawlAndGeometry(browser, previewUrl, 'astro preview'),
     );
     await record('astro preview: 0.00 CLS & 900/640px CSS grid snaps', () =>
@@ -2045,6 +2193,10 @@ async function main() {
       verifyAccessibilityAndKeyboard(browser, previewUrl),
     );
 
+    await record('astro preview: licence calculator (total, search, paging, URL state, teaser, mobile bar)', () =>
+      verifyCalculator(browser, previewUrl),
+    );
+
     if (SCREENSHOTS_DIR) {
       await record(`Capture Gate screenshots -> ${SCREENSHOTS_DIR}`, () =>
         captureScreenshots(browser, previewUrl, SCREENSHOTS_DIR),
@@ -2069,7 +2221,7 @@ async function main() {
       await warmCtx.close();
     }
 
-    await record('astro dev: 14 routes x 8 viewports + live ToolSearch (zero hydration/asset errors)', () =>
+    await record('astro dev: 15 routes x 8 viewports + live ToolSearch (zero hydration/asset errors)', () =>
       runCleanCrawlAndGeometry(browser, devUrl, 'astro dev'),
     );
     await record('astro dev: HeroLoop + Consent State A/B + /software/#q=micro', async () => {
