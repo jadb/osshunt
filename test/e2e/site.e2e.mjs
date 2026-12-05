@@ -1983,6 +1983,16 @@ async function captureScreenshots(browser, baseUrl, outDir) {
   }
 }
 
+async function verifyLlmsTxt(baseUrl) {
+  const res = await fetch(`${baseUrl}/llms.txt`);
+  assert.equal(res.status, 200, '/llms.txt status');
+  const type = res.headers.get('content-type') ?? '';
+  assert.match(type, /^text\/plain/, `/llms.txt content-type: ${type}`);
+  const body = await res.text();
+  assert.ok(body.startsWith('# OSSHunt'), '/llms.txt starts with "# OSSHunt"');
+  return 'ok';
+}
+
 async function verifyCalculator(browser, baseUrl) {
   const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
   await installExternalMocks(ctx);
@@ -2195,6 +2205,10 @@ async function main() {
 
     await record('astro preview: licence calculator (total, search, paging, URL state, teaser, mobile bar)', () =>
       verifyCalculator(browser, previewUrl),
+    );
+
+    await record('astro preview: /llms.txt is text/plain and starts with "# OSSHunt"', () =>
+      verifyLlmsTxt(previewUrl),
     );
 
     if (SCREENSHOTS_DIR) {

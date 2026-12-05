@@ -5,6 +5,7 @@ One Go binary, `osshunt`, projects the same read-only commands onto a CLI, a RES
 - REST and OpenAPI: `https://api.osshunt.com`
 - MCP (streamable HTTP): `https://api.osshunt.com/mcp`
 - CLI and local MCP (stdio): `osshunt`, a thin client of the API
+- For agents: `https://osshunt.com/llms.txt` (source: `site/public/llms.txt`), a compact guide with real sample output for the CLI, MCP and REST
 
 Every call needs an API key (`/openapi.json` and `/healthz` stay open). Responses are CORS-open, cached at the edge per deploy, and rate limited per key (120 requests a minute).
 

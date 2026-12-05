@@ -1,0 +1,203 @@
+# OSSHunt
+
+> OSSHunt is a dated, sourced catalog of paid software and the open-source or self-hosted alternatives that replace it (120 paid products, 152 alternatives, 276 mappings; data checked 2026-12-02). Read-only data via a CLI, a REST API with OpenAPI, and an MCP server; all three return the same JSON.
+
+Use it when the user asks for an open-source or self-hosted alternative to a paid tool, what replacing a tool would cost or which licence it carries, or how a paid tool compares with OSS. Start from the paid product's id: `alternative list --for <paid-id>`; find the id with `catalog search <name>`.
+
+How to read answers:
+- Alternatives carry a tier: A no paid feature gates in the self-run edition; B paid extras for admin, identity or audit; C daily-workflow features need a paid edition (the code can still be open). S is source-available (not OSI), U is unresolved; both are kept out of default results, and U is held back entirely (`--tier U` is refused).
+- Mappings carry a fit: `drop-in`, `partial` or `different-approach`, with `migrationNotes`. Results come best fit first.
+- Every record has sources and a checked date. Quote the date; do not present a tier or price as current beyond it.
+
+## Get an API key first
+
+Every call except `/openapi.json` and `/healthz` needs a key. Ask the user for their key; never invent or guess one.
+- Keys go only to confirmed subscribers of the OSSHunt newsletter. Request one: `osshunt key request --email <newsletter address>` or `POST https://api.osshunt.com/v1/keys` with `{"email": "..."}`. The answer is always `202`; a subscriber receives the key by mail (`osh_...`), anyone else gets nothing. Requesting again replaces the old key.
+- Send it as `Authorization: Bearer osh_...` or `X-API-Key: osh_...`. CLI: `export OSSHUNT_API_KEY=osh_...`, or `osshunt config set api-key < keyfile` (read from stdin).
+- Limits: 120 requests a minute per key; one key works from at most 3 distinct network addresses in any 10 minutes (then `429` `key_ip_limit`, with `Retry-After`); key requests are 3 an hour per address. A missing or invalid key is `401` (CLI exit 5).
+
+## Path A: CLI
+
+Install (Go): `go install github.com/jadb/osshunt/cmd/osshunt@latest`. Use `--format json`. Lists answer `{total, count, truncated, items}`; default `--limit 50`; `--full` returns full records.
+
+The main question, what replaces Slack:
+
+```
+$ osshunt alternative list --for slack --limit 3 --format json
+{
+  "count": 3,
+  "items": [
+    {
+      "categories": ["team-chat"],
+      "fit": "partial",
+      "id": "mattermost",
+      "license": "AGPL-3.0-only AND Apache-2.0",
+      "migrationNotes": "Team offers channels, DMs and core search, but no group calls or guest accounts. Current Slack migration guide targets Entry/paid editions; Team import parity requires verification; integrations must be rebuilt.",
+      "name": "Mattermost Team Edition",
+      "osi": true,
+      "repo": "https://github.com/mattermost/mattermost",
+      "selfHostable": true,
+      "tier": "C",
+      "url": "https://mattermost.com"
+    },
+    {
+      "fit": "partial",
+      "id": "rocket-chat",
+      "license": "MIT",
+      "name": "Rocket.Chat Community",
+      "tier": "C",
+      …
+    },
+    {
+      "fit": "different-approach",
+      "id": "element",
+      "license": "AGPL-3.0-only",
+      "name": "Element Server Suite Community",
+      "tier": "B",
+      …
+    }
+  ],
+  "total": 4,
+  "truncated": true
+}
+```
+
+Find a product id by name:
+
+```
+$ osshunt catalog search matter --format json
+{
+  "count": 1,
+  "items": [
+    {
+      "categories": ["team-chat"],
+      "id": "mattermost",
+      "kind": "oss",
+      "name": "Mattermost Team Edition",
+      "tier": "C",
+      "url": "https://mattermost.com"
+    }
+  ],
+  "total": 1,
+  "truncated": false
+}
+```
+
+The paid product (price, with source), trimmed:
+
+```
+$ osshunt software get slack --format json
+{
+  "categories": ["team-chat"],
+  "id": "slack",
+  "kind": "paid",
+  "name": "Slack",
+  "pricing": {
+    "billing": "annual",
+    "currency": "USD",
+    "entryAmount": 7.25,
+    "model": "per-seat",
+    "note": "Pro standard annual price per user/month; free plan available; temporary introductory discount excluded.",
+    "period": "month",
+    "source": "https://slack.com/intl/en-us/pricing",
+    "unit": "seat"
+  },
+  "profile": { "checkedAt": "2026-10-21", "organization": { … }, "pricingTiers": [ … ], … },
+  "url": "https://slack.com"
+}
+```
+
+One mapping, both products joined (`<paid-id>--<oss-id>`), trimmed:
+
+```
+$ osshunt mapping get slack--mattermost --format json
+{
+  "alternative": {
+    "id": "mattermost",
+    "license": "AGPL-3.0-only AND Apache-2.0",
+    "locked": [
+      "Group calling and guest accounts excluded from Team Edition.",
+      "SSO removed from Team Edition; advanced identity, permissions, compliance and HA in proprietary editions."
+    ],
+    "osi": true,
+    "tier": "C",
+    "health": {
+      "checkedAt": "2026-10-21",
+      "lastRelease": "v12.0.0",
+      "lastReleaseAt": "2026-10-14T10:08:59Z",
+      …
+    },
+    …
+  },
+  "fit": "partial",
+  "from": "slack",
+  "id": "slack--mattermost",
+  "migrationNotes": "Team offers channels, DMs and core search, but no group calls or guest accounts. Current Slack migration guide targets Entry/paid editions; Team import parity requires verification; integrations must be rebuilt.",
+  "software": { "id": "slack", "name": "Slack", … },
+  "sources": [
+    "https://docs.mattermost.com/product-overview/plans",
+    "https://docs.mattermost.com/administration-guide/onboard/migrate-from-slack"
+  ],
+  "to": "mattermost"
+}
+```
+
+Other commands: `alternative list` filters `--category <id> --tier A,B,C,S --fit drop-in|partial|different-approach --osi --self-hostable`; `alternative get <id>`, `software list`, `category list`, `mapping list --from <paid-id>`, `catalog info`.
+
+Exit codes: 0 ok, 2 usage, 3 not found, 5 key missing or refused, 6 API unreachable. Errors on `--format json` are a JSON object on stderr:
+
+```
+$ osshunt software get nope --format json
+{
+  "code": "NOT_FOUND",
+  "message": "software \"nope\" not found",
+  "exit_code": 3,
+  "transience": "permanent"
+}
+```
+
+## Path B: MCP server
+
+Remote (streamable HTTP; hosts such as Claude Code, Cursor):
+
+```json
+{ "mcpServers": { "osshunt": { "type": "http", "url": "https://api.osshunt.com/mcp", "headers": { "Authorization": "Bearer osh_..." } } } }
+```
+
+Local over stdio (needs the CLI installed; put the key in `env`):
+
+```json
+{ "mcpServers": { "osshunt": { "command": "osshunt", "args": ["service", "start", "mcp", "--stdio"], "env": { "OSSHUNT_API_KEY": "osh_..." } } } }
+```
+
+Tools are named `<noun>_<verb>`: `alternative_list`, `alternative_get`, `software_list`, `software_get`, `mapping_list`, `mapping_get`, `category_list`, `category_get`, `catalog_info`, `catalog_search`. Flags are tool arguments (`for`, `limit`, `tier`, `fit`, `category`, `full`); a positional id or query goes in an `args` array, e.g. `{"args": ["slack"]}`. Start with `alternative_list` and `for=<paid-id>`.
+
+Over HTTP, `initialize` returns an `Mcp-Session-Id` header to send on later requests, and replies arrive as server-sent events. A real `tools/call` and the result (the data is in `structuredContent`; `content` is empty text), trimmed:
+
+```
+-> {"jsonrpc":"2.0","id":3,"method":"tools/call","params":{"name":"alternative_list","arguments":{"for":"slack","limit":3}}}
+<- {"jsonrpc":"2.0","id":3,"result":{"content":[{"type":"text","text":""}],"structuredContent":{
+     "count":3,"total":4,"truncated":true,"items":[
+       {"id":"mattermost","name":"Mattermost Team Edition","fit":"partial","tier":"C","license":"AGPL-3.0-only AND Apache-2.0","osi":true,"selfHostable":true,"repo":"https://github.com/mattermost/mattermost","categories":["team-chat"],"url":"https://mattermost.com","migrationNotes":"Team offers channels, DMs and core search, but no group calls or guest accounts. …"},
+       {"id":"rocket-chat","fit":"partial","tier":"C", …},
+       {"id":"element","fit":"different-approach","tier":"B", …}
+     ]}}}
+```
+
+## Path C: REST only
+
+For agents that can fetch only over HTTP. Every read command is `GET /v1/commands/<noun>/<verb>`; flags are query parameters, the positional id is `arg`. Success is `{"exit_code":0,"data":...}` (same data as the CLI); failure carries the exit code and the HTTP status (400 usage, 401 key, 404 not found).
+
+```
+curl -H "Authorization: Bearer $OSSHUNT_API_KEY" 'https://api.osshunt.com/v1/commands/alternative/list?for=slack&limit=3'
+curl -H "Authorization: Bearer $OSSHUNT_API_KEY" 'https://api.osshunt.com/v1/commands/software/get?arg=slack'
+curl https://api.osshunt.com/openapi.json
+```
+
+## Links
+
+- [API and agents page](https://osshunt.com/api/): the human version of this file, with the key form
+- [OpenAPI](https://api.osshunt.com/openapi.json): machine-readable REST description, no key needed
+- [API documentation](https://github.com/jadb/osshunt/blob/main/docs/api.md): commands, flags, key rules, errors
+- [Methodology](https://osshunt.com/methodology/): tiers A/B/C/S/U, fit scale, how claims are dated
+- [Licence calculator](https://osshunt.com/calculator/): what paid seats cost against the alternatives
