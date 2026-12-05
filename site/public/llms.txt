@@ -5,7 +5,7 @@
 Use it when the user asks for an open-source or self-hosted alternative to a paid tool, what replacing a tool would cost or which licence it carries, or how a paid tool compares with OSS. Start from the paid product's id: `alternative list --for <paid-id>`; find the id with `catalog search <name>`.
 
 How to read answers:
-- Alternatives carry a tier: A no paid feature gates in the self-run edition; B paid extras for admin, identity or audit; C daily-workflow features need a paid edition (the code can still be open). S is source-available (not OSI), U is unresolved; both are kept out of default results, and U is held back entirely (`--tier U` is refused).
+- Alternatives carry a tier: A no paid feature gates in the self-run edition; B paid extras for admin, identity or audit; C daily-workflow features need a paid edition (the code can still be open). S is source-available (not OSI) and is included by default: pass `--tier A,B,C` or `--osi` to keep only OSI-licensed options. U is unresolved and held back entirely (`--tier U` is refused).
 - Mappings carry a fit: `drop-in`, `partial` or `different-approach`, with `migrationNotes`. Results come best fit first.
 - Every record has sources and a checked date. Quote the date; do not present a tier or price as current beyond it.
 
@@ -14,7 +14,7 @@ How to read answers:
 Every call except `/openapi.json` and `/healthz` needs a key. Ask the user for their key; never invent or guess one.
 - Keys go only to confirmed subscribers of the OSSHunt newsletter. Request one: `osshunt key request --email <newsletter address>` or `POST https://api.osshunt.com/v1/keys` with `{"email": "..."}`. The answer is always `202`; a subscriber receives the key by mail (`osh_...`), anyone else gets nothing. Requesting again replaces the old key.
 - Send it as `Authorization: Bearer osh_...` or `X-API-Key: osh_...`. CLI: `export OSSHUNT_API_KEY=osh_...`, or `osshunt config set api-key < keyfile` (read from stdin).
-- Limits: 120 requests a minute per key; one key works from at most 3 distinct network addresses in any 10 minutes (then `429` `key_ip_limit`, with `Retry-After`); key requests are 3 an hour per address. A missing or invalid key is `401` (CLI exit 5).
+- Limits: 120 requests a minute per key; one key works from at most 3 distinct network addresses in any 10 minutes (then `429` `key_ip_limit`, with `Retry-After`); key requests are 3 an hour and 15 a day per address or client IP. A missing or invalid key is `401` (CLI exit 5).
 
 ## Path A: CLI
 
