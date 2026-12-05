@@ -263,6 +263,15 @@ const sourceLabel = (raw: string): string => {
         <p class="m-0 text-[var(--ink-2)]">
           {hasNumericEntry ? `Paid from ${entry}` : entry}
         </p>
+        <p class="m-0">
+          <a
+            href={`/calculator/?tools=${inc.id}`}
+            data-add-to-calculator
+            class="focus-halo border-b border-[var(--ink)] font-bold text-[var(--ink)] no-underline hover:bg-[var(--band)]"
+          >
+            Add to calculator
+          </a>
+        </p>
       </div>
     </header>
 
