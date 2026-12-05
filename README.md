@@ -13,6 +13,7 @@ A sourced seed for discovering open-source alternatives to software businesses p
 - [Embed a player on any page — snippets and requirements](docs/embedding.md)
 - [README badges for listed alternatives — eligibility, endpoints, preview](docs/badges.md)
 - [Use the catalog from agents and scripts — CLI, REST, OpenAPI, MCP](docs/api.md)
+- [Site and API deployment, keys and analytics](docs/deploy.md)
 - [Historical pricing — six-month checks, evidence review and deployment](docs/pricing-history.md)
 
 Audience positions are editorial reach estimates, not measured market-size counts. A/B/C describe paid feature restrictions; S/U entries stay outside default OSS recommendations. Migration fit is recorded per mapping. A does not mean feature parity with the paid incumbent or free infrastructure.

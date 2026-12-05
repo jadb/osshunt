@@ -1,5 +1,30 @@
 # AAARRR browser modules
 
-`consent-core.ts`, `consent-banner.ts`, `consent.ts`, `identity.ts`, `variant.ts`, `waitlist.ts` and `../../public/aaarrr.js` are copies of the AAARRR stack's web modules (commit `e1d3570d` of its web app), kept unchanged so a newer copy drops in. The site wires them in `src/lib/brand-stack.ts`, `src/layouts/Base.astro`, `src/components/Newsletter.astro` and `src/components/Headline.astro`.
+Client modules for consent, analytics, newsletter signups, and feature flags
+from commit `e1d3570d` of the AAARRR stack web app.
 
-Update: copy the six files and `aaarrr.js` over these, run `npm run build`, check the banner, a signup and the headline on a preview.
+## Module status
+
+- **Unchanged upstream copies:** `identity.ts`, `variant.ts`, `waitlist.ts`,
+  `../../public/aaarrr.js`.
+- **Site-adapted consent modules (dependency-free UI):** `consent-core.ts`,
+  `consent-banner.ts`, and `consent.ts` (adds inflight request dedupe and an
+  offline `fallback` parameter for static CI builds).
+
+## Wiring
+
+- Config: `src/lib/brand-stack.ts`
+- Layouts: `src/layouts/Base.astro`, `src/layouts/Page.astro`
+- Components & islands: `src/components/ConsentBanner.astro`,
+  `src/components/Headline.astro`, `src/components/Newsletter.astro`,
+  `src/components/islands/ConsentManager.tsx`,
+  `src/components/islands/NewsletterForm.tsx`
+
+## Update procedure
+
+1. Copy `identity.ts`, `variant.ts`, `waitlist.ts`, and `aaarrr.js` directly
+   from upstream.
+2. Port upstream changes into `consent-core.ts`, `consent-banner.ts`, and
+   `consent.ts` without overwriting the dependency-free helpers or `fallback`.
+3. Run `npm run build` and `npm run test:e2e` in `site/`, then verify banner,
+   signup, and headline swap on a live `osshunt.com` origin.

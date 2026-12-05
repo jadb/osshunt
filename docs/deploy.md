@@ -38,3 +38,26 @@ Request handling is in `worker/api/lib/` (tests: `test/api-keys.test.mjs`, run b
 - Ops prerequisites, outside this repo: the listmonk transactional template must pass the content through: subject `{{ .Tx.Data.subject }}`, body `{{ .Tx.Data.html }}`. The Worker sends `subscriber_email` with `subscriber_mode: external` (an accepted single-address form in listmonk v6.2.0, `cmd/tx.go`), the template id, `data` holding `subject`, `html` and `text`, and `altbody: {{ .Tx.Data.text }}`. The Access policy must let the service token through, and the sender `no-reply@osshunt.com` must be valid for the listmonk SMTP. Without any secret the Worker still answers `202` on key requests, sends nothing and logs the missing name; authentication keeps working for keys already issued.
 - A request is answered `202` before anything is looked up; the lookup, the mail and the key minting happen after the response. The mail goes first: when listmonk refuses it, no key is minted and the old key keeps working.
 - The `ratelimits` binding (`LIMITER`) counts per Cloudflare location, so it only bounds a client at one edge. Checks that must hold globally live in the `KeyStore` Durable Object: the `/v1/keys` request limits and the per-key address limit (3 distinct addresses, IPv6 as /64, in a sliding 10 minutes; tables `rate_hits` and `key_addresses`). The store keeps salted SHA-256 hashes of addresses, never the addresses. The Worker remembers each accepted (key, address) pair for 60 seconds in the isolate, so only a new pair costs a Durable Object call.
+
+## Analytics, consent and newsletter
+
+Public brand settings live in `site/src/lib/brand-stack.ts`: tenant `osshunt`,
+publishable key, Turnstile site key, Umami website ID, `newsletter` lineup and
+topic, `osshunt-headline` experiment flag, `PRIVACY_POLICY_VERSION`, and
+`CONSENT_FALLBACK`.
+
+- **Build-time consent config:** `consentForPage()` fetches banner config from
+  `console.aaarrr.tools` and falls back to `CONSENT_FALLBACK` during offline
+  builds (`make ci`). Rebuild and deploy after changing consent notices or
+  topics, and keep `PRIVACY_POLICY_VERSION` synced with
+  `site/src/pages/privacy.astro`.
+- **Consent-gated telemetry:** `ConsentBanner.astro` and `ConsentManager.tsx`
+  store `aaarrr_consent` and gate both Umami (`stats.aaarrr.tools/script.js`)
+  and `/aaarrr.js` (`page_view`, `newsletter_subscribed`, and
+  `osshunt-headline` evaluation/exposure) on analytics consent.
+- **Newsletter signup:** `NewsletterForm.tsx` posts double opt-in signups to
+  `api.aaarrr.tools/v1/waitlist/signups` on `/`, `/software/[id]/`, and
+  `/api/`.
+- **Origin check:** stack endpoints accept `osshunt.com` origins only;
+  `localhost` and `*.workers.dev` previews exercise layout and UI only.
+- **Browser modules:** see `site/src/lib/aaarrr/README.md`.
