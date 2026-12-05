@@ -1,0 +1,15 @@
+---
+import Calculator from '../components/islands/Calculator';
+import Page from '../layouts/Page.astro';
+import { calculatorData } from '../lib/calculator';
+
+const { tools, checked } = await calculatorData();
+---
+<Page
+  title="Licence calculator: what your stack costs in seats | OSSHunt"
+  description={`Pick the ${tools.length} paid tools you pay per seat and see the licence spend you could drop, with a sourced open-source alternative and its fit for each. Prices checked ${checked}.`}
+>
+  <main id="main" class="mx-auto w-full max-w-[1360px] px-4 pt-8 pb-16 sm:px-8 sm:pt-12 lg:px-10">
+    <Calculator client:load tools={tools} checked={checked} variant="page" />
+  </main>
+</Page>
