@@ -1,0 +1,19 @@
+---
+import Calculator from './islands/Calculator';
+import CalculatorTeaser from './islands/CalculatorTeaser';
+import { calculatorData } from '../lib/calculator';
+import { TEASER_PICKED, TEASER_TOOLS } from '../lib/calculator-core';
+
+// Home section: the full calculator from the md breakpoint up, a teaser below it.
+// Only the island that is visible hydrates; the other stays server-rendered.
+const { tools, checked } = await calculatorData();
+const teaserTools = TEASER_TOOLS.map((id) => tools.find((t) => t.id === id)!);
+---
+<section id="calculator" class="mx-auto w-full max-w-[1360px] px-4 pt-8 pb-10 sm:px-8 md:pt-16 md:pb-16 lg:px-10" aria-label="Licence calculator">
+  <div class="hidden md:block">
+    <Calculator client:visible tools={tools} checked={checked} variant="home" />
+  </div>
+  <div class="md:hidden">
+    <CalculatorTeaser client:visible tools={teaserTools} picked={TEASER_PICKED} more={tools.length - teaserTools.length} />
+  </div>
+</section>

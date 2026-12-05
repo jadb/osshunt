@@ -174,7 +174,6 @@ export async function homeData() {
     getCollection('categories'), getCollection('products'), getCollection('alternatives'),
   ]);
   const P = new Map(prods.map((p) => [p.data.id, p.data]));
-  const rank = new Map(cats.map((c) => [c.data.id, c.data.audienceRank]));
   const catName = new Map(cats.map((c) => [c.data.id, c.data.name as string]));
   const paid = prods.map((p) => p.data).filter((p) => p.kind === 'paid');
   const oss = prods.map((p) => p.data).filter((p) => p.kind === 'oss');
@@ -223,24 +222,6 @@ export async function homeData() {
     };
   });
 
-  const rankOf = (p: (typeof paid)[number]) => Math.min(...p.categories.map((c: string) => rank.get(c) ?? 999));
-  const prices = paid
-    .filter((p) => p.kind === 'paid' && p.pricing.entryAmount != null && p.pricing.unit === 'seat')
-    .sort((a, b) => rankOf(a) - rankOf(b) || a.name.localeCompare(b.name, 'en'))
-    .slice(0, 10)
-    .map((p) => ({
-      id: p.id, name: p.name, price: money((p as any).pricing), yearly: (p as any).pricing.period === 'year',
-      source: (p as any).pricing.source, alts: altCount.get(p.id) ?? 0,
-      altList: maps
-        .filter((m) => m.data.from === p.id)
-        .map((m) => {
-          const a = P.get(m.data.to)!;
-          return { id: a.id as string, name: a.name as string, fit: m.data.fit as Fit, tier: a.tier as string };
-        })
-        .sort(byFit)
-        .map(({ id, name }) => ({ id, name })),
-    }));
-
   const reachOrder = ['universal', 'broad', 'functional', 'specialist'] as const;
   const groups = reachOrder.map((reach) => ({
     reach,
@@ -269,6 +250,6 @@ export async function homeData() {
       cats: cats.length,
       osi: oss.filter((p) => OPEN_TIERS.has(p.tier)).length,
     },
-    scenes, prices, groups, search,
+    scenes, groups, search,
   };
 }
