@@ -172,11 +172,11 @@ Local over stdio (needs the CLI installed; put the key in `env`):
 
 Tools are named `<noun>_<verb>`: `alternative_list`, `alternative_get`, `software_list`, `software_get`, `mapping_list`, `mapping_get`, `category_list`, `category_get`, `catalog_info`, `catalog_search`. Flags are tool arguments (`for`, `limit`, `tier`, `fit`, `category`, `full`); a positional id or query goes in an `args` array, e.g. `{"args": ["slack"]}`. Start with `alternative_list` and `for=<paid-id>`.
 
-Over HTTP, `initialize` returns an `Mcp-Session-Id` header to send on later requests, and replies arrive as server-sent events. A real `tools/call` and the result (the data is in `structuredContent`; `content` is empty text), trimmed:
+Over HTTP, `initialize` returns an `Mcp-Session-Id` header to send on later requests, and replies arrive as server-sent events. A real `tools/call` and the result, trimmed. The same JSON arrives twice: as text in `content[0].text` (for hosts that read only `content`) and parsed in `structuredContent`:
 
 ```
 -> {"jsonrpc":"2.0","id":3,"method":"tools/call","params":{"name":"alternative_list","arguments":{"for":"slack","limit":3}}}
-<- {"jsonrpc":"2.0","id":3,"result":{"content":[{"type":"text","text":""}],"structuredContent":{
+<- {"jsonrpc":"2.0","id":3,"result":{"content":[{"type":"text","text":"{\"count\":3,\"items\":[{\"categories\":[\"team-chat\"],\"fit\":\"partial\",\"id\":\"mattermost\", …"}],"structuredContent":{
      "count":3,"total":4,"truncated":true,"items":[
        {"id":"mattermost","name":"Mattermost Team Edition","fit":"partial","tier":"C","license":"AGPL-3.0-only AND Apache-2.0","osi":true,"selfHostable":true,"repo":"https://github.com/mattermost/mattermost","categories":["team-chat"],"url":"https://mattermost.com","migrationNotes":"Team offers channels, DMs and core search, but no group calls or guest accounts. …"},
        {"id":"rocket-chat","fit":"partial","tier":"C", …},
