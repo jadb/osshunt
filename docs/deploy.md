@@ -7,7 +7,7 @@ The Astro site in `site/` builds to static files in `site/dist` and is served by
 - Same-repo pull request: preview version uploaded with tag `pr-<number>` (`wrangler versions upload`); the preview URL is in the Cloudflare dashboard under the worker's versions.
 - Workflow: `.github/workflows/deploy-site.yml`. Wrangler is pinned to 4.148.0, past the 14-day age gate.
 - Repository secrets required: `CLOUDFLARE_API_TOKEN` (Workers Scripts: Edit) and `CLOUDFLARE_ACCOUNT_ID`.
-- Local: `cd site && npm ci && npm run build && npx wrangler deploy`.
+- Local: `cd site && pnpm install --frozen-lockfile && pnpm run build && pnpm dlx wrangler@4.148.0 deploy`.
 - Unknown paths return `dist/404.html`.
 
 ## Custom domain
@@ -27,11 +27,11 @@ The history backend in `worker/history/` is a separate Worker and is not deploye
 - Edge: the Worker checks the API key first, then adds CORS `*`, a per-key rate limit (`ratelimits` binding `LIMITER`, 120 a minute, per client IP on the open paths; no resource to create), and caches GET responses in the Cache API under a key that includes `CF_VERSION.id`, so every deploy starts a clean cache. Each deploy also gets its own container (Durable Object named after the version id): a running container keeps the image it started with, so new data and code take effect at once and the previous container stops after 10 idle minutes. Only GET/HEAD, plus POST/DELETE on `/mcp`, are allowed.
 - Workflow: `.github/workflows/deploy-api.yml`. Tests run on every change; pull requests do `wrangler deploy --dry-run` (builds the image); main deploys. Repository secrets: `CLOUDFLARE_API_TOKEN_API`, its own token (account: Workers Scripts, Workers Containers and Cloudchamber Write, Account Settings Read; `osshunt.com` zone: Workers Routes Write, Zone Read), and `CLOUDFLARE_ACCOUNT_ID`, shared with the site. Wrangler is pinned to 4.148.0.
 - Custom domain: `routes` with `custom_domain: true` for `api.osshunt.com`; the zone is the one that serves `osshunt.com`. `workers_dev` stays on for the workers.dev address.
-- Local: `cd worker/api && npx wrangler@4.148.0 deploy --dry-run` needs a running Docker. The server build alone: `make go-build`, then `bin/osshunt-server service start --enable mcp --addr 127.0.0.1:8080 --mcp-addr 127.0.0.1:8081`.
+- Local: `cd worker/api && pnpm dlx wrangler@4.148.0 deploy --dry-run` needs a running Docker. The server build alone: `make go-build`, then `bin/osshunt-server service start --enable mcp --addr 127.0.0.1:8080 --mcp-addr 127.0.0.1:8081`.
 
 ### API keys
 
-Request handling is in `worker/api/lib/` (tests: `test/api-keys.test.mjs`, run by `npm test`); `POST /v1/keys` and the key check are described in [api.md](api.md#api-key).
+Request handling is in `worker/api/lib/` (tests: `test/api-keys.test.mjs`, run by `pnpm test`); `POST /v1/keys` and the key check are described in [api.md](api.md#api-key).
 
 - Durable Object class `KeyStore` (binding `KEYS`, SQLite, declared in `exports` next to `ApiContainer`; no resource to create). One instance holds key hashes and the request counters, so counting and minting are atomic. Never delete or rename the class: that drops the stored keys.
 - Worker secrets (`wrangler secret put`, in `worker/api`): `AAARRR_LEADS_KEY` (lead lookup at `console.aaarrr.tools`, tenant `osshunt`), `LISTMONK_USER` and `LISTMONK_TOKEN` (listmonk API user and token), `CF_ACCESS_CLIENT_ID` and `CF_ACCESS_CLIENT_SECRET` (service token for the Cloudflare Access app in front of `lists.aaarrr.tools/api/tx`). Plain vars in `wrangler.jsonc`: `LISTMONK_URL` and `LISTMONK_TX_TEMPLATE_ID` (the `aaarrr-service` transactional template, id 5).

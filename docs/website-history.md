@@ -11,8 +11,8 @@ Only existing Internet Archive screenshot or thumbnail image resources are used.
 Requires Node 22+. No additional runtime dependencies.
 
 ```sh
-npm run build
-npm run history:serve
+pnpm run build
+pnpm run history:serve
 ```
 
 Open `http://127.0.0.1:4173/?product=slack`. Search products and alternatives. Play/pause, step, drag the timeline, change speed or enlarge an image. Arrow keys step; Space toggles playback when the image stage is focused. Playback pauses when the page becomes hidden. Images retain their real dates; large gaps are labelled.
@@ -31,13 +31,13 @@ Each image must have an allowed image format, valid dimensions and an exact arch
 
 ```sh
 # Serial metadata discovery for every catalog entry, respecting persisted checks
-npm run history:backfill
+pnpm run history:backfill
 
 # Explicit historical image copies, capped at 100 new images this run
-npm run history:backfill -- --images --image-limit 100
+pnpm run history:backfill --images --image-limit 100
 
 # A small selection, or a deployed service
-npm run history:backfill -- --products slack,wordpress --base-url https://YOUR-WORKER.workers.dev
+pnpm run history:backfill --products slack,wordpress --base-url https://YOUR-WORKER.workers.dev
 ```
 
 The batch waits one minute between products and new image copies (`--delay-ms` adjusts this). Archive rate limits stop the batch; three consecutive product failures also stop it. `--max-consecutive-errors` adjusts that threshold. Cache probes never contact the archive. Reports go to `.local/history-backfill-report.json` unless `--output` is supplied; partial failures produce a nonzero exit status. Reruns honor the same 30-day gate, including earlier failures. A completed metadata report does not imply that every image body has been downloaded.
