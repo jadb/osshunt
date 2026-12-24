@@ -1,6 +1,6 @@
 # Dependency vetting — 2026-10-21
 
-Exact pins; production dependencies zod and yaml, development dependencies ajv and ajv-formats. npm installation scripts disabled. Locked dependency tree: zero known advisories reported by npm audit on this date.
+Exact pins; production dependencies zod and yaml, development dependencies ajv and ajv-formats. pnpm runs no dependency build scripts. Locked dependency tree: zero known advisories reported by npm audit on this date.
 
 | Package | Pin | Published | License | Upstream health / balanced policy |
 |---|---|---|---|---|

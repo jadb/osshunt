@@ -35,7 +35,7 @@ Website claims retain source URLs and decisions; second-batch claims also retain
 Requires Node 22+, Python 3, make. Install exact locked packages, then build and check:
 
 ```sh
-npm ci --ignore-scripts
+pnpm install --frozen-lockfile --ignore-scripts
 make ci
 ```
 
@@ -52,7 +52,7 @@ Research refresh additionally uses authenticated `gh` and optional repository he
 ## Website histories
 
 ```sh
-npm run history:serve
+pnpm run history:serve
 # Open http://127.0.0.1:4173
 ```
 

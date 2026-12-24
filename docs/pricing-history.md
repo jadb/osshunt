@@ -12,9 +12,9 @@ Pricing observations and new checks use **six calendar months**, with UTC end-of
 - Maintainer review before publication. Missing JavaScript-populated prices, unsupported templates and failed integrity checks remain gaps or review items.
 
 ```sh
-npm ci --ignore-scripts
+pnpm install --frozen-lockfile --ignore-scripts
 make ci
-npm run history:serve
+pnpm run history:serve
 ```
 
 Open the gallery or `/embed.html?product=slack`. The existing [iframe snippet](embedding.md) includes pricing after the updated Worker is deployed. Native integration:
@@ -39,8 +39,8 @@ The manifest contains product identity, status, observations, comparable changes
 Failed first discovery requests and confirmed empty inventories consume the six-month check. A shared cooldown detected before any outbound request does not. Interrupted inventories retain their cutoff, query cursors and known records; continuation retrieves outstanding work under the original reservation. The UI offers an explicit continuation button after cooldown.
 
 ```sh
-npm run pricing:backfill -- --base-url http://127.0.0.1:4173 --products slack,zulip --passes 3
-npm run pricing:backfill -- --base-url https://YOUR-HISTORY-HOST --all --passes 1
+pnpm run pricing:backfill --base-url http://127.0.0.1:4173 --products slack,zulip --passes 3
+pnpm run pricing:backfill --base-url https://YOUR-HISTORY-HOST --all --passes 1
 ```
 
 The batch visits products serially, defaults to 60 seconds between attempted refreshes, stops at a rate limit or three consecutive failures, and saves a local report. A later batch reuses persisted gates and inventory. `--out FILE` changes the report path.
@@ -54,7 +54,7 @@ Inventories are bounded to 1,500 records, 1,000 logged queries and a 480 KiB wor
 The default private cache `.local/history/` shares image history's archive cooldown. Evidence bodies remain immutable and private. Public routes expose no proposals, raw HTML or review mutations.
 
 ```sh
-npm run pricing:review -- export --product slack --out .local/reviews/slack.json
+pnpm run pricing:review export --product slack --out .local/reviews/slack.json
 ```
 
 Export writes proposals and adjacent `.txt` source files. Inspect as text using each field's locator and literal. Verify product/edition/deployment, currency, amount, billing period, commitment, minimum quantity, conditions and features. Set supported observations' `decision` to `confirm` and fill `reviewer`; use `reject` for unsupported observations. Unknown fields stay unknown. Template confirmation does not authorize later observations automatically.
@@ -62,7 +62,7 @@ Export writes proposals and adjacent `.txt` source files. Inspect as text using 
 Do not edit the exported `proposal`: import compares it to the private inventory. Correct automated extraction through a tested adapter and re-export. Manually curated candidates are also supported: transcribe source-bound plans and offers before export, mark `extractorVersion` as `manual-1.0.0`, retain a manual-transcription issue, then independently review and import through the same checks. A reusable reader is not required for supported manual facts. Optional `planIdentities` maps original plan names to stable, unique maintainer-reconciled identities for evidenced renames.
 
 ```sh
-npm run pricing:review -- import --file .local/reviews/slack.json
+pnpm run pricing:review import --file .local/reviews/slack.json
 ```
 
 Import rechecks both source SHA-256 hashes, recomputes Archive integrity grades, and validates schema, exact capture URLs, scope, lookup windows and six-month spacing. Qualified legacy digest mismatches require `acceptUnverifiedArchiveDigest: true` for that observation; export defaults this to false. Accepted observations remain partial, retain transport evidence and display an unverified-digest warning. Other unexplained mismatches still fail. See [integrity policy](architecture/pricing-evidence.md). A repository-local lock serializes read/merge/write/build, preserving concurrent confirmations. Pending/rejected entries do not remove existing history.
@@ -76,9 +76,9 @@ Confirmed inputs: `research/pricing/confirmed.json`. Sorted array snapshot and a
 Copy private D1 state and R2 bodies through authenticated Wrangler access:
 
 ```sh
-npm run pricing:review -- export --source cloud --product slack \
+pnpm run pricing:review export --source cloud --product slack \
   --cache .local/cloud-review --out .local/reviews/slack.json
-npm run pricing:review -- import --cache .local/cloud-review --file .local/reviews/slack.json
+pnpm run pricing:review import --cache .local/cloud-review --file .local/reviews/slack.json
 ```
 
 Wrangler needs read access to the database and bucket. Defaults match the history Worker; `--config`, `--database` and `--bucket` select other resources. Downloads are hash-checked. Import writes local confirmed data; review and deploy the resulting collection through the repository workflow.
@@ -119,7 +119,7 @@ The evidence index contains source identities; raw HTML remains in the private c
 The operator sampler checks a fixed landing-page window of at most 31 days. It uses the production pricing reservation and shared Archive cooldown, but keeps its own private progress journal. It preserves the production checkpoint so normal initial-history discovery can continue later. This is a diagnostic sample, not a complete backfill.
 
 ```sh
-npm run pricing:sample -- --products 1password,bitwarden,miro \
+pnpm run pricing:sample --products 1password,bitwarden,miro \
   --from 2025-06-01T00:00:00.000Z --to 2025-06-30T23:59:59.000Z \
   --cache .local/history --out .local/pricing-sample.json
 ```
@@ -131,7 +131,7 @@ The private journal never confirms pricing. Inspect every nonempty extraction fo
 Export a bounded public audit and a cache-verification index without HTML bodies, private checkpoints or cookies:
 
 ```sh
-npm run pricing:sample-report -- --journal .local/pricing-sample.json \
+pnpm run pricing:sample-report --journal .local/pricing-sample.json \
   --out-dir .local/pricing-sample-report --prefix pricing-sample
 node scripts/verify-pricing-evidence.mjs --cache .local/history \
   --evidence .local/pricing-sample-report/pricing-sample-evidence.json \

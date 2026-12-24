@@ -37,8 +37,8 @@ Eligible pages under `/alternatives/<id>/` show a "Selected by OSSHunt" stamp in
 ## Preview
 
 ```sh
-cd site && npm run build
-npx --yes wrangler@4.148.0 dev --compatibility-date 2026-10-13
+cd site && pnpm run build
+pnpm dlx wrangler@4.148.0 dev --compatibility-date 2026-10-13
 # http://localhost:8787/badge/appsmith.svg
 ```
 

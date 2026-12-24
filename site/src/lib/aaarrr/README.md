@@ -26,5 +26,5 @@ from commit `e1d3570d` of the AAARRR stack web app.
    from upstream.
 2. Port upstream changes into `consent-core.ts`, `consent-banner.ts`, and
    `consent.ts` without overwriting the dependency-free helpers or `fallback`.
-3. Run `npm run build` and `npm run test:e2e` in `site/`, then verify banner,
+3. Run `pnpm run build` and `pnpm run test:e2e` in `site/`, then verify banner,
    signup, and headline swap on a live `osshunt.com` origin.

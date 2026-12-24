@@ -69,7 +69,7 @@ If reverse proxying the hosted service, forward the complete `/api/` path and su
 Embedding the hosted iframe needs none of this. Independent hosting requires the files above, `public/catalog.json`, the backend code and persistent storage:
 
 - **Cloudflare:** a deployed Worker with `ASSETS` bound to `public/`, migrated D1 binding `DB`, and R2 Standard binding `MEDIA`. Keep the R2 bucket free of completed-image expiry rules. Use the setup in [Website histories](website-history.md#cloudflare-backend).
-- **Node:** Node 22+ and a server running `npm run history:serve`. Preserve `.local/history/` on a persistent disk; deploy behind HTTPS when embedding on an HTTPS website. The default server is loopback-only; choose the host/port intentionally for a hosted deployment. No Redis or separate SQL server is required by this filesystem backend.
+- **Node:** Node 22+ and a server running `pnpm run history:serve`. Preserve `.local/history/` on a persistent disk; deploy behind HTTPS when embedding on an HTTPS website. The default server is loopback-only; choose the host/port intentionally for a hosted deployment. No Redis or separate SQL server is required by this filesystem backend.
 
 The backend needs outbound HTTPS access to `web.archive.org` for discovery and first image copies. Existing cached copies continue to work during source outages or cooldowns. Archive requests identify the application and reject redirected timestamps, non-image responses and oversized images. Embedding sites never receive storage credentials.
 
