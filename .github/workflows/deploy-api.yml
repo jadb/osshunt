@@ -37,12 +37,16 @@ jobs:
       CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
     steps:
       - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@ea17c68df8912ef543352723c149a84f56e3d413 # v6.1.0
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
       # wrangler builds ../../Dockerfile with the runner's Docker.
       - name: Check the Worker and container image (pull request)
         if: github.event_name == 'pull_request'
         working-directory: worker/api
-        run: npx --yes wrangler@4.148.0 deploy --dry-run --outdir "$RUNNER_TEMP/api-dry"
+        run: pnpm dlx wrangler@4.148.0 deploy --dry-run --outdir "$RUNNER_TEMP/api-dry"
       - name: Deploy production (main)
         if: github.event_name != 'pull_request'
         working-directory: worker/api
-        run: npx --yes wrangler@4.148.0 deploy
+        run: pnpm dlx wrangler@4.148.0 deploy

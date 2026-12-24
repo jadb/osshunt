@@ -1,10 +1,10 @@
 .PHONY: build test lint check ci go-build go-test
 build:
-	npm run build
+	pnpm run build
 test:
-	npm test
+	pnpm test
 lint:
-	npm run check
+	pnpm run check
 check: build lint test
 
 go-build:
@@ -17,5 +17,5 @@ go-test:
 	go test ./... -count=1
 
 ci: check go-build go-test
-	cd site && npm ci --ignore-scripts
-	cd site && npm run build
+	cd site && pnpm install --frozen-lockfile --ignore-scripts
+	cd site && pnpm run build
